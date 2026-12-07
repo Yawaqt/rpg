@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monolith RPG Mitglieder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly member area for a gaming group
+   IDEA a campaign folder: each campaign a tabbed folder, each character a sheet inside
+   PICTURE the live character sheet itself, drawn large
+   COLOUR night #111218, ink #efe8d8, gold #f0bf5a, KDM blood #b8352b, Daggerheart violet #8f6bd6
+   TYPE Fraunces + Inter
+   LAYOUT bar; content column up to 1100px; sheets in a responsive grid */
+:root{color-scheme:dark;--bg:#111218;--card:#1b1c24;--card2:#24252f;--line:#33343f;--ink:#efe8d8;--mute:#a9a394;--gold:#f0bf5a;--blood:#b8352b;--violet:#8f6bd6;--red:#d0564b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.bar{position:sticky;top:0;z-index:20;background:rgba(17,18,24,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1100px;margin:0 auto;padding:10px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-weight:800;font-size:19px;margin-right:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:40px;padding:6px 12px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#241a07}
+.who{font-size:14px;color:var(--mute)}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.6vw,26px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-weight:600;text-decoration:none}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#241a07}
+.btn.red{border-color:var(--red);color:#f3c2bc}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=email],input[type=password],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;color:var(--ink)}
+textarea{min-height:90px;resize:vertical;width:100%}
+.form{display:grid;gap:12px}
+.msg{padding:10px 14px;border-radius:10px;font-size:15px;margin-top:12px}
+.msg.err{background:#3a1d1a;border:1px solid var(--red);color:#ffd9d4}
+.msg.ok{background:#2b2615;border:1px solid var(--gold);color:#fbecc4}
+.kick{color:var(--mute);font-size:15px;margin:6px 0 0}
+.empty{color:var(--mute)}
+.loading{color:var(--mute);padding:40px 0;text-align:center}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../assets/sb.js"></script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 23 7.5v11L13 24 3 18.5v-11z" fill="#24252f" stroke="#efe8d8" stroke-width="1.6"/><path d="M13 2 23 7.5 13 13 3 7.5z" fill="#efe8d8"/><path d="M13 13v11" stroke="#f0bf5a" stroke-width="2.4"/></svg>Monolith RPG</a>
+  <span class="who" id="who"></span>
+  <div class="seg" role="group" aria-label="Sprache / Language"><button data-l="de">DE</button><button data-l="en">EN</button></div>
+</div></header>
+
+<style>
+.auth{max-width:440px;margin:0 auto}
+.auth h1{font-size:clamp(30px,4vw,40px);margin-bottom:6px}
+.tabs{display:flex;gap:6px;margin:18px 0}
+.tabs button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.home h1{font-size:clamp(30px,4vw,42px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
+.camps{display:grid;gap:12px;margin-top:20px}
+.camp{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.camp:hover{border-color:#4a4b58}
+.camp h3{font-size:20px}
+.camp small{color:var(--mute)}
+.role{font-size:12px;font-weight:600;padding:3px 10px;border-radius:10px;border:1px solid var(--gold);color:var(--gold)}
+.role.player{border-color:var(--violet);color:#cdbdf2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 10em}
+.row .btn{flex:0 0 auto}
+</style>
+<main class="wrap" id="view"><p class="loading">…</p></main>
+
+<style>
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.chead h1{font-size:clamp(28px,4vw,40px)}
+.code{font-family:Fraunces,serif;font-size:26px;font-weight:800;letter-spacing:.1em;color:var(--gold)}
+.codebox{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px dashed var(--gold)}
+.members{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mem{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:20px;background:var(--card2);font-size:14px}
+.mem button{border:0;background:none;color:var(--mute);min-height:28px;padding:0 4px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}
+.pick button{text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);min-height:44px}
+.pick button b{display:block;font-family:Fraunces,serif;font-size:19px}
+.pick button span{color:var(--mute);font-size:14px}
+.pick button:disabled{opacity:.45}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;margin-top:18px}
+.sheet{background:#f1ebdd;color:#1f1c17;border-radius:14px;padding:clamp(14px,2.4vw,22px)}
+.sheet h2{font-size:28px;font-weight:800}
+.sheet .sub{color:#5b5446;font-family:Fraunces,serif;font-style:italic;margin:2px 0 10px}
+.sheet .owner{font-size:13px;color:#5b5446}
+.t6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.t6 div{border:1.5px solid #1f1c17;border-radius:8px;text-align:center;padding:6px 0 4px}
+.t6 b{display:block;font-family:Fraunces,serif;font-size:21px;line-height:1}
+.t6 span{font-size:11px;color:#5b5446}
+.t6 .up{background:#1f1c17;color:#f1ebdd}.t6 .up span{color:#d9cfb9}
+.t6 .dn{border-color:#9c1f17;color:#9c1f17}
+@media(max-width:480px){.t6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vit{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin:6px 0 4px}
+.vit b{font-family:Fraunces,serif}
+.trk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.trk>span:first-child{width:5.4em;font-weight:600}
+.bx{width:26px;height:26px;border-radius:5px;border:1.5px solid #1f1c17;background:#fff8;padding:0}
+.bx.on{background:#b8352b;border-color:#b8352b}
+.bx.s.on{background:#c98a3a;border-color:#c98a3a}
+.bx.a.on{background:#5d6b86;border-color:#5d6b86}
+.bx.h{border-radius:50%;border-color:#9a6b12}.bx.h.on{background:#e3a52c;border-color:#e3a52c}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{width:34px;height:34px;border-radius:8px;border:1.5px solid #1f1c17;background:#fff8;color:#1f1c17;font-size:18px}
+.stp output{min-width:2.2ch;text-align:center;font-weight:700;font-family:Fraunces,serif;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:34px;padding:3px 12px;border-radius:17px;border:1.5px solid #1f1c17;background:transparent;color:#1f1c17;font-size:14px}
+.chip[aria-pressed=true]{background:#b8352b;border-color:#b8352b;color:#fff}
+.sheet h4{font-size:15px;margin:14px 0 4px;border-bottom:1px solid #c6bba3;padding-bottom:2px}
+.sheet ul{margin:0;padding-left:0;list-style:none;font-size:15px}
+.sheet li{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:4px 0;border-bottom:1px dotted #d3c8b0}
+.sheet li .nt{display:block;font-size:13px;color:#5b5446}
+.sheet li button{border:0;background:none;color:#8a7f6a;min-width:32px;min-height:32px;font-size:16px}
+.sheet li.new>span{color:#7a4f00;font-weight:600}
+.sheet li.dis>span{color:#9c1f17;font-weight:600}
+.add{display:flex;gap:6px;margin-top:6px}
+.add input{flex:1;background:#fff9;border:1px solid #c6bba3;border-radius:8px;padding:6px 10px;min-height:38px;color:#1f1c17}
+.add button{min-height:38px;border-radius:8px;border:1.5px solid #1f1c17;background:#1f1c17;color:#f1ebdd;padding:0 12px;font-weight:600}
+.sheet details{margin-top:10px;font-size:14px}
+.sheet details summary{cursor:pointer;font-weight:600;min-height:32px}
+.sheet textarea{background:#fff9;border-color:#c6bba3;color:#1f1c17}
+.saved{font-size:12px;color:#5b5446;text-align:right;margin-top:6px;min-height:16px}
+.ro .bx,.ro .stp button,.ro .chip,.ro li button,.ro .add{pointer-events:none}
+.ro .add{display:none}
+.party{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+</style>
+
+<script>
+{
+const T={
+de:{signin:"Anmelden",signup:"Registrieren",email:"E-Mail",pw:"Passwort",name:"Anzeigename",forgot:"Passwort vergessen?",send:"Link senden",welcome:"Willkommen am Spieltisch",authKick:"Mit deinem Konto trittst du Kampagnen bei und führst deinen Charakterbogen digital.",checkMail:"Fast geschafft: Bitte bestätige deine E-Mail-Adresse über den Link, den wir dir geschickt haben.",resetSent:"Wir haben dir einen Link zum Zurücksetzen geschickt.",newPw:"Neues Passwort setzen",save:"Speichern",pwSaved:"Passwort gespeichert.",
+ logout:"Abmelden",hi:n=>`Hallo, ${n}`,myCamps:"Meine Kampagnen",noCamps:"Du bist noch in keiner Kampagne. Frag deine Spielleitung nach dem Beitrittscode.",join:"Kampagne beitreten",code:"Beitrittscode",joinBtn:"Beitreten",create:"Neue Kampagne (Admin)",cname:"Name der Kampagne",vig:"Vignette",createBtn:"Erstellen",gm:"Spielleitung",player:"Spieler",profile:"Profil",
+ back:"← Meine Kampagnen",invite:"Spieler einladen mit dem Code",copy:"Kopieren",copied:"Kopiert",openTool:"GM-Werkzeug öffnen",members:"Mitglieder",remove:"entfernen",pickH:"Wähle deinen Charakter",taken:"vergeben",free:"frei",party:"Die Gruppe",yourSheet:"Dein Charakterbogen",allSheets:"Alle Charakterbögen (live)",noSheet:"noch kein Spieler",leave:"Kampagne verlassen",del:"Kampagne löschen",delSure:"Wirklich löschen? Klick nochmal.",
+ hope:"Hope",hp:"HP",stress:"Stress",armor:"Armor",ev:"Evasion",thr:"Schwellen",items:"Inventar",addItem:"Gegenstand hinzufügen",add:"+",feats:"Fähigkeiten",cards:"Domain-Karten",exp:"Experiences",weapons:"Waffen",notes:"Notizen",saving:"Speichert …",savedAt:"Gespeichert",story:"Hintergrund",goal:"Persönliches Ziel",conds:["Vulnerable","Restrained","Hidden"],
+ surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",gear:"Gear",fa:"Fighting Arts",ab:"Abilities",dis:"Disorders",dead:"Tot",goalDone:"Ziel erfüllt",addGear:"Gear hinzufügen",addFa:"Fighting Art hinzufügen",addDis:"Disorder hinzufügen",
+ errGeneric:"Das hat nicht geklappt: ",notAllowed:"Nur Admins dürfen Kampagnen erstellen.",codeNF:"Diesen Code gibt es nicht.",takenErr:"Dieser Charakter ist schon vergeben."},
+en:{signin:"Sign in",signup:"Register",email:"Email",pw:"Password",name:"Display name",forgot:"Forgot password?",send:"Send link",welcome:"Welcome to the table",authKick:"With your account you join campaigns and keep your character sheet digital.",checkMail:"Almost there: please confirm your email address with the link we sent you.",resetSent:"We sent you a link to reset your password.",newPw:"Set a new password",save:"Save",pwSaved:"Password saved.",
+ logout:"Sign out",hi:n=>`Hi, ${n}`,myCamps:"My campaigns",noCamps:"You're not in a campaign yet. Ask your game master for the join code.",join:"Join a campaign",code:"Join code",joinBtn:"Join",create:"New campaign (admin)",cname:"Campaign name",vig:"Vignette",createBtn:"Create",gm:"Game master",player:"Player",profile:"Profile",
+ back:"← My campaigns",invite:"Invite players with the code",copy:"Copy",copied:"Copied",openTool:"Open GM tool",members:"Members",remove:"remove",pickH:"Pick your character",taken:"taken",free:"free",party:"The party",yourSheet:"Your character sheet",allSheets:"All character sheets (live)",noSheet:"no player yet",leave:"Leave campaign",del:"Delete campaign",delSure:"Really delete? Click again.",
+ hope:"Hope",hp:"HP",stress:"Stress",armor:"Armor",ev:"Evasion",thr:"Thresholds",items:"Inventory",addItem:"Add item",add:"+",feats:"Features",cards:"Domain cards",exp:"Experiences",weapons:"Weapons",notes:"Notes",saving:"Saving…",savedAt:"Saved",story:"Background",goal:"Personal goal",conds:["Vulnerable","Restrained","Hidden"],
+ surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",gear:"Gear",fa:"Fighting arts",ab:"Abilities",dis:"Disorders",dead:"Dead",goalDone:"Goal fulfilled",addGear:"Add gear",addFa:"Add fighting art",addDis:"Add disorder",
+ errGeneric:"That didn't work: ",notAllowed:"Only admins can create campaigns.",codeNF:"That code doesn't exist.",takenErr:"That character is already taken."}};
+let lang="de";try{lang=localStorage.getItem("rpg-lang")||((navigator.language||"de").startsWith("de")?"de":"en")}catch(e){}
+const t=()=>T[lang];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sb=rpgClient();
+let ME=null,PROF=null,ADMIN=false,VIG=[],DH=null,KD=null,authTab="in",flash=null,ch=null,CUR=null,delArm=false;
+const vig=id=>VIG.find(v=>v.id===id);
+const errText=e=>{const m=(e&&e.message)||String(e);if(/not allowed/.test(m))return t().notAllowed;if(/code not found/.test(m))return t().codeNF;if(/character taken/.test(m))return t().takenErr;return t().errGeneric+m};
+
+async function boot(){
+  try{const [v,d,k]=await Promise.all([fetch("../vignettes.json").then(r=>r.json()),fetch("../data/daggerheart.json").then(r=>r.json()),fetch("../data/kdm.json").then(r=>r.json())]);VIG=v;DH=d;KD=k}catch(e){$("view").innerHTML=`<p class="msg err">${esc(errText(e))}</p>`;return}
+  const {data:{session}}=await sb.auth.getSession();await setUser(session);
+  sb.auth.onAuthStateChange(async(ev,s)=>{if(ev==="PASSWORD_RECOVERY"){ME=s&&s.user;route("#reset");return}if((s&&s.user&&s.user.id)!==(ME&&ME.id)){await setUser(s);route()}});
+  window.addEventListener("hashchange",()=>route());route();}
+async function setUser(s){ME=s?s.user:null;PROF=null;ADMIN=false;
+  if(ME){const {data}=await sb.from("profiles").select("*").eq("id",ME.id).maybeSingle();PROF=data;ADMIN=!!(data&&data.is_admin)}
+  header();}
+function header(){document.documentElement.lang=lang;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  $("who").innerHTML=ME?`${esc(PROF?PROF.display_name:ME.email)} · <button class="btn sm" id="logout">${t().logout}</button>`:"";}
+function route(h){if(h&&location.hash!==h){location.hash=h;return}
+  if(ch){sb.removeChannel(ch);ch=null}CUR=null;delArm=false;
+  const hash=location.hash||"";
+  if(hash==="#reset"&&ME){viewReset();return}
+  if(!ME){viewAuth();return}
+  const m=hash.match(/^#c=([0-9a-f-]{36})$/);if(m){viewCampaign(m[1]);return}
+  viewHome();}
+
+/* auth */
+function viewAuth(){const tt=t();
+  $("view").innerHTML=`<section class="auth"><h1>${tt.welcome}</h1><p class="kick">${tt.authKick}</p>
+  <div class="tabs" role="group"><button data-tab="in" aria-pressed="${authTab==="in"}">${tt.signin}</button><button data-tab="up" aria-pressed="${authTab==="up"}">${tt.signup}</button></div>
+  <form class="panel form" id="authForm">${authTab==="up"?`<label>${tt.name}<input type="text" id="aName" required maxlength="40" autocomplete="nickname"></label>`:""}
+  <label>${tt.email}<input type="email" id="aEmail" required autocomplete="email"></label>
+  ${authTab!=="forgot"?`<label>${tt.pw}<input type="password" id="aPw" required minlength="8" autocomplete="${authTab==="up"?"new-password":"current-password"}"></label>`:""}
+  <button class="btn gold" type="submit">${authTab==="in"?tt.signin:authTab==="up"?tt.signup:tt.send}</button>
+  ${authTab==="in"?`<button class="btn sm" type="button" data-tab="forgot" style="justify-self:start;border:0;background:none;color:var(--mute)">${tt.forgot}</button>`:""}
+  ${flash?`<p class="msg ${flash[0]}">${esc(flash[1])}</p>`:""}</form></section>`;}
+async function submitAuth(){const tt=t(),email=$("aEmail").value.trim(),pw=$("aPw")?$("aPw").value:"";flash=null;
+  const redirect=location.origin+location.pathname;
+  try{if(authTab==="in"){const {error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error}
+    else if(authTab==="up"){const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{display_name:$("aName").value.trim()},emailRedirectTo:redirect}});if(error)throw error;if(!data.session){flash=["ok",tt.checkMail];viewAuth()}}
+    else{const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirect+"#reset"});if(error)throw error;flash=["ok",tt.resetSent];viewAuth()}}
+  catch(e){flash=["err",errText(e)];viewAuth()}}
+function viewReset(){const tt=t();$("view").innerHTML=`<section class="auth"><h1>${tt.newPw}</h1><form class="panel form" id="resetForm"><label>${tt.pw}<input type="password" id="rPw" required minlength="8" autocomplete="new-password"></label><button class="btn gold" type="submit">${tt.save}</button>${flash?`<p class="msg ${flash[0]}">${esc(flash[1])}</p>`:""}</form></section>`}
+
+/* home */
+async function viewHome(){const tt=t();$("view").innerHTML=`<p class="loading">…</p>`;
+  const {data,error}=await sb.from("campaign_members").select("role,pc,campaign:campaigns(id,name,vignette,system)").eq("user_id",ME.id).order("joined_at",{ascending:false});
+  if(error){$("view").innerHTML=`<p class="msg err">${esc(errText(error))}</p>`;return}
+  const list=(data||[]).filter(r=>r.campaign);
+  $("view").innerHTML=`<section class="home"><h1>${esc(tt.hi(PROF?PROF.display_name:""))}</h1>
+  <h2 style="margin-top:28px;font-size:24px">${tt.myCamps}</h2>
+  <div class="camps">${list.length?list.map(r=>{const v=vig(r.campaign.vignette);return `<a class="camp" href="#c=${r.campaign.id}"><div><h3>${esc(r.campaign.name)}</h3><small>${esc(v?v.title[lang]:r.campaign.vignette)}${r.pc?` · ${esc(r.pc)}`:""}</small></div><span class="role ${r.role}">${r.role==="gm"?tt.gm:tt.player}</span></a>`}).join(""):`<p class="empty">${tt.noCamps}</p>`}</div>
+  <div class="grid2">
+   <form class="panel form" id="joinForm"><h3>${tt.join}</h3><div class="row"><label>${tt.code}<input type="text" id="jCode" required maxlength="8" autocomplete="off" style="text-transform:uppercase;letter-spacing:.1em"></label><button class="btn gold" type="submit">${tt.joinBtn}</button></div></form>
+   ${ADMIN?`<form class="panel form" id="createForm"><h3>${tt.create}</h3><label>${tt.cname}<input type="text" id="cName" required maxlength="80"></label><label>${tt.vig}<select id="cVig">${VIG.map(v=>`<option value="${esc(v.id)}">${esc(v.title[lang])} (${v.system==="kdm"?"KDM":"Daggerheart"})</option>`).join("")}</select></label><button class="btn gold" type="submit">${tt.createBtn}</button></form>`:""}
+   <form class="panel form" id="profForm"><h3>${tt.profile}</h3><div class="row"><label>${tt.name}<input type="text" id="pName" value="${esc(PROF?PROF.display_name:"")}" maxlength="40" required></label><button class="btn" type="submit">${tt.save}</button></div></form>
+  </div>${flash?`<p class="msg ${flash[0]}">${esc(flash[1])}</p>`:""}</section>`;flash=null;}
+
+/* campaign */
+let CS={};
+async function viewCampaign(id){const tt=t();$("view").innerHTML=`<p class="loading">…</p>`;
+  const [c,m,s]=await Promise.all([sb.from("campaigns").select("*").eq("id",id).maybeSingle(),sb.from("campaign_members").select("user_id,role,pc,profile:profiles(display_name)").eq("campaign_id",id),sb.from("sheets").select("*").eq("campaign_id",id)]);
+  if(c.error||!c.data){$("view").innerHTML=`<p class="msg err">${esc(errText(c.error||"not found"))}</p><p><a class="btn" href="#">${tt.back}</a></p>`;return}
+  CUR={c:c.data,members:m.data||[],sheets:Object.fromEntries((s.data||[]).map(r=>[r.pc,r]))};
+  CUR.me=CUR.members.find(x=>x.user_id===ME.id);CUR.gm=CUR.me&&CUR.me.role==="gm";
+  renderCampaign();
+  ch=sb.channel("camp-"+id).on("postgres_changes",{event:"*",schema:"public",table:"sheets",filter:`campaign_id=eq.${id}`},p=>{if(!CUR)return;const r=p.new;if(!r||!r.pc)return;const mine=pending[r.pc];if(mine)return;CUR.sheets[r.pc]=r;renderSheets()})
+   .on("postgres_changes",{event:"*",schema:"public",table:"campaign_members",filter:`campaign_id=eq.${id}`},async()=>{const {data}=await sb.from("campaign_members").select("user_id,role,pc,profile:profiles(display_name)").eq("campaign_id",id);if(CUR){CUR.members=data||[];CUR.me=CUR.members.find(x=>x.user_id===ME.id);renderCampaign()}}).subscribe();}
+function pcsOf(){const c=CUR.c;if(c.system==="daggerheart")return DH.pcs.map(p=>({n:p.n,sub:DH.txt[lang].pcs[p.n].role}));return KD.chars[lang][c.vignette].map(p=>({n:p.n,sub:p.role}))}
+function toolHref(){const c=CUR.c;return c.system==="daggerheart"?`../daggerheart/?c=${c.id}`:`../kdm/?c=${c.id}#${c.vignette}`}
+function renderCampaign(){const tt=t(),c=CUR.c,v=vig(c.vignette);
+  let h=`<p><a class="btn sm" href="#">${tt.back}</a></p><div class="chead"><div><h1>${esc(c.name)}</h1><p class="kick">${esc(v?v.title[lang]:c.vignette)} · ${c.system==="kdm"?"Kingdom Death: Monster":"Daggerheart"} · ${CUR.gm?tt.gm:tt.player}</p></div>
+  ${CUR.gm?`<div><div class="codebox"><span class="kick" style="margin:0">${tt.invite}</span><span class="code">${esc(c.join_code)}</span><button class="btn sm" id="copyCode">${tt.copy}</button></div><p style="margin-top:10px;text-align:right"><a class="btn gold" href="${toolHref()}">${tt.openTool}</a></p></div>`:""}</div>`;
+  h+=`<div class="panel" style="margin-top:18px"><h3>${tt.members}</h3><div class="members">${CUR.members.map(mb=>`<span class="mem"><span class="role ${mb.role}">${mb.role==="gm"?tt.gm:tt.player}</span>${esc(mb.profile?mb.profile.display_name:"?")}${mb.pc?` · <b>${esc(mb.pc)}</b>`:""}${CUR.gm&&mb.role!=="gm"?`<button data-kick="${mb.user_id}" aria-label="${tt.remove}">✕</button>`:""}</span>`).join("")}</div></div>`;
+  if(!CUR.gm&&CUR.me&&!CUR.me.pc){const takenBy=Object.fromEntries(CUR.members.filter(x=>x.pc).map(x=>[x.pc,x]));
+    h+=`<div class="panel" style="margin-top:18px"><h3>${tt.pickH}</h3><div class="pick">${pcsOf().map(p=>`<button data-claim="${esc(p.n)}" ${takenBy[p.n]?"disabled":""}><b>${esc(p.n)}</b><span>${esc(p.sub)} · ${takenBy[p.n]?tt.taken:tt.free}</span></button>`).join("")}</div></div>`}
+  h+=`<h2 style="margin-top:28px;font-size:24px">${CUR.gm?tt.allSheets:CUR.me&&CUR.me.pc?tt.yourSheet:""}</h2><div class="sheets" id="sheets"></div>`;
+  h+=`<p style="margin-top:28px">${CUR.gm?`<button class="btn red" id="delCamp">${delArm?tt.delSure:tt.del}</button>`:`<button class="btn red" id="leave">${tt.leave}</button>`}</p>`;
+  $("view").innerHTML=h;renderSheets();}
+function renderSheets(){const el=$("sheets");if(!el||!CUR)return;const tt=t();
+  const pcs=CUR.gm?pcsOf().map(p=>p.n):(CUR.me&&CUR.me.pc?[CUR.me.pc]:[]);
+  const active=document.activeElement&&document.activeElement.id;
+  el.innerHTML=pcs.map(n=>{const row=CUR.sheets[n];const owner=CUR.members.find(x=>x.pc===n);
+    if(!row)return CUR.gm?`<article class="sheet"><h2>${esc(n)}</h2><p class="owner">${tt.noSheet}</p></article>`:"";
+    const canEdit=CUR.gm||row.owner===ME.id;
+    return CUR.c.system==="daggerheart"?dhSheet(n,row.data,owner,canEdit):kdSheet(n,row.data,owner,canEdit)}).join("");
+  if(active){const a=$(active);if(a)a.focus()}}
+const ownerLine=o=>o?`<span class="owner">${esc(o.profile?o.profile.display_name:"")}</span>`:"";
+const ctl=(n,k,v,lab)=>`<span class="stp"><button data-s="${esc(n)}" data-k="${k}" data-d="-1" aria-label="${lab} −">−</button><output>${v}</output><button data-s="${esc(n)}" data-k="${k}" data-d="1" aria-label="${lab} +">+</button></span>`;
+function dhSheet(n,d,o,can){const tt=t(),c=DH.pcs.find(p=>p.n===n),x=DH.txt[lang],tx=x.pcs[n];
+  const boxes=(k,max,cls)=>[...Array(max)].map((_,j)=>`<button class="bx ${cls} ${j<(d[k]||0)?"on":""}" data-s="${esc(n)}" data-set="${k}" data-v="${j+1}" aria-label="${k} ${j+1}"></button>`).join("");
+  const nm=i=>(x.names||{})[i]||i;
+  return `<article class="sheet ${can?"":"ro"}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2>${esc(n)}</h2>${ownerLine(o)}</div><div class="sub">${esc(tx.role)} · ${c.anc} · ${c.com}</div>
+  <div class="t6">${Object.entries(c.traits).map(([k,v])=>`<div><b>${v>=0?"+":""}${v}</b><span>${k}${c.spell===k?" ✦":""}</span></div>`).join("")}</div>
+  <div class="vit"><span><b>${tt.ev}</b> ${c.evasion}</span><span><b>${tt.thr}</b> ${c.thr[0]}/${c.thr[1]}</span><span><b>Proficiency</b> ${c.prof}</span></div>
+  <div class="trk"><span>${tt.hope}</span>${[...Array(6)].map((_,j)=>`<button class="bx h ${j<(d.hope||0)?"on":""}" data-s="${esc(n)}" data-set="hope" data-v="${j+1}" aria-label="Hope ${j+1}"></button>`).join("")}</div>
+  <div class="trk"><span>${tt.hp}</span>${boxes("hp",c.hp,"")}</div>
+  <div class="trk"><span>${tt.stress}</span>${boxes("stress",c.stress,"s")}</div>
+  <div class="trk"><span>${tt.armor}</span>${boxes("armor",c.armor,"a")}</div>
+  <div class="chips">${tt.conds.map(cd=>`<button class="chip" data-s="${esc(n)}" data-cond="${cd}" aria-pressed="${(d.conds||[]).includes(cd)}">${cd}</button>`).join("")}</div>
+  <h4>${tt.weapons}</h4><ul>${c.weapons.map(w=>`<li><span><b>${w.n}</b> · ${w.t} · ${w.r} · ${w.d}${w.f?` · ${w.f}`:""}</span></li>`).join("")}</ul>
+  <h4>${tt.items}</h4><ul>${(d.items||[]).map((it,j)=>`<li class="${c.items.includes(it)?"":"new"}"><span>${esc(nm(it))}${x.items[it]&&!/Start/.test(x.items[it])?`<span class="nt">${esc(x.items[it])}</span>`:""}</span><button data-s="${esc(n)}" data-rm="items" data-j="${j}" aria-label="−">✕</button></li>`).join("")}</ul>
+  <div class="add"><input type="text" id="add-items-${esc(n)}" placeholder="${tt.addItem}" maxlength="60"><button data-s="${esc(n)}" data-addto="items">${tt.add}</button></div>
+  <details><summary>${tt.exp} · ${tt.feats} · ${tt.cards}</summary><ul>${c.exp.map(([e,v])=>`<li><span>${esc(e)} +${v}</span></li>`).join("")}${c.features.map(f=>`<li><span><b>${f}</b><span class="nt">${esc(x.feat[f])}</span></span></li>`).join("")}${c.cards.map(f=>`<li><span><b>${f}</b><span class="nt">${esc(x.cards[f])}</span></span></li>`).join("")}</ul></details>
+  <details><summary>${tt.story} · ${tt.goal}</summary><p>${esc(tx.bg)}</p><p><i>${esc(tx.play)}</i></p><p><b>${tt.goal}:</b> ${esc(tx.goal)}</p></details>
+  <h4>${tt.notes}</h4><textarea id="notes-${esc(n)}" data-s="${esc(n)}" data-notes="1">${esc(d.notes||"")}</textarea><div class="saved" id="sv-${esc(n)}"></div></article>`;}
+function kdSheet(n,d,o,can){const tt=t(),vg=CUR.c.vignette,base=KD.chars.de[vg].find(p=>p.n===n),tx=KD.chars[lang][vg].find(p=>p.n===n);
+  const names=lang==="en"?KD.names[vg]||{}:{};const nm=i=>names[i]||i;const items=KD.items[lang][vg]||{};const tip=k=>KD.tips[lang][k]||items[k]||"";
+  const st=Object.keys(base.stats).map(k=>{const v=(d.stats||base.stats)[k],dv=v-base.stats[k];return `<div class="${dv>0?"up":dv<0?"dn":""}"><b>${k==="Movement"?v:(v>=0?"+":"")+v}</b><span>${k.slice(0,3)}</span>${can?`<span style="display:flex;justify-content:center;gap:2px;margin-top:2px"><button class="bx" style="width:22px;height:22px;font-size:12px" data-s="${esc(n)}" data-stat="${k}" data-d="-1" aria-label="${k} −">−</button><button class="bx" style="width:22px;height:22px;font-size:12px" data-s="${esc(n)}" data-stat="${k}" data-d="1" aria-label="${k} +">+</button></span>`:""}</div>`}).join("");
+  const list=(key,cls,addLab)=>`<ul>${(d[key]||[]).map((it,j)=>`<li class="${cls(it)}"><span>${esc(nm(it))}${tip(it)?`<span class="nt">${esc(tip(it))}</span>`:""}</span><button data-s="${esc(n)}" data-rm="${key}" data-j="${j}" aria-label="−">✕</button></li>`).join("")}</ul><div class="add"><input type="text" id="add-${key}-${esc(n)}" placeholder="${addLab}" maxlength="60"><button data-s="${esc(n)}" data-addto="${key}">${tt.add}</button></div>`;
+  return `<article class="sheet ${can?"":"ro"}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2>${esc(n)}${d.dead?" †":""}</h2>${ownerLine(o)}</div><div class="sub">${esc(tx.role)}</div>
+  <div class="t6">${st}</div>
+  <div class="trk"><span>${tt.surv}</span>${ctl(n,"surv",d.surv||0,tt.surv)}<span style="width:auto;font-weight:600;margin-left:10px">${tt.ins}</span>${ctl(n,"ins",d.ins||0,tt.ins)}</div>
+  <div class="trk"><span>${tt.cou}</span>${ctl(n,"cou",d.cou||0,tt.cou)}<span style="width:auto;font-weight:600;margin-left:10px">${tt.und}</span>${ctl(n,"und",d.und||0,tt.und)}</div>
+  ${KD.years[vg]?`<div class="trk"><span>${tt.years}</span>${ctl(n,"years",d.years||0,tt.years)}</div>`:""}
+  <div class="chips"><button class="chip" data-s="${esc(n)}" data-flag="dead" aria-pressed="${!!d.dead}">${tt.dead}</button><button class="chip" data-s="${esc(n)}" data-flag="goal" aria-pressed="${!!d.goal}">${tt.goalDone}</button></div>
+  <h4>${tt.gear}</h4>${list("gear",it=>base.gear.includes(it)?"":"new",tt.addGear)}
+  <h4>${tt.fa}</h4>${list("fa",it=>base.fa.includes(it)?"":"new",tt.addFa)}
+  ${(d.ab||[]).length?`<h4>${tt.ab}</h4>${list("ab",()=>"new",tt.add)}`:""}
+  <h4>${tt.dis}</h4>${list("dis",()=>"dis",tt.addDis)}
+  <details><summary>${tt.story} · ${tt.goal}</summary><p>${esc(tx.bg)}</p><p><i>${esc(tx.voice)}</i></p><p><b>${tt.goal}:</b> ${esc(tx.goal)}</p></details>
+  <h4>${tt.notes}</h4><textarea id="notes-${esc(n)}" data-s="${esc(n)}" data-notes="1">${esc(d.notes||"")}</textarea><div class="saved" id="sv-${esc(n)}"></div></article>`;}
+
+/* sheet edits */
+const pending={},timers={};
+function edit(n,fn){const row=CUR.sheets[n];if(!row)return;const d=JSON.parse(JSON.stringify(row.data||{}));fn(d);row.data=d;renderSheets();queue(n)}
+function queue(n){pending[n]=true;const el=$("sv-"+n);if(el)el.textContent=t().saving;clearTimeout(timers[n]);timers[n]=setTimeout(async()=>{const row=CUR&&CUR.sheets[n];if(!row)return;
+  const {error}=await sb.from("sheets").update({data:row.data}).eq("campaign_id",CUR.c.id).eq("pc",n);delete pending[n];const e2=$("sv-"+n);if(e2)e2.textContent=error?errText(error):t().savedAt+" "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})},500)}
+function initData(n){return initFor(CUR.c.system,CUR.c.vignette,n)}
+function initFor(sys,vg,n){const c={system:sys,vignette:vg};if(c.system==="daggerheart"){const p=DH.pcs.find(x=>x.n===n);return {hope:2,hp:0,stress:0,armor:0,items:[...p.items],conds:[],notes:""}}
+  const b=KD.chars.de[c.vignette].find(x=>x.n===n);return {stats:{...b.stats},surv:b.surv,ins:b.ins,cou:b.cou,und:b.und,gear:[...b.gear],fa:[...b.fa],ab:[],dis:[],lost:[],dead:false,years:0,young:false,goal:false,notes:""}}
+
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const tt=t();
+  if(b.dataset.l){lang=b.dataset.l;try{localStorage.setItem("rpg-lang",lang)}catch(_){}header();if(CUR)renderCampaign();else route();return}
+  if(b.id==="logout"){await sb.auth.signOut();location.hash="";return}
+  if(b.dataset.tab){authTab=b.dataset.tab;flash=null;viewAuth();return}
+  if(b.id==="copyCode"){try{await navigator.clipboard.writeText(CUR.c.join_code);b.textContent=tt.copied}catch(_){}return}
+  if(b.dataset.claim){const n=b.dataset.claim;const {error}=await sb.rpc("claim_pc",{p_campaign:CUR.c.id,p_pc:n,p_init:initData(n)});if(error){alertMsg(errText(error));return}viewCampaign(CUR.c.id);return}
+  if(b.dataset.kick){await sb.from("campaign_members").delete().eq("campaign_id",CUR.c.id).eq("user_id",b.dataset.kick);return}
+  if(b.id==="leave"){await sb.from("campaign_members").delete().eq("campaign_id",CUR.c.id).eq("user_id",ME.id);location.hash="";return}
+  if(b.id==="delCamp"){if(!delArm){delArm=true;renderCampaign();return}await sb.from("campaigns").delete().eq("id",CUR.c.id);location.hash="";return}
+  const n=b.dataset.s;if(!n||!CUR)return;
+  if(b.dataset.set){const k=b.dataset.set,v=+b.dataset.v;edit(n,d=>{d[k]=(d[k]||0)===v?v-1:v});return}
+  if(b.dataset.k){const k=b.dataset.k,dv=+b.dataset.d;edit(n,d=>{d[k]=Math.max(0,(d[k]||0)+dv)});return}
+  if(b.dataset.stat){const k=b.dataset.stat,dv=+b.dataset.d;edit(n,d=>{d.stats=d.stats||{};d.stats[k]=(d.stats[k]||0)+dv});return}
+  if(b.dataset.cond){const c=b.dataset.cond;edit(n,d=>{d.conds=d.conds||[];d.conds=d.conds.includes(c)?d.conds.filter(x=>x!==c):[...d.conds,c]});return}
+  if(b.dataset.flag){const f=b.dataset.flag;edit(n,d=>{d[f]=!d[f]});return}
+  if(b.dataset.rm){const k=b.dataset.rm,j=+b.dataset.j;edit(n,d=>{const it=(d[k]||[]).splice(j,1)[0];if(k==="gear"&&it){d.lost=d.lost||[];d.lost.push(it)}});return}
+  if(b.dataset.addto){const k=b.dataset.addto,inp=$(`add-${k}-${n}`);const v=(inp&&inp.value||"").trim();if(!v)return;edit(n,d=>{d[k]=d[k]||[];d[k].push(v)});return}
+});
+function alertMsg(m){const v=$("view");const p=document.createElement("p");p.className="msg err";p.textContent=m;v.prepend(p);setTimeout(()=>p.remove(),6000)}
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.notes&&CUR){const n=el.dataset.s;const row=CUR.sheets[n];if(!row)return;row.data={...row.data,notes:el.value};queue(n)}});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,tt=t();
+  if(f.id==="authForm")return submitAuth();
+  if(f.id==="resetForm"){const {error}=await sb.auth.updateUser({password:$("rPw").value});flash=error?["err",errText(error)]:["ok",tt.pwSaved];if(error){viewReset()}else{location.hash=""}return}
+  if(f.id==="joinForm"){const {data,error}=await sb.rpc("join_campaign",{p_code:$("jCode").value});if(error){flash=["err",errText(error)];viewHome();return}location.hash="#c="+data;return}
+  if(f.id==="createForm"){const id=$("cVig").value,v=vig(id);const {data,error}=await sb.rpc("create_campaign",{p_name:$("cName").value,p_vignette:id,p_system:v.system});if(error){flash=["err",errText(error)];viewHome();return}
+    const names=v.system==="daggerheart"?DH.pcs.map(p=>p.n):KD.chars.de[id].map(p=>p.n);
+    const ins=await sb.from("sheets").insert(names.map(n=>({campaign_id:data,pc:n,data:initFor(v.system,id,n)})));if(ins.error){flash=["err",errText(ins.error)]}
+    location.hash="#c="+data;return}
+  if(f.id==="profForm"){const name=$("pName").value.trim();const {error}=await sb.from("profiles").update({display_name:name}).eq("id",ME.id);if(!error&&PROF)PROF.display_name=name;flash=error?["err",errText(error)]:["ok",tt.savedAt];header();viewHome();return}
+});
+boot();
+}
+</script>
+</body>
+</html>
