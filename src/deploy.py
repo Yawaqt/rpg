@@ -52,6 +52,7 @@ if(CAMP){
     a = '\nrender();\n}\n</script>'
     assert s.count(a) == 1
     s = s.replace(a, '\n' + sync + 'render();\n}\n</script>', 1)
+    s = s.replace('<a href="../" style="color:#a7a293', '<a href="../#daggerheart" style="color:#a7a293', 1)
     open('/home/claude/rpg/daggerheart/index.html', 'w').write(s)
 
 def kdm():
@@ -95,6 +96,7 @@ if(CAMP){
     a = '\nrender();\n}\n</script>'
     assert s.count(a) == 1
     s = s.replace(a, '\n' + sync + 'render();\n}\n</script>', 1)
+    s = s.replace('<a href="../" style="color:#a7a293', '<a href="../#kdm" style="color:#a7a293', 1)
     open('/home/claude/rpg/kdm/index.html', 'w').write(s)
 
 dh(); kdm(); print("deployed")

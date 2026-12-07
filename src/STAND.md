@@ -16,12 +16,12 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - Startseite im Grimdark-Stil, Bibliothek mit allen 11 Einträgen
 - Supabase-Egress der Team-Website behoben (bcp-live), Live-Tracker entfernt
 - Schriften und Supabase-Bibliothek selbst gehostet (keine Anfragen an Google/CDNs), Impressum + Datenschutz (DE/EN), Links in allen Footern
+- Startseite mit Welten-Umschalter: KDM grimdark, Daggerheart arkane Fantasy (#kdm / #daggerheart)
 - RPG-Supabase in eigener Organisation, Admin gesetzt, Test-Konten gelöscht
 
 ## Offen
-1. Startseite: Umschalter KDM / Daggerheart mit eigenem Artstyle je Welt (KDM grimdark, Daggerheart arkane Fantasy)
-2. Admin-Bereich: Konten verwalten (Liste, Admin-Rechte, löschen) über security-definer-RPCs;
+1. Admin-Bereich: Konten verwalten (Liste, Admin-Rechte, löschen) über security-definer-RPCs;
    Vignetten in Supabase-Tabelle verschieben, bearbeiten/ausblenden/löschen; Bibliothek + Tools laden von dort
-3. GM-Tools und Mitgliederbereich im Stil der jeweiligen Welt
-4. Open-Graph-Bild, Favicon/Manifest, helleres Grau für Nebentexte
-5. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)
+2. GM-Tools und Mitgliederbereich im Stil der jeweiligen Welt
+3. Open-Graph-Bild, Favicon/Manifest, helleres Grau für Nebentexte
+4. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)
