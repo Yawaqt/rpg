@@ -78,9 +78,38 @@
     for (const r of c.rows) if (r.content && r.id !== "hollowmere") { try { SC[r.id] = dh(r.content, be, bd); } catch (e) { console.warn("scenario", r.id, e); } }
     const ids = c.rows.map(r => r.id).filter(k => SC[k]); if (ids.length) reorder(SC, ids);
   }
+
+  // ---- card library (custom card texts from the admin area) ----
+  const CKEY = s => "rpg-cards-" + s;
+  function applyCards(system, target) {
+    let c = null; try { c = JSON.parse(localStorage.getItem(CKEY(system)) || "null"); } catch (e) {}
+    if (!c || !c.rows || !target) return;
+    if (system === "kdm") {
+      for (const r of c.rows) { if (r.text_de) target.de[r.name] = r.text_de; if (r.text_en || r.text_de) target.en[r.name] = r.text_en || r.text_de; }
+      return;
+    }
+    for (const sc of Object.values(target)) for (const lg of ["de", "en"]) {
+      const x = sc && sc.L && sc.L[lg]; if (!x) continue;
+      for (const r of c.rows) {
+        const tx = lg === "de" ? r.text_de : (r.text_en || r.text_de); if (!tx) continue;
+        const d = x.feat && x.feat[r.name] !== undefined ? x.feat : x.items && x.items[r.name] !== undefined ? x.items : (x.cards = x.cards || {});
+        d[r.name] = tx;
+      }
+    }
+  }
+  async function refreshCards(system) {
+    if (!SB) return { changed: false };
+    let old = null; try { old = JSON.parse(localStorage.getItem(CKEY(system)) || "null"); } catch (e) {}
+    const rows = await rest("cards?select=name,text_de,text_en,updated_at&system=eq." + system + "&order=name");
+    const sig = x => JSON.stringify((x || []).map(r => [r.name, r.updated_at]));
+    const changed = sig(old && old.rows) !== sig(rows);
+    try { localStorage.setItem(CKEY(system), JSON.stringify({ rows, at: Date.now() })); } catch (e) {}
+    return { changed: changed && (rows.length > 0 || !!(old && old.rows && old.rows.length)) };
+  }
   // background refresh; shows a small banner when the library changed
   function watch(system, builtIn) {
-    refresh(system).then(res => {
+    Promise.all([refresh(system), refreshCards(system).catch(() => ({ changed: false }))]).then(([res, cr]) => {
+      if (!res.changed && cr.changed) res = { changed: true, first: false };
       if (!res.changed) return;
       if (res.first) {
         const ids = res.rows.map(r => r.id).join(","), same = builtIn && ids === builtIn.join(",") && !res.rows.some(r => r.content);
@@ -91,7 +120,7 @@
       b.setAttribute("role", "status");
       b.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#1b1916;color:#efe6d4;border:1px solid #6b5a3c;border-radius:10px;padding:10px 14px;font:600 14px Inter,system-ui,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5)";
       const lang = (document.documentElement.lang || "de").slice(0, 2);
-      b.innerHTML = (lang === "de" ? "Vignetten wurden aktualisiert." : "Vignettes were updated.") + ' <button style="min-height:36px;padding:6px 12px;border-radius:8px;border:0;background:#c9a96a;color:#1b1406;font:700 13px Inter,sans-serif;cursor:pointer">' + (lang === "de" ? "Neu laden" : "Reload") + "</button>";
+      b.innerHTML = (lang === "de" ? "Inhalte wurden aktualisiert." : "Content was updated.") + ' <button style="min-height:36px;padding:6px 12px;border-radius:8px;border:0;background:#c9a96a;color:#1b1406;font:700 13px Inter,sans-serif;cursor:pointer">' + (lang === "de" ? "Neu laden" : "Reload") + "</button>";
       b.querySelector("button").onclick = () => location.reload();
       document.body.appendChild(b);
     }).catch(() => {});
@@ -101,5 +130,5 @@
     const rows = await rest("vignettes?select=id,system,position,meta&order=position");
     return rows.map(r => ({ id: r.id, system: r.system, ...r.meta }));
   }
-  window.RPGVG = { kdm, dh, refresh, applyKdm, applyDh, watch, library, sp, L };
+  window.RPGVG = { kdm, dh, refresh, applyKdm, applyDh, applyCards, refreshCards, watch, library, sp, L };
 })();

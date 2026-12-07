@@ -1,104 +1,708 @@
 {
-"id":"pariah",
-"name":"Geschenke von unten ¦ Gifts from Below",
-"sub":"Pariah · Level 1 · finaler Showdown in Akt IV ¦ Pariah · level 1 · final showdown in act IV",
-"trackers":[
- {"id":"bond","n":"Blutband ¦ Blood bond","min":0,"max":6,"start":0,"red":true,"h":"Jedes angenommene Geschenk knüpft das Band fester. Im Showdown: Fügt ein Survivor der Pariah eine Wunde zu, erleidet ein gebundener Survivor (Wahl der Gruppe) Schaden an zufälliger Stelle, wenn W10 ≤ Blutband. Durchtrennen: Activation und Movement neben einem Eisenring, −1. ¦ Every accepted gift ties the bond tighter. In the showdown: when a survivor wounds the Pariah, a bound survivor (group's choice) suffers damage to a random location if d10 ≤ blood bond. Sever: activation and movement next to an iron ring, −1."},
- {"id":"mirror","n":"Spiegelbild der Siedlung ¦ The settlement's reflection","min":0,"max":6,"start":1,"red":true,"lose":5,"tick":1,"h":"Steigt am Ende jeder Monster Phase um 1. Bei 5 ist die Siedlung ihm gleich geworden: verloren. Zerbrechen: Ein Survivor sagt laut, was er nie werden will, und gibt seine Activation aus, −1 (einmal pro Survivor und Showdown). ¦ Rises by 1 at the end of every monster phase. At 5 the settlement has become like it: lost. Shatter: a survivor says out loud what they never want to become and spends their activation, −1 (once per survivor per showdown)."}
-],
-"bigc":[["bond","<=",0],["mirror","<=",2]],
-"items":{
- "Eisenring ¦ Iron Ring":"Item. Ein Kletterhaken der Pariah. Einmal pro Showdown: Blutband −1, ohne neben einem Eisenring zu stehen. ¦ Item. One of the Pariah's climbing pitons. Once per showdown: blood bond −1 without standing next to an iron ring.",
- "Verkehrte Laterne ¦ Inverted Lantern":"Item. Brennt nach unten. Der Träger kann nicht vom Board gezogen oder umgedreht werden. Dafür −1 Evasion. ¦ Item. Burns downwards. The bearer can't be pulled off the board or turned upside down. In return −1 evasion.",
- "Süßer Zahn ¦ Sweet Tooth":"Item. Ein Geschenk der Pariah. +1 Strength. Der Träger zählt immer als gebunden. ¦ Item. A gift from the Pariah. +1 strength. The bearer always counts as bound.",
- "Spiegelscherbe ¦ Mirror Shard":"Item. Einmal pro Showdown: Spiegelbild der Siedlung −1. Der Träger bekommt +1 Insanity. ¦ Item. Once per showdown: settlement's reflection −1. The bearer gains +1 insanity.",
- "Kopfüber ¦ Upside Down":"Ability. Dieser Survivor hat in die Welt der Pariah geschaut. +1 Evasion gegen Angriffe von oben (von der Pariah, wenn sie an einem Eisenring hängt). ¦ Ability. This survivor has looked into the Pariah's world. +1 evasion against attacks from above (from the Pariah while it hangs from an iron ring).",
- "Unbestechlich ¦ Incorruptible":"Ability. Dieser Survivor kann nicht gebunden werden. Bei Gleichstand zielt die Pariah auf ihn. ¦ Ability. This survivor can't be bound. On a tie the Pariah targets them.",
- "Schmerzteiler ¦ Pain Sharer":"Ability. Einmal pro Runde darf dieser Survivor einen Blutband-Schaden eines anderen auf sich nehmen und verliert dafür 1 Insanity. ¦ Ability. Once per round this survivor may take another's blood bond damage and loses 1 insanity for it.",
- "Kletterer ¦ Climber":"Ability. Dieser Survivor darf sich durch Felder mit Eisenringen bewegen, ohne dass es Movement kostet. ¦ Ability. This survivor may move through spaces with iron rings without spending movement."
-},
-"acts":[
- {"t":"Der Gast ¦ The Guest",
-  "read":["Es klopft an das Tor, von außen, kopfüber. Als ihr öffnet, hängt etwas an der Mauer, die Füße oben, und lächelt mit zu vielen Zähnen. ¦ There is a knock at the gate, from outside, upside down. When you open it something hangs on the wall, feet up, smiling with too many teeth.",
-   "Es hat Geschenke mitgebracht. Für jeden eins. Es will nur bleiben dürfen. ¦ It has brought gifts. One for each of you. It only wants to be allowed to stay."],
-  "gm":["Die Pariah ist ein Ausgestoßener, verbittert und sadistisch, aber sie bettelt um Zuneigung. Spiel sie bemitleidenswert und widerlich zugleich. ¦ The Pariah is an outcast, bitter and sadistic, yet it begs for affection. Play it pitiful and revolting at once.",
-   "Jedes angenommene Geschenk erhöht das Blutband. Mach klar, dass die Geschenke wirklich nützlich sind. ¦ Every accepted gift raises the blood bond. Make clear the gifts are genuinely useful.",
-   "Spiegelbild startet bei 1: Die Siedlung beginnt schon, ihm ähnlicher zu werden. ¦ Reflection starts at 1: the settlement is already starting to resemble it."],
-  "choices":[
-   {"q":"Lassen sie es herein? ¦ Do they let it in?","opts":[
-     {"l":"Ja, es ist hilflos ¦ Yes, it is helpless","e":"Es kriecht über die Decke der Halle und schläft dort, kopfüber. ¦ It crawls across the hall's ceiling and sleeps there, upside down.","fx":[["trk","mirror",1],["all","surv",1]]},
-     {"l":"Nein, es bleibt draußen ¦ No, it stays outside","e":"Es weint die ganze Nacht vor dem Tor. Niemand schläft. ¦ It weeps in front of the gate all night. No one sleeps.","fx":[["all","ins",1]]}]},
-   {"q":"Es bietet Rasmus einen Zahn an. Er macht stark. ¦ It offers Rasmus a tooth. It makes you strong.","opts":[
-     {"l":"Annehmen ¦ Accept","e":"Rasmus setzt ihn sich selbst in den Kiefer. Er fühlt sich unbesiegbar. ¦ Rasmus sets it into his own jaw. He feels invincible.","fx":[["Rasmus","+gear","Süßer Zahn"],["trk","bond",2]]},
-     {"l":"Ablehnen ¦ Refuse","e":"Es lächelt weiter, aber die Augen nicht. ¦ It keeps smiling, but its eyes don't.","fx":[["Rasmus","+ab","Unbestechlich"],["Rasmus","ins",1]]}]},
-   {"q":"Es will Nele umarmen. ¦ It wants to hug Nele.","opts":[
-     {"l":"Sie lässt es zu ¦ She allows it","e":"Es ist kalt und riecht nach Eisen. Danach spürt sie seinen Herzschlag in sich. ¦ It is cold and smells of iron. Afterwards she feels its heartbeat inside her.","fx":[["trk","bond",1],["Nele","+ab","Schmerzteiler"]]},
-     {"l":"Sie weicht aus ¦ She dodges","e":"Es fällt fast von der Mauer. Alle lachen nervös. ¦ It almost falls off the wall. Everyone laughs nervously.","fx":[["Nele","+fa","Tumble"],["trk","mirror",1]]}]}],
-  "gmx":{"wenn":[["Die Spieler wollen es sofort töten ¦ The players want to kill it at once","Es klettert lachend außer Reichweite und ruft durch die Nacht, wie undankbar sie sind. Spiegelbild +1. ¦ It climbs laughing out of reach and calls through the night how ungrateful they are. Reflection +1."],["Jemand fragt, woher es kommt ¦ Someone asks where it comes from","Es erzählt von einer Siedlung, die es verstoßen hat. Jede Version ist anders. ¦ It tells of a settlement that cast it out. Every version is different."]],
-   "dial":{"leichter":["Ein Geschenk darf ohne Blutband angenommen werden. ¦ One gift may be accepted without blood bond."],"haerter":["Spiegelbild startet bei 2. ¦ Reflection starts at 2."]},
-   "desc":["Seine Zehen sind lang wie Finger und halten sich an glattem Stein fest. ¦ Its toes are long as fingers and grip smooth stone.","Das Lächeln reicht bis zu den Ohren und bleibt dort. ¦ The smile reaches its ears and stays there.","Wenn es spricht, klingt es wie ein verletztes Kind. ¦ When it speaks it sounds like a hurt child."]}},
- {"t":"Die Gaben ¦ The Gifts",
-  "read":["Drei Tage bleibt es. Es repariert Dächer von unten, bringt Fleisch, singt den Kindern vor. Und jeden Tag verschwindet etwas, das niemand vermisst, bis man es braucht. ¦ It stays three days. It repairs roofs from below, brings meat, sings to the children. And every day something vanishes that no one misses until it is needed.",
-   "Am dritten Tag hängen die Kinder kopfüber von den Balken und lachen wie es. ¦ On the third day the children hang upside down from the beams and laugh like it."],
-  "gm":["Jetzt kippt es. Die Siedlung spiegelt die Pariah. Zeig das an kleinen Dingen: Leute lachen zu breit, Sätze werden rückwärts gesprochen. ¦ Now it tips. The settlement mirrors the Pariah. Show it through small things: people smile too wide, sentences are spoken backwards.",
-   "Zwei Entscheidungen, dann einmal auf die Siedlung würfeln. ¦ Two decisions, then roll once on the settlement."],
-  "choices":[
-   {"q":"Die Kinder hängen kopfüber. ¦ The children hang upside down.","opts":[
-     {"l":"Sie herunterholen ¦ Take them down","e":"Odila klettert zu ihnen. Oben sieht sie die Welt verkehrt herum und versteht etwas. ¦ Odila climbs to them. At the top she sees the world upside down and understands something.","fx":[["Odila","+ab","Kopfüber"],["Odila","+ab","Kletterer"],["Odila","ins",1]]},
-     {"l":"Es spielen lassen ¦ Let them play","e":"Sie sind so glücklich. ¦ They are so happy.","fx":[["trk","mirror",1],["all","surv",1]]}]},
-   {"q":"Unter seinem Schlafplatz finden sie eiserne Ringe, in die Decke geschlagen. ¦ Under its sleeping place they find iron rings driven into the ceiling.","opts":[
-     {"l":"Einen herausbrechen ¦ Break one out","e":"Rasmus zieht, bis der Stein bricht. Es merkt es nicht, oder tut so. ¦ Rasmus pulls until the stone breaks. It doesn't notice, or pretends not to.","fx":[["Rasmus","+gear","Eisenring"]]},
-     {"l":"Die Laterne verkehrt aufhängen, wie es tut ¦ Hang the lantern upside down like it does","e":"Das Licht fällt nach unten und wirft keine Schatten nach oben. ¦ The light falls downwards and casts no shadows upwards.","fx":[["Odila","+gear","Verkehrte Laterne"],["mod","Die Pariah kann in Runde 1 keinen Survivor neben der Verkehrten Laterne angreifen. ¦ In round 1 the Pariah can't attack a survivor next to the inverted lantern."]]},
-     {"l":"Alle Ringe zählen ¦ Count all the rings","e":"Es sind genauso viele wie Bewohner. ¦ There are exactly as many as inhabitants.","fx":[["all","ins",1],["mod","Vor Runde 1 dürfen die Survivors 2 Eisenringe vom Board entfernen. ¦ Before round 1 the survivors may remove 2 iron rings from the board."]]}]}],
-  "roll":{"n":"Die Siedlung (W10) ¦ The settlement (d10)","rows":[["1–3","Jemand lacht nachts wie es. Spiegelbild +1. ¦ Someone laughs at night like it. Reflection +1."],["4–7","Eine leise Melodie, rückwärts gesummt. ¦ A quiet tune, hummed backwards."],["8–10","Ein Spiegel zerbricht von selbst. Thilo hebt eine Scherbe auf. ¦ A mirror breaks by itself. Thilo picks up a shard."]]},
-  "gmx":{"wenn":[["Die Spieler wollen es vertreiben ¦ The players want to drive it out","Gut. Das führt direkt zu Akt III. Es reagiert gekränkt und gefährlich. ¦ Good. That leads straight to act III. It reacts hurt and dangerous."],["Ein Spieler nimmt weitere Geschenke an ¦ A player accepts more gifts","Jedes weitere Geschenk: +1 auf einen Wert, Blutband +1. ¦ Every further gift: +1 to a stat, blood bond +1."]],
-   "dial":{"leichter":["Bei 8–10 bekommt Thilo die Spiegelscherbe zusätzlich. ¦ On 8–10 Thilo also gets the mirror shard."],"haerter":["Ergebnisse 4–7 zählen wie 1–3. ¦ Results 4–7 count as 1–3."]},
-   "desc":["Die Kinder winken mit den Füßen. ¦ The children wave with their feet.","Fleisch, das es bringt, ist immer schon gekocht. ¦ Meat it brings is always already cooked.","In den Pfützen spiegelt sich die Siedlung richtig herum, nur sie selbst nicht. ¦ The puddles reflect the settlement the right way up, except for its people."]}},
- {"t":"Die Abrechnung ¦ The Reckoning",
-  "read":["Als ihr ihm sagt, dass es gehen muss, hört es auf zu lächeln. Zum ersten Mal sieht man sein Gesicht. ¦ When you tell it that it must leave, it stops smiling. For the first time you see its face.",
-   "Dann klettert es die Wand hinauf, schlägt Ring um Ring in die Decke der Halle, und lacht wieder, lauter als je zuvor. ¦ Then it climbs the wall, drives ring after ring into the hall's ceiling, and laughs again, louder than ever."],
-  "gm":["Jetzt wird es zum Nemesis. Wer ein Geschenk trägt, spürt jeden Schlag gegen es im eigenen Körper. ¦ Now it becomes the nemesis. Whoever carries a gift feels every blow against it in their own body.",
-   "Drei Entscheidungen, dann direkt Akt IV. ¦ Three decisions, then straight to act IV."],
-  "choices":[
-   {"q":"Rasmus trägt den Zahn. Er spürt das Band. ¦ Rasmus carries the tooth. He feels the bond.","opts":[
-     {"l":"Herausreißen ¦ Tear it out","e":"Blut und ein Schrei, der nicht nur seiner ist. ¦ Blood and a scream that isn't only his.","fx":[["Rasmus","-gear","Süßer Zahn"],["trk","bond",-2],["Rasmus","+dis","Hemophobia"]]},
-     {"l":"Behalten, er braucht die Kraft ¦ Keep it, he needs the strength","e":"Er beißt die Zähne zusammen. Alle davon. ¦ He clenches his teeth. All of them.","fx":[["Rasmus","+fa","Clutch Fighter"]]},
-     {"l":"Rasmus trug nie den Zahn ¦ Rasmus never took the tooth","e":"Nichts zu tun. Er schaut die anderen an. ¦ Nothing to do. He looks at the others.","fx":[["all","cou",1]]}]},
-   {"q":"Thilo will mit ihm reden, ein letztes Mal. ¦ Thilo wants to talk to it, one last time.","opts":[
-     {"l":"Ihn lassen ¦ Let him","e":"Thilo sagt ihm, dass es nie willkommen war. Es weint. Dann greift es an. ¦ Thilo tells it that it was never welcome. It weeps. Then it attacks.","fx":[["mod","Die Pariah ist in Runde 1 zuerst dran, verliert aber ihre erste Activation durch Weinen. ¦ The Pariah goes first in round 1 but loses its first activation weeping."],["Thilo","+dis","Anxiety"]]},
-     {"l":"Thilo lügt ihm etwas Schönes vor ¦ Thilo tells it a beautiful lie","e":"Es glaubt ihm. Es glaubt jedem. ¦ It believes him. It believes everyone.","fx":[["trk","mirror",-1],["Thilo","ins",2]]}]},
-   {"q":"Wie stellen sie sich auf? ¦ How do they position themselves?","opts":[
-     {"l":"Unter den Ringen ¦ Beneath the rings","e":"Wo es hängt, da sind sie. ¦ Where it hangs, they are.","fx":[["mod","Die Survivors starten neben Eisenringen. Erste Attacke jedes Survivors +1 Accuracy. ¦ The survivors start next to iron rings. Each survivor's first attack +1 accuracy."]]},
-     {"l":"Weit verteilt ¦ Spread wide","e":"Es kann nicht alle gleichzeitig erreichen. ¦ It can't reach everyone at once.","fx":[["mod","Die Survivors stellen sich frei auf, aber mindestens 3 Felder voneinander entfernt. ¦ The survivors deploy freely, but at least 3 spaces apart."]]}]}],
-  "gmx":{"wenn":[["Die Spieler wollen es doch behalten ¦ The players want to keep it after all","Dann bleibt es. Vignette endet ohne Showdown mit Niederlage: Spiegelbild 5. Erzähl, wie die Siedlung ein Jahr später aussieht. ¦ Then it stays. The vignette ends without a showdown in defeat: reflection 5. Describe what the settlement looks like a year later."],["Jemand will die Geschenke zurückgeben ¦ Someone wants to give the gifts back","Es nimmt nichts zurück. Geschenke lassen sich nur zerstören. ¦ It takes nothing back. Gifts can only be destroyed."]],
-   "dial":{"leichter":["Blutband −1. ¦ Blood bond −1."],"haerter":["Blutband +1. ¦ Blood bond +1."]},
-   "desc":["Die Ringe sind warm, als hätte es lange an ihnen gehangen. ¦ The rings are warm, as if it had hung from them for a long time.","Sein Gesicht ohne Lächeln ist nur ein müdes, altes Gesicht. ¦ Its face without the smile is only a tired, old face.","Es lacht, und die Kinder lachen mit. ¦ It laughs, and the children laugh along."]}},
- {"t":"Die Pariah ¦ The Pariah","show":true,"final":true,
-  "read":["Es lässt sich von der Decke fallen und landet auf den Händen. Dann rennt es auf allen vieren, kopfüber, an der Wand entlang. ¦ It drops from the ceiling and lands on its hands. Then it runs on all fours, upside down, along the wall.",
-   "Jeder Schlag, den ihr ihm gebt, gebt ihr euch selbst. ¦ Every blow you give it you give yourselves."],
-  "gm":["Showdown gegen die Pariah Level 1 nach dem Erweiterungsheft aufbauen. Danach alle Modifikatoren aus Akt I–III anwenden. ¦ Set up the showdown against Pariah level 1 per the expansion book. Then apply all modifiers from acts I–III.",
-   "Blutband: Bei jeder Wunde an der Pariah W10 würfeln (Würfel rechts). Ist das Ergebnis ≤ Blutband, erleidet ein gebundener Survivor Schaden an zufälliger Stelle. ¦ Blood bond: on every wound on the Pariah roll d10 (dice on the right). If the result is ≤ blood bond, a bound survivor suffers damage to a random location.",
-   "Spiegelbild steigt am Ende jeder Monster Phase um 1 (Knopf). Verloren bei 5 oder wenn alle Survivors tot sind. ¦ Reflection rises by 1 at the end of every monster phase (button). Lost at 5 or when all survivors are dead."],
-  "events":[
-   {"tr":"Erste Wunde an der Pariah ¦ First wound on the Pariah","n":"Geteilter Schmerz ¦ Shared Pain","r":"Es schreit, und jemand anderes schreit mit. ¦ It screams, and someone else screams along.","x":"Ab jetzt gilt der Blutband-Wurf. Erklär ihn den Spielern. ¦ From now on the blood bond roll applies. Explain it to the players."},
-   {"tr":"Blutband fällt auf 0 ¦ Blood bond falls to 0","n":"Frei ¦ Free","r":"Etwas reißt, wie ein Faden. ¦ Something snaps, like a thread.","x":"Alle Survivors +1 Courage und −1 Insanity. Die Pariah bekommt −1 Accuracy bis Showdown-Ende. ¦ All survivors +1 courage and −1 insanity. The Pariah gains −1 accuracy until the end of the showdown."},
-   {"tr":"Start der Monster Phase: W10 = 1 ¦ Start of monster phase: d10 = 1","n":"Noch ein Geschenk ¦ One More Gift","r":"Es bietet mitten im Kampf etwas an, mit großen Augen. ¦ It offers something in the middle of the fight, wide-eyed.","x":"Ein Survivor nach Wahl der Spieler darf +1 Strength bis Showdown-Ende nehmen. Tut er es, Blutband +1. ¦ A survivor of the players' choice may take +1 strength until the end of the showdown. If they do, blood bond +1."},
-   {"tr":"Ein Survivor stirbt ¦ A survivor dies","n":"Es weint ¦ It Weeps","r":"Es hält inne und weint echte Tränen. ¦ It stops and weeps real tears.","x":"Die Pariah verliert ihre nächste Activation. Alle anderen +1 Insanity. ¦ The Pariah loses its next activation. All others +1 insanity."},
-   {"tr":"Höchstens 3 Karten im AI-Deck ¦ At most 3 cards in the AI deck","n":"Doppelt gefährlich ¦ Twice as Dangerous","r":"Es lacht nicht mehr. Es will nur noch, dass ihr leidet wie es. ¦ It no longer laughs. It only wants you to suffer as it does.","x":"Die Pariah bekommt +1 Speed bis Showdown-Ende. ¦ The Pariah gains +1 speed until the end of the showdown."}],
-  "win":["Es fällt von der Wand und bleibt auf dem Rücken liegen, richtig herum, zum ersten Mal. Es sieht klein aus. ¦ It falls from the wall and lies on its back, the right way up, for the first time. It looks small.","Die Kinder kommen von den Balken herunter und wissen nicht mehr, warum sie dort oben waren. ¦ The children come down from the beams and no longer know why they were up there."],
-  "lose":["Es bleibt. Es hängt in der Halle, kopfüber, und lächelt jeden Morgen. ¦ It stays. It hangs in the hall, upside down, and smiles every morning.","Nach einem Jahr lächelt die ganze Siedlung genauso. ¦ After a year the whole settlement smiles the same way."],
-  "big":"Großer Sieg: Blutband 0, Spiegelbild höchstens 2 und kein Survivor tot. ¦ Great victory: blood bond 0, reflection at most 2 and no survivor dead.",
-  "camp":["Sieg: Die Pariah verschwindet, aber das Band mit der Siedlung bleibt, wie im Erweiterungsheft beschrieben. Die Survivors kehren mit ihrem Gear aus der Vignette und den Pariah-Belohnungen (Level 1) zurück. Bei großem Sieg darf jeder Survivor ein Geschenk behalten, ohne gebunden zu sein. Erfüllte persönliche Ziele zählen. ¦ Victory: the Pariah disappears, but its bond with the settlement remains, as described in the expansion book. The survivors return with their gear from the vignette and the Pariah rewards (level 1). On a great victory each survivor may keep a gift without being bound. Fulfilled personal goals count.","Niederlage: Die Überlebenden bekommen je einen Disorder. Die Siedlung trägt das Spiegelbild der Pariah in die nächsten Jahre. ¦ Defeat: the survivors each gain a disorder. The settlement carries the Pariah's reflection into the coming years."],
-  "name":"Welches Geschenk werfen sie zuletzt ins Feuer? ¦ Which gift do they throw into the fire last?",
-  "gmx":{"wenn":[["Die Spieler zögern zuzuschlagen ¦ The players hesitate to strike","Gut so, genau darum geht es. Lass die Pariah sie verspotten. ¦ Good, that is the point. Let the Pariah mock them."],["Ein gebundener Survivor stirbt am Blutband ¦ A bound survivor dies from the blood bond","Blutband −1 (ein Band weniger). Das ist schrecklich und soll sich so anfühlen. ¦ Blood bond −1 (one bond fewer). It is terrible and should feel that way."],["Das Spiegelbild steigt zu schnell ¦ Reflection rises too fast","Lass ein Kind laut sagen: Ich will nicht wie du sein. Spiegelbild −1, einmal. ¦ Let a child say out loud: I don't want to be like you. Reflection −1, once."]],
-   "dial":{"leichter":["Der Blutband-Wurf gilt nur bei W10 < Blutband. ¦ The blood bond roll only applies on d10 < blood bond."],"haerter":["Verloren schon bei Spiegelbild 4. ¦ Lost already at reflection 4."]},
-   "desc":["Es bewegt sich an der Decke schneller als am Boden. ¦ It moves faster on the ceiling than on the ground.","Wenn es getroffen wird, verzieht sich auch das Gesicht des Angreifers. ¦ When it is hit, the attacker's face twists too.","Seine Lieder sind jetzt rückwärts und voller Wut. ¦ Its songs are now backwards and full of rage."]}}
-],
-"chars":[
- {"n":"Rasmus","role":"Stärkster der Siedlung, Axe ¦ Strongest in the settlement, axe","bg":"Rasmus ist stolz auf seine Kraft und hasst es, schwach zu sein. Genau das weiß die Pariah. ¦ Rasmus is proud of his strength and hates being weak. The Pariah knows exactly that.","voice":"Prahlerisch, gutmütig, schnell beleidigt. ¦ Boastful, good-natured, quickly offended.","goal":"Aus eigener Kraft. Wenn Rasmus bei Showdown-Ende keinen Süßen Zahn trägt, +1 Courage. ¦ By his own strength. If Rasmus doesn't carry a sweet tooth at the end of the showdown, +1 courage.","stats":{"Movement":5,"Accuracy":0,"Strength":2,"Evasion":0,"Luck":0,"Speed":0},"surv":2,"ins":0,"cou":0,"und":0,"wp":"Axe, Stufe 1 ¦ Axe, level 1","gear":["Bone Axe","Rawhide Headband","Rawhide Vest","Rawhide Pants"],"fa":["Tough"],"special":["Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."]},
- {"n":"Nele","role":"Heilerin, Bone Darts ¦ Healer, bone darts","bg":"Nele kann niemanden leiden sehen, auch nicht die Pariah. Sie hat als Einzige verstanden, wie einsam es ist, und hasst sich ein bisschen dafür. ¦ Nele can't bear to see anyone suffer, not even the Pariah. She alone understood how lonely it is, and hates herself a little for that.","voice":"Sanft, mitfühlend, entschuldigt sich zu oft. ¦ Gentle, compassionate, apologises too often.","goal":"Keiner leidet allein. Wenn Nele mindestens einmal Schaden für einen anderen übernimmt, +1 Understanding. ¦ No one suffers alone. If Nele takes damage for another at least once, +1 understanding.","stats":{"Movement":5,"Accuracy":1,"Strength":0,"Evasion":0,"Luck":0,"Speed":0},"surv":3,"ins":0,"cou":0,"und":1,"wp":"Bone Darts, Stufe 1 ¦ Bone darts, level 1","gear":["Bone Darts","Bone Dagger","Rawhide Gloves","Cloth"],"fa":["Extra Sense"],"special":["Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."]},
- {"n":"Odila","role":"Kletterin, Spear ¦ Climber, spear","bg":"Odila ist auf jeden Baum und jede Mauer der Siedlung geklettert. Sie ist die Einzige, die der Pariah dorthin folgen kann, wo sie hängt. ¦ Odila has climbed every tree and wall in the settlement. She is the only one who can follow the Pariah where it hangs.","voice":"Wild, ungeduldig, redet mit Händen und Füßen. ¦ Wild, impatient, talks with hands and feet.","goal":"Hol die Kinder runter. Wenn Odila im Showdown nie knocked down wird, +1 Survival und +1 Courage. ¦ Get the children down. If Odila is never knocked down in the showdown, +1 survival and +1 courage.","stats":{"Movement":6,"Accuracy":0,"Strength":0,"Evasion":1,"Luck":0,"Speed":0},"surv":2,"ins":0,"cou":0,"und":0,"wp":"Spear, Stufe 1 ¦ Spear, level 1","gear":["King Spear","Rawhide Boots","Rawhide Gloves"],"fa":["Double Dash"],"special":["Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."]},
- {"n":"Thilo","role":"Wortführer, Sword ¦ Spokesman, sword","bg":"Thilo hat dafür gestimmt, die Pariah hereinzulassen. Er glaubt an Gastfreundschaft und spürt jetzt, was sie gekostet hat. ¦ Thilo voted to let the Pariah in. He believes in hospitality and now feels what it has cost.","voice":"Gewählt, schuldbewusst, versucht zu vermitteln, auch wenn es zu spät ist. ¦ Articulate, guilt-ridden, tries to mediate even when it is too late.","goal":"Mach es wieder gut. Wenn Spiegelbild bei Showdown-Ende höchstens 2 ist, +1 Understanding und −1 Insanity. ¦ Make amends. If reflection is at most 2 at the end of the showdown, +1 understanding and −1 insanity.","stats":{"Movement":5,"Accuracy":0,"Strength":1,"Evasion":0,"Luck":0,"Speed":0},"surv":2,"ins":1,"cou":1,"und":0,"wp":"Sword, Stufe 1 ¦ Sword, level 1","gear":["Lantern Sword","Beacon Shield","Skull Helm"],"fa":["Leader"],"special":["Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."]}
-],
-"tips":{}
+ "id": "pariah",
+ "name": "Geschenke von unten ¦ Gifts from Below",
+ "sub": "Pariah · Level 1 · finaler Showdown in Akt IV ¦ Pariah · level 1 · final showdown in act IV",
+ "trackers": [
+  {
+   "id": "bond",
+   "n": "Blutband ¦ Blood bond",
+   "min": 0,
+   "max": 6,
+   "start": 0,
+   "red": true,
+   "h": "Jedes angenommene Geschenk knüpft das Band fester. Im Showdown: Fügt ein Survivor der Pariah eine Wunde zu, erleidet ein gebundener Survivor (Wahl der Gruppe) Schaden an zufälliger Stelle, wenn W10 ≤ Blutband. Durchtrennen: Activation und Movement neben einem Eisenring, −1. ¦ Every accepted gift ties the bond tighter. In the showdown: when a survivor wounds the Pariah, a bound survivor (group's choice) suffers damage to a random location if d10 ≤ blood bond. Sever: activation and movement next to an iron ring, −1."
+  },
+  {
+   "id": "mirror",
+   "n": "Spiegelbild der Siedlung ¦ The settlement's reflection",
+   "min": 0,
+   "max": 6,
+   "start": 1,
+   "red": true,
+   "lose": 5,
+   "tick": 1,
+   "h": "Steigt am Ende jeder Monster Phase um 1. Bei 5 ist die Siedlung ihm gleich geworden: verloren. Zerbrechen: Ein Survivor sagt laut, was er nie werden will, und gibt seine Activation aus, −1 (einmal pro Survivor und Showdown). ¦ Rises by 1 at the end of every monster phase. At 5 the settlement has become like it: lost. Shatter: a survivor says out loud what they never want to become and spends their activation, −1 (once per survivor per showdown)."
+  }
+ ],
+ "bigc": [
+  [
+   "bond",
+   "<=",
+   0
+  ],
+  [
+   "mirror",
+   "<=",
+   2
+  ]
+ ],
+ "items": {
+  "Eisenring ¦ Iron Ring": "Item. Ein Kletterhaken der Pariah. Einmal pro Showdown: Blutband −1, ohne neben einem Eisenring zu stehen. ¦ Item. One of the Pariah's climbing pitons. Once per showdown: blood bond −1 without standing next to an iron ring.",
+  "Verkehrte Laterne ¦ Inverted Lantern": "Item. Brennt nach unten. Der Träger kann nicht vom Board gezogen oder umgedreht werden. Dafür −1 Evasion. ¦ Item. Burns downwards. The bearer can't be pulled off the board or turned upside down. In return −1 evasion.",
+  "Süßer Zahn ¦ Sweet Tooth": "Item. Ein Geschenk der Pariah. +1 Strength. Der Träger zählt immer als gebunden. ¦ Item. A gift from the Pariah. +1 strength. The bearer always counts as bound.",
+  "Spiegelscherbe ¦ Mirror Shard": "Item. Einmal pro Showdown: Spiegelbild der Siedlung −1. Der Träger bekommt +1 Insanity. ¦ Item. Once per showdown: settlement's reflection −1. The bearer gains +1 insanity.",
+  "Kopfüber ¦ Upside Down": "Ability. Dieser Survivor hat in die Welt der Pariah geschaut. +1 Evasion gegen Angriffe von oben (von der Pariah, wenn sie an einem Eisenring hängt). ¦ Ability. This survivor has looked into the Pariah's world. +1 evasion against attacks from above (from the Pariah while it hangs from an iron ring).",
+  "Unbestechlich ¦ Incorruptible": "Ability. Dieser Survivor kann nicht gebunden werden. Bei Gleichstand zielt die Pariah auf ihn. ¦ Ability. This survivor can't be bound. On a tie the Pariah targets them.",
+  "Schmerzteiler ¦ Pain Sharer": "Ability. Einmal pro Runde darf dieser Survivor einen Blutband-Schaden eines anderen auf sich nehmen und verliert dafür 1 Insanity. ¦ Ability. Once per round this survivor may take another's blood bond damage and loses 1 insanity for it.",
+  "Kletterer ¦ Climber": "Ability. Dieser Survivor darf sich durch Felder mit Eisenringen bewegen, ohne dass es Movement kostet. ¦ Ability. This survivor may move through spaces with iron rings without spending movement."
+ },
+ "acts": [
+  {
+   "t": "Der Gast ¦ The Guest",
+   "read": [
+    "Es klopft an das Tor, von außen, kopfüber. Als ihr öffnet, hängt etwas an der Mauer, die Füße oben, und lächelt mit zu vielen Zähnen. ¦ There is a knock at the gate, from outside, upside down. When you open it something hangs on the wall, feet up, smiling with too many teeth.",
+    "Es hat Geschenke mitgebracht. Für jeden eins. Es will nur bleiben dürfen. ¦ It has brought gifts. One for each of you. It only wants to be allowed to stay."
+   ],
+   "gm": [
+    "Die Pariah ist ein Ausgestoßener, verbittert und sadistisch, aber sie bettelt um Zuneigung. Spiel sie bemitleidenswert und widerlich zugleich. ¦ The Pariah is an outcast, bitter and sadistic, yet it begs for affection. Play it pitiful and revolting at once.",
+    "Jedes angenommene Geschenk erhöht das Blutband. Mach klar, dass die Geschenke wirklich nützlich sind. ¦ Every accepted gift raises the blood bond. Make clear the gifts are genuinely useful.",
+    "Spiegelbild startet bei 1: Die Siedlung beginnt schon, ihm ähnlicher zu werden. ¦ Reflection starts at 1: the settlement is already starting to resemble it."
+   ],
+   "choices": [
+    {
+     "q": "Lassen sie es herein? ¦ Do they let it in?",
+     "opts": [
+      {
+       "l": "Ja, es ist hilflos ¦ Yes, it is helpless",
+       "e": "Es kriecht über die Decke der Halle und schläft dort, kopfüber. ¦ It crawls across the hall's ceiling and sleeps there, upside down.",
+       "fx": [
+        [
+         "trk",
+         "mirror",
+         1
+        ],
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Nein, es bleibt draußen ¦ No, it stays outside",
+       "e": "Es weint die ganze Nacht vor dem Tor. Niemand schläft. ¦ It weeps in front of the gate all night. No one sleeps.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Es bietet Rasmus einen Zahn an. Er macht stark. ¦ It offers Rasmus a tooth. It makes you strong.",
+     "opts": [
+      {
+       "l": "Annehmen ¦ Accept",
+       "e": "Rasmus setzt ihn sich selbst in den Kiefer. Er fühlt sich unbesiegbar. ¦ Rasmus sets it into his own jaw. He feels invincible.",
+       "fx": [
+        [
+         "Rasmus",
+         "+gear",
+         "Süßer Zahn"
+        ],
+        [
+         "trk",
+         "bond",
+         2
+        ]
+       ]
+      },
+      {
+       "l": "Ablehnen ¦ Refuse",
+       "e": "Es lächelt weiter, aber die Augen nicht. ¦ It keeps smiling, but its eyes don't.",
+       "fx": [
+        [
+         "Rasmus",
+         "+ab",
+         "Unbestechlich"
+        ],
+        [
+         "Rasmus",
+         "ins",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Es will Nele umarmen. ¦ It wants to hug Nele.",
+     "opts": [
+      {
+       "l": "Sie lässt es zu ¦ She allows it",
+       "e": "Es ist kalt und riecht nach Eisen. Danach spürt sie seinen Herzschlag in sich. ¦ It is cold and smells of iron. Afterwards she feels its heartbeat inside her.",
+       "fx": [
+        [
+         "trk",
+         "bond",
+         1
+        ],
+        [
+         "Nele",
+         "+ab",
+         "Schmerzteiler"
+        ]
+       ]
+      },
+      {
+       "l": "Sie weicht aus ¦ She dodges",
+       "e": "Es fällt fast von der Mauer. Alle lachen nervös. ¦ It almost falls off the wall. Everyone laughs nervously.",
+       "fx": [
+        [
+         "Nele",
+         "+fa",
+         "Tumble"
+        ],
+        [
+         "trk",
+         "mirror",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen es sofort töten ¦ The players want to kill it at once",
+      "Es klettert lachend außer Reichweite und ruft durch die Nacht, wie undankbar sie sind. Spiegelbild +1. ¦ It climbs laughing out of reach and calls through the night how ungrateful they are. Reflection +1."
+     ],
+     [
+      "Jemand fragt, woher es kommt ¦ Someone asks where it comes from",
+      "Es erzählt von einer Siedlung, die es verstoßen hat. Jede Version ist anders. ¦ It tells of a settlement that cast it out. Every version is different."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Ein Geschenk darf ohne Blutband angenommen werden. ¦ One gift may be accepted without blood bond."
+     ],
+     "haerter": [
+      "Spiegelbild startet bei 2. ¦ Reflection starts at 2."
+     ]
+    },
+    "desc": [
+     "Seine Zehen sind lang wie Finger und halten sich an glattem Stein fest. ¦ Its toes are long as fingers and grip smooth stone.",
+     "Das Lächeln reicht bis zu den Ohren und bleibt dort. ¦ The smile reaches its ears and stays there.",
+     "Wenn es spricht, klingt es wie ein verletztes Kind. ¦ When it speaks it sounds like a hurt child."
+    ]
+   }
+  },
+  {
+   "t": "Die Gaben ¦ The Gifts",
+   "read": [
+    "Drei Tage bleibt es. Es repariert Dächer von unten, bringt Fleisch, singt den Kindern vor. Und jeden Tag verschwindet etwas, das niemand vermisst, bis man es braucht. ¦ It stays three days. It repairs roofs from below, brings meat, sings to the children. And every day something vanishes that no one misses until it is needed.",
+    "Am dritten Tag hängen die Kinder kopfüber von den Balken und lachen wie es. ¦ On the third day the children hang upside down from the beams and laugh like it."
+   ],
+   "gm": [
+    "Jetzt kippt es. Die Siedlung spiegelt die Pariah. Zeig das an kleinen Dingen: Leute lachen zu breit, Sätze werden rückwärts gesprochen. ¦ Now it tips. The settlement mirrors the Pariah. Show it through small things: people smile too wide, sentences are spoken backwards.",
+    "Zwei Entscheidungen, dann einmal auf die Siedlung würfeln. ¦ Two decisions, then roll once on the settlement."
+   ],
+   "choices": [
+    {
+     "q": "Die Kinder hängen kopfüber. ¦ The children hang upside down.",
+     "opts": [
+      {
+       "l": "Sie herunterholen ¦ Take them down",
+       "e": "Odila klettert zu ihnen. Oben sieht sie die Welt verkehrt herum und versteht etwas. ¦ Odila climbs to them. At the top she sees the world upside down and understands something.",
+       "fx": [
+        [
+         "Odila",
+         "+ab",
+         "Kopfüber"
+        ],
+        [
+         "Odila",
+         "+ab",
+         "Kletterer"
+        ],
+        [
+         "Odila",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Es spielen lassen ¦ Let them play",
+       "e": "Sie sind so glücklich. ¦ They are so happy.",
+       "fx": [
+        [
+         "trk",
+         "mirror",
+         1
+        ],
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Unter seinem Schlafplatz finden sie eiserne Ringe, in die Decke geschlagen. ¦ Under its sleeping place they find iron rings driven into the ceiling.",
+     "opts": [
+      {
+       "l": "Einen herausbrechen ¦ Break one out",
+       "e": "Rasmus zieht, bis der Stein bricht. Es merkt es nicht, oder tut so. ¦ Rasmus pulls until the stone breaks. It doesn't notice, or pretends not to.",
+       "fx": [
+        [
+         "Rasmus",
+         "+gear",
+         "Eisenring"
+        ]
+       ]
+      },
+      {
+       "l": "Die Laterne verkehrt aufhängen, wie es tut ¦ Hang the lantern upside down like it does",
+       "e": "Das Licht fällt nach unten und wirft keine Schatten nach oben. ¦ The light falls downwards and casts no shadows upwards.",
+       "fx": [
+        [
+         "Odila",
+         "+gear",
+         "Verkehrte Laterne"
+        ],
+        [
+         "mod",
+         "Die Pariah kann in Runde 1 keinen Survivor neben der Verkehrten Laterne angreifen. ¦ In round 1 the Pariah can't attack a survivor next to the inverted lantern."
+        ]
+       ]
+      },
+      {
+       "l": "Alle Ringe zählen ¦ Count all the rings",
+       "e": "Es sind genauso viele wie Bewohner. ¦ There are exactly as many as inhabitants.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "mod",
+         "Vor Runde 1 dürfen die Survivors 2 Eisenringe vom Board entfernen. ¦ Before round 1 the survivors may remove 2 iron rings from the board."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "roll": {
+    "n": "Die Siedlung (W10) ¦ The settlement (d10)",
+    "rows": [
+     [
+      "1–3",
+      "Jemand lacht nachts wie es. Spiegelbild +1. ¦ Someone laughs at night like it. Reflection +1."
+     ],
+     [
+      "4–7",
+      "Eine leise Melodie, rückwärts gesummt. ¦ A quiet tune, hummed backwards."
+     ],
+     [
+      "8–10",
+      "Ein Spiegel zerbricht von selbst. Thilo hebt eine Scherbe auf. ¦ A mirror breaks by itself. Thilo picks up a shard."
+     ]
+    ]
+   },
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen es vertreiben ¦ The players want to drive it out",
+      "Gut. Das führt direkt zu Akt III. Es reagiert gekränkt und gefährlich. ¦ Good. That leads straight to act III. It reacts hurt and dangerous."
+     ],
+     [
+      "Ein Spieler nimmt weitere Geschenke an ¦ A player accepts more gifts",
+      "Jedes weitere Geschenk: +1 auf einen Wert, Blutband +1. ¦ Every further gift: +1 to a stat, blood bond +1."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Bei 8–10 bekommt Thilo die Spiegelscherbe zusätzlich. ¦ On 8–10 Thilo also gets the mirror shard."
+     ],
+     "haerter": [
+      "Ergebnisse 4–7 zählen wie 1–3. ¦ Results 4–7 count as 1–3."
+     ]
+    },
+    "desc": [
+     "Die Kinder winken mit den Füßen. ¦ The children wave with their feet.",
+     "Fleisch, das es bringt, ist immer schon gekocht. ¦ Meat it brings is always already cooked.",
+     "In den Pfützen spiegelt sich die Siedlung richtig herum, nur sie selbst nicht. ¦ The puddles reflect the settlement the right way up, except for its people."
+    ]
+   }
+  },
+  {
+   "t": "Die Abrechnung ¦ The Reckoning",
+   "read": [
+    "Als ihr ihm sagt, dass es gehen muss, hört es auf zu lächeln. Zum ersten Mal sieht man sein Gesicht. ¦ When you tell it that it must leave, it stops smiling. For the first time you see its face.",
+    "Dann klettert es die Wand hinauf, schlägt Ring um Ring in die Decke der Halle, und lacht wieder, lauter als je zuvor. ¦ Then it climbs the wall, drives ring after ring into the hall's ceiling, and laughs again, louder than ever."
+   ],
+   "gm": [
+    "Jetzt wird es zum Nemesis. Wer ein Geschenk trägt, spürt jeden Schlag gegen es im eigenen Körper. ¦ Now it becomes the nemesis. Whoever carries a gift feels every blow against it in their own body.",
+    "Drei Entscheidungen, dann direkt Akt IV. ¦ Three decisions, then straight to act IV."
+   ],
+   "choices": [
+    {
+     "q": "Rasmus trägt den Zahn. Er spürt das Band. ¦ Rasmus carries the tooth. He feels the bond.",
+     "opts": [
+      {
+       "l": "Herausreißen ¦ Tear it out",
+       "e": "Blut und ein Schrei, der nicht nur seiner ist. ¦ Blood and a scream that isn't only his.",
+       "fx": [
+        [
+         "Rasmus",
+         "-gear",
+         "Süßer Zahn"
+        ],
+        [
+         "trk",
+         "bond",
+         -2
+        ],
+        [
+         "Rasmus",
+         "+dis",
+         "Hemophobia"
+        ]
+       ]
+      },
+      {
+       "l": "Behalten, er braucht die Kraft ¦ Keep it, he needs the strength",
+       "e": "Er beißt die Zähne zusammen. Alle davon. ¦ He clenches his teeth. All of them.",
+       "fx": [
+        [
+         "Rasmus",
+         "+fa",
+         "Clutch Fighter"
+        ]
+       ]
+      },
+      {
+       "l": "Rasmus trug nie den Zahn ¦ Rasmus never took the tooth",
+       "e": "Nichts zu tun. Er schaut die anderen an. ¦ Nothing to do. He looks at the others.",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ],
+     "req": [
+      "Rasmus",
+      "Süßer Zahn"
+     ]
+    },
+    {
+     "q": "Thilo will mit ihm reden, ein letztes Mal. ¦ Thilo wants to talk to it, one last time.",
+     "opts": [
+      {
+       "l": "Ihn lassen ¦ Let him",
+       "e": "Thilo sagt ihm, dass es nie willkommen war. Es weint. Dann greift es an. ¦ Thilo tells it that it was never welcome. It weeps. Then it attacks.",
+       "fx": [
+        [
+         "mod",
+         "Die Pariah ist in Runde 1 zuerst dran, verliert aber ihre erste Activation durch Weinen. ¦ The Pariah goes first in round 1 but loses its first activation weeping."
+        ],
+        [
+         "Thilo",
+         "+dis",
+         "Anxiety"
+        ]
+       ]
+      },
+      {
+       "l": "Thilo lügt ihm etwas Schönes vor ¦ Thilo tells it a beautiful lie",
+       "e": "Es glaubt ihm. Es glaubt jedem. ¦ It believes him. It believes everyone.",
+       "fx": [
+        [
+         "trk",
+         "mirror",
+         -1
+        ],
+        [
+         "Thilo",
+         "ins",
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Wie stellen sie sich auf? ¦ How do they position themselves?",
+     "opts": [
+      {
+       "l": "Unter den Ringen ¦ Beneath the rings",
+       "e": "Wo es hängt, da sind sie. ¦ Where it hangs, they are.",
+       "fx": [
+        [
+         "mod",
+         "Die Survivors starten neben Eisenringen. Erste Attacke jedes Survivors +1 Accuracy. ¦ The survivors start next to iron rings. Each survivor's first attack +1 accuracy."
+        ]
+       ]
+      },
+      {
+       "l": "Weit verteilt ¦ Spread wide",
+       "e": "Es kann nicht alle gleichzeitig erreichen. ¦ It can't reach everyone at once.",
+       "fx": [
+        [
+         "mod",
+         "Die Survivors stellen sich frei auf, aber mindestens 3 Felder voneinander entfernt. ¦ The survivors deploy freely, but at least 3 spaces apart."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen es doch behalten ¦ The players want to keep it after all",
+      "Dann bleibt es. Vignette endet ohne Showdown mit Niederlage: Spiegelbild 5. Erzähl, wie die Siedlung ein Jahr später aussieht. ¦ Then it stays. The vignette ends without a showdown in defeat: reflection 5. Describe what the settlement looks like a year later."
+     ],
+     [
+      "Jemand will die Geschenke zurückgeben ¦ Someone wants to give the gifts back",
+      "Es nimmt nichts zurück. Geschenke lassen sich nur zerstören. ¦ It takes nothing back. Gifts can only be destroyed."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Blutband −1. ¦ Blood bond −1."
+     ],
+     "haerter": [
+      "Blutband +1. ¦ Blood bond +1."
+     ]
+    },
+    "desc": [
+     "Die Ringe sind warm, als hätte es lange an ihnen gehangen. ¦ The rings are warm, as if it had hung from them for a long time.",
+     "Sein Gesicht ohne Lächeln ist nur ein müdes, altes Gesicht. ¦ Its face without the smile is only a tired, old face.",
+     "Es lacht, und die Kinder lachen mit. ¦ It laughs, and the children laugh along."
+    ]
+   }
+  },
+  {
+   "t": "Die Pariah ¦ The Pariah",
+   "show": true,
+   "final": true,
+   "read": [
+    "Es lässt sich von der Decke fallen und landet auf den Händen. Dann rennt es auf allen vieren, kopfüber, an der Wand entlang. ¦ It drops from the ceiling and lands on its hands. Then it runs on all fours, upside down, along the wall.",
+    "Jeder Schlag, den ihr ihm gebt, gebt ihr euch selbst. ¦ Every blow you give it you give yourselves."
+   ],
+   "gm": [
+    "Showdown gegen die Pariah Level 1 nach dem Erweiterungsheft aufbauen. Danach alle Modifikatoren aus Akt I–III anwenden. ¦ Set up the showdown against Pariah level 1 per the expansion book. Then apply all modifiers from acts I–III.",
+    "Blutband: Bei jeder Wunde an der Pariah W10 würfeln (Würfel rechts). Ist das Ergebnis ≤ Blutband, erleidet ein gebundener Survivor Schaden an zufälliger Stelle. ¦ Blood bond: on every wound on the Pariah roll d10 (dice on the right). If the result is ≤ blood bond, a bound survivor suffers damage to a random location.",
+    "Spiegelbild steigt am Ende jeder Monster Phase um 1 (Knopf). Verloren bei 5 oder wenn alle Survivors tot sind. ¦ Reflection rises by 1 at the end of every monster phase (button). Lost at 5 or when all survivors are dead."
+   ],
+   "events": [
+    {
+     "tr": "Erste Wunde an der Pariah ¦ First wound on the Pariah",
+     "n": "Geteilter Schmerz ¦ Shared Pain",
+     "r": "Es schreit, und jemand anderes schreit mit. ¦ It screams, and someone else screams along.",
+     "x": "Ab jetzt gilt der Blutband-Wurf. Erklär ihn den Spielern. ¦ From now on the blood bond roll applies. Explain it to the players."
+    },
+    {
+     "tr": "Blutband fällt auf 0 ¦ Blood bond falls to 0",
+     "n": "Frei ¦ Free",
+     "r": "Etwas reißt, wie ein Faden. ¦ Something snaps, like a thread.",
+     "x": "Alle Survivors +1 Courage und −1 Insanity. Die Pariah bekommt −1 Accuracy bis Showdown-Ende. ¦ All survivors +1 courage and −1 insanity. The Pariah gains −1 accuracy until the end of the showdown."
+    },
+    {
+     "tr": "Start der Monster Phase: W10 = 1 ¦ Start of monster phase: d10 = 1",
+     "n": "Noch ein Geschenk ¦ One More Gift",
+     "r": "Es bietet mitten im Kampf etwas an, mit großen Augen. ¦ It offers something in the middle of the fight, wide-eyed.",
+     "x": "Ein Survivor nach Wahl der Spieler darf +1 Strength bis Showdown-Ende nehmen. Tut er es, Blutband +1. ¦ A survivor of the players' choice may take +1 strength until the end of the showdown. If they do, blood bond +1."
+    },
+    {
+     "tr": "Ein Survivor stirbt ¦ A survivor dies",
+     "n": "Es weint ¦ It Weeps",
+     "r": "Es hält inne und weint echte Tränen. ¦ It stops and weeps real tears.",
+     "x": "Die Pariah verliert ihre nächste Activation. Alle anderen +1 Insanity. ¦ The Pariah loses its next activation. All others +1 insanity."
+    },
+    {
+     "tr": "Höchstens 3 Karten im AI-Deck ¦ At most 3 cards in the AI deck",
+     "n": "Doppelt gefährlich ¦ Twice as Dangerous",
+     "r": "Es lacht nicht mehr. Es will nur noch, dass ihr leidet wie es. ¦ It no longer laughs. It only wants you to suffer as it does.",
+     "x": "Die Pariah bekommt +1 Speed bis Showdown-Ende. ¦ The Pariah gains +1 speed until the end of the showdown."
+    }
+   ],
+   "win": [
+    "Es fällt von der Wand und bleibt auf dem Rücken liegen, richtig herum, zum ersten Mal. Es sieht klein aus. ¦ It falls from the wall and lies on its back, the right way up, for the first time. It looks small.",
+    "Die Kinder kommen von den Balken herunter und wissen nicht mehr, warum sie dort oben waren. ¦ The children come down from the beams and no longer know why they were up there."
+   ],
+   "lose": [
+    "Es bleibt. Es hängt in der Halle, kopfüber, und lächelt jeden Morgen. ¦ It stays. It hangs in the hall, upside down, and smiles every morning.",
+    "Nach einem Jahr lächelt die ganze Siedlung genauso. ¦ After a year the whole settlement smiles the same way."
+   ],
+   "big": "Großer Sieg: Blutband 0, Spiegelbild höchstens 2 und kein Survivor tot. ¦ Great victory: blood bond 0, reflection at most 2 and no survivor dead.",
+   "camp": [
+    "Sieg: Die Pariah verschwindet, aber das Band mit der Siedlung bleibt, wie im Erweiterungsheft beschrieben. Die Survivors kehren mit ihrem Gear aus der Vignette und den Pariah-Belohnungen (Level 1) zurück. Bei großem Sieg darf jeder Survivor ein Geschenk behalten, ohne gebunden zu sein. Erfüllte persönliche Ziele zählen. ¦ Victory: the Pariah disappears, but its bond with the settlement remains, as described in the expansion book. The survivors return with their gear from the vignette and the Pariah rewards (level 1). On a great victory each survivor may keep a gift without being bound. Fulfilled personal goals count.",
+    "Niederlage: Die Überlebenden bekommen je einen Disorder. Die Siedlung trägt das Spiegelbild der Pariah in die nächsten Jahre. ¦ Defeat: the survivors each gain a disorder. The settlement carries the Pariah's reflection into the coming years."
+   ],
+   "name": "Welches Geschenk werfen sie zuletzt ins Feuer? ¦ Which gift do they throw into the fire last?",
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler zögern zuzuschlagen ¦ The players hesitate to strike",
+      "Gut so, genau darum geht es. Lass die Pariah sie verspotten. ¦ Good, that is the point. Let the Pariah mock them."
+     ],
+     [
+      "Ein gebundener Survivor stirbt am Blutband ¦ A bound survivor dies from the blood bond",
+      "Blutband −1 (ein Band weniger). Das ist schrecklich und soll sich so anfühlen. ¦ Blood bond −1 (one bond fewer). It is terrible and should feel that way."
+     ],
+     [
+      "Das Spiegelbild steigt zu schnell ¦ Reflection rises too fast",
+      "Lass ein Kind laut sagen: Ich will nicht wie du sein. Spiegelbild −1, einmal. ¦ Let a child say out loud: I don't want to be like you. Reflection −1, once."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Der Blutband-Wurf gilt nur bei W10 < Blutband. ¦ The blood bond roll only applies on d10 < blood bond."
+     ],
+     "haerter": [
+      "Verloren schon bei Spiegelbild 4. ¦ Lost already at reflection 4."
+     ]
+    },
+    "desc": [
+     "Es bewegt sich an der Decke schneller als am Boden. ¦ It moves faster on the ceiling than on the ground.",
+     "Wenn es getroffen wird, verzieht sich auch das Gesicht des Angreifers. ¦ When it is hit, the attacker's face twists too.",
+     "Seine Lieder sind jetzt rückwärts und voller Wut. ¦ Its songs are now backwards and full of rage."
+    ]
+   }
+  }
+ ],
+ "chars": [
+  {
+   "n": "Rasmus",
+   "role": "Stärkster der Siedlung, Axe ¦ Strongest in the settlement, axe",
+   "bg": "Rasmus ist stolz auf seine Kraft und hasst es, schwach zu sein. Genau das weiß die Pariah. ¦ Rasmus is proud of his strength and hates being weak. The Pariah knows exactly that.",
+   "voice": "Prahlerisch, gutmütig, schnell beleidigt. ¦ Boastful, good-natured, quickly offended.",
+   "goal": "Aus eigener Kraft. Wenn Rasmus bei Showdown-Ende keinen Süßen Zahn trägt, +1 Courage. ¦ By his own strength. If Rasmus doesn't carry a sweet tooth at the end of the showdown, +1 courage.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 2,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 2,
+   "ins": 0,
+   "cou": 0,
+   "und": 0,
+   "wp": "Axe, Stufe 1 ¦ Axe, level 1",
+   "gear": [
+    "Bone Axe",
+    "Rawhide Headband",
+    "Rawhide Vest",
+    "Rawhide Pants"
+   ],
+   "fa": [
+    "Tough"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Nele",
+   "role": "Heilerin, Bone Darts ¦ Healer, bone darts",
+   "bg": "Nele kann niemanden leiden sehen, auch nicht die Pariah. Sie hat als Einzige verstanden, wie einsam es ist, und hasst sich ein bisschen dafür. ¦ Nele can't bear to see anyone suffer, not even the Pariah. She alone understood how lonely it is, and hates herself a little for that.",
+   "voice": "Sanft, mitfühlend, entschuldigt sich zu oft. ¦ Gentle, compassionate, apologises too often.",
+   "goal": "Keiner leidet allein. Wenn Nele mindestens einmal Schaden für einen anderen übernimmt, +1 Understanding. ¦ No one suffers alone. If Nele takes damage for another at least once, +1 understanding.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 1,
+    "Strength": 0,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 3,
+   "ins": 0,
+   "cou": 0,
+   "und": 1,
+   "wp": "Bone Darts, Stufe 1 ¦ Bone darts, level 1",
+   "gear": [
+    "Bone Darts",
+    "Bone Dagger",
+    "Rawhide Gloves",
+    "Cloth"
+   ],
+   "fa": [
+    "Extra Sense"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Odila",
+   "role": "Kletterin, Spear ¦ Climber, spear",
+   "bg": "Odila ist auf jeden Baum und jede Mauer der Siedlung geklettert. Sie ist die Einzige, die der Pariah dorthin folgen kann, wo sie hängt. ¦ Odila has climbed every tree and wall in the settlement. She is the only one who can follow the Pariah where it hangs.",
+   "voice": "Wild, ungeduldig, redet mit Händen und Füßen. ¦ Wild, impatient, talks with hands and feet.",
+   "goal": "Hol die Kinder runter. Wenn Odila im Showdown nie knocked down wird, +1 Survival und +1 Courage. ¦ Get the children down. If Odila is never knocked down in the showdown, +1 survival and +1 courage.",
+   "stats": {
+    "Movement": 6,
+    "Accuracy": 0,
+    "Strength": 0,
+    "Evasion": 1,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 2,
+   "ins": 0,
+   "cou": 0,
+   "und": 0,
+   "wp": "Spear, Stufe 1 ¦ Spear, level 1",
+   "gear": [
+    "King Spear",
+    "Rawhide Boots",
+    "Rawhide Gloves"
+   ],
+   "fa": [
+    "Double Dash"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Thilo",
+   "role": "Wortführer, Sword ¦ Spokesman, sword",
+   "bg": "Thilo hat dafür gestimmt, die Pariah hereinzulassen. Er glaubt an Gastfreundschaft und spürt jetzt, was sie gekostet hat. ¦ Thilo voted to let the Pariah in. He believes in hospitality and now feels what it has cost.",
+   "voice": "Gewählt, schuldbewusst, versucht zu vermitteln, auch wenn es zu spät ist. ¦ Articulate, guilt-ridden, tries to mediate even when it is too late.",
+   "goal": "Mach es wieder gut. Wenn Spiegelbild bei Showdown-Ende höchstens 2 ist, +1 Understanding und −1 Insanity. ¦ Make amends. If reflection is at most 2 at the end of the showdown, +1 understanding and −1 insanity.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 1,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 2,
+   "ins": 1,
+   "cou": 1,
+   "und": 0,
+   "wp": "Sword, Stufe 1 ¦ Sword, level 1",
+   "gear": [
+    "Lantern Sword",
+    "Beacon Shield",
+    "Skull Helm"
+   ],
+   "fa": [
+    "Leader"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  }
+ ],
+ "tips": {}
 }

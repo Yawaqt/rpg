@@ -23,7 +23,7 @@ def dh():
     s = common(s)
     a = ';\nconst SIDS=Object.keys(SC);'
     assert a in s
-    s = s.replace(a, ';\nconst __builtIn=Object.keys(SC);if(window.RPGVG)RPGVG.applyDh(SC);\nconst SIDS=Object.keys(SC);', 1)
+    s = s.replace(a, ';\nconst __builtIn=Object.keys(SC);if(window.RPGVG){RPGVG.applyDh(SC);RPGVG.applyCards("daggerheart",SC)}\nconst SIDS=Object.keys(SC);', 1)
     a = 'let S=all.s||fresh();'
     assert a in s
     s = s.replace(a, 'let S=CAMP?fresh():(all.s||fresh());', 1)
@@ -65,7 +65,7 @@ def kdm():
     a = '\nconst TIPS='
     assert a in s
     i = s.index(a); j = s.index(';\n', i) + 2
-    s = s[:j] + 'const __builtIn=Object.keys(A.de);if(window.RPGVG)RPGVG.applyKdm(A,D,MODS,TIPS);\n' + s[j:]
+    s = s[:j] + 'const __builtIn=Object.keys(A.de);if(window.RPGVG){RPGVG.applyKdm(A,D,MODS,TIPS);RPGVG.applyCards("kdm",TIPS)}\n' + s[j:]
     a = 'let cur=all._cur&&A.de[all._cur]?all._cur:"lion";'
     assert a in s
     s = s.replace(a, 'let cur=all._cur&&A.de[all._cur]?all._cur:(A.de.lion?"lion":Object.keys(A.de)[0]);', 1)

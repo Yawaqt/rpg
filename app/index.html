@@ -109,6 +109,23 @@ html[data-world] body>header{background:color-mix(in srgb,var(--bg) 92%,transpar
 html[data-world=kdm]{--fog:#060505}
 html[data-world=daggerheart]{--fog:#0b0920}
 .mapg:not(.gm) .mc:not(.on){background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.03),transparent 60%)}
+
+.pvbar{position:sticky;top:64px;z-index:15;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px;margin:0 0 14px;border:1px solid var(--gold);border-radius:10px;background:rgba(20,16,8,.92);font-weight:600}
+.pvbar select{min-height:36px}
+.preps{display:grid;gap:14px;margin-top:14px}
+.plist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.plist li label{display:flex!important;flex-direction:row!important;gap:12px;align-items:flex-start;cursor:pointer;margin:0;font-weight:400}
+.plist li label>span{display:block;flex:1}
+.plist li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.plist input{margin-top:5px;width:18px;height:18px;flex:none}
+.plist .nt{display:block;color:var(--mute);font-size:14px}
+.plist .miss{color:#e7a07a}.plist .how{font-style:italic;font-size:13px}
+.plist .who{color:var(--gold)}
+.where{color:var(--mute)}
+.arow.editing{border-color:var(--gold)}
+.chip.ck{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.spec li span{font-size:14px}
+@media print{header,.noprint,.foot,footer{display:none!important}body{background:#fff!important;color:#000!important}.panel{border:1px solid #999!important;background:#fff!important;break-inside:avoid}.plist .nt{color:#333!important}h1,h3{color:#000!important}}
 </style>
 </head>
 <body>
@@ -206,7 +223,11 @@ de:{signin:"Anmelden",signup:"Registrieren",email:"E-Mail",pw:"Passwort",name:"A
  back:"← Meine Kampagnen",invite:"Spieler einladen mit dem Code",copy:"Kopieren",copied:"Kopiert",openTool:"GM-Werkzeug öffnen",members:"Mitglieder",remove:"entfernen",pickH:"Wähle deinen Charakter",taken:"vergeben",free:"frei",party:"Die Gruppe",yourSheet:"Dein Charakterbogen",allSheets:"Alle Charakterbögen (live)",noSheet:"noch kein Spieler",leave:"Kampagne verlassen",del:"Kampagne löschen",delSure:"Wirklich löschen? Klick nochmal.",
  hope:"Hope",hp:"HP",stress:"Stress",armor:"Armor",ev:"Evasion",thr:"Schwellen",items:"Inventar",addItem:"Gegenstand hinzufügen",add:"+",feats:"Fähigkeiten",cards:"Domain-Karten",exp:"Experiences",weapons:"Waffen",notes:"Notizen",saving:"Speichert …",savedAt:"Gespeichert",story:"Hintergrund",goal:"Persönliches Ziel",conds:["Vulnerable","Restrained","Hidden"],
  surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",gear:"Gear",fa:"Fighting Arts",ab:"Abilities",dis:"Disorders",dead:"Tot",goalDone:"Ziel erfüllt",addGear:"Gear hinzufügen",addFa:"Fighting Art hinzufügen",addDis:"Disorder hinzufügen",
- adminLink:"Admin-Bereich",asH:"Karten, Handouts & Rätsel",addMap:"+ Karte",addHandout:"+ Handout",addPuzzle:"+ Rätsel",kMap:"Karte",kHandout:"Handout",kPuzzle:"Rätsel",aTitle:"Titel",aText:"Text",aImage:"Bild",aOptImage:"Bild (optional)",aCols:"Spalten",aRows:"Zeilen",aHintSecret:"Hinweis (erst nach Freigabe sichtbar)",aSolution:"Lösung (nur für dich)",aUpload:"Anlegen",aCancel:"Abbrechen",aVisible:"Für Spieler sichtbar",aHidden:"Verborgen",aShow:"Freigeben",aHide:"Verbergen",aDel:"Löschen",aDelSure:"Wirklich löschen?",aRevealAll:"Alles aufdecken",aHideAll:"Alles verdecken",aMapHelp:"Felder antippen oder darüber wischen, um sie aufzudecken oder zu verdecken.",aShowHint:"Hinweis zeigen",aHintShown:"Hinweis gezeigt",aAnswers:"Antworten",aNoAnswers:"Noch keine Antworten.",aYourAnswer:"Deine Antwort",aSend:"Senden",aHint:"Hinweis",aSolutionL:"Lösung",aUploading:n=>`Wird hochgeladen … ${n}`,aNone:"Noch nichts freigegeben.",aNoneGm:"Noch nichts angelegt. Lade eine Karte hoch oder lege ein Handout oder Rätsel an.",aImgErr:"Das Bild konnte nicht gelesen werden.",aOpen:"Öffnen",aClose:"Schließen",admin:"Admin-Bereich",aUsers:"Konten",aVig:"Vignetten",uName:"Name",uMail:"E-Mail",uSince:"Seit",uLast:"Zuletzt",uCamps:"Kampagnen",never:"nie",unconf:"unbestätigt",isAdmin:"Admin",makeAdmin:"Zum Admin machen",dropAdmin:"Admin entziehen",delUser:"Konto löschen",delUserSure:"Wirklich löschen? Nochmal klicken.",you:"du",gmOf:n=>`leitet ${n}`,
+ adminLink:"Admin-Bereich",aCards:"Karten",cNew:"+ Neue Karte",cSearch:"Suchen …",cAllKinds:"Alle Arten",cBuilt:"Eingebaut",cAdj:"Angepasst",cOwn:"Eigene",cMissing:"Ohne Text",cEdit:"Bearbeiten",cReset:"Auf Original zurück",cDel:"Löschen",cDelSure:"Wirklich löschen?",cName:"Name (genau wie in der Vignette)",cNameEn:"Englischer Name (optional)",cKind:"Art",cTextDe:"Text Deutsch",cTextEn:"Text Englisch",cSource:"Quelle (z. B. Erweiterung)",cSave:"Speichern",cCancel:"Abbrechen",cSaved:"Gespeichert.",cMissingH:"In Vignetten verwendet, aber ohne Kartentext",cAdd:"Anlegen",cUsed:"in",cHint:"Eigene Texte gehen den eingebauten vor. Sie erscheinen sofort im Mitgliederbereich und beim nächsten Laden in den Spielleiter-Werkzeugen. Der Name muss genau so geschrieben sein wie in der Vignette.",cNone:"Keine Karten gefunden.",cLoading:"Vignetten werden durchsucht …",
+kinds:{gear:"Gear",weapon:"Waffe",armor:"Rüstung",item:"Item",armor_set:"Rüstungsset",fighting_art:"Fighting Art",disorder:"Disorder",ability:"Ability",injury:"Verletzung",monster_ai:"Monster-KI",hit_location:"Trefferzone",monster:"Monster",adversary:"Gegner",domain_card:"Domain-Karte",feature:"Fähigkeit",event:"Ereignis",other:"Sonstiges"},
+prepBtn:"Vorbereitung",prepH:"Vorbereitung",prepKick:"Alles, was du für diese Vignette bereitlegen solltest. Abgehakte Punkte merkt sich dein Browser.",prepPrint:"Drucken",prepMonster:"Monster und Showdowns",prepSheets:"Charakterbögen",prepStart:"Startausrüstung je Figur",prepGear:"Gear, das dazukommen kann",prepFa:"Fighting Arts, die dazukommen können",prepDis:"Disorders, die dazukommen können",prepAb:"Eigene Karten der Vignette (selbst schreiben oder drucken)",prepTok:"Marker und Tracker",prepEv:"Story-Ereignisse im Showdown",prepFoes:"Gegner",prepCds:"Countdowns",prepPcs:"Charaktere",prepCards:"Domain-Karten",prepItems:"Gegenstände",prepFeat:"Fähigkeiten",prepNoText:"Kein Kartentext. Im Admin-Bereich unter „Karten“ ergänzen.",prepDl:"Charakterbögen (PDF)",prepAll:"alle",prepClear:"Häkchen zurücksetzen",prepCount:(a,b)=>`${a} von ${b} erledigt`,
+histH:"Gespielte Szenarien",histNone:"Noch keine Einträge. Die Spielleitung trägt am Ende einer Kampagne ein, welches Ende ihr erreicht habt.",histEnd:"Ende",histDel:"Entfernen",endH:"Abschluss eintragen",endKick:"Welches Ende hat die Gruppe erreicht? Mehrere sind möglich (z. B. A/C). Der Eintrag erscheint im Profil aller Mitglieder.",endSave:"Für alle Mitglieder eintragen",endSaved:"Eingetragen.",endDate:"Gespielt am",endDone:"Schon eingetragen",endPick:"Wähle mindestens ein Ende.",endKdm:{big:"Großer Sieg",win:"Sieg",lose:"Niederlage"},endDh:{win:"Sieg",lose:"Niederlage"},
+pvBtn:"Spieleransicht",pvAs:"Ansehen als",pvNoPc:"Spieler ohne Charakter",pvBanner:n=>`Vorschau als Spieler${n?": "+n:""}. Hier lässt sich nichts ändern.`,pvBack:"Zurück zur Spielleitung",specials:"Sonderregeln",asH:"Karten, Handouts & Rätsel",addMap:"+ Karte",addHandout:"+ Handout",addPuzzle:"+ Rätsel",kMap:"Karte",kHandout:"Handout",kPuzzle:"Rätsel",aTitle:"Titel",aText:"Text",aImage:"Bild",aOptImage:"Bild (optional)",aCols:"Spalten",aRows:"Zeilen",aHintSecret:"Hinweis (erst nach Freigabe sichtbar)",aSolution:"Lösung (nur für dich)",aUpload:"Anlegen",aCancel:"Abbrechen",aVisible:"Für Spieler sichtbar",aHidden:"Verborgen",aShow:"Freigeben",aHide:"Verbergen",aDel:"Löschen",aDelSure:"Wirklich löschen?",aRevealAll:"Alles aufdecken",aHideAll:"Alles verdecken",aMapHelp:"Felder antippen oder darüber wischen, um sie aufzudecken oder zu verdecken.",aShowHint:"Hinweis zeigen",aHintShown:"Hinweis gezeigt",aAnswers:"Antworten",aNoAnswers:"Noch keine Antworten.",aYourAnswer:"Deine Antwort",aSend:"Senden",aHint:"Hinweis",aSolutionL:"Lösung",aUploading:n=>`Wird hochgeladen … ${n}`,aNone:"Noch nichts freigegeben.",aNoneGm:"Noch nichts angelegt. Lade eine Karte hoch oder lege ein Handout oder Rätsel an.",aImgErr:"Das Bild konnte nicht gelesen werden.",aOpen:"Öffnen",aClose:"Schließen",admin:"Admin-Bereich",aUsers:"Konten",aVig:"Vignetten",uName:"Name",uMail:"E-Mail",uSince:"Seit",uLast:"Zuletzt",uCamps:"Kampagnen",never:"nie",unconf:"unbestätigt",isAdmin:"Admin",makeAdmin:"Zum Admin machen",dropAdmin:"Admin entziehen",delUser:"Konto löschen",delUserSure:"Wirklich löschen? Nochmal klicken.",you:"du",gmOf:n=>`leitet ${n}`,
  vgOrig:"Original",vgEdited:"Bearbeitet",vgCopy:"Eigene",vgHidden:"Ausgeblendet",vgShow:"Einblenden",vgHide:"Ausblenden",vgEdit:"Bearbeiten",vgDup:"Duplizieren",vgDel:"Löschen",vgDelSure:"Wirklich löschen? Nochmal klicken.",restoreH:"Gelöschte Originale",restore:"Wiederherstellen",up:"Nach oben",down:"Nach unten",
  metaH:"Karte in der Bibliothek",fTitle:"Titel",fBlurb:"Beschreibung",fTag:"Schlagwort",fMeta:"Eckdaten (durch Komma getrennt)",fCover:"Bild",fSheets:"Bögen (Dateiname ohne -de/-en.pdf)",contentH:"Inhalt",modeText:"Texte",modeJson:"JSON (Struktur)",check:"Prüfen",saveContent:"Inhalt speichern",resetOrig:"Auf Original zurücksetzen",resetSure:"Bearbeitung verwerfen? Nochmal klicken.",openInTool:"Im Werkzeug ansehen",checkOk:"Alles in Ordnung.",checkErr:"Fehler: ",saved:"Gespeichert.",loadingContent:"Inhalt wird geladen …",textHint:"Links Deutsch, rechts Englisch. Für neue Entscheidungen, Werte oder Effekte den JSON-Modus nutzen.",jsonHint:"Jeder Text steht als \"Deutsch ¦ English\". Effekte (fx) verweisen auf Charakternamen und Gegenstände.",
  errGeneric:"Das hat nicht geklappt: ",notAllowed:"Nur Admins dürfen Kampagnen erstellen.",codeNF:"Diesen Code gibt es nicht.",takenErr:"Dieser Charakter ist schon vergeben."},
@@ -215,7 +236,11 @@ en:{signin:"Sign in",signup:"Register",email:"Email",pw:"Password",name:"Display
  back:"← My campaigns",invite:"Invite players with the code",copy:"Copy",copied:"Copied",openTool:"Open GM tool",members:"Members",remove:"remove",pickH:"Pick your character",taken:"taken",free:"free",party:"The party",yourSheet:"Your character sheet",allSheets:"All character sheets (live)",noSheet:"no player yet",leave:"Leave campaign",del:"Delete campaign",delSure:"Really delete? Click again.",
  hope:"Hope",hp:"HP",stress:"Stress",armor:"Armor",ev:"Evasion",thr:"Thresholds",items:"Inventory",addItem:"Add item",add:"+",feats:"Features",cards:"Domain cards",exp:"Experiences",weapons:"Weapons",notes:"Notes",saving:"Saving…",savedAt:"Saved",story:"Background",goal:"Personal goal",conds:["Vulnerable","Restrained","Hidden"],
  surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",gear:"Gear",fa:"Fighting arts",ab:"Abilities",dis:"Disorders",dead:"Dead",goalDone:"Goal fulfilled",addGear:"Add gear",addFa:"Add fighting art",addDis:"Add disorder",
- adminLink:"Admin area",asH:"Maps, handouts & puzzles",addMap:"+ Map",addHandout:"+ Handout",addPuzzle:"+ Puzzle",kMap:"Map",kHandout:"Handout",kPuzzle:"Puzzle",aTitle:"Title",aText:"Text",aImage:"Image",aOptImage:"Image (optional)",aCols:"Columns",aRows:"Rows",aHintSecret:"Hint (visible only once you show it)",aSolution:"Solution (only for you)",aUpload:"Create",aCancel:"Cancel",aVisible:"Visible to players",aHidden:"Hidden",aShow:"Share",aHide:"Hide",aDel:"Delete",aDelSure:"Really delete?",aRevealAll:"Reveal all",aHideAll:"Cover all",aMapHelp:"Tap squares or swipe across them to reveal or cover them.",aShowHint:"Show hint",aHintShown:"Hint shown",aAnswers:"Answers",aNoAnswers:"No answers yet.",aYourAnswer:"Your answer",aSend:"Send",aHint:"Hint",aSolutionL:"Solution",aUploading:n=>`Uploading… ${n}`,aNone:"Nothing shared yet.",aNoneGm:"Nothing here yet. Upload a map or create a handout or puzzle.",aImgErr:"The image could not be read.",aOpen:"Open",aClose:"Close",admin:"Admin area",aUsers:"Accounts",aVig:"Vignettes",uName:"Name",uMail:"Email",uSince:"Since",uLast:"Last seen",uCamps:"Campaigns",never:"never",unconf:"unconfirmed",isAdmin:"Admin",makeAdmin:"Make admin",dropAdmin:"Remove admin",delUser:"Delete account",delUserSure:"Really delete? Click again.",you:"you",gmOf:n=>`runs ${n}`,
+ adminLink:"Admin area",aCards:"Cards",cNew:"+ New card",cSearch:"Search…",cAllKinds:"All kinds",cBuilt:"Built in",cAdj:"Adjusted",cOwn:"Custom",cMissing:"No text",cEdit:"Edit",cReset:"Back to original",cDel:"Delete",cDelSure:"Really delete?",cName:"Name (exactly as in the vignette)",cNameEn:"English name (optional)",cKind:"Kind",cTextDe:"German text",cTextEn:"English text",cSource:"Source (e.g. expansion)",cSave:"Save",cCancel:"Cancel",cSaved:"Saved.",cMissingH:"Used in vignettes but without card text",cAdd:"Create",cUsed:"in",cHint:"Custom texts take priority over built-in ones. They show up in the member area right away and in the GM tools the next time they load. The name has to be spelled exactly as in the vignette.",cNone:"No cards found.",cLoading:"Searching the vignettes…",
+kinds:{gear:"Gear",weapon:"Weapon",armor:"Armor",item:"Item",armor_set:"Armor set",fighting_art:"Fighting art",disorder:"Disorder",ability:"Ability",injury:"Injury",monster_ai:"Monster AI",hit_location:"Hit location",monster:"Monster",adversary:"Adversary",domain_card:"Domain card",feature:"Feature",event:"Event",other:"Other"},
+prepBtn:"Preparation",prepH:"Preparation",prepKick:"Everything you should have ready for this vignette. Your browser remembers what you ticked off.",prepPrint:"Print",prepMonster:"Monsters and showdowns",prepSheets:"Character sheets",prepStart:"Starting gear per character",prepGear:"Gear that can be gained",prepFa:"Fighting arts that can be gained",prepDis:"Disorders that can be gained",prepAb:"The vignette's own cards (write or print them)",prepTok:"Markers and trackers",prepEv:"Story events in the showdown",prepFoes:"Adversaries",prepCds:"Countdowns",prepPcs:"Characters",prepCards:"Domain cards",prepItems:"Items",prepFeat:"Features",prepNoText:"No card text. Add it in the admin area under “Cards”.",prepDl:"Character sheets (PDF)",prepAll:"all",prepClear:"Clear ticks",prepCount:(a,b)=>`${a} of ${b} done`,
+histH:"Scenarios played",histNone:"No entries yet. At the end of a campaign the game master records which ending you reached.",histEnd:"Ending",histDel:"Remove",endH:"Record the ending",endKick:"Which ending did the group reach? You can pick several (e.g. A/C). The entry appears in every member's profile.",endSave:"Record for all members",endSaved:"Recorded.",endDate:"Played on",endDone:"Already recorded",endPick:"Pick at least one ending.",endKdm:{big:"Great victory",win:"Victory",lose:"Defeat"},endDh:{win:"Victory",lose:"Defeat"},
+pvBtn:"Player view",pvAs:"View as",pvNoPc:"Player without a character",pvBanner:n=>`Preview as a player${n?": "+n:""}. Nothing can be changed here.`,pvBack:"Back to game master",specials:"Special rules",asH:"Maps, handouts & puzzles",addMap:"+ Map",addHandout:"+ Handout",addPuzzle:"+ Puzzle",kMap:"Map",kHandout:"Handout",kPuzzle:"Puzzle",aTitle:"Title",aText:"Text",aImage:"Image",aOptImage:"Image (optional)",aCols:"Columns",aRows:"Rows",aHintSecret:"Hint (visible only once you show it)",aSolution:"Solution (only for you)",aUpload:"Create",aCancel:"Cancel",aVisible:"Visible to players",aHidden:"Hidden",aShow:"Share",aHide:"Hide",aDel:"Delete",aDelSure:"Really delete?",aRevealAll:"Reveal all",aHideAll:"Cover all",aMapHelp:"Tap squares or swipe across them to reveal or cover them.",aShowHint:"Show hint",aHintShown:"Hint shown",aAnswers:"Answers",aNoAnswers:"No answers yet.",aYourAnswer:"Your answer",aSend:"Send",aHint:"Hint",aSolutionL:"Solution",aUploading:n=>`Uploading… ${n}`,aNone:"Nothing shared yet.",aNoneGm:"Nothing here yet. Upload a map or create a handout or puzzle.",aImgErr:"The image could not be read.",aOpen:"Open",aClose:"Close",admin:"Admin area",aUsers:"Accounts",aVig:"Vignettes",uName:"Name",uMail:"Email",uSince:"Since",uLast:"Last seen",uCamps:"Campaigns",never:"never",unconf:"unconfirmed",isAdmin:"Admin",makeAdmin:"Make admin",dropAdmin:"Remove admin",delUser:"Delete account",delUserSure:"Really delete? Click again.",you:"you",gmOf:n=>`runs ${n}`,
  vgOrig:"Original",vgEdited:"Edited",vgCopy:"Custom",vgHidden:"Hidden",vgShow:"Show",vgHide:"Hide",vgEdit:"Edit",vgDup:"Duplicate",vgDel:"Delete",vgDelSure:"Really delete? Click again.",restoreH:"Deleted originals",restore:"Restore",up:"Move up",down:"Move down",
  metaH:"Card in the library",fTitle:"Title",fBlurb:"Description",fTag:"Tag",fMeta:"Key facts (comma separated)",fCover:"Picture",fSheets:"Sheets (file name without -de/-en.pdf)",contentH:"Content",modeText:"Texts",modeJson:"JSON (structure)",check:"Check",saveContent:"Save content",resetOrig:"Reset to original",resetSure:"Discard edits? Click again.",openInTool:"View in tool",checkOk:"All good.",checkErr:"Error: ",saved:"Saved.",loadingContent:"Loading content…",textHint:"German on the left, English on the right. Use JSON mode for new choices, values or effects.",jsonHint:"Every text is written as \"Deutsch ¦ English\". Effects (fx) refer to character names and items.",
  errGeneric:"That didn't work: ",notAllowed:"Only admins can create campaigns.",codeNF:"That code doesn't exist.",takenErr:"That character is already taken."}};
@@ -230,7 +255,7 @@ const errText=e=>{const m=(e&&e.message)||String(e);if(/not allowed/.test(m))ret
 
 async function boot(){
   try{const [d,k]=await Promise.all([fetch("../data/daggerheart.json").then(r=>r.json()),fetch("../data/kdm.json").then(r=>r.json())]);DH=d;KD=k}catch(e){$("view").innerHTML=`<p class="msg err">${esc(errText(e))}</p>`;return}
-  const {data:{session}}=await sb.auth.getSession();await setUser(session);await loadVig();
+  const {data:{session}}=await sb.auth.getSession();await setUser(session);await loadVig();BUILT={kdm:JSON.parse(JSON.stringify(KD.tips)),dh:JSON.parse(JSON.stringify(DH))};await loadCards();
   sb.auth.onAuthStateChange(async(ev,s)=>{if(ev==="PASSWORD_RECOVERY"){ME=s&&s.user;route("#reset");return}if((s&&s.user&&s.user.id)!==(ME&&ME.id)){await setUser(s);route()}});
   window.addEventListener("hashchange",()=>route());route();}
 async function loadVig(){
@@ -260,7 +285,9 @@ function route(h){if(h&&location.hash!==h){location.hash=h;return}
   if(hash==="#reset"&&ME){viewReset();return}
   if(!ME){viewAuth();return}
   const m=hash.match(/^#c=([0-9a-f-]{36})$/);if(m){viewCampaign(m[1]);return}
-  if(hash.startsWith("#admin")){if(!ADMIN){location.hash="";return}const ve=hash.match(/^#admin\/vg=([a-z0-9-]+)$/);if(ve){viewVigEdit(ve[1]);return}viewAdmin(hash==="#admin/vg"?"vg":"users");return}
+  const mp=hash.match(/^#c=([0-9a-f-]{36})\/prep$/);if(mp){viewPrepCampaign(mp[1]);return}
+  const pv=hash.match(/^#prep=([a-z0-9-]+)$/);if(pv&&ADMIN){viewPrep(pv[1],"#admin/vg");return}
+  if(hash.startsWith("#admin")){if(!ADMIN){location.hash="";return}const ve=hash.match(/^#admin\/vg=([a-z0-9-]+)$/);if(ve){viewVigEdit(ve[1]);return}if(hash==="#admin/cards"){viewCards();return}viewAdmin(hash==="#admin/vg"?"vg":"users");return}
   viewHome();}
 
 /* auth */
@@ -282,13 +309,14 @@ async function submitAuth(){const tt=t(),email=$("aEmail").value.trim(),pw=$("aP
 function viewReset(){const tt=t();$("view").innerHTML=`<section class="auth"><h1>${tt.newPw}</h1><form class="panel form" id="resetForm"><label>${tt.pw}<input type="password" id="rPw" required minlength="8" autocomplete="new-password"></label><button class="btn gold" type="submit">${tt.save}</button>${flash?`<p class="msg ${flash[0]}">${esc(flash[1])}</p>`:""}</form></section>`}
 
 /* home */
-async function viewHome(){const tt=t();$("view").innerHTML=`<p class="loading">…</p>`;
+async function viewHome(){const tt=t();setTimeout(loadMyHist,0);$("view").innerHTML=`<p class="loading">…</p>`;
   const {data,error}=await sb.from("campaign_members").select("role,pc,campaign:campaigns(id,name,vignette,system)").eq("user_id",ME.id).order("joined_at",{ascending:false});
   if(error){$("view").innerHTML=`<p class="msg err">${esc(errText(error))}</p>`;return}
   const list=(data||[]).filter(r=>r.campaign);
   $("view").innerHTML=`<section class="home"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>${esc(tt.hi(PROF?PROF.display_name:""))}</h1>${ADMIN?`<a class="btn" href="#admin">${tt.adminLink}</a>`:""}</div>
   <h2 style="margin-top:28px;font-size:24px">${tt.myCamps}</h2>
   <div class="camps">${list.length?list.map(r=>{const v=vig(r.campaign.vignette);return `<a class="camp" href="#c=${r.campaign.id}"><div><h3>${esc(r.campaign.name)}</h3><small>${esc(v?v.title[lang]:r.campaign.vignette)}${r.pc?` · ${esc(r.pc)}`:""}</small></div><span class="role ${r.role}">${r.role==="gm"?tt.gm:tt.player}</span></a>`}).join(""):`<p class="empty">${tt.noCamps}</p>`}</div>
+  <h2 style="margin-top:28px;font-size:24px">${tt.histH}</h2><div id="hist"><p class="loading">…</p></div>
   <div class="grid2">
    <form class="panel form" id="joinForm"><h3>${tt.join}</h3><div class="row"><label>${tt.code}<input type="text" id="jCode" required maxlength="8" autocomplete="off" style="text-transform:uppercase;letter-spacing:.1em"></label><button class="btn gold" type="submit">${tt.joinBtn}</button></div></form>
    ${ADMIN?`<form class="panel form" id="createForm"><h3>${tt.create}</h3><label>${tt.cname}<input type="text" id="cName" required maxlength="80"></label><label>${tt.vig}<select id="cVig">${VIG.filter(v=>!v.hidden).map(v=>`<option value="${esc(v.id)}">${esc(v.title[lang])} (${v.system==="kdm"?"KDM":"Daggerheart"})</option>`).join("")}</select></label><button class="btn gold" type="submit">${tt.createBtn}</button></form>`:""}
@@ -301,7 +329,7 @@ async function viewCampaign(id){const tt=t();$("view").innerHTML=`<p class="load
   const [c,m,s]=await Promise.all([sb.from("campaigns").select("*").eq("id",id).maybeSingle(),sb.from("campaign_members").select("user_id,role,pc,profile:profiles(display_name)").eq("campaign_id",id),sb.from("sheets").select("*").eq("campaign_id",id)]);
   if(c.error||!c.data){$("view").innerHTML=`<p class="msg err">${esc(errText(c.error||"not found"))}</p><p><a class="btn" href="#">${tt.back}</a></p>`;return}
   CUR={c:c.data,members:m.data||[],sheets:Object.fromEntries((s.data||[]).map(r=>[r.pc,r]))};
-  CUR.me=CUR.members.find(x=>x.user_id===ME.id);CUR.gm=CUR.me&&CUR.me.role==="gm";
+  CUR.me=CUR.members.find(x=>x.user_id===ME.id);CUR.gm=CUR.me&&CUR.me.role==="gm";CUR.realGm=CUR.gm;CUR.pv=null;CUR.hist=[];if(CUR.gm)loadCampHist();
   setWorld(CUR.c.system);AS={list:[],secrets:{},answers:[],form:null,open:{},msg:null};renderCampaign();loadAssets();
   ch=sb.channel("camp-"+id).on("postgres_changes",{event:"*",schema:"public",table:"sheets",filter:`campaign_id=eq.${id}`},p=>{if(!CUR)return;const r=p.new;if(!r||!r.pc)return;const mine=pending[r.pc];if(mine)return;CUR.sheets[r.pc]=r;renderSheets()})
    .on("postgres_changes",{event:"*",schema:"public",table:"campaign_assets",filter:`campaign_id=eq.${id}`},()=>{if(CUR&&!AS.busy)loadAssets()})
@@ -312,20 +340,22 @@ function pcsOf(){const c=CUR.c;if(c.system==="daggerheart")return DHC().pcs.map(
 function toolHref(){const c=CUR.c;return c.system==="daggerheart"?`../daggerheart/?c=${c.id}&s=${c.vignette}`:`../kdm/?c=${c.id}#${c.vignette}`}
 function renderCampaign(){const tt=t(),c=CUR.c,v=vig(c.vignette);
   let h=`<p><a class="btn sm" href="#">${tt.back}</a></p><div class="chead"><div><h1>${esc(c.name)}</h1><p class="kick">${esc(v?v.title[lang]:c.vignette)} · ${c.system==="kdm"?"Kingdom Death: Monster":"Daggerheart"} · ${CUR.gm?tt.gm:tt.player}</p></div>
-  ${CUR.gm?`<div><div class="codebox"><span class="kick" style="margin:0">${tt.invite}</span><span class="code">${esc(c.join_code)}</span><button class="btn sm" id="copyCode">${tt.copy}</button></div><p style="margin-top:10px;text-align:right"><a class="btn gold" href="${toolHref()}">${tt.openTool}</a></p></div>`:""}</div>`;
+  ${CUR.gm?`<div><div class="codebox"><span class="kick" style="margin:0">${tt.invite}</span><span class="code">${esc(c.join_code)}</span><button class="btn sm" id="copyCode">${tt.copy}</button></div><p style="margin-top:10px;text-align:right;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><a class="btn" href="#c=${c.id}/prep">${tt.prepBtn}</a><button class="btn" id="pvOn">${tt.pvBtn}</button><a class="btn gold" href="${toolHref()}">${tt.openTool}</a></p></div>`:""}</div>`;
+  if(CUR.pv)h=`<div class="pvbar" role="status"><span>${esc(tt.pvBanner(CUR.pv.pc))}</span><label>${tt.pvAs} <select id="pvSel" data-pv="1"><option value="">${tt.pvNoPc}</option>${pcsOf().map(p=>`<option ${CUR.pv.pc===p.n?"selected":""}>${esc(p.n)}</option>`).join("")}</select></label><button class="btn sm gold" id="pvOff" data-pv="1">${tt.pvBack}</button></div>`+h;
   h+=`<div class="panel" style="margin-top:18px"><h3>${tt.members}</h3><div class="members">${CUR.members.map(mb=>`<span class="mem"><span class="role ${mb.role}">${mb.role==="gm"?tt.gm:tt.player}</span>${esc(mb.profile?mb.profile.display_name:"?")}${mb.pc?` · <b>${esc(mb.pc)}</b>`:""}${CUR.gm&&mb.role!=="gm"?`<button data-kick="${mb.user_id}" aria-label="${tt.remove}">✕</button>`:""}</span>`).join("")}</div></div>`;
   if(!CUR.gm&&CUR.me&&!CUR.me.pc){const takenBy=Object.fromEntries(CUR.members.filter(x=>x.pc).map(x=>[x.pc,x]));
     h+=`<div class="panel" style="margin-top:18px"><h3>${tt.pickH}</h3><div class="pick">${pcsOf().map(p=>`<button data-claim="${esc(p.n)}" ${takenBy[p.n]?"disabled":""}><b>${esc(p.n)}</b><span>${esc(p.sub)} · ${takenBy[p.n]?tt.taken:tt.free}</span></button>`).join("")}</div></div>`}
   h+=`<section id="assets" class="assets"></section>`;
   h+=`<h2 style="margin-top:28px;font-size:24px">${CUR.gm?tt.allSheets:CUR.me&&CUR.me.pc?tt.yourSheet:""}</h2><div class="sheets" id="sheets"></div>`;
-  h+=`<p style="margin-top:28px">${CUR.gm?`<button class="btn red" id="delCamp">${delArm?tt.delSure:tt.del}</button>`:`<button class="btn red" id="leave">${tt.leave}</button>`}</p>`;
+  if(CUR.gm)h+=endPanel();
+  h+=`<p style="margin-top:28px">${CUR.pv?"":CUR.gm?`<button class="btn red" id="delCamp">${delArm?tt.delSure:tt.del}</button>`:`<button class="btn red" id="leave">${tt.leave}</button>`}</p>`;
   $("view").innerHTML=h;renderSheets();renderAssets();}
 function renderSheets(){const el=$("sheets");if(!el||!CUR)return;const tt=t();
   const pcs=CUR.gm?pcsOf().map(p=>p.n):(CUR.me&&CUR.me.pc?[CUR.me.pc]:[]);
   const active=document.activeElement&&document.activeElement.id;
   el.innerHTML=pcs.map(n=>{const row=CUR.sheets[n];const owner=CUR.members.find(x=>x.pc===n);
-    if(!row)return CUR.gm?`<article class="sheet"><h2>${esc(n)}</h2><p class="owner">${tt.noSheet}</p></article>`:"";
-    const canEdit=CUR.gm||row.owner===ME.id;
+    if(!row)return CUR.gm||CUR.pv?`<article class="sheet"><h2>${esc(n)}</h2><p class="owner">${tt.noSheet}</p></article>`:"";
+    const canEdit=!CUR.pv&&(CUR.gm||row.owner===ME.id);
     return CUR.c.system==="daggerheart"?dhSheet(n,row.data,owner,canEdit):kdSheet(n,row.data,owner,canEdit)}).join("");
   if(active){const a=$(active);if(a)a.focus()}}
 const ownerLine=o=>o?`<span class="owner">${esc(o.profile?o.profile.display_name:"")}</span>`:"";
@@ -361,7 +391,7 @@ function kdSheet(n,d,o,can){const tt=t(),vg=CUR.c.vignette,base=KD.chars.de[vg].
   <h4>${tt.fa}</h4>${list("fa",it=>base.fa.includes(it)?"":"new",tt.addFa)}
   ${(d.ab||[]).length?`<h4>${tt.ab}</h4>${list("ab",()=>"new",tt.add)}`:""}
   <h4>${tt.dis}</h4>${list("dis",()=>"dis",tt.addDis)}
-  <details><summary>${tt.story} · ${tt.goal}</summary><p>${esc(tx.bg)}</p><p><i>${esc(tx.voice)}</i></p><p><b>${tt.goal}:</b> ${esc(tx.goal)}</p></details>
+  ${(tx.special||[]).length?`<h4>${tt.specials}</h4><ul class="spec">${tx.special.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ul>`:""}<details><summary>${tt.story} · ${tt.goal}</summary><p>${esc(tx.bg)}</p><p><i>${esc(tx.voice)}</i></p><p><b>${tt.goal}:</b> ${esc(tx.goal)}</p></details>
   <h4>${tt.notes}</h4><textarea id="notes-${esc(n)}" data-s="${esc(n)}" data-notes="1">${esc(d.notes||"")}</textarea><div class="saved" id="sv-${esc(n)}"></div></article>`;}
 
 /* sheet edits */
@@ -505,10 +535,161 @@ document.addEventListener("submit",async e=>{const f=e.target;
   if(f.dataset&&f.dataset.aans){e.preventDefault();e.stopImmediatePropagation();const inp=f.querySelector("input"),v=inp.value.trim();if(!v)return;
     const a=AS.list.find(x=>x.id===f.dataset.aans);const {error}=await sb.from("campaign_puzzle_answers").insert({asset_id:a.id,campaign_id:a.campaign_id,answer:v});if(error){AS.msg=["err",errText(error)]}inp.value="";await loadAnswers()}},true);
 
+/* ---------- cards library ---------- */
+let BUILT=null,CARDS=[];
+async function loadCards(){const {data}=await sb.from("cards").select("*").order("name");CARDS=data||[];applyCards()}
+function applyCards(){if(!BUILT)return;
+  KD.tips=JSON.parse(JSON.stringify(BUILT.kdm));
+  for(const sid of Object.keys(DH)){const b=BUILT.dh[sid];if(b)DH[sid].txt=JSON.parse(JSON.stringify(b.txt))}
+  for(const c of CARDS){
+    if(c.system==="kdm"){if(c.text_de)KD.tips.de[c.name]=c.text_de;if(c.text_en||c.text_de)KD.tips.en[c.name]=c.text_en||c.text_de;if(c.name_en){for(const vg in KD.names)if(KD.names[vg][c.name]===undefined)KD.names[vg][c.name]=c.name_en}}
+    else for(const sid of Object.keys(DH)){for(const lg of ["de","en"]){const x=DH[sid].txt[lg],tx=lg==="de"?c.text_de:(c.text_en||c.text_de);if(!tx)continue;
+      const dict=x.feat&&x.feat[c.name]!==undefined?x.feat:x.items&&x.items[c.name]!==undefined?x.items:(x.cards=x.cards||{});dict[c.name]=tx}}}}
+const kindGuess=tx=>{const s=(tx||"").toLowerCase();if(/^fighting art/.test(s))return "fighting_art";if(/^disorder/.test(s))return "disorder";if(/^(waffe|weapon|startwaffe|starting weapon)/.test(s))return "weapon";if(/^(rüstung|armor|startrüstung|starting armor|schild|shield)/.test(s))return "armor";if(/^item/.test(s))return "item";if(/^ability|^fähigkeit/.test(s))return "ability";if(/survival/.test(s))return "ability";if(/klassenfähigkeit|class feature|hope/.test(s))return "feature";if(/stufe \d|level \d/.test(s))return "domain_card";return "other"};
+let CV={sys:"kdm",q:"",kind:"",edit:null,arm:null,msg:null,refs:null};
+async function viewCards(){const tt=t();$("view").innerHTML=adminTabs("cards")+`<p class="loading">${tt.cLoading}</p>`;await loadVig();await loadCards();CV.refs=await collectRefs();renderCards()}
+// every card name a vignette uses, with where it is used and whether a text exists
+async function collectRefs(){const out={kdm:{},daggerheart:{}};const sp=x=>RPGVG.sp(x)[0];
+  await Promise.all(VIG.map(async v=>{let src;try{src=await vgContent(v)}catch(e){return}const R=out[v.system];const title=v.title[lang];
+    const add=(n,kind)=>{if(!n)return;(R[n]=R[n]||{kind,where:new Set(),local:false}).where.add(title)};
+    if(v.system==="kdm"){const local=new Set([...Object.keys(src.items||{}).map(sp),...Object.keys(src.tips||{})]);
+      (src.chars||[]).forEach(c=>{(c.gear||[]).forEach(g=>add(g,"gear"));(c.fa||[]).forEach(f=>add(f,"fighting_art"))});
+      (src.acts||[]).forEach(a=>(a.choices||[]).forEach(c=>c.opts.forEach(o=>(o.fx||[]).forEach(f=>{const k={"+gear":"gear","-gear":"gear","+fa":"fighting_art","+dis":"disorder","+ab":"ability"}[f[1]];if(k)add(f[2],k)}))));
+      for(const n of local)if(R[n])R[n].local=true}
+    else{const local=new Set([...Object.keys(src.feat||{}),...Object.keys(src.cards||{}),...Object.keys(src.items||{})]);
+      (src.pcs||[]).forEach(p=>{(p.cards||[]).forEach(x=>add(x,"domain_card"));(p.features||[]).forEach(x=>add(x,"feature"));(p.items||[]).forEach(x=>add(x,"item"))});
+      for(const n of local)if(R[n])R[n].local=true}}));
+  return out}
+function cardRows(){const sys=CV.sys,rows={};
+  const builtDe=sys==="kdm"?BUILT.kdm.de:{},builtEn=sys==="kdm"?BUILT.kdm.en:{};
+  if(sys==="daggerheart")for(const sid of Object.keys(BUILT.dh)){const x=BUILT.dh[sid].txt;for(const d of ["feat","cards","items"]){for(const [k,v] of Object.entries(x.de[d]||{})){builtDe[k]=builtDe[k]||v}for(const [k,v] of Object.entries(x.en[d]||{})){builtEn[k]=builtEn[k]||v}}}
+  for(const [k,v] of Object.entries(builtDe))rows[k]={name:k,de:v,en:builtEn[k]||"",kind:kindGuess(builtEn[k]||v),st:"built"};
+  for(const c of CARDS.filter(c=>c.system===sys)){const b=rows[c.name];rows[c.name]={name:c.name,de:c.text_de,en:c.text_en,name_en:c.name_en,kind:c.kind,source:c.source,id:c.id,st:b?"adj":"own",orig:b}}
+  const refs=(CV.refs&&CV.refs[sys])||{};
+  for(const [n,r] of Object.entries(refs)){if(rows[n]){rows[n].where=r.where;continue}if(!r.local)rows[n]={name:n,de:"",en:"",kind:r.kind,st:"missing",where:r.where}}
+  return Object.values(rows)}
+function renderCards(){const tt=t();let list=cardRows();
+  const q=CV.q.trim().toLowerCase();if(q)list=list.filter(r=>(r.name+" "+r.de+" "+r.en).toLowerCase().includes(q));if(CV.kind)list=list.filter(r=>r.kind===CV.kind);
+  const missing=list.filter(r=>r.st==="missing");list=list.filter(r=>r.st!=="missing").sort((a,b)=>a.name.localeCompare(b.name));
+  const kinds=Object.entries(tt.kinds);
+  const row=r=>{const ed=CV.edit&&CV.edit.name===r.name&&!CV.edit.isNew;return `<div class="arow ${ed?"editing":""}"><div class="acell grow"><b>${esc(r.name)}</b>${r.name_en?` <small>(${esc(r.name_en)})</small>`:""} <span class="role">${esc(tt.kinds[r.kind]||r.kind)}</span> <span class="role ${r.st==="built"?"":"gm"}">${r.st==="built"?tt.cBuilt:r.st==="adj"?tt.cAdj:r.st==="own"?tt.cOwn:tt.cMissing}</span>
+     <br><small>${esc((lang==="de"?r.de:(r.en||r.de))||"")}</small>${r.where&&r.where.size?`<br><small class="where">${tt.cUsed} ${esc([...r.where].join(", "))}</small>`:""}</div>
+     <div class="acell acts"><button class="btn sm" data-cedit="${esc(r.name)}">${r.st==="missing"?tt.cAdd:tt.cEdit}</button>${r.st==="adj"?`<button class="btn sm" data-cdel="${r.id}">${CV.arm===r.id?tt.cDelSure:tt.cReset}</button>`:r.st==="own"?`<button class="btn sm red" data-cdel="${r.id}">${CV.arm===r.id?tt.cDelSure:tt.cDel}</button>`:""}</div></div>${ed?cardForm(r):""}`};
+  $("view").innerHTML=adminTabs("cards")+`<p class="kick">${tt.cHint}</p>
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin:14px 0"><div class="tabs" role="group"><button class="btn sm ${CV.sys==="kdm"?"gold":""}" data-csys="kdm">Kingdom Death</button> <button class="btn sm ${CV.sys==="daggerheart"?"gold":""}" data-csys="daggerheart">Daggerheart</button></div>
+   <input type="search" id="cQ" value="${esc(CV.q)}" placeholder="${tt.cSearch}" aria-label="${tt.cSearch}" style="flex:1;min-width:180px"><select id="cKindF" aria-label="${tt.cKind}"><option value="">${tt.cAllKinds}</option>${kinds.map(([k,l])=>`<option value="${k}" ${CV.kind===k?"selected":""}>${l}</option>`).join("")}</select><button class="btn gold sm" data-cedit="">${tt.cNew}</button></div>
+   ${CV.msg?`<p class="msg ${CV.msg[0]}">${esc(CV.msg[1])}</p>`:""}
+   ${CV.edit&&CV.edit.isNew?cardForm(CV.edit):""}
+   ${missing.length?`<h2 style="font-size:20px;margin:22px 0 10px">${tt.cMissingH} (${missing.length})</h2><div class="atable">${missing.map(row).join("")}</div>`:""}
+   <h2 style="font-size:20px;margin:22px 0 10px">${tt.aCards} (${list.length})</h2><div class="atable">${list.length?list.map(row).join(""):`<p class="empty">${tt.cNone}</p>`}</div>`;
+  const qi=$("cQ");if(CV.focusQ){qi.focus();qi.setSelectionRange(qi.value.length,qi.value.length);CV.focusQ=false}}
+function cardForm(r){const tt=t();return `<form class="panel form" id="cardForm" data-name="${esc(r.name||"")}" style="margin:10px 0 14px">
+  <div class="pair"><label>${tt.cName}<input type="text" id="cfName" required maxlength="120" value="${esc(r.name||"")}" ${r.name&&!r.isNew?"readonly":""}></label><label>${tt.cNameEn}<input type="text" id="cfNameEn" maxlength="120" value="${esc(r.name_en||"")}"></label></div>
+  <div class="pair"><label>${tt.cKind}<select id="cfKind">${Object.entries(tt.kinds).map(([k,l])=>`<option value="${k}" ${r.kind===k?"selected":""}>${l}</option>`).join("")}</select></label><label>${tt.cSource}<input type="text" id="cfSource" maxlength="120" value="${esc(r.source||"")}"></label></div>
+  <div class="pair"><label>${tt.cTextDe}<textarea id="cfDe" rows="4" maxlength="4000">${esc(r.de||"")}</textarea></label><label>${tt.cTextEn}<textarea id="cfEn" rows="4" maxlength="4000">${esc(r.en||"")}</textarea></label></div>
+  <div class="row" style="gap:8px"><button class="btn gold" type="submit">${tt.cSave}</button><button class="btn" type="button" data-ccancel="1">${tt.cCancel}</button></div></form>`}
+document.addEventListener("input",e=>{if(e.target.id==="cQ"){CV.q=e.target.value;CV.focusQ=true;renderCards()}});
+document.addEventListener("change",e=>{if(e.target.id==="cKindF"){CV.kind=e.target.value;renderCards()}
+  if(e.target.id==="pvSel"&&CUR&&CUR.pv){setPreview(e.target.value||null)}});
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.csys){CV.sys=b.dataset.csys;CV.edit=null;renderCards();return}
+  if(b.dataset.cedit!==undefined){const n=b.dataset.cedit;CV.msg=null;if(!n){CV.edit={isNew:true,kind:CV.kind||"other"}}else{const r=cardRows().find(x=>x.name===n);CV.edit=r.st==="missing"?{...r,isNew:true}:{...r}}renderCards();const f=$("cardForm");if(f)f.scrollIntoView({block:"center"});return}
+  if(b.dataset.ccancel){CV.edit=null;renderCards();return}
+  if(b.dataset.cdel){const id=b.dataset.cdel;if(CV.arm!==id){CV.arm=id;renderCards();return}CV.arm=null;const {error}=await sb.from("cards").delete().eq("id",id);CV.msg=error?["err",errText(error)]:null;await loadCards();renderCards();return}
+});
+document.addEventListener("submit",async e=>{if(e.target.id!=="cardForm")return;e.preventDefault();e.stopImmediatePropagation();const tt=t();
+  const row={system:CV.sys,name:$("cfName").value.trim(),name_en:$("cfNameEn").value.trim(),kind:$("cfKind").value,source:$("cfSource").value.trim(),text_de:$("cfDe").value.trim(),text_en:$("cfEn").value.trim()};
+  if(!row.name)return;const {error}=await sb.from("cards").upsert(row,{onConflict:"system,name"});
+  CV.msg=error?["err",errText(error)]:["ok",tt.cSaved];if(!error)CV.edit=null;await loadCards();renderCards()},true);
+
+/* ---------- preparation list ---------- */
+async function viewPrepCampaign(id){const {data}=await sb.from("campaigns").select("id,name,vignette,system").eq("id",id).maybeSingle();
+  const {data:me}=await sb.from("campaign_members").select("role").eq("campaign_id",id).eq("user_id",ME.id).maybeSingle();
+  if(!data||!(me&&me.role==="gm")&&!ADMIN){location.hash="#c="+id;return}viewPrep(data.vignette,"#c="+id)}
+async function viewPrep(vid,back){const tt=t();$("view").innerHTML=`<p class="loading">…</p>`;if(!VIG.length)await loadVig();const v=vig(vid);if(!v){location.hash=back;return}
+  setWorld(v.system);let src;try{src=await vgContent(v)}catch(e){$("view").innerHTML=`<p class="msg err">${esc(errText(e))}</p>`;return}
+  PREP={vid,back,src,v};renderPrep()}
+let PREP=null;
+const prepKey=()=>"rpg-prep-"+PREP.vid;
+const prepDone=()=>{try{return JSON.parse(localStorage.getItem(prepKey())||"{}")}catch(e){return {}}};
+function prepSections(){const tt=t(),{src,v}=PREP,i=lang==="de"?0:1,sp=x=>RPGVG.sp(x)[i],secs=[];
+  const tipK=n=>KD.tips[lang][n]||"";
+  if(v.system==="kdm"){
+    const items={};Object.entries(src.items||{}).forEach(([k,val])=>{items[RPGVG.sp(k)[0]]={n:RPGVG.sp(k)[i],t:sp(val)}});
+    const vtips={};Object.entries(src.tips||{}).forEach(([k,val])=>vtips[k]=sp(val));
+    const txt=n=>items[n]?items[n].t:(vtips[n]||tipK(n));const lab=n=>items[n]?items[n].n:((KD.names[v.id]||{})[n]&&lang==="en"?KD.names[v.id][n]:n);
+    secs.push([tt.prepMonster,[{n:sp(src.sub)},...src.acts.filter(a=>a.show).map((a,k)=>({n:sp(a.t),t:""}))]]);
+    secs.push([tt.prepSheets,[...(src.chars||[]).map(c=>({n:c.n,t:sp(c.role)}))],v.sheets?`<a class="btn sm" href="../sheets/${esc(v.sheets)}-${lang}.pdf" target="_blank" rel="noopener">${tt.prepDl}</a>`:""]);
+    secs.push([tt.prepStart,(src.chars||[]).flatMap(c=>[...(c.gear||[]),...(c.fa||[])].map(g=>({n:lab(g),t:txt(g),who:c.n,miss:!txt(g)})))]);
+    const gained={gear:{},fa:{},dis:{},ab:{}};
+    src.acts.forEach((a,ai)=>(a.choices||[]).forEach(c=>c.opts.forEach(o=>(o.fx||[]).forEach(f=>{const k={"+gear":"gear","+fa":"fa","+dis":"dis","+ab":"ab"}[f[1]];if(!k)return;
+      const g=gained[k][f[2]]=gained[k][f[2]]||{who:new Set(),opt:[]};g.who.add(f[0]==="all"?tt.prepAll:f[0]);g.opt.push(`${lang==="de"?"Akt":"Act"} ${ROMN[ai]}: ${sp(o.l)}`)}))));
+    const mk=(k)=>Object.entries(gained[k]).filter(([n])=>k!=="gear"||!items[n]).map(([n,g])=>({n:lab(n),t:txt(n),who:[...g.who].join(", "),how:g.opt.join(" · "),miss:!txt(n)}));
+    secs.push([tt.prepGear,mk("gear")]);secs.push([tt.prepFa,mk("fa")]);secs.push([tt.prepDis,mk("dis")]);
+    secs.push([tt.prepAb,Object.entries(items).map(([k,x])=>({n:x.n,t:x.t,who:[...((gained.ab[k]||gained.gear[k]||{}).who||[])].join(", ")}))]);
+    secs.push([tt.prepTok,(src.trackers||[]).map(x=>({n:sp(x.n),t:`${x.min}–${x.max}, Start ${x.start}. ${sp(x.h||"")}`}))]);
+    secs.push([tt.prepEv,src.acts.flatMap(a=>(a.events||[]).map(e=>({n:sp(e.n),t:`${sp(e.tr)} → ${sp(e.x)}`})))]);
+  }else{
+    const base=BUILT.dh.hollowmere?BUILT.dh.hollowmere.txt[lang]:{feat:{},cards:{},items:{}};
+    const dict=d=>({...(base[d]||{}),...Object.fromEntries(Object.entries(src[d]||{}).map(([k,x])=>[k,sp(x)])),...((DH[v.id]&&DH[v.id].txt[lang][d])||{})});
+    const F=dict("feat"),C=dict("cards"),I=dict("items");
+    secs.push([tt.prepPcs,src.pcs.map(p=>({n:p.n,t:`${p.cls} (${p.sub}) · ${p.anc} · ${p.com} · ${p.weapons.map(w=>w.n).join(", ")} · ${p.armorN}`})),v.sheets?`<a class="btn sm" href="../sheets/${esc(v.sheets)}-${lang}.pdf" target="_blank" rel="noopener">${tt.prepDl}</a>`:""]);
+    secs.push([tt.prepCards,src.pcs.flatMap(p=>(p.cards||[]).map(c=>({n:c,t:C[c]||"",who:p.n,miss:!C[c]})))]);
+    secs.push([tt.prepFeat,src.pcs.flatMap(p=>(p.features||[]).map(c=>({n:c,t:F[c]||"",who:p.n,miss:!F[c]})))]);
+    secs.push([tt.prepItems,[...new Set(src.pcs.flatMap(p=>p.items||[]))].map(c=>({n:c,t:I[c]||""}))]);
+    const extra=new Set(src.acts.flatMap(a=>a.addFoes||[]));
+    secs.push([tt.prepFoes,Object.entries(src.foes||{}).map(([k,f])=>({n:f.name?sp(f.name):k,t:`${f.type} · Difficulty ${f.diff} · HP ${f.hp} · Stress ${f.stress} · ${f.thr} · ${f.att}${extra.has(k)?" · Verstärkung":""}`}))]);
+    const cds=src.cds||{};secs.push([tt.prepCds,Object.entries(cds).map(([k,c])=>({n:sp(c.n),t:`${c.kind}, Start ${c.start}. ${sp(c.h||"")}`}))]);
+  }
+  return secs.filter(s=>s[1].length)}
+const ROMN=["I","II","III","IV","V","VI"];
+function renderPrep(){const tt=t(),{v}=PREP,done=prepDone();const secs=prepSections();let total=0,ok=0;
+  const body=secs.map(([h,items,extra],si)=>`<section class="panel prep"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3>${esc(h)}</h3>${extra||""}</div><ul class="plist">${items.map((it,ii)=>{const key=si+"|"+it.n+"|"+(it.who||"");total++;if(done[key])ok++;
+    return `<li><label><input type="checkbox" data-prep="${esc(key)}" ${done[key]?"checked":""}><span><b>${esc(it.n)}</b>${it.who?` <small class="who">${esc(it.who)}</small>`:""}${it.t?`<span class="nt">${esc(it.t)}</span>`:""}${it.miss?`<span class="nt miss">${esc(tt.prepNoText)}</span>`:""}${it.how?`<span class="nt how">${esc(it.how)}</span>`:""}</span></label></li>`}).join("")}</ul></section>`).join("");
+  $("view").innerHTML=`<p class="noprint"><a class="btn sm" href="${PREP.back}">${tt.back}</a></p><h1>${tt.prepH}: ${esc(v.title[lang])}</h1><p class="kick">${tt.prepKick}</p>
+   <p class="noprint row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="print()">${tt.prepPrint}</button><button class="btn sm" id="prepClear">${tt.prepClear}</button><span class="kick" style="margin:0;align-self:center" id="prepCount">${tt.prepCount(ok,total)}</span></p><div class="preps">${body}</div>`}
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.prep;if(k===undefined||!PREP)return;const d=prepDone();if(e.target.checked)d[k]=1;else delete d[k];try{localStorage.setItem(prepKey(),JSON.stringify(d))}catch(_){}
+  const all=document.querySelectorAll("[data-prep]").length,ok=document.querySelectorAll("[data-prep]:checked").length;$("prepCount").textContent=t().prepCount(ok,all)});
+document.addEventListener("click",e=>{if(e.target.id==="prepClear"&&PREP){try{localStorage.removeItem(prepKey())}catch(_){}renderPrep()}});
+
+/* ---------- play history ---------- */
+async function endingsOf(){const tt=t(),c=CUR.c;if(c.system==="kdm")return Object.entries(tt.endKdm);
+  if(!CUR.src){try{CUR.src=await vgContent(vig(c.vignette))}catch(e){CUR.src=null}}
+  const fin=CUR.src&&CUR.src.acts.find(a=>a.outs);if(!fin)return Object.entries(tt.endDh);
+  return Object.entries(fin.outs).map(([k,x])=>[k,RPGVG.sp(x)[lang==="de"?0:1]])}
+async function loadCampHist(){const {data}=await sb.from("play_history").select("*").eq("campaign_id",CUR.c.id).order("created_at");CUR.hist=data||[];CUR.ends=await endingsOf();if($("endPanel"))$("endPanel").outerHTML=endPanel()}
+const LETTERS="ABCDEFGH";
+function endPanel(){const tt=t(),ends=CUR.ends||[];const last=CUR.hist.length?CUR.hist[CUR.hist.length-1]:null;
+  const done=CUR.hist.length?[...new Map(CUR.hist.map(h=>[h.created_at.slice(0,16)+h.endings.join(),h])).values()]:[];
+  return `<div class="panel" id="endPanel" style="margin-top:22px"><h3>${tt.endH}</h3><p class="kick">${tt.endKick}</p>
+   <div class="chips">${ends.map(([k,l],i)=>`<label class="chip ck"><input type="checkbox" data-end="${k}" data-lab="${esc(LETTERS[i]+" · "+l)}"> <b>${LETTERS[i]}</b> ${esc(l)}</label>`).join("")}</div>
+   <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap;align-items:end"><label>${tt.endDate}<input type="date" id="endDate" value="${new Date().toISOString().slice(0,10)}"></label><button class="btn gold" id="endSave">${tt.endSave}</button></div>
+   ${done.length?`<p class="kick" style="margin-top:10px">${tt.endDone}: ${done.map(h=>`${esc(h.ending_labels.map(x=>x.split(" · ")[0]).join("/"))} (${fmtD(h.played_on)})`).join(", ")}</p>`:""}<p class="kick" id="endMsg">${CUR.endMsg?esc(CUR.endMsg):""}</p></div>`}
+document.addEventListener("click",async e=>{if(e.target.id!=="endSave"||!CUR||!CUR.realGm||CUR.pv)return;const tt=t();
+  const sel=[...document.querySelectorAll("[data-end]:checked")];if(!sel.length){$("endMsg").textContent=tt.endPick;return}
+  const v=vig(CUR.c.vignette);const rows=CUR.members.map(m=>({user_id:m.user_id,campaign_id:CUR.c.id,campaign_name:CUR.c.name,vignette:CUR.c.vignette,system:CUR.c.system,endings:sel.map(x=>x.dataset.end),ending_labels:sel.map(x=>x.dataset.lab),pc:m.pc||"",played_on:$("endDate").value||undefined}));
+  const {error}=await sb.from("play_history").insert(rows);if(error){$("endMsg").textContent=errText(error);return}CUR.endMsg=tt.endSaved;loadCampHist()});
+async function loadMyHist(tries=0){const el=$("hist");if(!el){if(tries<40)setTimeout(()=>loadMyHist(tries+1),150);return}if(el.dataset.done)return;el.dataset.done="1";const tt=t();
+  const {data,error}=await sb.from("play_history").select("*").eq("user_id",ME.id).order("played_on",{ascending:false});
+  if(error){el.innerHTML=`<p class="msg err">${esc(errText(error))}</p>`;return}
+  el.innerHTML=(data||[]).length?`<div class="atable">${data.map(h=>{const v=vig(h.vignette);return `<div class="arow"><div class="acell grow"><b>${esc(v?v.title[lang]:h.vignette)}</b> <span class="role gm">${tt.histEnd} ${esc(h.ending_labels.map(x=>x.split(" · ")[0]).join("/"))}</span><br><small>${esc(h.ending_labels.map(x=>x.split(" · ")[1]||x).join(", "))}${h.pc?` · ${esc(h.pc)}`:""}${h.campaign_name?` · ${esc(h.campaign_name)}`:""}</small></div><div class="acell"><small>${fmtD(h.played_on)}</small></div><div class="acell acts"><button class="btn sm" data-hdel="${h.id}" aria-label="${tt.histDel}">✕</button></div></div>`}).join("")}</div>`:`<p class="empty">${tt.histNone}</p>`}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-hdel]");if(!b)return;await sb.from("play_history").delete().eq("id",b.dataset.hdel);const el=$("hist");if(el)delete el.dataset.done;loadMyHist()});
+
+/* ---------- GM preview as player ---------- */
+async function setPreview(pc){if(!CUR||!CUR.realGm)return;
+  if(pc===false){CUR.pv=null;CUR.gm=true;CUR.me=CUR.meReal||CUR.me}
+  else{CUR.meReal=CUR.meReal||CUR.me;CUR.pv={pc:pc||""};CUR.gm=false;CUR.me={...CUR.meReal,role:"player",pc:pc||null}}
+  await signAll();renderCampaign();window.scrollTo({top:0})}
+document.addEventListener("click",e=>{if(!CUR||!CUR.realGm)return;
+  if(e.target.id==="pvOn"){const first=(CUR.members.find(m=>m.role!=="gm"&&m.pc)||{}).pc||(pcsOf()[0]||{}).n||"";setPreview(first);return}
+  if(e.target.id==="pvOff"){setPreview(false);return}},true);
+// in preview nothing can be changed: swallow clicks and submits inside the campaign view
+["click","submit","beforeinput"].forEach(type=>document.addEventListener(type,e=>{if(!CUR||!CUR.pv)return;const el=e.target.closest&&e.target.closest("button,form,input,textarea,select,a");if(!el||el.closest("[data-pv]")||el.dataset.pv||el.tagName==="A"&&el.getAttribute("href")==="#"||el.matches("summary"))return;if(!el.closest("#view"))return;e.preventDefault();e.stopImmediatePropagation()},true));
+
 /* admin */
 let AU=[],arm=null;
 const fmtD=d=>d?new Date(d).toLocaleDateString(lang==="de"?"de-AT":"en-GB",{day:"2-digit",month:"2-digit",year:"numeric"}):t().never;
-function adminTabs(which){const tt=t();return `<p><a class="btn sm" href="#">${tt.back}</a></p><h1>${tt.admin}</h1><div class="tabs" role="group" style="margin:18px 0"><a class="btn ${which==="users"?"gold":""}" href="#admin">${tt.aUsers}</a> <a class="btn ${which==="vg"?"gold":""}" href="#admin/vg">${tt.aVig}</a></div>`}
+function adminTabs(which){const tt=t();return `<p><a class="btn sm" href="#">${tt.back}</a></p><h1>${tt.admin}</h1><div class="tabs" role="group" style="margin:18px 0"><a class="btn ${which==="users"?"gold":""}" href="#admin">${tt.aUsers}</a> <a class="btn ${which==="vg"?"gold":""}" href="#admin/vg">${tt.aVig}</a> <a class="btn ${which==="cards"?"gold":""}" href="#admin/cards">${tt.aCards}</a></div>`}
 async function viewAdmin(which){const tt=t();$("view").innerHTML=adminTabs(which)+`<p class="loading">…</p>`;arm=null;
   if(which==="users"){const {data,error}=await sb.rpc("admin_list_users");if(error){$("view").innerHTML=adminTabs(which)+`<p class="msg err">${esc(errText(error))}</p>`;return}AU=data||[];renderUsers();return}
   await loadVig();renderVigList();}
@@ -521,7 +702,7 @@ function renderUsers(){const tt=t();
    <div class="acell acts">${me?"":`<button class="btn sm" data-adm="${u.id}" data-to="${!u.is_admin}">${u.is_admin?tt.dropAdmin:tt.makeAdmin}</button><button class="btn sm red" data-deluser="${u.id}">${arm==="u"+u.id?tt.delUserSure:tt.delUser}</button>`}</div></div>`}).join("")}</div>${flash?`<p class="msg ${flash[0]}">${esc(flash[1])}</p>`:""}`;flash=null;}
 function vgStatus(v){const tt=t();const builtIn=BUILTIN.includes(v.id);return `${v.hidden?`<span class="role">${tt.vgHidden}</span> `:""}<span class="role ${builtIn&&!v.has_content?"":"gm"}">${!builtIn?tt.vgCopy:v.has_content?tt.vgEdited:tt.vgOrig}</span>`}
 const BUILTIN=["hollowmere","ashgrove","saltmarrow","lion","phoenix","witch","slender","watcher","manhunter","flower","pariah"];
-function renderVigList(){const tt=t();
+function renderVigList(){const tt=t();setTimeout(()=>document.querySelectorAll('[data-mv][data-dir="-1"]').forEach(b=>{if(b.parentElement.querySelector('.preplink'))return;const a=document.createElement('a');a.className='btn sm preplink';a.href='#prep='+b.dataset.mv;a.textContent=tt.prepBtn;b.parentElement.prepend(a)}));
   const sys=[["kdm","Kingdom Death: Monster"],["daggerheart","Daggerheart"]];
   $("view").innerHTML=adminTabs("vg")+sys.map(([k,lab])=>{const list=VIG.filter(v=>v.system===k);return `<h2 style="font-size:22px;margin:22px 0 10px">${lab}</h2><div class="atable">${list.map((v,i)=>`<div class="arow ${v.hidden?"dim":""}">
    <div class="acell grow"><b>${esc(v.title[lang])}</b><br><small>${esc(v.id)} · ${vgStatus(v)}</small></div>

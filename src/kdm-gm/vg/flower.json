@@ -1,107 +1,712 @@
 {
-"id":"flower",
-"name":"Das Märchen der Alten ¦ The Crone's Tale",
-"sub":"Flower Knight · Level 1 · finaler Showdown in Akt IV ¦ Flower Knight · level 1 · final showdown in act IV",
-"trackers":[
- {"id":"bloom","n":"Blüte ¦ Bloom","min":0,"max":8,"start":1,"red":true,"lose":6,"tick":1,"h":"Steigt am Ende jeder Monster Phase um 1. Bei 6 schlagen die Survivors Wurzeln und bleiben für immer im Wald: verloren. Ausreißen: Ein Survivor gibt seine Activation auf oder neben einem Flower Patch aus, −1. ¦ Rises by 1 at the end of every monster phase. At 6 the survivors take root and stay in the forest forever: lost. Uproot: a survivor spends their activation on or next to a flower patch, −1."}
-],
-"bigc":[["bloom","<=",3]],
-"items":{
- "Getrocknete Blüte ¦ Dried Blossom":"Item. Einmal pro Showdown: Blüte −2. Danach bekommt der Träger +1 Insanity. ¦ Item. Once per showdown: bloom −2. Then the bearer gains +1 insanity.",
- "Wachsmaske ¦ Wax Mask":"Armor. Kopf, 1 Armor. Der Träger kann den Duft nicht riechen: Er bekommt nie den Disorder Flower Addiction aus dieser Vignette. ¦ Armor. Head, 1 armor. The bearer can't smell the scent: they never gain the Flower Addiction disorder from this vignette.",
- "Dornenkranz ¦ Thorn Wreath":"Item. Wer den Träger angreift, erleidet danach 1 Schaden an zufälliger Stelle. Der Träger bekommt 1 Bleeding Token zu Showdown-Beginn. ¦ Item. Whoever attacks the bearer suffers 1 damage to a random location afterwards. The bearer gains 1 bleeding token at the start of the showdown.",
- "Feenring-Splitter ¦ Fairy Ring Shard":"Item. Einmal pro Showdown: Solange der Träger im Feenring steht, bekommt er +2 Accuracy für einen Angriff. ¦ Item. Once per showdown: while the bearer stands in the fairy ring, they gain +2 accuracy for one attack.",
- "Zuhörerin ¦ Listener":"Ability. Einmal pro Runde: Den Blick auf die nächste AI-Karte werfen, bevor sie gezogen wird. ¦ Ability. Once per round: look at the next AI card before it is drawn.",
- "Gärtner ¦ Gardener":"Ability. Ausreißen kostet diesen Survivor nur seine Movement. ¦ Ability. Uprooting costs this survivor only their movement.",
- "Ritterlich ¦ Chivalrous":"Ability. Greift dieser Survivor den Flower Knight von vorne an, +1 Strength. Von hinten −1 Accuracy. ¦ Ability. When this survivor attacks the Flower Knight from the front, +1 strength. From behind −1 accuracy.",
- "Blütenblut ¦ Petal Blood":"Ability. Wenn dieser Survivor Bleeding Tokens bekommt, Blüte +1. Dafür +1 Evasion. ¦ Ability. When this survivor gains bleeding tokens, bloom +1. In return +1 evasion."
-},
-"acts":[
- {"t":"Die Geschichte am Feuer ¦ The Story by the Fire",
-  "read":["Die alte Hesse erzählt seit drei Nächten dieselbe Geschichte: von einem Ritter aus Blüten, der im Wald hinter dem Tor wartet, und von einem Garten, in dem niemand Hunger hat. ¦ For three nights old Hesse has told the same story: of a knight made of blossoms who waits in the forest beyond the gate, and of a garden where no one is hungry.",
-   "Heute Morgen ist sie fort. Neben ihrem Lager wächst eine Blume, die es hier nicht gibt. ¦ This morning she is gone. Next to her bed grows a flower that doesn't exist here."],
-  "gm":["Die Vignette ist ein Märchen mit Dornen. Erzähl schön und unheimlich: Der Wald ist verlockend, und genau das ist die Gefahr. ¦ The vignette is a fairy tale with thorns. Narrate beautiful and eerie: the forest is tempting, and that is exactly the danger.",
-   "Blüte startet bei 1. Wer zu tief einatmet, zu lange bleibt oder etwas isst, lässt sie steigen. ¦ Bloom starts at 1. Whoever breathes too deep, stays too long or eats something makes it rise.",
-   "Der Flower Knight ist kein Bösewicht. Er schützt den Wald. Lass das spüren. ¦ The Flower Knight is no villain. It protects the forest. Let that be felt."],
-  "choices":[
-   {"q":"Was tun sie mit der fremden Blume? ¦ What do they do with the strange flower?","opts":[
-     {"l":"Ausreißen und verbrennen ¦ Uproot and burn it","e":"Der Rauch riecht süß. Alle husten. ¦ The smoke smells sweet. Everyone coughs.","fx":[["all","ins",1]]},
-     {"l":"Trocknen und mitnehmen ¦ Dry it and take it along","e":"Liese presst sie zwischen zwei Rindenstücke. ¦ Liese presses it between two pieces of bark.","fx":[["Liese","+gear","Getrocknete Blüte"],["trk","bloom",1]]},
-     {"l":"Daran riechen ¦ Smell it","e":"Benno riecht als Erster. Er lächelt zum ersten Mal seit Wochen. ¦ Benno smells it first. He smiles for the first time in weeks.","fx":[["Benno","+dis","Flower Addiction"],["Benno","surv",2]]}]},
-   {"q":"Wie schützen sie sich vor dem Duft? ¦ How do they protect themselves from the scent?","opts":[
-     {"l":"Wachsmasken ¦ Wax masks","e":"Ida gießt eine aus dem letzten Talg. Es reicht nur für eine. ¦ Ida pours one from the last tallow. There is only enough for one.","fx":[["Ida","+gear","Wachsmaske"]]},
-     {"l":"Gar nicht, sie halten die Luft an ¦ Not at all, they hold their breath","e":"Mutig und dumm. ¦ Brave and stupid.","fx":[["trk","bloom",1],["all","cou",1]]}]},
-   {"q":"Hesses Enkelin will mit. ¦ Hesse's granddaughter wants to come.","opts":[
-     {"l":"Nein ¦ No","e":"Sie weint, aber sie bleibt. ¦ She cries, but she stays.","fx":[]},
-     {"l":"Ja, sie kennt die Geschichte ¦ Yes, she knows the story","e":"Liese nimmt sie an die Hand. Die Kleine kennt jede Zeile. ¦ Liese takes her by the hand. The girl knows every line.","fx":[["Liese","+ab","Zuhörerin"],["Liese","ins",1]]}]}],
-  "gmx":{"wenn":[["Die Spieler wollen nicht gehen ¦ The players don't want to go","Am nächsten Morgen wächst die Blume neben jedem Lager. Blüte +1, dann gehen sie doch. ¦ The next morning the flower grows beside every bed. Bloom +1, then they go after all."],["Jemand isst die Blume ¦ Someone eats the flower","Er bekommt Flower Addiction und +1 Accuracy bis Vignetten-Ende. ¦ They gain Flower Addiction and +1 accuracy until the end of the vignette."]],
-   "dial":{"leichter":["Blüte startet bei 0. ¦ Bloom starts at 0."],"haerter":["Blüte startet bei 2. ¦ Bloom starts at 2."]},
-   "desc":["Die Blume ist weiß und hat zu viele Blätter, um sie zu zählen. ¦ The flower is white and has too many petals to count.","Hesses Lager ist noch warm. ¦ Hesse's bed is still warm.","Das Tor zum Wald steht offen, obwohl es niemand geöffnet hat. ¦ The gate to the forest stands open though no one opened it."]}},
- {"t":"Der Wald hinter dem Tor ¦ The Forest Beyond the Gate",
-  "read":["Der Wald ist grün. Nicht das Grün von Moos, sondern ein Grün, das es in der Dunkelheit nicht geben sollte. Vögel singen, die niemand sieht. ¦ The forest is green. Not the green of moss but a green that shouldn't exist in the darkness. Birds sing that no one sees.",
-   "Auf einem Stein liegt Hesses Stock. Daneben Fußspuren, die immer kleiner werden, bis sie aufhören. ¦ On a stone lies Hesse's stick. Beside it footprints that grow smaller and smaller until they stop."],
-  "gm":["Mach den Wald angenehm. Die Survivors sollen bleiben wollen. ¦ Make the forest pleasant. The survivors should want to stay.",
-   "Zwei Entscheidungen, dann einmal auf den Wald würfeln. ¦ Two decisions, then roll once on the forest."],
-  "choices":[
-   {"q":"Unter einem Baum liegen Früchte. Sie haben seit zwei Tagen nichts gegessen. ¦ Under a tree lie fruits. They haven't eaten in two days.","opts":[
-     {"l":"Essen ¦ Eat","e":"Es ist das Beste, was sie je gegessen haben. ¦ It is the best thing they have ever eaten.","fx":[["all","surv",2],["trk","bloom",2]]},
-     {"l":"Nur Ida probiert ¦ Only Ida tastes","e":"Sie spuckt es aus. Bitter unter der Süße. ¦ She spits it out. Bitter under the sweetness.","fx":[["Ida","+ab","Blütenblut"]]},
-     {"l":"Liegen lassen ¦ Leave them","e":"Der Hunger bleibt. Der Kopf auch. ¦ The hunger stays. So does the mind.","fx":[["all","surv",-1]]}]},
-   {"q":"Der Weg teilt sich. ¦ The path splits.","opts":[
-     {"l":"Den Spuren nach ¦ Follow the footprints","e":"Schnell und direkt, mitten durch die Blumen. ¦ Fast and direct, straight through the flowers.","fx":[["trk","bloom",1],["mod","Die Survivors starten im Showdown neben dem Feenring. ¦ The survivors start the showdown next to the fairy ring."]]},
-     {"l":"Am Bach entlang ¦ Along the stream","e":"Kaltes Wasser, klarer Kopf. ¦ Cold water, clear head.","fx":[["all","ins",-1],["mod","Ein Flower Patch weniger auf dem Board. ¦ One flower patch fewer on the board."]]},
-     {"l":"Durchs Dornengestrüpp ¦ Through the thorn thicket","e":"Arno schlägt einen Weg frei und flicht sich einen Kranz aus den Ranken. ¦ Arno hacks a path and weaves himself a wreath from the vines.","fx":[["Arno","+gear","Dornenkranz"],["Arno","+ab","Gärtner"]]}]}],
-  "roll":{"n":"Im Wald (W10) ¦ In the forest (d10)","rows":[["1–3","Ein Feld voller Blüten. Jemand bleibt stehen und muss getragen werden. Blüte +1. ¦ A field full of blossoms. Someone stops and has to be carried. Bloom +1."],["4–7","Gesang ohne Sänger. Wunderschön. ¦ Singing without singers. Beautiful."],["8–10","Ein Pilzring im Moos. Benno bricht einen Splitter heraus. ¦ A mushroom ring in the moss. Benno breaks off a shard."]]},
-  "gmx":{"wenn":[["Die Spieler wollen bleiben ¦ The players want to stay","Lass sie. Blüte +2. Dann hört einer Hesses Stimme weiter vorne. ¦ Let them. Bloom +2. Then someone hears Hesse's voice further ahead."],["Jemand legt sich hin ¦ Someone lies down","Moos wächst sofort über seine Hand. Die anderen müssen ihn wecken (+1 Insanity). ¦ Moss grows over their hand at once. The others must wake them (+1 insanity)."]],
-   "dial":{"leichter":["Bei 8–10 bekommt Benno den Feenring-Splitter zusätzlich. ¦ On 8–10 Benno also gets the fairy ring shard."],"haerter":["Jedes Ergebnis unter 4 kostet zusätzlich 1 Survival für alle. ¦ Any result below 4 also costs everyone 1 survival."]},
-   "desc":["Die Luft ist warm wie Atem. ¦ The air is warm as breath.","Die Laterne wirkt hier überflüssig, fast unhöflich. ¦ The lantern seems superfluous here, almost rude.","Zwischen den Blüten liegen Knochen, ganz sauber, von Wurzeln umschlungen. ¦ Among the blossoms lie bones, very clean, wrapped in roots."]}},
- {"t":"Der Feenring ¦ The Fairy Ring",
-  "read":["Auf einer Lichtung wächst ein Kreis aus Pilzen. In seiner Mitte sitzt Hesse, mit geschlossenen Augen, Blumen in den Haaren und Wurzeln, die aus ihren Füßen wachsen. ¦ In a clearing grows a ring of mushrooms. In its centre sits Hesse, eyes closed, flowers in her hair and roots growing from her feet.",
-   "Dahinter, regungslos wie eine Statue, steht ein Ritter aus Blüten und Holz und hält eine Lanze. ¦ Behind her, motionless as a statue, stands a knight of blossoms and wood holding a lance."],
-  "gm":["Der Ritter greift erst an, wenn jemand den Ring betritt oder Hesse berührt. Gib den Spielern Zeit zu überlegen. ¦ The knight only attacks when someone enters the ring or touches Hesse. Give the players time to think.",
-   "Drei Entscheidungen, dann direkt Akt IV. ¦ Three decisions, then straight to act IV."],
-  "choices":[
-   {"q":"Hesse öffnet die Augen. Sie will bleiben. ¦ Hesse opens her eyes. She wants to stay.","opts":[
-     {"l":"Sie trotzdem holen ¦ Take her anyway","e":"Der Ritter hebt die Lanze. ¦ The knight raises its lance.","fx":[["mod","Der Flower Knight ist in Runde 1 zuerst dran. Hesse liegt als Terrain im Feenring. ¦ The Flower Knight goes first in round 1. Hesse lies in the fairy ring as terrain."],["all","cou",1]]},
-     {"l":"Sie lassen ¦ Let her stay","e":"Sie lächelt. Der Ritter senkt die Lanze ein Stück. ¦ She smiles. The knight lowers its lance a little.","fx":[["all","ins",1],["mod","Der Flower Knight verliert seine erste Activation. ¦ The Flower Knight loses its first activation."]]}]},
-   {"q":"Arno will den Ritter zum Zweikampf fordern, wie in der Geschichte. ¦ Arno wants to challenge the knight to a duel, like in the story.","opts":[
-     {"l":"Ihn lassen ¦ Let him","e":"Er verbeugt sich. Der Ritter auch. ¦ He bows. The knight does too.","fx":[["Arno","+ab","Ritterlich"],["Arno","+fa","Crossarm Block"]]},
-     {"l":"Gemeinsam angreifen ¦ Attack together","e":"Keine Ehre, aber vier Speere. ¦ No honour, but four spears.","fx":[["mod","Erste Attacke jedes Survivors +1 Accuracy. ¦ Each survivor's first attack +1 accuracy."]]}]},
-   {"q":"Der Duft wird stärker. ¦ The scent grows stronger.","opts":[
-     {"l":"Die Getrocknete Blüte zerreiben ¦ Crush the dried blossom","e":"Der Gegenduft macht alle klar. Liese hat sie danach nicht mehr. ¦ The counter-scent clears every head. Liese no longer has it afterwards.","fx":[["Liese","-gear","Getrocknete Blüte"],["trk","bloom",-2]]},
-     {"l":"Feuer am Ringrand ¦ Fire at the edge of the ring","e":"Die Blüten weichen zurück. Der Ritter auch, aber er ist wütend. ¦ The blossoms recoil. So does the knight, but it is angry.","fx":[["trk","bloom",-1],["mod","Der Flower Knight bekommt +1 Strength bis Showdown-Ende. ¦ The Flower Knight gains +1 strength until the end of the showdown."]]},
-     {"l":"Nichts ¦ Nothing","e":"Es ist so schön hier. ¦ It is so beautiful here.","fx":[["trk","bloom",1],["all","surv",1]]}]}],
-  "gmx":{"wenn":[["Die Spieler wollen mit dem Ritter reden ¦ The players want to talk to the knight","Er antwortet mit Hesses Stimme: Der Wald nimmt nur, was bleiben will. ¦ It answers in Hesse's voice: the forest only takes what wants to stay."],["Jemand betritt den Ring vorschnell ¦ Someone enters the ring rashly","Showdown beginnt sofort, der Ritter ist zuerst dran. ¦ The showdown begins at once, the knight goes first."]],
-   "dial":{"leichter":["Blüte −1. ¦ Bloom −1."],"haerter":["Blüte +1. ¦ Bloom +1."]},
-   "desc":["Die Pilze im Ring leuchten schwach, wenn man nicht hinsieht. ¦ The mushrooms in the ring glow faintly when you don't look.","Der Ritter hat kein Gesicht, nur eine Blüte, die sich langsam öffnet und schließt. ¦ The knight has no face, only a blossom that slowly opens and closes.","Hesse summt die Melodie ihrer Geschichte. ¦ Hesse hums the tune of her story."]}},
- {"t":"Der Flower Knight ¦ The Flower Knight","show":true,"final":true,
-  "read":["Der Ritter senkt die Lanze und geht in Stellung. Um ihn herum öffnen sich alle Blüten gleichzeitig. ¦ The knight lowers its lance and takes its stance. Around it every blossom opens at once.",
-   "Wenn ihr hier verliert, werdet ihr nicht sterben. Ihr werdet blühen. ¦ If you lose here you won't die. You will bloom."],
-  "gm":["Showdown gegen den Flower Knight Level 1 nach dem Erweiterungsheft aufbauen, mit Feenring und Flower Patches. Danach alle Modifikatoren aus Akt I–III anwenden. ¦ Set up the showdown against Flower Knight level 1 per the expansion book, with fairy ring and flower patches. Then apply all modifiers from acts I–III.",
-   "Blüte steigt am Ende jeder Monster Phase um 1 (Knopf). Ausreißen auf oder neben einem Flower Patch senkt sie. ¦ Bloom rises by 1 at the end of every monster phase (button). Uprooting on or next to a flower patch lowers it.",
-   "Verloren bei Blüte 6 oder wenn alle Survivors tot sind. ¦ Lost at bloom 6 or when all survivors are dead."],
-  "events":[
-   {"tr":"Blüte erreicht 4 ¦ Bloom reaches 4","n":"Wurzeln ¦ Roots","r":"Aus den Füßen der Survivors sprießen feine weiße Fäden. ¦ Fine white threads sprout from the survivors' feet.","x":"Alle Survivors −1 Movement bis Blüte wieder unter 4 fällt. ¦ All survivors −1 movement until bloom falls below 4 again."},
-   {"tr":"2. Wunde am Flower Knight ¦ 2nd wound on the Flower Knight","n":"Blütenregen ¦ Petal Rain","r":"Blätter fallen aus der Wunde wie Blut. ¦ Petals fall from the wound like blood.","x":"Blüte +1, aber alle Survivors −1 Insanity. ¦ Bloom +1, but all survivors −1 insanity."},
-   {"tr":"Ein Survivor ist knocked down im Feenring ¦ A survivor is knocked down in the fairy ring","n":"Der Ring hält fest ¦ The Ring Holds","r":"Moos kriecht über ihn. ¦ Moss creeps over them.","x":"Er kann erst aufstehen, wenn ein anderer Survivor neben ihm eine Activation ausgibt. ¦ They can only stand when another survivor spends an activation next to them."},
-   {"tr":"Ein Survivor stirbt ¦ A survivor dies","n":"Ein neuer Baum ¦ A New Tree","r":"Wo er fiel, wächst sofort ein junger Baum. ¦ Where they fell a young tree grows at once.","x":"Ein neues Terrain-Feld (Baum) an dieser Stelle. Alle anderen +1 Survival und +1 Insanity. ¦ A new terrain space (tree) at that spot. All others +1 survival and +1 insanity."},
-   {"tr":"Höchstens 3 Karten im AI-Deck ¦ At most 3 cards in the AI deck","n":"Volle Blüte ¦ Full Bloom","r":"Der Ritter öffnet seine Blüte ganz. ¦ The knight opens its blossom fully.","x":"Der Flower Knight bekommt +1 Speed bis Showdown-Ende. ¦ The Flower Knight gains +1 speed until the end of the showdown."}],
-  "win":["Der Ritter kniet nieder, und aus ihm fallen Blüten, bis nur noch Holz übrig ist. Der Duft verfliegt. ¦ The knight kneels, and blossoms fall from it until only wood remains. The scent fades.","Hesse steht auf, mit Wurzelresten an den Füßen, und sagt: Die Geschichte war gelogen. Es gibt keinen Garten ohne Hunger. ¦ Hesse stands up, root remnants on her feet, and says: the story was a lie. There is no garden without hunger."],
-  "lose":["Niemand stirbt. Sie setzen sich einfach hin, einer nach dem anderen, und lächeln. ¦ No one dies. They simply sit down, one after another, and smile.","Ein Jahr später findet ein Jäger einen Kreis aus vier jungen Bäumen und einer alten Frau, die eine Geschichte erzählt. ¦ A year later a hunter finds a ring of four young trees and an old woman telling a story."],
-  "big":"Großer Sieg: Blüte höchstens 3 und kein Survivor tot. ¦ Great victory: bloom at most 3 and no survivor dead.",
-  "camp":["Sieg: Die Survivors kehren mit ihrem Gear aus der Vignette und den Flower-Knight-Resources (Level 1) zurück. Hesse ist ein neuer Survivor (alt, aber weise: +2 Understanding). Bei großem Sieg verlieren alle Flower Addiction. Erfüllte persönliche Ziele zählen. ¦ Victory: the survivors return with their gear from the vignette and the Flower Knight resources (level 1). Hesse is a new survivor (old but wise: +2 understanding). On a great victory everyone loses Flower Addiction. Fulfilled personal goals count.","Niederlage: Die Siedlung verliert die vier Survivors an den Wald. Wer sie später sucht, findet nur Bäume. ¦ Defeat: the settlement loses the four survivors to the forest. Whoever searches for them later finds only trees."],
-  "name":"Wie endet Hesses Geschichte, wenn sie sie das nächste Mal erzählt? ¦ How does Hesse's story end the next time she tells it?",
-  "gmx":{"wenn":[["Die Spieler vergessen das Ausreißen ¦ The players forget to uproot","Lass einen Flower Patch sichtbar wachsen. Ein Hinweis. ¦ Let a flower patch visibly grow. A hint."],["Arno kämpft allein im Zweikampf ¦ Arno fights alone in the duel","Belohne es: Solange nur Arno angreift, kann der Ritter keine anderen anvisieren. ¦ Reward it: while only Arno attacks, the knight can't target others."],["Blüte steigt zu schnell ¦ Bloom rises too fast","Hesse ruft: Reißt sie aus! Einmal Ausreißen ohne Kosten. ¦ Hesse calls: tear them out! One uproot for free."]],
-   "dial":{"leichter":["Verloren erst bei Blüte 7. ¦ Lost only at bloom 7."],"haerter":["Blüte steigt um 2, wenn der Ritter in der Monster Phase im Feenring steht. ¦ Bloom rises by 2 if the knight stands in the fairy ring during the monster phase."]},
-   "desc":["Jeder Lanzenstoß hinterlässt eine Spur aus Blättern in der Luft. ¦ Every lance thrust leaves a trail of petals in the air.","Der Ritter bewegt sich wie Wind im Gras, nie gerade. ¦ The knight moves like wind through grass, never straight.","Wenn er getroffen wird, duftet es stärker. ¦ When it is hit, the scent grows stronger."]}}
-],
-"chars":[
- {"n":"Liese","role":"Geschichtenerzählerin, Bone Darts ¦ Storyteller, bone darts","bg":"Liese hat Hesses Geschichten seit ihrer Kindheit gehört und weiß, dass sie immer etwas weglässt. Sie will das Ende erfahren. ¦ Liese has heard Hesse's stories since childhood and knows she always leaves something out. She wants to learn the ending.","voice":"Neugierig, sanft, fragt zu viel. Kommentiert alles, als wäre es ein Märchen. ¦ Curious, gentle, asks too much. Comments on everything as if it were a fairy tale.","goal":"Das wahre Ende. Wenn Hesse überlebt und Liese neben ihr steht, wenn der Ritter fällt, +1 Understanding. ¦ The true ending. If Hesse survives and Liese stands next to her when the knight falls, +1 understanding.","stats":{"Movement":5,"Accuracy":1,"Strength":0,"Evasion":0,"Luck":0,"Speed":0},"surv":2,"ins":0,"cou":0,"und":1,"wp":"Bone Darts, Stufe 1 ¦ Bone darts, level 1","gear":["Bone Darts","Bone Dagger","Rawhide Vest","Rawhide Gloves"],"fa":["Extra Sense"],"special":["Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."]},
- {"n":"Arno","role":"Möchtegern-Ritter, Spear ¦ Would-be knight, spear","bg":"Arno hat sich aus Hesses Geschichten ein Ideal gebaut: Ehre, Zweikampf, Verbeugung. In der Dunkelheit wirkt das lächerlich, aber er hält daran fest. ¦ Arno built himself an ideal from Hesse's stories: honour, duels, bowing. In the darkness it looks ridiculous, but he holds on.","voice":"Feierlich, übertrieben höflich, sehr ernst. ¦ Solemn, exaggeratedly polite, very serious.","goal":"Ein ehrenvoller Kampf. Wenn Arno den Flower Knight nie von hinten angreift und überlebt, +1 Courage. ¦ An honourable fight. If Arno never attacks the Flower Knight from behind and survives, +1 courage.","stats":{"Movement":5,"Accuracy":0,"Strength":1,"Evasion":0,"Luck":0,"Speed":0},"surv":2,"ins":0,"cou":1,"und":0,"wp":"Spear, Stufe 1 ¦ Spear, level 1","gear":["King Spear","White Lion Helm","White Lion Coat"],"fa":["Leader"],"special":["Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."]},
- {"n":"Ida","role":"Pragmatikerin, Axe ¦ Pragmatist, axe","bg":"Ida glaubt nicht an Märchen. Sie glaubt an Talg, Knochen und Feuer. Sie ist nur mitgekommen, weil sonst niemand vernünftig ist. ¦ Ida doesn't believe in fairy tales. She believes in tallow, bone and fire. She only came because no one else is sensible.","voice":"Trocken, ungeduldig, zählt Vorräte laut. ¦ Dry, impatient, counts supplies out loud.","goal":"Alle kommen nüchtern heim. Wenn bei Showdown-Ende kein Survivor Flower Addiction hat, +1 Survival. ¦ Everyone comes home sober. If no survivor has Flower Addiction at the end of the showdown, +1 survival.","stats":{"Movement":5,"Accuracy":0,"Strength":2,"Evasion":0,"Luck":0,"Speed":0},"surv":2,"ins":0,"cou":0,"und":0,"wp":"Axe, Stufe 1 ¦ Axe, level 1","gear":["Bone Axe","Rawhide Headband","Rawhide Pants","Rawhide Boots"],"fa":["Tough"],"special":["Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."]},
- {"n":"Benno","role":"Trauernder, Dagger ¦ Mourner, dagger","bg":"Benno hat vor einem Monat seine Frau verloren. Seitdem hat er nicht gelacht. Der Duft im Wald ist das erste, was ihm guttut, und genau das macht ihn gefährlich. ¦ Benno lost his wife a month ago. He hasn't laughed since. The scent in the forest is the first thing that makes him feel good, and that is exactly what makes it dangerous.","voice":"Leise, abwesend, plötzlich glücklich und dann erschrocken darüber. ¦ Quiet, absent, suddenly happy and then frightened by it.","goal":"Loslassen. Wenn Benno im Showdown mindestens einmal ausreißt, +1 Courage und −1 Insanity. ¦ Let go. If Benno uproots at least once in the showdown, +1 courage and −1 insanity.","stats":{"Movement":5,"Accuracy":0,"Strength":0,"Evasion":1,"Luck":0,"Speed":1},"surv":2,"ins":2,"cou":0,"und":0,"wp":"Dagger, Stufe 1 ¦ Dagger, level 1","gear":["Cat Fang Knife","Cloth","Rawhide Boots","Monster Grease"],"fa":["Tumble"],"special":["Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."]}
-],
-"tips":{
- "Flower Addiction":"Disorder (Flower-Knight-Erweiterung). Der Duft lässt den Survivor nicht mehr los: Er wird vom Wald des Flower Knight angezogen. Genauer Text auf der Karte. ¦ Disorder (Flower Knight expansion). The scent won't let the survivor go: they are drawn to the Flower Knight's forest. Exact text on the card."
-}
+ "id": "flower",
+ "name": "Das Märchen der Alten ¦ The Crone's Tale",
+ "sub": "Flower Knight · Level 1 · finaler Showdown in Akt IV ¦ Flower Knight · level 1 · final showdown in act IV",
+ "trackers": [
+  {
+   "id": "bloom",
+   "n": "Blüte ¦ Bloom",
+   "min": 0,
+   "max": 8,
+   "start": 1,
+   "red": true,
+   "lose": 6,
+   "tick": 1,
+   "h": "Steigt am Ende jeder Monster Phase um 1. Bei 6 schlagen die Survivors Wurzeln und bleiben für immer im Wald: verloren. Ausreißen: Ein Survivor gibt seine Activation auf oder neben einem Flower Patch aus, −1. ¦ Rises by 1 at the end of every monster phase. At 6 the survivors take root and stay in the forest forever: lost. Uproot: a survivor spends their activation on or next to a flower patch, −1."
+  }
+ ],
+ "bigc": [
+  [
+   "bloom",
+   "<=",
+   3
+  ]
+ ],
+ "items": {
+  "Getrocknete Blüte ¦ Dried Blossom": "Item. Einmal pro Showdown: Blüte −2. Danach bekommt der Träger +1 Insanity. ¦ Item. Once per showdown: bloom −2. Then the bearer gains +1 insanity.",
+  "Wachsmaske ¦ Wax Mask": "Armor. Kopf, 1 Armor. Der Träger kann den Duft nicht riechen: Er bekommt nie den Disorder Flower Addiction aus dieser Vignette. ¦ Armor. Head, 1 armor. The bearer can't smell the scent: they never gain the Flower Addiction disorder from this vignette.",
+  "Dornenkranz ¦ Thorn Wreath": "Item. Wer den Träger angreift, erleidet danach 1 Schaden an zufälliger Stelle. Der Träger bekommt 1 Bleeding Token zu Showdown-Beginn. ¦ Item. Whoever attacks the bearer suffers 1 damage to a random location afterwards. The bearer gains 1 bleeding token at the start of the showdown.",
+  "Feenring-Splitter ¦ Fairy Ring Shard": "Item. Einmal pro Showdown: Solange der Träger im Feenring steht, bekommt er +2 Accuracy für einen Angriff. ¦ Item. Once per showdown: while the bearer stands in the fairy ring, they gain +2 accuracy for one attack.",
+  "Zuhörerin ¦ Listener": "Ability. Einmal pro Runde: Den Blick auf die nächste AI-Karte werfen, bevor sie gezogen wird. ¦ Ability. Once per round: look at the next AI card before it is drawn.",
+  "Gärtner ¦ Gardener": "Ability. Ausreißen kostet diesen Survivor nur seine Movement. ¦ Ability. Uprooting costs this survivor only their movement.",
+  "Ritterlich ¦ Chivalrous": "Ability. Greift dieser Survivor den Flower Knight von vorne an, +1 Strength. Von hinten −1 Accuracy. ¦ Ability. When this survivor attacks the Flower Knight from the front, +1 strength. From behind −1 accuracy.",
+  "Blütenblut ¦ Petal Blood": "Ability. Wenn dieser Survivor Bleeding Tokens bekommt, Blüte +1. Dafür +1 Evasion. ¦ Ability. When this survivor gains bleeding tokens, bloom +1. In return +1 evasion."
+ },
+ "acts": [
+  {
+   "t": "Die Geschichte am Feuer ¦ The Story by the Fire",
+   "read": [
+    "Die alte Hesse erzählt seit drei Nächten dieselbe Geschichte: von einem Ritter aus Blüten, der im Wald hinter dem Tor wartet, und von einem Garten, in dem niemand Hunger hat. ¦ For three nights old Hesse has told the same story: of a knight made of blossoms who waits in the forest beyond the gate, and of a garden where no one is hungry.",
+    "Heute Morgen ist sie fort. Neben ihrem Lager wächst eine Blume, die es hier nicht gibt. ¦ This morning she is gone. Next to her bed grows a flower that doesn't exist here."
+   ],
+   "gm": [
+    "Die Vignette ist ein Märchen mit Dornen. Erzähl schön und unheimlich: Der Wald ist verlockend, und genau das ist die Gefahr. ¦ The vignette is a fairy tale with thorns. Narrate beautiful and eerie: the forest is tempting, and that is exactly the danger.",
+    "Blüte startet bei 1. Wer zu tief einatmet, zu lange bleibt oder etwas isst, lässt sie steigen. ¦ Bloom starts at 1. Whoever breathes too deep, stays too long or eats something makes it rise.",
+    "Der Flower Knight ist kein Bösewicht. Er schützt den Wald. Lass das spüren. ¦ The Flower Knight is no villain. It protects the forest. Let that be felt."
+   ],
+   "choices": [
+    {
+     "q": "Was tun sie mit der fremden Blume? ¦ What do they do with the strange flower?",
+     "opts": [
+      {
+       "l": "Ausreißen und verbrennen ¦ Uproot and burn it",
+       "e": "Der Rauch riecht süß. Alle husten. ¦ The smoke smells sweet. Everyone coughs.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Trocknen und mitnehmen ¦ Dry it and take it along",
+       "e": "Liese presst sie zwischen zwei Rindenstücke. ¦ Liese presses it between two pieces of bark.",
+       "fx": [
+        [
+         "Liese",
+         "+gear",
+         "Getrocknete Blüte"
+        ],
+        [
+         "trk",
+         "bloom",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Daran riechen ¦ Smell it",
+       "e": "Benno riecht als Erster. Er lächelt zum ersten Mal seit Wochen. ¦ Benno smells it first. He smiles for the first time in weeks.",
+       "fx": [
+        [
+         "Benno",
+         "+dis",
+         "Flower Addiction"
+        ],
+        [
+         "Benno",
+         "surv",
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Wie schützen sie sich vor dem Duft? ¦ How do they protect themselves from the scent?",
+     "opts": [
+      {
+       "l": "Wachsmasken ¦ Wax masks",
+       "e": "Ida gießt eine aus dem letzten Talg. Es reicht nur für eine. ¦ Ida pours one from the last tallow. There is only enough for one.",
+       "fx": [
+        [
+         "Ida",
+         "+gear",
+         "Wachsmaske"
+        ]
+       ]
+      },
+      {
+       "l": "Gar nicht, sie halten die Luft an ¦ Not at all, they hold their breath",
+       "e": "Mutig und dumm. ¦ Brave and stupid.",
+       "fx": [
+        [
+         "trk",
+         "bloom",
+         1
+        ],
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Hesses Enkelin will mit. ¦ Hesse's granddaughter wants to come.",
+     "opts": [
+      {
+       "l": "Nein ¦ No",
+       "e": "Sie weint, aber sie bleibt. ¦ She cries, but she stays.",
+       "fx": []
+      },
+      {
+       "l": "Ja, sie kennt die Geschichte ¦ Yes, she knows the story",
+       "e": "Liese nimmt sie an die Hand. Die Kleine kennt jede Zeile. ¦ Liese takes her by the hand. The girl knows every line.",
+       "fx": [
+        [
+         "Liese",
+         "+ab",
+         "Zuhörerin"
+        ],
+        [
+         "Liese",
+         "ins",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen nicht gehen ¦ The players don't want to go",
+      "Am nächsten Morgen wächst die Blume neben jedem Lager. Blüte +1, dann gehen sie doch. ¦ The next morning the flower grows beside every bed. Bloom +1, then they go after all."
+     ],
+     [
+      "Jemand isst die Blume ¦ Someone eats the flower",
+      "Er bekommt Flower Addiction und +1 Accuracy bis Vignetten-Ende. ¦ They gain Flower Addiction and +1 accuracy until the end of the vignette."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Blüte startet bei 0. ¦ Bloom starts at 0."
+     ],
+     "haerter": [
+      "Blüte startet bei 2. ¦ Bloom starts at 2."
+     ]
+    },
+    "desc": [
+     "Die Blume ist weiß und hat zu viele Blätter, um sie zu zählen. ¦ The flower is white and has too many petals to count.",
+     "Hesses Lager ist noch warm. ¦ Hesse's bed is still warm.",
+     "Das Tor zum Wald steht offen, obwohl es niemand geöffnet hat. ¦ The gate to the forest stands open though no one opened it."
+    ]
+   }
+  },
+  {
+   "t": "Der Wald hinter dem Tor ¦ The Forest Beyond the Gate",
+   "read": [
+    "Der Wald ist grün. Nicht das Grün von Moos, sondern ein Grün, das es in der Dunkelheit nicht geben sollte. Vögel singen, die niemand sieht. ¦ The forest is green. Not the green of moss but a green that shouldn't exist in the darkness. Birds sing that no one sees.",
+    "Auf einem Stein liegt Hesses Stock. Daneben Fußspuren, die immer kleiner werden, bis sie aufhören. ¦ On a stone lies Hesse's stick. Beside it footprints that grow smaller and smaller until they stop."
+   ],
+   "gm": [
+    "Mach den Wald angenehm. Die Survivors sollen bleiben wollen. ¦ Make the forest pleasant. The survivors should want to stay.",
+    "Zwei Entscheidungen, dann einmal auf den Wald würfeln. ¦ Two decisions, then roll once on the forest."
+   ],
+   "choices": [
+    {
+     "q": "Unter einem Baum liegen Früchte. Sie haben seit zwei Tagen nichts gegessen. ¦ Under a tree lie fruits. They haven't eaten in two days.",
+     "opts": [
+      {
+       "l": "Essen ¦ Eat",
+       "e": "Es ist das Beste, was sie je gegessen haben. ¦ It is the best thing they have ever eaten.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         2
+        ],
+        [
+         "trk",
+         "bloom",
+         2
+        ]
+       ]
+      },
+      {
+       "l": "Nur Ida probiert ¦ Only Ida tastes",
+       "e": "Sie spuckt es aus. Bitter unter der Süße. ¦ She spits it out. Bitter under the sweetness.",
+       "fx": [
+        [
+         "Ida",
+         "+ab",
+         "Blütenblut"
+        ]
+       ]
+      },
+      {
+       "l": "Liegen lassen ¦ Leave them",
+       "e": "Der Hunger bleibt. Der Kopf auch. ¦ The hunger stays. So does the mind.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Der Weg teilt sich. ¦ The path splits.",
+     "opts": [
+      {
+       "l": "Den Spuren nach ¦ Follow the footprints",
+       "e": "Schnell und direkt, mitten durch die Blumen. ¦ Fast and direct, straight through the flowers.",
+       "fx": [
+        [
+         "trk",
+         "bloom",
+         1
+        ],
+        [
+         "mod",
+         "Die Survivors starten im Showdown neben dem Feenring. ¦ The survivors start the showdown next to the fairy ring."
+        ]
+       ]
+      },
+      {
+       "l": "Am Bach entlang ¦ Along the stream",
+       "e": "Kaltes Wasser, klarer Kopf. ¦ Cold water, clear head.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         -1
+        ],
+        [
+         "mod",
+         "Ein Flower Patch weniger auf dem Board. ¦ One flower patch fewer on the board."
+        ]
+       ]
+      },
+      {
+       "l": "Durchs Dornengestrüpp ¦ Through the thorn thicket",
+       "e": "Arno schlägt einen Weg frei und flicht sich einen Kranz aus den Ranken. ¦ Arno hacks a path and weaves himself a wreath from the vines.",
+       "fx": [
+        [
+         "Arno",
+         "+gear",
+         "Dornenkranz"
+        ],
+        [
+         "Arno",
+         "+ab",
+         "Gärtner"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "roll": {
+    "n": "Im Wald (W10) ¦ In the forest (d10)",
+    "rows": [
+     [
+      "1–3",
+      "Ein Feld voller Blüten. Jemand bleibt stehen und muss getragen werden. Blüte +1. ¦ A field full of blossoms. Someone stops and has to be carried. Bloom +1."
+     ],
+     [
+      "4–7",
+      "Gesang ohne Sänger. Wunderschön. ¦ Singing without singers. Beautiful."
+     ],
+     [
+      "8–10",
+      "Ein Pilzring im Moos. Benno bricht einen Splitter heraus. ¦ A mushroom ring in the moss. Benno breaks off a shard."
+     ]
+    ]
+   },
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen bleiben ¦ The players want to stay",
+      "Lass sie. Blüte +2. Dann hört einer Hesses Stimme weiter vorne. ¦ Let them. Bloom +2. Then someone hears Hesse's voice further ahead."
+     ],
+     [
+      "Jemand legt sich hin ¦ Someone lies down",
+      "Moos wächst sofort über seine Hand. Die anderen müssen ihn wecken (+1 Insanity). ¦ Moss grows over their hand at once. The others must wake them (+1 insanity)."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Bei 8–10 bekommt Benno den Feenring-Splitter zusätzlich. ¦ On 8–10 Benno also gets the fairy ring shard."
+     ],
+     "haerter": [
+      "Jedes Ergebnis unter 4 kostet zusätzlich 1 Survival für alle. ¦ Any result below 4 also costs everyone 1 survival."
+     ]
+    },
+    "desc": [
+     "Die Luft ist warm wie Atem. ¦ The air is warm as breath.",
+     "Die Laterne wirkt hier überflüssig, fast unhöflich. ¦ The lantern seems superfluous here, almost rude.",
+     "Zwischen den Blüten liegen Knochen, ganz sauber, von Wurzeln umschlungen. ¦ Among the blossoms lie bones, very clean, wrapped in roots."
+    ]
+   }
+  },
+  {
+   "t": "Der Feenring ¦ The Fairy Ring",
+   "read": [
+    "Auf einer Lichtung wächst ein Kreis aus Pilzen. In seiner Mitte sitzt Hesse, mit geschlossenen Augen, Blumen in den Haaren und Wurzeln, die aus ihren Füßen wachsen. ¦ In a clearing grows a ring of mushrooms. In its centre sits Hesse, eyes closed, flowers in her hair and roots growing from her feet.",
+    "Dahinter, regungslos wie eine Statue, steht ein Ritter aus Blüten und Holz und hält eine Lanze. ¦ Behind her, motionless as a statue, stands a knight of blossoms and wood holding a lance."
+   ],
+   "gm": [
+    "Der Ritter greift erst an, wenn jemand den Ring betritt oder Hesse berührt. Gib den Spielern Zeit zu überlegen. ¦ The knight only attacks when someone enters the ring or touches Hesse. Give the players time to think.",
+    "Drei Entscheidungen, dann direkt Akt IV. ¦ Three decisions, then straight to act IV."
+   ],
+   "choices": [
+    {
+     "q": "Hesse öffnet die Augen. Sie will bleiben. ¦ Hesse opens her eyes. She wants to stay.",
+     "opts": [
+      {
+       "l": "Sie trotzdem holen ¦ Take her anyway",
+       "e": "Der Ritter hebt die Lanze. ¦ The knight raises its lance.",
+       "fx": [
+        [
+         "mod",
+         "Der Flower Knight ist in Runde 1 zuerst dran. Hesse liegt als Terrain im Feenring. ¦ The Flower Knight goes first in round 1. Hesse lies in the fairy ring as terrain."
+        ],
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Sie lassen ¦ Let her stay",
+       "e": "Sie lächelt. Der Ritter senkt die Lanze ein Stück. ¦ She smiles. The knight lowers its lance a little.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "mod",
+         "Der Flower Knight verliert seine erste Activation. ¦ The Flower Knight loses its first activation."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Arno will den Ritter zum Zweikampf fordern, wie in der Geschichte. ¦ Arno wants to challenge the knight to a duel, like in the story.",
+     "opts": [
+      {
+       "l": "Ihn lassen ¦ Let him",
+       "e": "Er verbeugt sich. Der Ritter auch. ¦ He bows. The knight does too.",
+       "fx": [
+        [
+         "Arno",
+         "+ab",
+         "Ritterlich"
+        ],
+        [
+         "Arno",
+         "+fa",
+         "Crossarm Block"
+        ]
+       ]
+      },
+      {
+       "l": "Gemeinsam angreifen ¦ Attack together",
+       "e": "Keine Ehre, aber vier Speere. ¦ No honour, but four spears.",
+       "fx": [
+        [
+         "mod",
+         "Erste Attacke jedes Survivors +1 Accuracy. ¦ Each survivor's first attack +1 accuracy."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Der Duft wird stärker. ¦ The scent grows stronger.",
+     "opts": [
+      {
+       "l": "Die Getrocknete Blüte zerreiben ¦ Crush the dried blossom",
+       "e": "Der Gegenduft macht alle klar. Liese hat sie danach nicht mehr. ¦ The counter-scent clears every head. Liese no longer has it afterwards.",
+       "fx": [
+        [
+         "Liese",
+         "-gear",
+         "Getrocknete Blüte"
+        ],
+        [
+         "trk",
+         "bloom",
+         -2
+        ]
+       ],
+       "req": [
+        "Liese",
+        "Getrocknete Blüte"
+       ]
+      },
+      {
+       "l": "Feuer am Ringrand ¦ Fire at the edge of the ring",
+       "e": "Die Blüten weichen zurück. Der Ritter auch, aber er ist wütend. ¦ The blossoms recoil. So does the knight, but it is angry.",
+       "fx": [
+        [
+         "trk",
+         "bloom",
+         -1
+        ],
+        [
+         "mod",
+         "Der Flower Knight bekommt +1 Strength bis Showdown-Ende. ¦ The Flower Knight gains +1 strength until the end of the showdown."
+        ]
+       ]
+      },
+      {
+       "l": "Nichts ¦ Nothing",
+       "e": "Es ist so schön hier. ¦ It is so beautiful here.",
+       "fx": [
+        [
+         "trk",
+         "bloom",
+         1
+        ],
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen mit dem Ritter reden ¦ The players want to talk to the knight",
+      "Er antwortet mit Hesses Stimme: Der Wald nimmt nur, was bleiben will. ¦ It answers in Hesse's voice: the forest only takes what wants to stay."
+     ],
+     [
+      "Jemand betritt den Ring vorschnell ¦ Someone enters the ring rashly",
+      "Showdown beginnt sofort, der Ritter ist zuerst dran. ¦ The showdown begins at once, the knight goes first."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Blüte −1. ¦ Bloom −1."
+     ],
+     "haerter": [
+      "Blüte +1. ¦ Bloom +1."
+     ]
+    },
+    "desc": [
+     "Die Pilze im Ring leuchten schwach, wenn man nicht hinsieht. ¦ The mushrooms in the ring glow faintly when you don't look.",
+     "Der Ritter hat kein Gesicht, nur eine Blüte, die sich langsam öffnet und schließt. ¦ The knight has no face, only a blossom that slowly opens and closes.",
+     "Hesse summt die Melodie ihrer Geschichte. ¦ Hesse hums the tune of her story."
+    ]
+   }
+  },
+  {
+   "t": "Der Flower Knight ¦ The Flower Knight",
+   "show": true,
+   "final": true,
+   "read": [
+    "Der Ritter senkt die Lanze und geht in Stellung. Um ihn herum öffnen sich alle Blüten gleichzeitig. ¦ The knight lowers its lance and takes its stance. Around it every blossom opens at once.",
+    "Wenn ihr hier verliert, werdet ihr nicht sterben. Ihr werdet blühen. ¦ If you lose here you won't die. You will bloom."
+   ],
+   "gm": [
+    "Showdown gegen den Flower Knight Level 1 nach dem Erweiterungsheft aufbauen, mit Feenring und Flower Patches. Danach alle Modifikatoren aus Akt I–III anwenden. ¦ Set up the showdown against Flower Knight level 1 per the expansion book, with fairy ring and flower patches. Then apply all modifiers from acts I–III.",
+    "Blüte steigt am Ende jeder Monster Phase um 1 (Knopf). Ausreißen auf oder neben einem Flower Patch senkt sie. ¦ Bloom rises by 1 at the end of every monster phase (button). Uprooting on or next to a flower patch lowers it.",
+    "Verloren bei Blüte 6 oder wenn alle Survivors tot sind. ¦ Lost at bloom 6 or when all survivors are dead."
+   ],
+   "events": [
+    {
+     "tr": "Blüte erreicht 4 ¦ Bloom reaches 4",
+     "n": "Wurzeln ¦ Roots",
+     "r": "Aus den Füßen der Survivors sprießen feine weiße Fäden. ¦ Fine white threads sprout from the survivors' feet.",
+     "x": "Alle Survivors −1 Movement bis Blüte wieder unter 4 fällt. ¦ All survivors −1 movement until bloom falls below 4 again."
+    },
+    {
+     "tr": "2. Wunde am Flower Knight ¦ 2nd wound on the Flower Knight",
+     "n": "Blütenregen ¦ Petal Rain",
+     "r": "Blätter fallen aus der Wunde wie Blut. ¦ Petals fall from the wound like blood.",
+     "x": "Blüte +1, aber alle Survivors −1 Insanity. ¦ Bloom +1, but all survivors −1 insanity."
+    },
+    {
+     "tr": "Ein Survivor ist knocked down im Feenring ¦ A survivor is knocked down in the fairy ring",
+     "n": "Der Ring hält fest ¦ The Ring Holds",
+     "r": "Moos kriecht über ihn. ¦ Moss creeps over them.",
+     "x": "Er kann erst aufstehen, wenn ein anderer Survivor neben ihm eine Activation ausgibt. ¦ They can only stand when another survivor spends an activation next to them."
+    },
+    {
+     "tr": "Ein Survivor stirbt ¦ A survivor dies",
+     "n": "Ein neuer Baum ¦ A New Tree",
+     "r": "Wo er fiel, wächst sofort ein junger Baum. ¦ Where they fell a young tree grows at once.",
+     "x": "Ein neues Terrain-Feld (Baum) an dieser Stelle. Alle anderen +1 Survival und +1 Insanity. ¦ A new terrain space (tree) at that spot. All others +1 survival and +1 insanity."
+    },
+    {
+     "tr": "Höchstens 3 Karten im AI-Deck ¦ At most 3 cards in the AI deck",
+     "n": "Volle Blüte ¦ Full Bloom",
+     "r": "Der Ritter öffnet seine Blüte ganz. ¦ The knight opens its blossom fully.",
+     "x": "Der Flower Knight bekommt +1 Speed bis Showdown-Ende. ¦ The Flower Knight gains +1 speed until the end of the showdown."
+    }
+   ],
+   "win": [
+    "Der Ritter kniet nieder, und aus ihm fallen Blüten, bis nur noch Holz übrig ist. Der Duft verfliegt. ¦ The knight kneels, and blossoms fall from it until only wood remains. The scent fades.",
+    "Hesse steht auf, mit Wurzelresten an den Füßen, und sagt: Die Geschichte war gelogen. Es gibt keinen Garten ohne Hunger. ¦ Hesse stands up, root remnants on her feet, and says: the story was a lie. There is no garden without hunger."
+   ],
+   "lose": [
+    "Niemand stirbt. Sie setzen sich einfach hin, einer nach dem anderen, und lächeln. ¦ No one dies. They simply sit down, one after another, and smile.",
+    "Ein Jahr später findet ein Jäger einen Kreis aus vier jungen Bäumen und einer alten Frau, die eine Geschichte erzählt. ¦ A year later a hunter finds a ring of four young trees and an old woman telling a story."
+   ],
+   "big": "Großer Sieg: Blüte höchstens 3 und kein Survivor tot. ¦ Great victory: bloom at most 3 and no survivor dead.",
+   "camp": [
+    "Sieg: Die Survivors kehren mit ihrem Gear aus der Vignette und den Flower-Knight-Resources (Level 1) zurück. Hesse ist ein neuer Survivor (alt, aber weise: +2 Understanding). Bei großem Sieg verlieren alle Flower Addiction. Erfüllte persönliche Ziele zählen. ¦ Victory: the survivors return with their gear from the vignette and the Flower Knight resources (level 1). Hesse is a new survivor (old but wise: +2 understanding). On a great victory everyone loses Flower Addiction. Fulfilled personal goals count.",
+    "Niederlage: Die Siedlung verliert die vier Survivors an den Wald. Wer sie später sucht, findet nur Bäume. ¦ Defeat: the settlement loses the four survivors to the forest. Whoever searches for them later finds only trees."
+   ],
+   "name": "Wie endet Hesses Geschichte, wenn sie sie das nächste Mal erzählt? ¦ How does Hesse's story end the next time she tells it?",
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler vergessen das Ausreißen ¦ The players forget to uproot",
+      "Lass einen Flower Patch sichtbar wachsen. Ein Hinweis. ¦ Let a flower patch visibly grow. A hint."
+     ],
+     [
+      "Arno kämpft allein im Zweikampf ¦ Arno fights alone in the duel",
+      "Belohne es: Solange nur Arno angreift, kann der Ritter keine anderen anvisieren. ¦ Reward it: while only Arno attacks, the knight can't target others."
+     ],
+     [
+      "Blüte steigt zu schnell ¦ Bloom rises too fast",
+      "Hesse ruft: Reißt sie aus! Einmal Ausreißen ohne Kosten. ¦ Hesse calls: tear them out! One uproot for free."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Verloren erst bei Blüte 7. ¦ Lost only at bloom 7."
+     ],
+     "haerter": [
+      "Blüte steigt um 2, wenn der Ritter in der Monster Phase im Feenring steht. ¦ Bloom rises by 2 if the knight stands in the fairy ring during the monster phase."
+     ]
+    },
+    "desc": [
+     "Jeder Lanzenstoß hinterlässt eine Spur aus Blättern in der Luft. ¦ Every lance thrust leaves a trail of petals in the air.",
+     "Der Ritter bewegt sich wie Wind im Gras, nie gerade. ¦ The knight moves like wind through grass, never straight.",
+     "Wenn er getroffen wird, duftet es stärker. ¦ When it is hit, the scent grows stronger."
+    ]
+   }
+  }
+ ],
+ "chars": [
+  {
+   "n": "Liese",
+   "role": "Geschichtenerzählerin, Bone Darts ¦ Storyteller, bone darts",
+   "bg": "Liese hat Hesses Geschichten seit ihrer Kindheit gehört und weiß, dass sie immer etwas weglässt. Sie will das Ende erfahren. ¦ Liese has heard Hesse's stories since childhood and knows she always leaves something out. She wants to learn the ending.",
+   "voice": "Neugierig, sanft, fragt zu viel. Kommentiert alles, als wäre es ein Märchen. ¦ Curious, gentle, asks too much. Comments on everything as if it were a fairy tale.",
+   "goal": "Das wahre Ende. Wenn Hesse überlebt und Liese neben ihr steht, wenn der Ritter fällt, +1 Understanding. ¦ The true ending. If Hesse survives and Liese stands next to her when the knight falls, +1 understanding.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 1,
+    "Strength": 0,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 2,
+   "ins": 0,
+   "cou": 0,
+   "und": 1,
+   "wp": "Bone Darts, Stufe 1 ¦ Bone darts, level 1",
+   "gear": [
+    "Bone Darts",
+    "Bone Dagger",
+    "Rawhide Vest",
+    "Rawhide Gloves"
+   ],
+   "fa": [
+    "Extra Sense"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Arno",
+   "role": "Möchtegern-Ritter, Spear ¦ Would-be knight, spear",
+   "bg": "Arno hat sich aus Hesses Geschichten ein Ideal gebaut: Ehre, Zweikampf, Verbeugung. In der Dunkelheit wirkt das lächerlich, aber er hält daran fest. ¦ Arno built himself an ideal from Hesse's stories: honour, duels, bowing. In the darkness it looks ridiculous, but he holds on.",
+   "voice": "Feierlich, übertrieben höflich, sehr ernst. ¦ Solemn, exaggeratedly polite, very serious.",
+   "goal": "Ein ehrenvoller Kampf. Wenn Arno den Flower Knight nie von hinten angreift und überlebt, +1 Courage. ¦ An honourable fight. If Arno never attacks the Flower Knight from behind and survives, +1 courage.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 1,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 2,
+   "ins": 0,
+   "cou": 1,
+   "und": 0,
+   "wp": "Spear, Stufe 1 ¦ Spear, level 1",
+   "gear": [
+    "King Spear",
+    "White Lion Helm",
+    "White Lion Coat"
+   ],
+   "fa": [
+    "Leader"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Ida",
+   "role": "Pragmatikerin, Axe ¦ Pragmatist, axe",
+   "bg": "Ida glaubt nicht an Märchen. Sie glaubt an Talg, Knochen und Feuer. Sie ist nur mitgekommen, weil sonst niemand vernünftig ist. ¦ Ida doesn't believe in fairy tales. She believes in tallow, bone and fire. She only came because no one else is sensible.",
+   "voice": "Trocken, ungeduldig, zählt Vorräte laut. ¦ Dry, impatient, counts supplies out loud.",
+   "goal": "Alle kommen nüchtern heim. Wenn bei Showdown-Ende kein Survivor Flower Addiction hat, +1 Survival. ¦ Everyone comes home sober. If no survivor has Flower Addiction at the end of the showdown, +1 survival.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 2,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 2,
+   "ins": 0,
+   "cou": 0,
+   "und": 0,
+   "wp": "Axe, Stufe 1 ¦ Axe, level 1",
+   "gear": [
+    "Bone Axe",
+    "Rawhide Headband",
+    "Rawhide Pants",
+    "Rawhide Boots"
+   ],
+   "fa": [
+    "Tough"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Benno",
+   "role": "Trauernder, Dagger ¦ Mourner, dagger",
+   "bg": "Benno hat vor einem Monat seine Frau verloren. Seitdem hat er nicht gelacht. Der Duft im Wald ist das erste, was ihm guttut, und genau das macht ihn gefährlich. ¦ Benno lost his wife a month ago. He hasn't laughed since. The scent in the forest is the first thing that makes him feel good, and that is exactly what makes it dangerous.",
+   "voice": "Leise, abwesend, plötzlich glücklich und dann erschrocken darüber. ¦ Quiet, absent, suddenly happy and then frightened by it.",
+   "goal": "Loslassen. Wenn Benno im Showdown mindestens einmal ausreißt, +1 Courage und −1 Insanity. ¦ Let go. If Benno uproots at least once in the showdown, +1 courage and −1 insanity.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 0,
+    "Evasion": 1,
+    "Luck": 0,
+    "Speed": 1
+   },
+   "surv": 2,
+   "ins": 2,
+   "cou": 0,
+   "und": 0,
+   "wp": "Dagger, Stufe 1 ¦ Dagger, level 1",
+   "gear": [
+    "Cat Fang Knife",
+    "Cloth",
+    "Rawhide Boots",
+    "Monster Grease"
+   ],
+   "fa": [
+    "Tumble"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  }
+ ],
+ "tips": {
+  "Flower Addiction": "Disorder (Flower Knight). In einer Kampagne darfst du nur noch den Flower Knight jagen. Genauer Wortlaut auf der Karte. ¦ Disorder (Flower Knight). In a campaign you may only hunt the Flower Knight. Exact wording on the card."
+ }
 }

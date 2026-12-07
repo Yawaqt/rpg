@@ -151,6 +151,30 @@
          "Bone Darts"
         ]
        ]
+      },
+      {
+       "l": "Niemand, sie lassen es liegen ¦ Nobody, they leave it behind",
+       "e": "Sie legen das Bündel in die Senke und gehen. Nach zwanzig Schritten hören sie es nicht mehr. ¦ They lay the bundle in the hollow and walk away. After twenty steps they can't hear it any more.",
+       "fx": [
+        [
+         "holder",
+         ""
+        ],
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "Brann",
+         "+dis",
+         "Anxiety"
+        ],
+        [
+         "mod",
+         "Das Bündel liegt an einer Board-Kante, 6 Felder von der Laterne. Witterung zielt immer darauf. Wer es aufhebt, bekommt +1 Courage. ¦ The bundle lies at a board edge, 6 spaces from the lantern. Scent always targets it. Whoever picks it up gains +1 courage."
+        ]
+       ]
       }
      ]
     },
@@ -205,7 +229,7 @@
     "wenn": [
      [
       "Die Spieler wollen das Kind zurücklassen ¦ The players want to abandon the child",
-      "Lass es zu, aber nicht billig: Das Bündel liegt im Showdown an einer Board-Kante, und Witterung zielt immer darauf. Wer es zurückholt, bekommt +1 Courage. ¦ Allow it, but not cheaply: in the showdown the bundle lies at a board edge and Scent always targets it. Whoever brings it back gains +1 courage."
+      "Dafür gibt es die vierte Antwort bei „Wer trägt das Kind?“. Sie ist nicht billig: Das Bündel liegt im Showdown an einer Board-Kante, und Witterung zielt immer darauf. Wer es zurückholt, bekommt +1 Courage und wird Träger (Survivor-Ansicht: „Trägt das Bündel“). ¦ That's what the fourth answer to “Who carries the child?” is for. It isn't cheap: in the showdown the bundle lies at a board edge and Scent always targets it. Whoever brings it back gains +1 courage and becomes the carrier (survivor panel: “Carries the bundle”)."
      ],
      [
       "Jemand will die Mutter mitnehmen ¦ Someone wants to carry the mother along",
@@ -634,7 +658,7 @@
     }
    ],
    "win": [
-    "Der weiße Körper sackt in sich zusammen. Brann öffnet das Fell, und zum ersten Mal öffnet das Kind die Augen. ¦ The white body slumps. Brann opens the fur, and for the first time the child opens its eyes.",
+    "Der weiße Körper sackt in sich zusammen. Wer das Bündel trägt, öffnet das Fell, und zum ersten Mal öffnet das Kind die Augen. ¦ The white body slumps. Whoever carries the bundle opens the fur, and for the first time the child opens its eyes.",
     "Es schaut nicht die Survivors an, sondern das, was von der Laterne übrig ist. Sie tragen es nach Hause, und dazu so viel Fell, wie sie schleppen können. ¦ It doesn't look at the survivors, but at what is left of the lantern. They carry it home, along with as much fur as they can drag."
    ],
    "lose": [

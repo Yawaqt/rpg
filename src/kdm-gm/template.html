@@ -21,6 +21,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.1;
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.choice.off{opacity:.6}.opt:disabled{opacity:.45;cursor:not-allowed}
 </style>
 <style id="world-kdm">
 /* World look: Kingdom Death — soot, bone, brass, dried blood; square frames; film grain */
@@ -250,12 +251,12 @@ de:{gm:"Spielleitung",ch:"Charaktere",foot:"Inoffizielles Fan-Szenario für King
  mods:"Showdown-Modifikatoren",modsNone:"Noch keine. Entscheidungen fügen hier Regeln für den Showdown hinzu.",survivors:"Survivors",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",
  holds:"Trägt das Bündel",dead:"Tot",young:"Jugend angenommen",rewind:"Zurückspulen",changed:"Geändert",fa:"FA",dis:"Disorder",events:"Story-Ereignisse",dice:"Würfel",scent:"Witterung",notRolled:"Noch nicht gewürfelt.",
  log:"Protokoll",noLog:"Noch keine Einträge.",notes:"Notizen",notesPh:"Namen, Verletzungen, offene Fäden",reset:"Vignette zurücksetzen",resetSure:"Wirklich alles zurücksetzen?",
- dust:"Zu Staub zerfallen. Kein Zurückspulen.",ageMov:"−1 Movement",ageStr:"−1 Strength, −1 Evasion",lostW:(n,l)=>n+" bei "+l+": Die Vignette ist verloren.",dark:"Finsternis: Survivors −1 Accuracy, Löwe +1 Accuracy und +1 Movement.",carrierDead:"Der Träger des Bündels ist tot: Die Vignette ist verloren.",allDead:"Alle Beschützer sind tot: Die Vignette ist verloren.",
+ dust:"Zu Staub zerfallen. Kein Zurückspulen.",ageMov:"−1 Movement",ageStr:"−1 Strength, −1 Evasion",lostW:(n,l)=>n+" bei "+l+": Die Vignette ist verloren.",dark:"Finsternis: Survivors −1 Accuracy, Löwe +1 Accuracy und +1 Movement.",carrierDead:"Der Träger des Bündels ist tot: Die Vignette ist verloren.",droppedSd:"Das Bündel liegt am Boden. Endet der Löwe darauf, ist die Vignette verloren. Aufheben: benachbart stehen und eine Activation ausgeben, dann bei „Trägt das Bündel“ eintragen.",droppedStory:"Niemand trägt das Kind. Im Showdown liegt es an einer Board-Kante, und Witterung zielt immer darauf.",allDead:"Alle Beschützer sind tot: Die Vignette ist verloren.",
  chIntro:"Aktueller Stand aller Survivors, mit allen Änderungen aus den Entscheidungen. Neue Dinge sind hervorgehoben, verlorene durchgestrichen. Zum Ausdrucken gibt es die Startbögen als PDF; Änderungen dort von Hand eintragen.",
  wp:"Weapon Proficiency",gear:"Gear",fas:"Fighting Arts",abs:"Abilities aus der Vignette",diss:"Disorders",special:"Spezialregeln",bg:"Hintergrund",goal:"Persönliches Ziel",goalDone:"Erfüllt",goalMark:"Als erfüllt markieren",keine:"Keine",gloss:"Gear und Abilities dieser Vignette",
- all:"Alle",gets:"erhält",loses:"verliert",carries:"trägt das Bündel",sdPre:"Showdown: ",
+ all:"Alle",gets:"erhält",loses:"verliert",carries:"trägt das Bündel",nobodyCarries:"Niemand trägt das Bündel",sdPre:"Showdown: ",
  lNext:"Weiter zu Akt ",lDec:"Entscheidung Akt ",lRoad:"Wegereignis gewürfelt: ",lCarry:"Übertrag angewendet: Survival 2, Fesseln, Bleeding und Kreise zurückgesetzt",lOut:"Ausgang: ",lEndL:n=>"Ende Monster Phase: Laternenglut −"+n,lEndW:n=>"Ende Monster Phase: "+n+" Blutkreis(e) gelegt (besiegte Witches mit − korrigieren)",lEnd:"Ende Monster Phase",
- lLanOn:"Ilse trägt die Laterne",lLanOff:"Ilse stellt die Laterne ab",lThread:"Faden durchtrennt: Zeitspirale −1",lDust:n=>n+" zerfällt zu Staub",lDead:n=>n+" ist tot",lHold:n=>n+" trägt jetzt das Bündel",
+ lLanOn:"Ilse trägt die Laterne",lLanOff:"Ilse stellt die Laterne ab",lThread:"Faden durchtrennt: Zeitspirale −1",lDust:n=>n+" zerfällt zu Staub",lDead:n=>n+" ist tot",lHold:n=>n+" trägt jetzt das Bündel",lDrop:n=>n+" legt das Bündel ab",reqSkip:(w,i)=>`Entfällt: ${w} hat ${i} nicht.`,reqOpt:(w,i)=>`Nur wenn ${w} ${i} hat`,
  lYoung:(n,f)=>n+" nimmt die Jugend an: Lebensjahre 0, Fighting Arts verloren"+(f?" (Versprechen: keine Spirale)":", Zeitspirale +1"),lRew:n=>n+" wird zurückgespult: Startfeld, knocked down, Survival 1, Lebensjahre −2, Zeitspirale +1",lEv:"Ereignis: ",lGoal:"Persönliches Ziel erfüllt: ",
  scentYes:l=>`Witterung greift (1–${l}): Der Bündelträger wird Ziel.`,scentNo:l=>`Witterung greift nicht (1–${l}): normales Ziel.`,die:"W",rolled:t=>"W"+t+" gewürfelt.",cry:"Das Kind schreit"},
 en:{gm:"Game master",ch:"Characters",foot:"Unofficial fan scenario for Kingdom Death: Monster. Stats for gear, monsters and the Red Witches come from the original cards and rulebooks. Progress is saved in this browser.",
@@ -268,12 +269,12 @@ en:{gm:"Game master",ch:"Characters",foot:"Unofficial fan scenario for Kingdom D
  mods:"Showdown modifiers",modsNone:"None yet. Decisions add rules for the showdown here.",survivors:"Survivors",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",
  holds:"Carries the bundle",dead:"Dead",young:"Accepted youth",rewind:"Rewind",changed:"Changed",fa:"FA",dis:"Disorder",events:"Story events",dice:"Dice",scent:"Scent",notRolled:"Not rolled yet.",
  log:"Log",noLog:"No entries yet.",notes:"Notes",notesPh:"Names, injuries, loose threads",reset:"Reset vignette",resetSure:"Really reset everything?",
- dust:"Turned to dust. No rewind.",ageMov:"−1 movement",ageStr:"−1 strength, −1 evasion",lostW:(n,l)=>n+" at "+l+": the vignette is lost.",dark:"Darkness: survivors −1 accuracy, lion +1 accuracy and +1 movement.",carrierDead:"The bundle carrier is dead: the vignette is lost.",allDead:"All protectors are dead: the vignette is lost.",
+ dust:"Turned to dust. No rewind.",ageMov:"−1 movement",ageStr:"−1 strength, −1 evasion",lostW:(n,l)=>n+" at "+l+": the vignette is lost.",dark:"Darkness: survivors −1 accuracy, lion +1 accuracy and +1 movement.",carrierDead:"The bundle carrier is dead: the vignette is lost.",droppedSd:"The bundle is on the ground. If the lion ends its move on it, the vignette is lost. Pick it up: stand adjacent and spend an activation, then mark them as “Carries the bundle”.",droppedStory:"Nobody carries the child. In the showdown it lies at a board edge, and Scent always targets it.",allDead:"All protectors are dead: the vignette is lost.",
  chIntro:"Current state of all survivors, with every change from the decisions. New things are highlighted, lost ones struck through. For printing there are the starting sheets as PDF; write changes on them by hand.",
  wp:"Weapon proficiency",gear:"Gear",fas:"Fighting arts",abs:"Abilities from the vignette",diss:"Disorders",special:"Special rules",bg:"Background",goal:"Personal goal",goalDone:"Fulfilled",goalMark:"Mark as fulfilled",keine:"None",gloss:"Gear and abilities of this vignette",
- all:"All",gets:"gains",loses:"loses",carries:"carries the bundle",sdPre:"Showdown: ",
+ all:"All",gets:"gains",loses:"loses",carries:"carries the bundle",nobodyCarries:"Nobody carries the bundle",sdPre:"Showdown: ",
  lNext:"On to act ",lDec:"Decision act ",lRoad:"Road event rolled: ",lCarry:"Carry-over applied: survival 2, shackles, bleeding and circles reset",lOut:"Outcome: ",lEndL:n=>"End of monster phase: lantern glow −"+n,lEndW:n=>"End of monster phase: "+n+" blood circle(s) placed (correct with − for defeated witches)",lEnd:"End of monster phase",
- lLanOn:"Ilse carries the lantern",lLanOff:"Ilse sets the lantern down",lThread:"Thread cut: time spiral −1",lDust:n=>n+" turns to dust",lDead:n=>n+" is dead",lHold:n=>n+" now carries the bundle",
+ lLanOn:"Ilse carries the lantern",lLanOff:"Ilse sets the lantern down",lThread:"Thread cut: time spiral −1",lDust:n=>n+" turns to dust",lDead:n=>n+" is dead",lHold:n=>n+" now carries the bundle",lDrop:n=>n+" puts the bundle down",reqSkip:(w,i)=>`Skipped: ${w} doesn't have ${i}.`,reqOpt:(w,i)=>`Only if ${w} has ${i}`,
  lYoung:(n,f)=>n+" accepts youth: years 0, fighting arts lost"+(f?" (Promise: no spiral)":", time spiral +1"),lRew:n=>n+" is rewound: starting space, knocked down, survival 1, years −2, time spiral +1",lEv:"Event: ",lGoal:"Personal goal fulfilled: ",
  scentYes:l=>`Scent applies (1–${l}): the bundle carrier becomes the target.`,scentNo:l=>`Scent doesn't apply (1–${l}): normal target.`,die:"d",rolled:t=>"d"+t+" rolled.",cry:"The Child Cries"}};
 const KEY="kdm-gm-v2";
@@ -318,7 +319,7 @@ function fxText(f){
   const [w,k,v]=f,t=L();
   if(w==="mod")return ["m",t.sdPre+modT(k)];
   if(w==="trk")return ["",tname(k)+" "+(v>0?"+":"")+v];
-  if(w==="holder")return ["",k+" "+t.carries];
+  if(w==="holder")return ["",k?k+" "+t.carries:t.nobodyCarries];
   const who=w==="all"?t.all:w;
   if(k==="+gear")return ["g",who+" "+t.gets+" "+nm(v)];
   if(k==="-gear")return ["g",who+" "+t.loses+" "+nm(v)];
@@ -333,7 +334,7 @@ function applyFx(list,sign,src){
   for(const f of list){const [w,k,v]=f;
     if(w==="mod"){if(sign>0)s.mods.push([k,src]);else{const i=s.mods.findIndex(m=>m[0]===k);if(i>=0)s.mods.splice(i,1)}continue}
     if(w==="trk"){setT(k,s.t[k]+v*sign);continue}
-    if(w==="holder"){s.holder=sign>0?idx(k):idx("Brann");continue}
+    if(w==="holder"){s.holder=sign>0?(k?idx(k):-1):idx("Brann");continue}
     const targets=w==="all"?s.sv.map((_,i)=>i):[idx(w)];
     for(const i of targets){const x=s.sv[i];if(!x)continue;
       const arr={"+gear":"gear","+fa":"fa","+ab":"ab","+dis":"dis"}[k];
@@ -369,9 +370,13 @@ function gmxBlock(){const g=AX().gmx[S().act],t=L();if(!g)return "";
   if(g.dial.leichter.length||g.dial.haerter.length)h+=`<h4>${t.dials}</h4><div class="dials"><div><b>${t.easier}</b><ul>${g.dial.leichter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><b>${t.harder}</b><ul>${g.dial.haerter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
   if(g.desc.length)h+=`<h4>${t.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   return h+`</div></details>`;}
-function choicesBlock(){const s=S(),a=ACT(),ax=ACTX();let h="";
-  (a.choices||[]).forEach((c,ci)=>{const key=s.act+"-"+ci,sel=s.ch[key],cx=ax.choices[ci];
-    h+=`<div class="choice"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}"><b>${esc(cx.opts[oi].l)}</b><span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}</div></div>`});
+const hasReq=r=>{if(!r)return true;const x=S().sv[idx(r[0])];return !!x&&x.gear.includes(r[1])};
+function choicesBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();let h="";
+  (a.choices||[]).forEach((c,ci)=>{const key=s.act+"-"+ci,cx=ax.choices[ci];
+    if(s.ch[key]!==undefined&&(!hasReq(c.req)||!hasReq(c.opts[s.ch[key]].req))){applyFx(c.opts[s.ch[key]].fx,-1);delete s.ch[key]}
+    const sel=s.ch[key];
+    if(!hasReq(c.req)){h+=`<div class="choice off"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><p class="kick">${esc(t.reqSkip(c.req[0],nm(c.req[1])))}</p></div>`;return}
+    h+=`<div class="choice"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}" ${hasReq(o.req)?"":"disabled"}><b>${esc(cx.opts[oi].l)}</b>${o.req&&!hasReq(o.req)?`<span class="fl"><i>${esc(t.reqOpt(o.req[0],nm(o.req[1])))}</i></span>`:""}<span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}</div></div>`});
   return h;}
 function act(){
   const s=S(),a=ACT(),ax=ACTX(),t=L();
@@ -431,6 +436,7 @@ function warn(){const s=S(),d=AD(),t=L();const w=[];
   d.trackers.forEach(tr=>{const l=tr.lose!==undefined?loseAt(tr.id):undefined;if(l!==undefined&&s.t[tr.id]>=l&&ACT().show)w.push(t.lostW(tname(tr.id),l))});
   if(cur==="lion"&&ACT().show&&s.t.glut===0)w.push(t.dark);
   if(cur==="lion"&&s.holder!==null&&s.holder>=0&&s.sv[s.holder].dead)w.push(t.carrierDead);
+  if(AD().holder&&s.holder===-1)w.push(ACT().show?t.droppedSd:t.droppedStory);
   if(s.sv.every((x,i)=>x.dead||(cur==="witch"&&DD()[i].n==="Sela")))w.push(t.allDead);
   return w.map(x=>`<div class="banner">${esc(x)}</div>`).join("");}
 
@@ -487,7 +493,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.s){const i=+b.dataset.s,k=b.dataset.k,x=s.sv[i];x[k]=Math.max(0,x[k]+(+b.dataset.d));
     if(k==="years"&&x.years>=6&&!x.dead){x.dead=true;log(t.lDust(DD()[i].n))}render();return}
   if(b.dataset.dead){const i=+b.dataset.dead;s.sv[i].dead=!s.sv[i].dead;if(s.sv[i].dead)log(t.lDead(DD()[i].n));render();return}
-  if(b.dataset.hold){s.holder=+b.dataset.hold;log(t.lHold(DD()[s.holder].n));render();return}
+  if(b.dataset.hold){const i=+b.dataset.hold;if(s.holder===i){s.holder=-1;log(t.lDrop(DD()[i].n))}else{s.holder=i;log(t.lHold(DD()[i].n))}render();return}
   if(b.dataset.young){const i=+b.dataset.young,x=s.sv[i];if(!x.young){x.young=true;x.years=0;x.fa.length=0;
       const free=x.ab.includes("Das Versprechen");if(!free)setT("spirale",s.t.spirale+1);log(t.lYoung(DD()[i].n,free))}else x.young=false;render();return}
   if(b.dataset.rew){const i=+b.dataset.rew,x=s.sv[i];if(x.years>=6)return;x.dead=false;x.surv=1;x.years=Math.max(0,x.years-2);setT("spirale",s.t.spirale+1);log(t.lRew(DD()[i].n));render();return}

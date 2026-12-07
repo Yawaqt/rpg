@@ -28,3 +28,10 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 
 ## Offen
 1. Erledigt: Karten mit Nebel (Kachelraster, Storage-RLS pro Kachel), Handouts, Rätsel mit Antworten (Stufe 3)
+
+## Dezember 2026 (2)
+- Fang im Schnee: Kind kann liegen gelassen werden (4. Antwort), Bündel im Werkzeug ablegbar (Klick auf aktiven Träger), Warnhinweise; Siegtext neutral.
+- Entscheidungen mit Voraussetzung (`req: [Figur, Gegenstand]` an Frage oder Antwort): Manhunter (Münze), Pariah (Zahn), Watcher (Chronik), Flower Knight (Blüte).
+- Fehlende Kartentexte ergänzt: Flower Addiction, Timeless Eye, Mighty Strike. Prüfskript: /home/claude/checks/sim.py (alle Entscheidungswege).
+- Kartensammlung (Tabelle cards, Admin → Karten), Vorbereitungsliste (#c=<id>/prep, #prep=<id>), Spielhistorie (play_history), Spieleransicht für die Spielleitung.
+- Idee für später: Kampagnen-Editor für alle (noch nicht gebaut).

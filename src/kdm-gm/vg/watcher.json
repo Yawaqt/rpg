@@ -1,109 +1,765 @@
 {
-"id":"watcher",
-"name":"Die letzte Laterne ¦ The Last Lantern",
-"sub":"Watcher · Lantern Year 20 · finaler Showdown in Akt IV ¦ Watcher · lantern year 20 · final showdown in act IV",
-"trackers":[
- {"id":"lamps","n":"Brennende Laternen der Siedlung ¦ Burning lanterns of the settlement","min":0,"max":8,"start":6,"lose":0,"tick":-1,"h":"Der Watcher holt sich am Ende jeder Monster Phase eine Laterne in seinen Hort. Bei 0 ist die Siedlung dunkel: verloren. Neu entzünden: Ein Survivor neben dem Lantern Hoard gibt Activation und Movement aus, +1. ¦ At the end of every monster phase the Watcher takes one lantern into its hoard. At 0 the settlement is dark: lost. Rekindle: a survivor adjacent to the Lantern Hoard spends activation and movement, +1."},
- {"id":"names","n":"Gerufene Ahnen ¦ Ancestors called","min":0,"max":4,"start":0,"h":"Jeder gerufene Ahne ist ein Name aus der Chronik der Siedlung. Wird in den Akten vergeben und im Showdown verbraucht (siehe Ereignisse). ¦ Every ancestor called is a name from the settlement's chronicle. Gained in the acts and spent in the showdown (see events)."}
-],
-"bigc":[["lamps",">=",3]],
-"items":{
- "Die Chronik ¦ The Chronicle":"Item. Die Knochentafeln der Siedlung. Solange der Träger lebt, darf die Gruppe einmal pro Runde einen Ahnen rufen (Gerufene Ahnen −1): Ein Survivor bekommt +1 Strength bis Rundenende. ¦ Item. The settlement's bone tablets. While the bearer lives, once per round the group may call an ancestor (ancestors called −1): a survivor gains +1 strength until the end of the round.",
- "Erste Laterne ¦ First Lantern":"Item. Die Laterne, mit der alles begann. Der Watcher kann sie nicht holen: Brennende Laternen fallen nie unter 1, solange der Träger lebt. ¦ Item. The lantern it all began with. The Watcher can't take it: burning lanterns never drop below 1 while the bearer lives.",
- "Kinderhandabdruck ¦ Child's Handprint":"Item. Ein Knochenplättchen mit dem Abdruck eines Kindes. Einmal pro Showdown: Alle Survivors in Reichweite 3 verlieren 2 Insanity. ¦ Item. A bone tablet with a child's handprint. Once per showdown: all survivors within 3 spaces lose 2 insanity.",
- "Hüter der Flamme ¦ Keeper of the Flame":"Ability. Neu entzünden kostet diesen Survivor nur seine Activation. ¦ Ability. Rekindling costs this survivor only their activation.",
- "Letzter Schwur ¦ Last Oath":"Ability. Wenn dieser Survivor sterben würde, darf er stattdessen eine letzte Activation ausführen und stirbt danach. ¦ Ability. If this survivor would die, they may instead take one last activation and die afterwards.",
- "Alter Stolz ¦ Old Pride":"Ability. +1 Accuracy, solange kein anderer Survivor neben diesem steht. ¦ Ability. +1 accuracy while no other survivor stands next to this one.",
- "Unter Beobachtung ¦ Watched":"Ability. Der Watcher wählt diesen Survivor bei Gleichstand immer als Ziel. Dafür +1 Evasion. ¦ Ability. The Watcher always picks this survivor as target on a tie. In return +1 evasion."
-},
-"acts":[
- {"t":"Zwanzig Jahre ¦ Twenty Years",
-  "read":["Zwanzig Lantern Years. Die Siedlung hat Mauern aus Knochen, Kinder, die nie das erste Licht gesehen haben, und eine Wand voller Namen. ¦ Twenty lantern years. The settlement has walls of bone, children who never saw the first light, and a wall full of names.",
-   "Heute Nacht gehen die Laternen aus, eine nach der anderen, von außen nach innen. Niemand löscht sie. Etwas sammelt sie ein. ¦ Tonight the lanterns go out, one by one, from the outside in. No one puts them out. Something is collecting them."],
-  "gm":["Das ist eine Abschiedsvignette: Die vier Survivors sind die Ältesten der Siedlung. Lass jeden Spieler erzählen, was sein Survivor in zwanzig Jahren verloren hat. ¦ This is a farewell vignette: the four survivors are the settlement's elders. Have each player tell what their survivor has lost in twenty years.",
-   "Der Watcher selbst bleibt bis Akt IV unsichtbar. Beschreibe nur Laternen, die erlöschen, und das Gefühl, beobachtet zu werden. ¦ The Watcher itself stays invisible until act IV. Only describe lanterns going out and the feeling of being watched.",
-   "Zwei Tracker: Brennende Laternen (verlieren bei 0) und Gerufene Ahnen (Hilfe im Showdown). ¦ Two trackers: burning lanterns (lost at 0) and ancestors called (help in the showdown)."],
-  "choices":[
-   {"q":"Was retten sie zuerst? ¦ What do they save first?","opts":[
-     {"l":"Die Kinder ¦ The children","e":"Sie bringen sie in die Steinhalle. Tamsin bleibt bei ihnen, bis sie schlafen. ¦ They bring them to the stone hall. Tamsin stays with them until they sleep.","fx":[["Tamsin","+gear","Kinderhandabdruck"],["trk","lamps",-1]]},
-     {"l":"Die Chronik ¦ The chronicle","e":"Rodrik reißt die Knochentafeln von der Wand. Jeder Name ein Ahne. ¦ Rodrik tears the bone tablets off the wall. Every name an ancestor.","fx":[["Rodrik","+gear","Die Chronik"],["trk","names",2],["mod","Die Siedlung hat Records: Der Watcher bekommt +2 Toughness. ¦ The settlement has Records: the Watcher gains +2 toughness."]]},
-     {"l":"Die Laternen ¦ The lanterns","e":"Sie laufen von Haus zu Haus und entzünden, was geht. ¦ They run from house to house and relight what they can.","fx":[["trk","lamps",2],["all","surv",-1]]}]},
-   {"q":"Die Jüngeren wollen mitkämpfen. ¦ The younger ones want to fight too.","opts":[
-     {"l":"Verbieten ¦ Forbid it","e":"Das ist ihre Aufgabe, nicht die der Kinder. ¦ This is their task, not the children's.","fx":[["all","cou",1]]},
-     {"l":"Sie die Laternen tragen lassen ¦ Let them carry lanterns","e":"Kleine Lichter überall in der Siedlung. ¦ Small lights all over the settlement.","fx":[["trk","lamps",1],["all","ins",1]]}]},
-   {"q":"Die Älteste, Mabh, will die Erste Laterne aus dem Grab holen. ¦ The eldest, Mabh, wants to take the First Lantern from its grave.","opts":[
-     {"l":"Ja ¦ Yes","e":"Sie gräbt mit bloßen Händen. Die Laterne ist kalt, aber sie brennt noch. ¦ She digs with bare hands. The lantern is cold, but it still burns.","fx":[["Mabh","+gear","Erste Laterne"],["Mabh","+dis","Traumatized"]]},
-     {"l":"Nein, lass die Toten ruhen ¦ No, let the dead rest","e":"Mabh fügt sich und betet stattdessen. ¦ Mabh yields and prays instead.","fx":[["Mabh","+ab","Hüter der Flamme"],["trk","names",1]]}]}],
-  "gmx":{"wenn":[["Die Spieler wollen fliehen ¦ The players want to flee","Wohin? Draußen ist es dunkel, seit zwanzig Jahren. Lass sie es aussprechen und dann bleiben. ¦ Where to? Outside it has been dark for twenty years. Let them say it and then stay."],["Jemand will die Kinder kämpfen lassen ¦ Someone wants the children to fight","Erlaube es nicht als Regel. Ein Kind läuft trotzdem mit: Im Showdown W10 pro Runde, bei 1 wird es Ziel. ¦ Don't allow it as a rule. One child runs along anyway: in the showdown d10 each round, on a 1 it becomes the target."]],
-   "dial":{"leichter":["Brennende Laternen startet bei 7. ¦ Burning lanterns starts at 7."],"haerter":["Brennende Laternen startet bei 5. ¦ Burning lanterns starts at 5."]},
-   "desc":["Die Laternen erlöschen nicht flackernd, sondern sauber, wie zugedreht. ¦ The lanterns don't flicker out but end cleanly, as if turned off.","Auf jedem Dach glänzt etwas, das wie ein Auge aussieht und keines ist. ¦ On every roof something gleams that looks like an eye and isn't.","Die Wand der Namen ist warm. ¦ The wall of names is warm."]}},
- {"t":"Die Wand der Namen ¦ The Wall of Names",
-  "read":["Im Steinsaal steht die Wand mit allen Toten der Siedlung. Neben einigen Namen sind die Ritzungen frisch, als hätte jemand sie nachgezogen. ¦ In the stone hall stands the wall with all of the settlement's dead. Beside some names the carvings are fresh, as if someone had traced them again.",
-   "Neben deinem Namen steht ein Strich. Du erinnerst dich nicht, gestorben zu sein. ¦ Beside your name there is a mark. You don't remember dying."],
-  "gm":["Der Watcher kennt die Siedlung. Er hat jeden Tod gesehen. Lass jeden Spieler einen Toten von der Wand wählen, den sein Survivor kannte. ¦ The Watcher knows the settlement. It has seen every death. Let each player pick a dead person from the wall whom their survivor knew.",
-   "Zwei Entscheidungen, dann der Würfelwurf an der Wand. ¦ Two decisions, then the roll at the wall."],
-  "choices":[
-   {"q":"Wessen Namen rufen sie? ¦ Whose names do they call?","opts":[
-     {"l":"Die Gründer ¦ The founders","e":"Die ersten vier, die im Dunkeln aufwachten. ¦ The first four who woke in the dark.","fx":[["trk","names",2],["all","ins",1]]},
-     {"l":"Die eigenen Kinder ¦ Their own children","e":"Es tut weh, und es macht stark. ¦ It hurts, and it makes them strong.","fx":[["all","cou",1],["all","ins",2],["trk","names",1]]},
-     {"l":"Niemanden, die Toten sollen schlafen ¦ No one, the dead should sleep","e":"Sie wenden sich ab. ¦ They turn away.","fx":[["all","ins",-1]]}]},
-   {"q":"Halvard will allein auf den Turm, um den Watcher zu sehen. ¦ Halvard wants to climb the tower alone to see the Watcher.","opts":[
-     {"l":"Ihn lassen ¦ Let him","e":"Er kommt wieder herunter und sagt nichts. Aber er steht jetzt anders. ¦ He comes back down and says nothing. But he stands differently now.","fx":[["Halvard","+ab","Unter Beobachtung"],["Halvard","+dis","Secretive"]]},
-     {"l":"Alle gehen ¦ Everyone goes","e":"Oben ist nur der Wind und ein Lichtpunkt, der näher kommt. ¦ At the top there is only wind and a point of light coming closer.","fx":[["mod","Die Survivors stellen sich in Runde 1 frei auf und sind zuerst dran. ¦ The survivors deploy freely in round 1 and go first."]]},
-     {"l":"Niemand geht ¦ No one goes","e":"Halvard ist beleidigt. Alter Stolz. ¦ Halvard is offended. Old pride.","fx":[["Halvard","+ab","Alter Stolz"]]}]}],
-  "roll":{"n":"An der Wand (W10) ¦ At the wall (d10)","rows":[["1–3","Ein Name verschwindet, während ihr hinseht. Brennende Laternen −1. ¦ A name vanishes while you look. Burning lanterns −1."],["4–7","Die Ritzungen glühen schwach und erlöschen. ¦ The carvings glow faintly and go dark."],["8–10","Ein Name glüht weiter: Gerufene Ahnen +1. ¦ One name keeps glowing: ancestors called +1."]]},
-  "gmx":{"wenn":[["Ein Spieler will seinen eigenen Namen auskratzen ¦ A player wants to scratch out their own name","Lass es zu. Er bekommt Letzter Schwur und +1 Insanity. ¦ Allow it. They gain Last Oath and +1 insanity."],["Die Gruppe trödelt an der Wand ¦ The group dawdles at the wall","Brennende Laternen −1. Draußen wird es dunkler. ¦ Burning lanterns −1. Outside it grows darker."]],
-   "dial":{"leichter":["Zweimal an der Wand würfeln, die Gruppe wählt. ¦ Roll twice at the wall, the group picks."],"haerter":["Das Würfelergebnis 4–7 kostet ebenfalls 1 Laterne. ¦ The result 4–7 also costs 1 lantern."]},
-   "desc":["Die Namen der Toten sind tiefer eingeritzt als die der Lebenden. ¦ The names of the dead are carved deeper than those of the living.","Kerzenwachs und Knochenstaub. ¦ Candle wax and bone dust.","Hinter der Wand atmet etwas sehr langsam. ¦ Behind the wall something breathes very slowly."]}},
- {"t":"Der Lantern Hoard ¦ The Lantern Hoard",
-  "read":["Mitten auf dem Platz liegt ein Berg aus Laternen, die in zwanzig Jahren verloren gingen. Jede noch warm. Jede trägt einen Namen. ¦ In the middle of the square lies a mountain of lanterns lost over twenty years. Each still warm. Each bears a name.",
-   "Darüber schwebt etwas, das kein Gesicht hat und euch trotzdem ansieht. ¦ Above it floats something without a face that is looking at you anyway."],
-  "gm":["Die letzte Vorbereitung. Wer jetzt noch etwas sagen will, sagt es. ¦ The last preparation. Whoever still wants to say something says it now.",
-   "Drei Entscheidungen, dann direkt Akt IV. ¦ Three decisions, then straight to act IV."],
-  "choices":[
-   {"q":"Im Hort liegt Tamsins erste Laterne, verloren vor fünfzehn Jahren. ¦ In the hoard lies Tamsin's first lantern, lost fifteen years ago.","opts":[
-     {"l":"Zurückholen ¦ Take it back","e":"Sie greift hinein. Das Licht verbrennt ihr die Hand, aber es gehört ihr. ¦ She reaches in. The light burns her hand, but it is hers.","fx":[["Tamsin","Strength",1],["Tamsin","+dis","Hemophobia"],["trk","lamps",1]]},
-     {"l":"Liegen lassen ¦ Leave it","e":"Was weg ist, ist weg. ¦ What is gone is gone.","fx":[["Tamsin","+ab","Letzter Schwur"]]}]},
-   {"q":"Rodrik will dem Watcher die Chronik vorlesen. ¦ Rodrik wants to read the chronicle to the Watcher.","opts":[
-     {"l":"Ihn lesen lassen ¦ Let him read","e":"Name um Name. Der Watcher hört zu. Zum ersten Mal. ¦ Name after name. The Watcher listens. For the first time.","fx":[["mod","Der Watcher verliert seine erste Activation. ¦ The Watcher loses its first activation."],["Rodrik","ins",2]]},
-     {"l":"Die Chronik verstecken ¦ Hide the chronicle","e":"Was er nicht kennt, kann er nicht holen. ¦ What it doesn't know it can't take.","fx":[["Rodrik","-gear","Die Chronik"],["mod","Der Watcher bekommt keine +2 Toughness durch Records. ¦ The Watcher gains no +2 toughness from Records."]]},
-     {"l":"Keine Zeit ¦ No time","e":"Sie greifen an, bevor er es sich anders überlegt. ¦ They attack before it changes its mind.","fx":[["mod","Erste Attacke jedes Survivors +1 Accuracy. ¦ Each survivor's first attack +1 accuracy."]]}]},
-   {"q":"Wer spricht den letzten Satz? ¦ Who speaks the last words?","opts":[
-     {"l":"Mabh ¦ Mabh","e":"Wir waren nie allein. Du warst immer da. ¦ We were never alone. You were always there.","fx":[["all","ins",-1],["Mabh","cou",1]]},
-     {"l":"Halvard ¦ Halvard","e":"Genug geschaut. ¦ Enough watching.","fx":[["Halvard","+fa","Mighty Strike"]]},
-     {"l":"Alle zusammen, die Namen ¦ All together, the names","e":"Vier Stimmen, zwanzig Jahre. ¦ Four voices, twenty years.","fx":[["trk","names",1],["all","surv",1]]}]}],
-  "gmx":{"wenn":[["Die Spieler wollen den Hort anzünden ¦ The players want to set the hoard on fire","Er brennt bereits, mit kaltem Licht. Wer ihn berührt, bekommt +1 Insanity. ¦ It already burns, with cold light. Whoever touches it gains +1 insanity."],["Jemand will mit dem Watcher verhandeln ¦ Someone wants to negotiate with the Watcher","Er antwortet mit der Stimme eines Toten von der Wand. Er will nur zusehen. Bis zum Ende. ¦ It answers in the voice of a dead person from the wall. It only wants to watch. Until the end."]],
-   "dial":{"leichter":["Gerufene Ahnen +1. ¦ Ancestors called +1."],"haerter":["Brennende Laternen −1. ¦ Burning lanterns −1."]},
-   "desc":["Die Laternen im Hort klirren leise, wie Zähne. ¦ The lanterns in the hoard clink softly, like teeth.","Man sieht sich selbst in jeder Glasscheibe, jünger. ¦ You see yourself in every pane of glass, younger.","Kein Wind, aber alle Flammen neigen sich zu ihm. ¦ No wind, yet every flame leans towards it."]}},
- {"t":"Der Watcher ¦ The Watcher","show":true,"final":true,
-  "read":["Dann senkt er sich herab. Unendlich langsam und zugleich schon da. ¦ Then it descends. Infinitely slow and already here.",
-   "Ihr habt zwanzig Jahre gelebt, weil er zugesehen hat. Heute schaut ihr zurück. ¦ You lived twenty years because it watched. Today you look back."],
-  "gm":["Showdown gegen den Watcher nach dem Grundregelbuch aufbauen, mit dem Lantern Hoard. Toughness gleich dem Lantern Year (hier 20), +2 wenn die Siedlung Records hat (Modifikator aus Akt I). Danach alle Modifikatoren anwenden. ¦ Set up the Watcher showdown per the core rulebook, with the Lantern Hoard. Toughness equals the lantern year (here 20), +2 if the settlement has Records (modifier from act I). Then apply all modifiers.",
-   "Am Ende jeder Monster Phase sinken die Brennenden Laternen um 1 (Knopf). Neu entzünden am Hort hebt sie. ¦ At the end of every monster phase burning lanterns drop by 1 (button). Rekindling at the hoard raises them.",
-   "Ahnen rufen: Gerufene Ahnen −1, ein Survivor bekommt +1 Strength bis Rundenende (mit der Chronik einmal pro Runde, ohne nur einmal pro Showdown). ¦ Call an ancestor: ancestors called −1, a survivor gains +1 strength until the end of the round (once per round with the chronicle, otherwise once per showdown).",
-   "Verloren bei 0 brennenden Laternen oder wenn alle Survivors tot sind. ¦ Lost at 0 burning lanterns or when all survivors are dead."],
-  "events":[
-   {"tr":"Brennende Laternen fallen zum ersten Mal auf 2 ¦ Burning lanterns fall to 2 for the first time","n":"Die Siedlung sieht zu ¦ The Settlement Watches","r":"Aus jedem Fenster schauen die Kinder. ¦ The children look out of every window.","x":"Alle Survivors +1 Courage und +1 Insanity. ¦ All survivors +1 courage and +1 insanity."},
-   {"tr":"Ein Survivor stirbt ¦ A survivor dies","n":"Ein Name mehr ¦ One More Name","r":"An der Wand ritzt sich ein neuer Name, ohne Hand. ¦ On the wall a new name carves itself, without a hand.","x":"Gerufene Ahnen +1. Alle anderen +1 Survival. ¦ Ancestors called +1. All others +1 survival."},
-   {"tr":"Die Hälfte der AI-Karten ist weg ¦ Half the AI cards are gone","n":"Zwanzig Jahre zurück ¦ Twenty Years Back","r":"Für einen Moment steht ihr wieder im ersten Licht, jung, nackt, mit einem Stein in der Hand. ¦ For a moment you stand in the first light again, young, naked, a stone in your hand.","x":"Jeder Survivor darf eine Fighting Art für diese Runde doppelt nutzen oder 2 Insanity verlieren. ¦ Each survivor may use one fighting art twice this round or lose 2 insanity."},
-   {"tr":"Start der Monster Phase: W10 = 1 ¦ Start of monster phase: d10 = 1","n":"Der Blick ¦ The Gaze","r":"Er sieht nur einen von euch an. ¦ It looks at only one of you.","x":"Der Survivor mit der höchsten Insanity verliert seine nächste Activation. ¦ The survivor with the highest insanity loses their next activation."},
-   {"tr":"Höchstens 3 Karten im AI-Deck ¦ At most 3 cards in the AI deck","n":"Alle Laternen ¦ All Lanterns","r":"Der Hort lodert auf. ¦ The hoard flares up.","x":"Brennende Laternen −1 sofort. Der Watcher bekommt +1 Accuracy bis Showdown-Ende. ¦ Burning lanterns −1 at once. The Watcher gains +1 accuracy until the end of the showdown."}],
-  "win":["Er fällt nicht. Er schließt die Augen, die er nie hatte. Der Hort zerfällt zu Asche und Glas. ¦ It doesn't fall. It closes the eyes it never had. The hoard crumbles to ash and glass.","Und über der Siedlung, zum ersten Mal seit zwanzig Jahren, ist der Himmel nicht schwarz. ¦ And above the settlement, for the first time in twenty years, the sky is not black."],
-  "lose":["Die letzte Laterne erlischt sauber, wie zugedreht. ¦ The last lantern goes out cleanly, as if turned off.","Im Dunkeln hört man nur noch, wie etwas sehr Großes zufrieden zusieht. ¦ In the dark you only hear something very large watching, content."],
-  "big":"Großer Sieg: mindestens 3 brennende Laternen und kein Survivor tot. ¦ Great victory: at least 3 burning lanterns and no survivor dead.",
-  "camp":["Sieg: Die Kampagne der Siedlung ist gewonnen. Die Überlebenden erhalten die Belohnungen des Watcher-Showdowns nach Regelbuch. Bei großem Sieg darf jeder Survivor einen Namen von der Wand streichen (eine Erinnerung, die nicht mehr schmerzt: −2 Insanity). ¦ Victory: the settlement's campaign is won. The survivors receive the Watcher showdown rewards per the rulebook. On a great victory each survivor may strike one name from the wall (a memory that no longer hurts: −2 insanity).","Niederlage: Die Siedlung ist verloren. Erzählt gemeinsam, wer im Dunkeln als Letzter den Namen eines anderen sagt. ¦ Defeat: the settlement is lost. Tell together who is the last to say someone else's name in the dark."],
-  "name":"Was ritzen sie als letzten Satz in die Wand? ¦ What do they carve as the last line on the wall?",
-  "gmx":{"wenn":[["Die Spieler vergessen den Hort ¦ The players forget the hoard","Lass eine Laterne aus dem Hort zu einem Survivor rollen. Ein Hinweis, keine Regel. ¦ Let a lantern roll from the hoard to a survivor. A hint, not a rule."],["Der Kampf dauert sehr lange ¦ The fight drags on","Toughness ist hoch. Erlaube einmal Ahnen rufen ohne Kosten. ¦ Toughness is high. Allow calling an ancestor once for free."],["Ein Survivor opfert sich bewusst ¦ A survivor sacrifices themselves on purpose","Gib dem Moment Raum. Brennende Laternen +2. ¦ Give the moment room. Burning lanterns +2."]],
-   "dial":{"leichter":["Laternen sinken nur jede zweite Monster Phase. ¦ Lanterns drop only every second monster phase."],"haerter":["Toughness 22 statt 20. ¦ Toughness 22 instead of 20."]},
-   "desc":["Er ist so still, dass man die eigenen Gelenke knacken hört. ¦ It is so silent you hear your own joints creak.","Licht fällt in ihn hinein und kommt nicht wieder heraus. ¦ Light falls into it and doesn't come out again.","Jede Bewegung von ihm ist schon geschehen, bevor ihr sie seht. ¦ Every movement it makes has already happened before you see it."]}}
-],
-"chars":[
- {"n":"Mabh","role":"Die Älteste, Shield ¦ The eldest, shield","bg":"Mabh war eine der ersten Kinder, die in der Siedlung geboren wurden. Sie hat jeden Gründer sterben sehen und jede Laterne gezählt. ¦ Mabh was one of the first children born in the settlement. She saw every founder die and counted every lantern.","voice":"Ruhig, feierlich, spricht die Toten mit Namen an, als wären sie da. ¦ Calm, solemn, addresses the dead by name as if they were present.","goal":"Halte das Licht. Wenn bei Showdown-Ende mindestens 3 Laternen brennen, +1 Understanding. ¦ Keep the light. If at least 3 lanterns burn at the end of the showdown, +1 understanding.","stats":{"Movement":5,"Accuracy":1,"Strength":1,"Evasion":0,"Luck":1,"Speed":0},"surv":5,"ins":3,"cou":3,"und":3,"wp":"Sword, Stufe 6 (Master) ¦ Sword, level 6 (master)","gear":["Beacon Shield","Lantern Sword","Lantern Helm","Lantern Mail","Lantern Gauntlets","Lantern Greaves"],"fa":["Leader","Crossarm Block"],"special":["Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."]},
- {"n":"Halvard","role":"Champion, Grand Weapon ¦ Champion, grand weapon","bg":"Halvard hat mehr Monster erschlagen als jeder andere. Seit sein Sohn starb, kämpft er, als hätte er nichts mehr zu verlieren. ¦ Halvard has slain more monsters than anyone else. Since his son died he fights as if he had nothing left to lose.","voice":"Laut, stolz, spöttisch gegenüber Angst, auch der eigenen. ¦ Loud, proud, mocking of fear, his own included.","goal":"Ein letzter großer Schlag. Wenn Halvard einen Perfect Hit gegen den Watcher landet, +1 Courage. ¦ One last great blow. If Halvard lands a perfect hit on the Watcher, +1 courage.","stats":{"Movement":6,"Accuracy":0,"Strength":3,"Evasion":0,"Luck":0,"Speed":0},"surv":4,"ins":4,"cou":3,"und":1,"wp":"Grand Weapon, Stufe 5 ¦ Grand weapon, level 5","gear":["Zanbato","White Lion Helm","White Lion Coat","White Lion Gauntlets","White Lion Skirt","White Lion Boots"],"fa":["Clutch Fighter","Tough"],"special":["Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."]},
- {"n":"Tamsin","role":"Mutter der Siedlung, Bone Darts ¦ Mother of the settlement, bone darts","bg":"Tamsin hat die Hälfte der Kinder der Siedlung geboren oder großgezogen. Sie kämpft nur noch selten, aber nie daneben. ¦ Tamsin bore or raised half the settlement's children. She seldom fights any more, but never misses.","voice":"Warm, bestimmt, mütterlich auch zu den anderen Alten. ¦ Warm, firm, motherly even towards the other elders.","goal":"Die Kinder sehen den Morgen. Wenn kein Survivor stirbt, +1 Survival und +1 Courage. ¦ The children see the morning. If no survivor dies, +1 survival and +1 courage.","stats":{"Movement":5,"Accuracy":2,"Strength":0,"Evasion":1,"Luck":1,"Speed":0},"surv":5,"ins":2,"cou":2,"und":2,"wp":"Bone Darts, Stufe 5 ¦ Bone darts, level 5","gear":["Bone Darts","Bone Dagger","Leather Mask","Leather Cuirass","Leather Bracers","Leather Skirt","Leather Boots"],"fa":["Strategist","Extra Sense"],"special":["Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."]},
- {"n":"Rodrik","role":"Chronist, Spear ¦ Chronicler, spear","bg":"Rodrik hat jeden Namen an die Wand geritzt, zwanzig Jahre lang. Er glaubt, dass der Watcher dieselben Namen kennt und sie auf seine Art bewahrt. ¦ Rodrik carved every name on the wall, for twenty years. He believes the Watcher knows the same names and keeps them in its own way.","voice":"Bedächtig, gelehrt, zitiert ständig Tote. ¦ Deliberate, learned, constantly quotes the dead.","goal":"Bewahre die Namen. Wenn bei Showdown-Ende Gerufene Ahnen mindestens 1 ist, +1 Understanding. ¦ Preserve the names. If ancestors called is at least 1 at the end of the showdown, +1 understanding.","stats":{"Movement":5,"Accuracy":1,"Strength":1,"Evasion":0,"Luck":0,"Speed":1},"surv":4,"ins":3,"cou":2,"und":3,"wp":"Spear, Stufe 5 ¦ Spear, level 5","gear":["King Spear","Lantern Helm","Lantern Mail","Lantern Gauntlets","Monster Grease"],"fa":["Tumble","Double Dash"],"special":["Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."]}
-],
-"tips":{
- "Mighty Strike":"Fighting Art. Bei einem Perfect Hit bekommst du +2 Strength bis zum Ende des Angriffs. ¦ Fighting art. On a perfect hit you gain +2 strength until the end of the attack."
-}
+ "id": "watcher",
+ "name": "Die letzte Laterne ¦ The Last Lantern",
+ "sub": "Watcher · Lantern Year 20 · finaler Showdown in Akt IV ¦ Watcher · lantern year 20 · final showdown in act IV",
+ "trackers": [
+  {
+   "id": "lamps",
+   "n": "Brennende Laternen der Siedlung ¦ Burning lanterns of the settlement",
+   "min": 0,
+   "max": 8,
+   "start": 6,
+   "lose": 0,
+   "tick": -1,
+   "h": "Der Watcher holt sich am Ende jeder Monster Phase eine Laterne in seinen Hort. Bei 0 ist die Siedlung dunkel: verloren. Neu entzünden: Ein Survivor neben dem Lantern Hoard gibt Activation und Movement aus, +1. ¦ At the end of every monster phase the Watcher takes one lantern into its hoard. At 0 the settlement is dark: lost. Rekindle: a survivor adjacent to the Lantern Hoard spends activation and movement, +1."
+  },
+  {
+   "id": "names",
+   "n": "Gerufene Ahnen ¦ Ancestors called",
+   "min": 0,
+   "max": 4,
+   "start": 0,
+   "h": "Jeder gerufene Ahne ist ein Name aus der Chronik der Siedlung. Wird in den Akten vergeben und im Showdown verbraucht (siehe Ereignisse). ¦ Every ancestor called is a name from the settlement's chronicle. Gained in the acts and spent in the showdown (see events)."
+  }
+ ],
+ "bigc": [
+  [
+   "lamps",
+   ">=",
+   3
+  ]
+ ],
+ "items": {
+  "Die Chronik ¦ The Chronicle": "Item. Die Knochentafeln der Siedlung. Solange der Träger lebt, darf die Gruppe einmal pro Runde einen Ahnen rufen (Gerufene Ahnen −1): Ein Survivor bekommt +1 Strength bis Rundenende. ¦ Item. The settlement's bone tablets. While the bearer lives, once per round the group may call an ancestor (ancestors called −1): a survivor gains +1 strength until the end of the round.",
+  "Erste Laterne ¦ First Lantern": "Item. Die Laterne, mit der alles begann. Der Watcher kann sie nicht holen: Brennende Laternen fallen nie unter 1, solange der Träger lebt. ¦ Item. The lantern it all began with. The Watcher can't take it: burning lanterns never drop below 1 while the bearer lives.",
+  "Kinderhandabdruck ¦ Child's Handprint": "Item. Ein Knochenplättchen mit dem Abdruck eines Kindes. Einmal pro Showdown: Alle Survivors in Reichweite 3 verlieren 2 Insanity. ¦ Item. A bone tablet with a child's handprint. Once per showdown: all survivors within 3 spaces lose 2 insanity.",
+  "Hüter der Flamme ¦ Keeper of the Flame": "Ability. Neu entzünden kostet diesen Survivor nur seine Activation. ¦ Ability. Rekindling costs this survivor only their activation.",
+  "Letzter Schwur ¦ Last Oath": "Ability. Wenn dieser Survivor sterben würde, darf er stattdessen eine letzte Activation ausführen und stirbt danach. ¦ Ability. If this survivor would die, they may instead take one last activation and die afterwards.",
+  "Alter Stolz ¦ Old Pride": "Ability. +1 Accuracy, solange kein anderer Survivor neben diesem steht. ¦ Ability. +1 accuracy while no other survivor stands next to this one.",
+  "Unter Beobachtung ¦ Watched": "Ability. Der Watcher wählt diesen Survivor bei Gleichstand immer als Ziel. Dafür +1 Evasion. ¦ Ability. The Watcher always picks this survivor as target on a tie. In return +1 evasion."
+ },
+ "acts": [
+  {
+   "t": "Zwanzig Jahre ¦ Twenty Years",
+   "read": [
+    "Zwanzig Lantern Years. Die Siedlung hat Mauern aus Knochen, Kinder, die nie das erste Licht gesehen haben, und eine Wand voller Namen. ¦ Twenty lantern years. The settlement has walls of bone, children who never saw the first light, and a wall full of names.",
+    "Heute Nacht gehen die Laternen aus, eine nach der anderen, von außen nach innen. Niemand löscht sie. Etwas sammelt sie ein. ¦ Tonight the lanterns go out, one by one, from the outside in. No one puts them out. Something is collecting them."
+   ],
+   "gm": [
+    "Das ist eine Abschiedsvignette: Die vier Survivors sind die Ältesten der Siedlung. Lass jeden Spieler erzählen, was sein Survivor in zwanzig Jahren verloren hat. ¦ This is a farewell vignette: the four survivors are the settlement's elders. Have each player tell what their survivor has lost in twenty years.",
+    "Der Watcher selbst bleibt bis Akt IV unsichtbar. Beschreibe nur Laternen, die erlöschen, und das Gefühl, beobachtet zu werden. ¦ The Watcher itself stays invisible until act IV. Only describe lanterns going out and the feeling of being watched.",
+    "Zwei Tracker: Brennende Laternen (verlieren bei 0) und Gerufene Ahnen (Hilfe im Showdown). ¦ Two trackers: burning lanterns (lost at 0) and ancestors called (help in the showdown)."
+   ],
+   "choices": [
+    {
+     "q": "Was retten sie zuerst? ¦ What do they save first?",
+     "opts": [
+      {
+       "l": "Die Kinder ¦ The children",
+       "e": "Sie bringen sie in die Steinhalle. Tamsin bleibt bei ihnen, bis sie schlafen. ¦ They bring them to the stone hall. Tamsin stays with them until they sleep.",
+       "fx": [
+        [
+         "Tamsin",
+         "+gear",
+         "Kinderhandabdruck"
+        ],
+        [
+         "trk",
+         "lamps",
+         -1
+        ]
+       ]
+      },
+      {
+       "l": "Die Chronik ¦ The chronicle",
+       "e": "Rodrik reißt die Knochentafeln von der Wand. Jeder Name ein Ahne. ¦ Rodrik tears the bone tablets off the wall. Every name an ancestor.",
+       "fx": [
+        [
+         "Rodrik",
+         "+gear",
+         "Die Chronik"
+        ],
+        [
+         "trk",
+         "names",
+         2
+        ],
+        [
+         "mod",
+         "Die Siedlung hat Records: Der Watcher bekommt +2 Toughness. ¦ The settlement has Records: the Watcher gains +2 toughness."
+        ]
+       ]
+      },
+      {
+       "l": "Die Laternen ¦ The lanterns",
+       "e": "Sie laufen von Haus zu Haus und entzünden, was geht. ¦ They run from house to house and relight what they can.",
+       "fx": [
+        [
+         "trk",
+         "lamps",
+         2
+        ],
+        [
+         "all",
+         "surv",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Die Jüngeren wollen mitkämpfen. ¦ The younger ones want to fight too.",
+     "opts": [
+      {
+       "l": "Verbieten ¦ Forbid it",
+       "e": "Das ist ihre Aufgabe, nicht die der Kinder. ¦ This is their task, not the children's.",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Sie die Laternen tragen lassen ¦ Let them carry lanterns",
+       "e": "Kleine Lichter überall in der Siedlung. ¦ Small lights all over the settlement.",
+       "fx": [
+        [
+         "trk",
+         "lamps",
+         1
+        ],
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Die Älteste, Mabh, will die Erste Laterne aus dem Grab holen. ¦ The eldest, Mabh, wants to take the First Lantern from its grave.",
+     "opts": [
+      {
+       "l": "Ja ¦ Yes",
+       "e": "Sie gräbt mit bloßen Händen. Die Laterne ist kalt, aber sie brennt noch. ¦ She digs with bare hands. The lantern is cold, but it still burns.",
+       "fx": [
+        [
+         "Mabh",
+         "+gear",
+         "Erste Laterne"
+        ],
+        [
+         "Mabh",
+         "+dis",
+         "Traumatized"
+        ]
+       ]
+      },
+      {
+       "l": "Nein, lass die Toten ruhen ¦ No, let the dead rest",
+       "e": "Mabh fügt sich und betet stattdessen. ¦ Mabh yields and prays instead.",
+       "fx": [
+        [
+         "Mabh",
+         "+ab",
+         "Hüter der Flamme"
+        ],
+        [
+         "trk",
+         "names",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen fliehen ¦ The players want to flee",
+      "Wohin? Draußen ist es dunkel, seit zwanzig Jahren. Lass sie es aussprechen und dann bleiben. ¦ Where to? Outside it has been dark for twenty years. Let them say it and then stay."
+     ],
+     [
+      "Jemand will die Kinder kämpfen lassen ¦ Someone wants the children to fight",
+      "Erlaube es nicht als Regel. Ein Kind läuft trotzdem mit: Im Showdown W10 pro Runde, bei 1 wird es Ziel. ¦ Don't allow it as a rule. One child runs along anyway: in the showdown d10 each round, on a 1 it becomes the target."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Brennende Laternen startet bei 7. ¦ Burning lanterns starts at 7."
+     ],
+     "haerter": [
+      "Brennende Laternen startet bei 5. ¦ Burning lanterns starts at 5."
+     ]
+    },
+    "desc": [
+     "Die Laternen erlöschen nicht flackernd, sondern sauber, wie zugedreht. ¦ The lanterns don't flicker out but end cleanly, as if turned off.",
+     "Auf jedem Dach glänzt etwas, das wie ein Auge aussieht und keines ist. ¦ On every roof something gleams that looks like an eye and isn't.",
+     "Die Wand der Namen ist warm. ¦ The wall of names is warm."
+    ]
+   }
+  },
+  {
+   "t": "Die Wand der Namen ¦ The Wall of Names",
+   "read": [
+    "Im Steinsaal steht die Wand mit allen Toten der Siedlung. Neben einigen Namen sind die Ritzungen frisch, als hätte jemand sie nachgezogen. ¦ In the stone hall stands the wall with all of the settlement's dead. Beside some names the carvings are fresh, as if someone had traced them again.",
+    "Neben deinem Namen steht ein Strich. Du erinnerst dich nicht, gestorben zu sein. ¦ Beside your name there is a mark. You don't remember dying."
+   ],
+   "gm": [
+    "Der Watcher kennt die Siedlung. Er hat jeden Tod gesehen. Lass jeden Spieler einen Toten von der Wand wählen, den sein Survivor kannte. ¦ The Watcher knows the settlement. It has seen every death. Let each player pick a dead person from the wall whom their survivor knew.",
+    "Zwei Entscheidungen, dann der Würfelwurf an der Wand. ¦ Two decisions, then the roll at the wall."
+   ],
+   "choices": [
+    {
+     "q": "Wessen Namen rufen sie? ¦ Whose names do they call?",
+     "opts": [
+      {
+       "l": "Die Gründer ¦ The founders",
+       "e": "Die ersten vier, die im Dunkeln aufwachten. ¦ The first four who woke in the dark.",
+       "fx": [
+        [
+         "trk",
+         "names",
+         2
+        ],
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Die eigenen Kinder ¦ Their own children",
+       "e": "Es tut weh, und es macht stark. ¦ It hurts, and it makes them strong.",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ],
+        [
+         "all",
+         "ins",
+         2
+        ],
+        [
+         "trk",
+         "names",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Niemanden, die Toten sollen schlafen ¦ No one, the dead should sleep",
+       "e": "Sie wenden sich ab. ¦ They turn away.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Halvard will allein auf den Turm, um den Watcher zu sehen. ¦ Halvard wants to climb the tower alone to see the Watcher.",
+     "opts": [
+      {
+       "l": "Ihn lassen ¦ Let him",
+       "e": "Er kommt wieder herunter und sagt nichts. Aber er steht jetzt anders. ¦ He comes back down and says nothing. But he stands differently now.",
+       "fx": [
+        [
+         "Halvard",
+         "+ab",
+         "Unter Beobachtung"
+        ],
+        [
+         "Halvard",
+         "+dis",
+         "Secretive"
+        ]
+       ]
+      },
+      {
+       "l": "Alle gehen ¦ Everyone goes",
+       "e": "Oben ist nur der Wind und ein Lichtpunkt, der näher kommt. ¦ At the top there is only wind and a point of light coming closer.",
+       "fx": [
+        [
+         "mod",
+         "Die Survivors stellen sich in Runde 1 frei auf und sind zuerst dran. ¦ The survivors deploy freely in round 1 and go first."
+        ]
+       ]
+      },
+      {
+       "l": "Niemand geht ¦ No one goes",
+       "e": "Halvard ist beleidigt. Alter Stolz. ¦ Halvard is offended. Old pride.",
+       "fx": [
+        [
+         "Halvard",
+         "+ab",
+         "Alter Stolz"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "roll": {
+    "n": "An der Wand (W10) ¦ At the wall (d10)",
+    "rows": [
+     [
+      "1–3",
+      "Ein Name verschwindet, während ihr hinseht. Brennende Laternen −1. ¦ A name vanishes while you look. Burning lanterns −1."
+     ],
+     [
+      "4–7",
+      "Die Ritzungen glühen schwach und erlöschen. ¦ The carvings glow faintly and go dark."
+     ],
+     [
+      "8–10",
+      "Ein Name glüht weiter: Gerufene Ahnen +1. ¦ One name keeps glowing: ancestors called +1."
+     ]
+    ]
+   },
+   "gmx": {
+    "wenn": [
+     [
+      "Ein Spieler will seinen eigenen Namen auskratzen ¦ A player wants to scratch out their own name",
+      "Lass es zu. Er bekommt Letzter Schwur und +1 Insanity. ¦ Allow it. They gain Last Oath and +1 insanity."
+     ],
+     [
+      "Die Gruppe trödelt an der Wand ¦ The group dawdles at the wall",
+      "Brennende Laternen −1. Draußen wird es dunkler. ¦ Burning lanterns −1. Outside it grows darker."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Zweimal an der Wand würfeln, die Gruppe wählt. ¦ Roll twice at the wall, the group picks."
+     ],
+     "haerter": [
+      "Das Würfelergebnis 4–7 kostet ebenfalls 1 Laterne. ¦ The result 4–7 also costs 1 lantern."
+     ]
+    },
+    "desc": [
+     "Die Namen der Toten sind tiefer eingeritzt als die der Lebenden. ¦ The names of the dead are carved deeper than those of the living.",
+     "Kerzenwachs und Knochenstaub. ¦ Candle wax and bone dust.",
+     "Hinter der Wand atmet etwas sehr langsam. ¦ Behind the wall something breathes very slowly."
+    ]
+   }
+  },
+  {
+   "t": "Der Lantern Hoard ¦ The Lantern Hoard",
+   "read": [
+    "Mitten auf dem Platz liegt ein Berg aus Laternen, die in zwanzig Jahren verloren gingen. Jede noch warm. Jede trägt einen Namen. ¦ In the middle of the square lies a mountain of lanterns lost over twenty years. Each still warm. Each bears a name.",
+    "Darüber schwebt etwas, das kein Gesicht hat und euch trotzdem ansieht. ¦ Above it floats something without a face that is looking at you anyway."
+   ],
+   "gm": [
+    "Die letzte Vorbereitung. Wer jetzt noch etwas sagen will, sagt es. ¦ The last preparation. Whoever still wants to say something says it now.",
+    "Drei Entscheidungen, dann direkt Akt IV. ¦ Three decisions, then straight to act IV."
+   ],
+   "choices": [
+    {
+     "q": "Im Hort liegt Tamsins erste Laterne, verloren vor fünfzehn Jahren. ¦ In the hoard lies Tamsin's first lantern, lost fifteen years ago.",
+     "opts": [
+      {
+       "l": "Zurückholen ¦ Take it back",
+       "e": "Sie greift hinein. Das Licht verbrennt ihr die Hand, aber es gehört ihr. ¦ She reaches in. The light burns her hand, but it is hers.",
+       "fx": [
+        [
+         "Tamsin",
+         "Strength",
+         1
+        ],
+        [
+         "Tamsin",
+         "+dis",
+         "Hemophobia"
+        ],
+        [
+         "trk",
+         "lamps",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Liegen lassen ¦ Leave it",
+       "e": "Was weg ist, ist weg. ¦ What is gone is gone.",
+       "fx": [
+        [
+         "Tamsin",
+         "+ab",
+         "Letzter Schwur"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Rodrik will dem Watcher die Chronik vorlesen. ¦ Rodrik wants to read the chronicle to the Watcher.",
+     "opts": [
+      {
+       "l": "Ihn lesen lassen ¦ Let him read",
+       "e": "Name um Name. Der Watcher hört zu. Zum ersten Mal. ¦ Name after name. The Watcher listens. For the first time.",
+       "fx": [
+        [
+         "mod",
+         "Der Watcher verliert seine erste Activation. ¦ The Watcher loses its first activation."
+        ],
+        [
+         "Rodrik",
+         "ins",
+         2
+        ]
+       ]
+      },
+      {
+       "l": "Die Chronik verstecken ¦ Hide the chronicle",
+       "e": "Was er nicht kennt, kann er nicht holen. ¦ What it doesn't know it can't take.",
+       "fx": [
+        [
+         "Rodrik",
+         "-gear",
+         "Die Chronik"
+        ],
+        [
+         "mod",
+         "Der Watcher bekommt keine +2 Toughness durch Records. ¦ The Watcher gains no +2 toughness from Records."
+        ]
+       ]
+      },
+      {
+       "l": "Keine Zeit ¦ No time",
+       "e": "Sie greifen an, bevor er es sich anders überlegt. ¦ They attack before it changes its mind.",
+       "fx": [
+        [
+         "mod",
+         "Erste Attacke jedes Survivors +1 Accuracy. ¦ Each survivor's first attack +1 accuracy."
+        ]
+       ]
+      }
+     ],
+     "req": [
+      "Rodrik",
+      "Die Chronik"
+     ]
+    },
+    {
+     "q": "Wer spricht den letzten Satz? ¦ Who speaks the last words?",
+     "opts": [
+      {
+       "l": "Mabh ¦ Mabh",
+       "e": "Wir waren nie allein. Du warst immer da. ¦ We were never alone. You were always there.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         -1
+        ],
+        [
+         "Mabh",
+         "cou",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Halvard ¦ Halvard",
+       "e": "Genug geschaut. ¦ Enough watching.",
+       "fx": [
+        [
+         "Halvard",
+         "+fa",
+         "Mighty Strike"
+        ]
+       ]
+      },
+      {
+       "l": "Alle zusammen, die Namen ¦ All together, the names",
+       "e": "Vier Stimmen, zwanzig Jahre. ¦ Four voices, twenty years.",
+       "fx": [
+        [
+         "trk",
+         "names",
+         1
+        ],
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen den Hort anzünden ¦ The players want to set the hoard on fire",
+      "Er brennt bereits, mit kaltem Licht. Wer ihn berührt, bekommt +1 Insanity. ¦ It already burns, with cold light. Whoever touches it gains +1 insanity."
+     ],
+     [
+      "Jemand will mit dem Watcher verhandeln ¦ Someone wants to negotiate with the Watcher",
+      "Er antwortet mit der Stimme eines Toten von der Wand. Er will nur zusehen. Bis zum Ende. ¦ It answers in the voice of a dead person from the wall. It only wants to watch. Until the end."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Gerufene Ahnen +1. ¦ Ancestors called +1."
+     ],
+     "haerter": [
+      "Brennende Laternen −1. ¦ Burning lanterns −1."
+     ]
+    },
+    "desc": [
+     "Die Laternen im Hort klirren leise, wie Zähne. ¦ The lanterns in the hoard clink softly, like teeth.",
+     "Man sieht sich selbst in jeder Glasscheibe, jünger. ¦ You see yourself in every pane of glass, younger.",
+     "Kein Wind, aber alle Flammen neigen sich zu ihm. ¦ No wind, yet every flame leans towards it."
+    ]
+   }
+  },
+  {
+   "t": "Der Watcher ¦ The Watcher",
+   "show": true,
+   "final": true,
+   "read": [
+    "Dann senkt er sich herab. Unendlich langsam und zugleich schon da. ¦ Then it descends. Infinitely slow and already here.",
+    "Ihr habt zwanzig Jahre gelebt, weil er zugesehen hat. Heute schaut ihr zurück. ¦ You lived twenty years because it watched. Today you look back."
+   ],
+   "gm": [
+    "Showdown gegen den Watcher nach dem Grundregelbuch aufbauen, mit dem Lantern Hoard. Toughness gleich dem Lantern Year (hier 20), +2 wenn die Siedlung Records hat (Modifikator aus Akt I). Danach alle Modifikatoren anwenden. ¦ Set up the Watcher showdown per the core rulebook, with the Lantern Hoard. Toughness equals the lantern year (here 20), +2 if the settlement has Records (modifier from act I). Then apply all modifiers.",
+    "Am Ende jeder Monster Phase sinken die Brennenden Laternen um 1 (Knopf). Neu entzünden am Hort hebt sie. ¦ At the end of every monster phase burning lanterns drop by 1 (button). Rekindling at the hoard raises them.",
+    "Ahnen rufen: Gerufene Ahnen −1, ein Survivor bekommt +1 Strength bis Rundenende (mit der Chronik einmal pro Runde, ohne nur einmal pro Showdown). ¦ Call an ancestor: ancestors called −1, a survivor gains +1 strength until the end of the round (once per round with the chronicle, otherwise once per showdown).",
+    "Verloren bei 0 brennenden Laternen oder wenn alle Survivors tot sind. ¦ Lost at 0 burning lanterns or when all survivors are dead."
+   ],
+   "events": [
+    {
+     "tr": "Brennende Laternen fallen zum ersten Mal auf 2 ¦ Burning lanterns fall to 2 for the first time",
+     "n": "Die Siedlung sieht zu ¦ The Settlement Watches",
+     "r": "Aus jedem Fenster schauen die Kinder. ¦ The children look out of every window.",
+     "x": "Alle Survivors +1 Courage und +1 Insanity. ¦ All survivors +1 courage and +1 insanity."
+    },
+    {
+     "tr": "Ein Survivor stirbt ¦ A survivor dies",
+     "n": "Ein Name mehr ¦ One More Name",
+     "r": "An der Wand ritzt sich ein neuer Name, ohne Hand. ¦ On the wall a new name carves itself, without a hand.",
+     "x": "Gerufene Ahnen +1. Alle anderen +1 Survival. ¦ Ancestors called +1. All others +1 survival."
+    },
+    {
+     "tr": "Die Hälfte der AI-Karten ist weg ¦ Half the AI cards are gone",
+     "n": "Zwanzig Jahre zurück ¦ Twenty Years Back",
+     "r": "Für einen Moment steht ihr wieder im ersten Licht, jung, nackt, mit einem Stein in der Hand. ¦ For a moment you stand in the first light again, young, naked, a stone in your hand.",
+     "x": "Jeder Survivor darf eine Fighting Art für diese Runde doppelt nutzen oder 2 Insanity verlieren. ¦ Each survivor may use one fighting art twice this round or lose 2 insanity."
+    },
+    {
+     "tr": "Start der Monster Phase: W10 = 1 ¦ Start of monster phase: d10 = 1",
+     "n": "Der Blick ¦ The Gaze",
+     "r": "Er sieht nur einen von euch an. ¦ It looks at only one of you.",
+     "x": "Der Survivor mit der höchsten Insanity verliert seine nächste Activation. ¦ The survivor with the highest insanity loses their next activation."
+    },
+    {
+     "tr": "Höchstens 3 Karten im AI-Deck ¦ At most 3 cards in the AI deck",
+     "n": "Alle Laternen ¦ All Lanterns",
+     "r": "Der Hort lodert auf. ¦ The hoard flares up.",
+     "x": "Brennende Laternen −1 sofort. Der Watcher bekommt +1 Accuracy bis Showdown-Ende. ¦ Burning lanterns −1 at once. The Watcher gains +1 accuracy until the end of the showdown."
+    }
+   ],
+   "win": [
+    "Er fällt nicht. Er schließt die Augen, die er nie hatte. Der Hort zerfällt zu Asche und Glas. ¦ It doesn't fall. It closes the eyes it never had. The hoard crumbles to ash and glass.",
+    "Und über der Siedlung, zum ersten Mal seit zwanzig Jahren, ist der Himmel nicht schwarz. ¦ And above the settlement, for the first time in twenty years, the sky is not black."
+   ],
+   "lose": [
+    "Die letzte Laterne erlischt sauber, wie zugedreht. ¦ The last lantern goes out cleanly, as if turned off.",
+    "Im Dunkeln hört man nur noch, wie etwas sehr Großes zufrieden zusieht. ¦ In the dark you only hear something very large watching, content."
+   ],
+   "big": "Großer Sieg: mindestens 3 brennende Laternen und kein Survivor tot. ¦ Great victory: at least 3 burning lanterns and no survivor dead.",
+   "camp": [
+    "Sieg: Die Kampagne der Siedlung ist gewonnen. Die Überlebenden erhalten die Belohnungen des Watcher-Showdowns nach Regelbuch. Bei großem Sieg darf jeder Survivor einen Namen von der Wand streichen (eine Erinnerung, die nicht mehr schmerzt: −2 Insanity). ¦ Victory: the settlement's campaign is won. The survivors receive the Watcher showdown rewards per the rulebook. On a great victory each survivor may strike one name from the wall (a memory that no longer hurts: −2 insanity).",
+    "Niederlage: Die Siedlung ist verloren. Erzählt gemeinsam, wer im Dunkeln als Letzter den Namen eines anderen sagt. ¦ Defeat: the settlement is lost. Tell together who is the last to say someone else's name in the dark."
+   ],
+   "name": "Was ritzen sie als letzten Satz in die Wand? ¦ What do they carve as the last line on the wall?",
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler vergessen den Hort ¦ The players forget the hoard",
+      "Lass eine Laterne aus dem Hort zu einem Survivor rollen. Ein Hinweis, keine Regel. ¦ Let a lantern roll from the hoard to a survivor. A hint, not a rule."
+     ],
+     [
+      "Der Kampf dauert sehr lange ¦ The fight drags on",
+      "Toughness ist hoch. Erlaube einmal Ahnen rufen ohne Kosten. ¦ Toughness is high. Allow calling an ancestor once for free."
+     ],
+     [
+      "Ein Survivor opfert sich bewusst ¦ A survivor sacrifices themselves on purpose",
+      "Gib dem Moment Raum. Brennende Laternen +2. ¦ Give the moment room. Burning lanterns +2."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Laternen sinken nur jede zweite Monster Phase. ¦ Lanterns drop only every second monster phase."
+     ],
+     "haerter": [
+      "Toughness 22 statt 20. ¦ Toughness 22 instead of 20."
+     ]
+    },
+    "desc": [
+     "Er ist so still, dass man die eigenen Gelenke knacken hört. ¦ It is so silent you hear your own joints creak.",
+     "Licht fällt in ihn hinein und kommt nicht wieder heraus. ¦ Light falls into it and doesn't come out again.",
+     "Jede Bewegung von ihm ist schon geschehen, bevor ihr sie seht. ¦ Every movement it makes has already happened before you see it."
+    ]
+   }
+  }
+ ],
+ "chars": [
+  {
+   "n": "Mabh",
+   "role": "Die Älteste, Shield ¦ The eldest, shield",
+   "bg": "Mabh war eine der ersten Kinder, die in der Siedlung geboren wurden. Sie hat jeden Gründer sterben sehen und jede Laterne gezählt. ¦ Mabh was one of the first children born in the settlement. She saw every founder die and counted every lantern.",
+   "voice": "Ruhig, feierlich, spricht die Toten mit Namen an, als wären sie da. ¦ Calm, solemn, addresses the dead by name as if they were present.",
+   "goal": "Halte das Licht. Wenn bei Showdown-Ende mindestens 3 Laternen brennen, +1 Understanding. ¦ Keep the light. If at least 3 lanterns burn at the end of the showdown, +1 understanding.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 1,
+    "Strength": 1,
+    "Evasion": 0,
+    "Luck": 1,
+    "Speed": 0
+   },
+   "surv": 5,
+   "ins": 3,
+   "cou": 3,
+   "und": 3,
+   "wp": "Sword, Stufe 6 (Master) ¦ Sword, level 6 (master)",
+   "gear": [
+    "Beacon Shield",
+    "Lantern Sword",
+    "Lantern Helm",
+    "Lantern Mail",
+    "Lantern Gauntlets",
+    "Lantern Greaves"
+   ],
+   "fa": [
+    "Leader",
+    "Crossarm Block"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ]
+  },
+  {
+   "n": "Halvard",
+   "role": "Champion, Grand Weapon ¦ Champion, grand weapon",
+   "bg": "Halvard hat mehr Monster erschlagen als jeder andere. Seit sein Sohn starb, kämpft er, als hätte er nichts mehr zu verlieren. ¦ Halvard has slain more monsters than anyone else. Since his son died he fights as if he had nothing left to lose.",
+   "voice": "Laut, stolz, spöttisch gegenüber Angst, auch der eigenen. ¦ Loud, proud, mocking of fear, his own included.",
+   "goal": "Ein letzter großer Schlag. Wenn Halvard einen Perfect Hit gegen den Watcher landet, +1 Courage. ¦ One last great blow. If Halvard lands a perfect hit on the Watcher, +1 courage.",
+   "stats": {
+    "Movement": 6,
+    "Accuracy": 0,
+    "Strength": 3,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 4,
+   "ins": 4,
+   "cou": 3,
+   "und": 1,
+   "wp": "Grand Weapon, Stufe 5 ¦ Grand weapon, level 5",
+   "gear": [
+    "Zanbato",
+    "White Lion Helm",
+    "White Lion Coat",
+    "White Lion Gauntlets",
+    "White Lion Skirt",
+    "White Lion Boots"
+   ],
+   "fa": [
+    "Clutch Fighter",
+    "Tough"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ]
+  },
+  {
+   "n": "Tamsin",
+   "role": "Mutter der Siedlung, Bone Darts ¦ Mother of the settlement, bone darts",
+   "bg": "Tamsin hat die Hälfte der Kinder der Siedlung geboren oder großgezogen. Sie kämpft nur noch selten, aber nie daneben. ¦ Tamsin bore or raised half the settlement's children. She seldom fights any more, but never misses.",
+   "voice": "Warm, bestimmt, mütterlich auch zu den anderen Alten. ¦ Warm, firm, motherly even towards the other elders.",
+   "goal": "Die Kinder sehen den Morgen. Wenn kein Survivor stirbt, +1 Survival und +1 Courage. ¦ The children see the morning. If no survivor dies, +1 survival and +1 courage.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 2,
+    "Strength": 0,
+    "Evasion": 1,
+    "Luck": 1,
+    "Speed": 0
+   },
+   "surv": 5,
+   "ins": 2,
+   "cou": 2,
+   "und": 2,
+   "wp": "Bone Darts, Stufe 5 ¦ Bone darts, level 5",
+   "gear": [
+    "Bone Darts",
+    "Bone Dagger",
+    "Leather Mask",
+    "Leather Cuirass",
+    "Leather Bracers",
+    "Leather Skirt",
+    "Leather Boots"
+   ],
+   "fa": [
+    "Strategist",
+    "Extra Sense"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ]
+  },
+  {
+   "n": "Rodrik",
+   "role": "Chronist, Spear ¦ Chronicler, spear",
+   "bg": "Rodrik hat jeden Namen an die Wand geritzt, zwanzig Jahre lang. Er glaubt, dass der Watcher dieselben Namen kennt und sie auf seine Art bewahrt. ¦ Rodrik carved every name on the wall, for twenty years. He believes the Watcher knows the same names and keeps them in its own way.",
+   "voice": "Bedächtig, gelehrt, zitiert ständig Tote. ¦ Deliberate, learned, constantly quotes the dead.",
+   "goal": "Bewahre die Namen. Wenn bei Showdown-Ende Gerufene Ahnen mindestens 1 ist, +1 Understanding. ¦ Preserve the names. If ancestors called is at least 1 at the end of the showdown, +1 understanding.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 1,
+    "Strength": 1,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 1
+   },
+   "surv": 4,
+   "ins": 3,
+   "cou": 2,
+   "und": 3,
+   "wp": "Spear, Stufe 5 ¦ Spear, level 5",
+   "gear": [
+    "King Spear",
+    "Lantern Helm",
+    "Lantern Mail",
+    "Lantern Gauntlets",
+    "Monster Grease"
+   ],
+   "fa": [
+    "Tumble",
+    "Double Dash"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ]
+  }
+ ],
+ "tips": {
+  "Mighty Strike": "Fighting Art. Bei einem Perfect Hit bekommst du +2 Strength, bis der Angriff endet. ¦ Fighting art. On a perfect hit, gain +2 strength until the attack ends."
+ }
 }
