@@ -222,8 +222,9 @@ async function viewCampaign(id){const tt=t();$("view").innerHTML=`<p class="load
   renderCampaign();
   ch=sb.channel("camp-"+id).on("postgres_changes",{event:"*",schema:"public",table:"sheets",filter:`campaign_id=eq.${id}`},p=>{if(!CUR)return;const r=p.new;if(!r||!r.pc)return;const mine=pending[r.pc];if(mine)return;CUR.sheets[r.pc]=r;renderSheets()})
    .on("postgres_changes",{event:"*",schema:"public",table:"campaign_members",filter:`campaign_id=eq.${id}`},async()=>{const {data}=await sb.from("campaign_members").select("user_id,role,pc,profile:profiles(display_name)").eq("campaign_id",id);if(CUR){CUR.members=data||[];CUR.me=CUR.members.find(x=>x.user_id===ME.id);renderCampaign()}}).subscribe();}
-function pcsOf(){const c=CUR.c;if(c.system==="daggerheart")return DH.pcs.map(p=>({n:p.n,sub:DH.txt[lang].pcs[p.n].role}));return KD.chars[lang][c.vignette].map(p=>({n:p.n,sub:p.role}))}
-function toolHref(){const c=CUR.c;return c.system==="daggerheart"?`../daggerheart/?c=${c.id}`:`../kdm/?c=${c.id}#${c.vignette}`}
+const DHof=vg=>DH[vg]||DH.hollowmere;const DHC=()=>DHof(CUR&&CUR.c?CUR.c.vignette:"hollowmere");
+function pcsOf(){const c=CUR.c;if(c.system==="daggerheart")return DHC().pcs.map(p=>({n:p.n,sub:DHC().txt[lang].pcs[p.n].role}));return KD.chars[lang][c.vignette].map(p=>({n:p.n,sub:p.role}))}
+function toolHref(){const c=CUR.c;return c.system==="daggerheart"?`../daggerheart/?c=${c.id}&s=${c.vignette}`:`../kdm/?c=${c.id}#${c.vignette}`}
 function renderCampaign(){const tt=t(),c=CUR.c,v=vig(c.vignette);
   let h=`<p><a class="btn sm" href="#">${tt.back}</a></p><div class="chead"><div><h1>${esc(c.name)}</h1><p class="kick">${esc(v?v.title[lang]:c.vignette)} · ${c.system==="kdm"?"Kingdom Death: Monster":"Daggerheart"} · ${CUR.gm?tt.gm:tt.player}</p></div>
   ${CUR.gm?`<div><div class="codebox"><span class="kick" style="margin:0">${tt.invite}</span><span class="code">${esc(c.join_code)}</span><button class="btn sm" id="copyCode">${tt.copy}</button></div><p style="margin-top:10px;text-align:right"><a class="btn gold" href="${toolHref()}">${tt.openTool}</a></p></div>`:""}</div>`;
@@ -243,7 +244,7 @@ function renderSheets(){const el=$("sheets");if(!el||!CUR)return;const tt=t();
   if(active){const a=$(active);if(a)a.focus()}}
 const ownerLine=o=>o?`<span class="owner">${esc(o.profile?o.profile.display_name:"")}</span>`:"";
 const ctl=(n,k,v,lab)=>`<span class="stp"><button data-s="${esc(n)}" data-k="${k}" data-d="-1" aria-label="${lab} −">−</button><output>${v}</output><button data-s="${esc(n)}" data-k="${k}" data-d="1" aria-label="${lab} +">+</button></span>`;
-function dhSheet(n,d,o,can){const tt=t(),c=DH.pcs.find(p=>p.n===n),x=DH.txt[lang],tx=x.pcs[n];
+function dhSheet(n,d,o,can){const tt=t(),c=DHC().pcs.find(p=>p.n===n),x=DHC().txt[lang],tx=x.pcs[n];
   const boxes=(k,max,cls)=>[...Array(max)].map((_,j)=>`<button class="bx ${cls} ${j<(d[k]||0)?"on":""}" data-s="${esc(n)}" data-set="${k}" data-v="${j+1}" aria-label="${k} ${j+1}"></button>`).join("");
   const nm=i=>(x.names||{})[i]||i;
   return `<article class="sheet ${can?"":"ro"}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2>${esc(n)}</h2>${ownerLine(o)}</div><div class="sub">${esc(tx.role)} · ${c.anc} · ${c.com}</div>
@@ -283,7 +284,7 @@ function edit(n,fn){const row=CUR.sheets[n];if(!row)return;const d=JSON.parse(JS
 function queue(n){pending[n]=true;const el=$("sv-"+n);if(el)el.textContent=t().saving;clearTimeout(timers[n]);timers[n]=setTimeout(async()=>{const row=CUR&&CUR.sheets[n];if(!row)return;
   const {error}=await sb.from("sheets").update({data:row.data}).eq("campaign_id",CUR.c.id).eq("pc",n);delete pending[n];const e2=$("sv-"+n);if(e2)e2.textContent=error?errText(error):t().savedAt+" "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})},500)}
 function initData(n){return initFor(CUR.c.system,CUR.c.vignette,n)}
-function initFor(sys,vg,n){const c={system:sys,vignette:vg};if(c.system==="daggerheart"){const p=DH.pcs.find(x=>x.n===n);return {hope:2,hp:0,stress:0,armor:0,items:[...p.items],conds:[],notes:""}}
+function initFor(sys,vg,n){const c={system:sys,vignette:vg};if(c.system==="daggerheart"){const p=DHof(vg).pcs.find(x=>x.n===n);return {hope:2,hp:0,stress:0,armor:0,items:[...p.items],conds:[],notes:""}}
   const b=KD.chars.de[c.vignette].find(x=>x.n===n);return {stats:{...b.stats},surv:b.surv,ins:b.ins,cou:b.cou,und:b.und,gear:[...b.gear],fa:[...b.fa],ab:[],dis:[],lost:[],dead:false,years:0,young:false,goal:false,notes:""}}
 
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const tt=t();
@@ -311,7 +312,7 @@ document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target
   if(f.id==="resetForm"){const {error}=await sb.auth.updateUser({password:$("rPw").value});flash=error?["err",errText(error)]:["ok",tt.pwSaved];if(error){viewReset()}else{location.hash=""}return}
   if(f.id==="joinForm"){const {data,error}=await sb.rpc("join_campaign",{p_code:$("jCode").value});if(error){flash=["err",errText(error)];viewHome();return}location.hash="#c="+data;return}
   if(f.id==="createForm"){const id=$("cVig").value,v=vig(id);const {data,error}=await sb.rpc("create_campaign",{p_name:$("cName").value,p_vignette:id,p_system:v.system});if(error){flash=["err",errText(error)];viewHome();return}
-    const names=v.system==="daggerheart"?DH.pcs.map(p=>p.n):KD.chars.de[id].map(p=>p.n);
+    const names=v.system==="daggerheart"?DHof(id).pcs.map(p=>p.n):KD.chars.de[id].map(p=>p.n);
     const ins=await sb.from("sheets").insert(names.map(n=>({campaign_id:data,pc:n,data:initFor(v.system,id,n)})));if(ins.error){flash=["err",errText(ins.error)]}
     location.hash="#c="+data;return}
   if(f.id==="profForm"){const name=$("pName").value.trim();const {error}=await sb.from("profiles").update({display_name:name}).eq("id",ME.id);if(!error&&PROF)PROF.display_name=name;flash=error?["err",errText(error)]:["ok",tt.savedAt];header();viewHome();return}

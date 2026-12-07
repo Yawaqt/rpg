@@ -1,18 +1,365 @@
 [
- {"id":"hollowmere","system":"daggerheart","href":"daggerheart/","sheets":"daggerheart-hollowmere","cover":"bell",
-  "title":{"de":"Die stumme Glocke von Hollowmere","en":"The Silent Bell of Hollowmere"},
-  "blurb":{"de":"Banditen haben die Glocke gestohlen, die den Dornenwald fernhält. Ein komplettes Einsteiger-Abenteuer mit Schritt-für-Schritt-Anleitung für die erste Spielleitung.","en":"Bandits stole the bell that keeps the bramble wood at bay. A complete starter adventure with step-by-step guidance for first-time GMs."},
-  "meta":{"de":["4 Spieler","Stufe 1","3–4 Std.","4 Akte"],"en":["4 players","Level 1","3–4 h","4 acts"]},"tag":{"de":"Einsteiger","en":"Beginner"}},
- {"id":"lion","system":"kdm","href":"kdm/#lion","sheets":"kdm-white-lion","cover":"lion",
-  "title":{"de":"Fang im Schnee","en":"Fang in the Snow"},
-  "blurb":{"de":"Vier Survivors tragen ein Neugeborenes nach Hause, während die Laterne erlischt und der White Lion ihre Spur aufnimmt.","en":"Four survivors carry a newborn home as the lantern dies and the White Lion picks up their scent."},
-  "meta":{"de":["White Lion Lv 1","4 Survivors","90–120 Min.","Finaler Showdown"],"en":["White Lion lv 1","4 survivors","90–120 min","Final showdown"]},"tag":{"de":"Kampagnenstart","en":"Campaign start"}},
- {"id":"phoenix","system":"kdm","href":"kdm/#phoenix","sheets":"kdm-phoenix","cover":"phoenix",
-  "title":{"de":"Asche der Zeit","en":"Ashes of Time"},
-  "blurb":{"de":"Alte Veteranen jagen den Phoenix, der ihnen die Jugend zurückbietet. Jeder Treffer lässt sie altern, jede Schleife macht den Vogel stärker.","en":"Old veterans hunt the Phoenix, which offers them their youth back. Every hit ages them, every loop makes the bird stronger."},
-  "meta":{"de":["Phoenix Lv 1","4 Veteranen","2–3 Std.","Finaler Showdown"],"en":["Phoenix lv 1","4 veterans","2–3 h","Final showdown"]},"tag":{"de":"Mittlere Kampagne","en":"Mid campaign"}},
- {"id":"witch","system":"kdm","href":"kdm/#witch","sheets":"kdm-red-witches","cover":"witch",
-  "title":{"de":"Der rote Zirkel","en":"The Red Circle"},
-  "blurb":{"de":"Die Red Witches holen sich eine entlaufene White Speakerin zurück. Drei Showdowns, ein wachsender Blutkreis und eine Stimme, die Laternen entzündet.","en":"The Red Witches come to reclaim a runaway White Speaker. Three showdowns, a growing blood circle and a voice that lights lanterns."},
-  "meta":{"de":["Red Witches","4 Survivors","3–4 Std.","3 Showdowns"],"en":["Red Witches","4 survivors","3–4 h","3 showdowns"]},"tag":{"de":"Erweiterung nötig","en":"Expansion needed"}}
+ {
+  "id": "hollowmere",
+  "system": "daggerheart",
+  "href": "daggerheart/",
+  "sheets": "daggerheart-hollowmere",
+  "cover": "bell",
+  "title": {
+   "de": "Die stumme Glocke von Hollowmere",
+   "en": "The Silent Bell of Hollowmere"
+  },
+  "blurb": {
+   "de": "Banditen haben die Glocke gestohlen, die den Dornenwald fernhält. Ein komplettes Einsteiger-Abenteuer mit Schritt-für-Schritt-Anleitung für die erste Spielleitung.",
+   "en": "Bandits stole the bell that keeps the bramble wood at bay. A complete starter adventure with step-by-step guidance for first-time GMs."
+  },
+  "meta": {
+   "de": [
+    "4 Spieler",
+    "Stufe 1",
+    "3–4 Std.",
+    "4 Akte"
+   ],
+   "en": [
+    "4 players",
+    "Level 1",
+    "3–4 h",
+    "4 acts"
+   ]
+  },
+  "tag": {
+   "de": "Einsteiger",
+   "en": "Beginner"
+  }
+ },
+ {
+  "id": "lion",
+  "system": "kdm",
+  "href": "kdm/#lion",
+  "sheets": "kdm-white-lion",
+  "cover": "lion",
+  "title": {
+   "de": "Fang im Schnee",
+   "en": "Fang in the Snow"
+  },
+  "blurb": {
+   "de": "Vier Survivors tragen ein Neugeborenes nach Hause, während die Laterne erlischt und der White Lion ihre Spur aufnimmt.",
+   "en": "Four survivors carry a newborn home as the lantern dies and the White Lion picks up their scent."
+  },
+  "meta": {
+   "de": [
+    "White Lion Lv 1",
+    "4 Survivors",
+    "90–120 Min.",
+    "Finaler Showdown"
+   ],
+   "en": [
+    "White Lion lv 1",
+    "4 survivors",
+    "90–120 min",
+    "Final showdown"
+   ]
+  },
+  "tag": {
+   "de": "Kampagnenstart",
+   "en": "Campaign start"
+  }
+ },
+ {
+  "id": "phoenix",
+  "system": "kdm",
+  "href": "kdm/#phoenix",
+  "sheets": "kdm-phoenix",
+  "cover": "phoenix",
+  "title": {
+   "de": "Asche der Zeit",
+   "en": "Ashes of Time"
+  },
+  "blurb": {
+   "de": "Alte Veteranen jagen den Phoenix, der ihnen die Jugend zurückbietet. Jeder Treffer lässt sie altern, jede Schleife macht den Vogel stärker.",
+   "en": "Old veterans hunt the Phoenix, which offers them their youth back. Every hit ages them, every loop makes the bird stronger."
+  },
+  "meta": {
+   "de": [
+    "Phoenix Lv 1",
+    "4 Veteranen",
+    "2–3 Std.",
+    "Finaler Showdown"
+   ],
+   "en": [
+    "Phoenix lv 1",
+    "4 veterans",
+    "2–3 h",
+    "Final showdown"
+   ]
+  },
+  "tag": {
+   "de": "Mittlere Kampagne",
+   "en": "Mid campaign"
+  }
+ },
+ {
+  "id": "witch",
+  "system": "kdm",
+  "href": "kdm/#witch",
+  "sheets": "kdm-red-witches",
+  "cover": "witch",
+  "title": {
+   "de": "Der rote Zirkel",
+   "en": "The Red Circle"
+  },
+  "blurb": {
+   "de": "Die Red Witches holen sich eine entlaufene White Speakerin zurück. Drei Showdowns, ein wachsender Blutkreis und eine Stimme, die Laternen entzündet.",
+   "en": "The Red Witches come to reclaim a runaway White Speaker. Three showdowns, a growing blood circle and a voice that lights lanterns."
+  },
+  "meta": {
+   "de": [
+    "Red Witches",
+    "4 Survivors",
+    "3–4 Std.",
+    "3 Showdowns"
+   ],
+   "en": [
+    "Red Witches",
+    "4 survivors",
+    "3–4 h",
+    "3 showdowns"
+   ]
+  },
+  "tag": {
+   "de": "Erweiterung nötig",
+   "en": "Expansion needed"
+  }
+ },
+ {
+  "id": "ashgrove",
+  "system": "daggerheart",
+  "href": "daggerheart/?s=ashgrove",
+  "sheets": "daggerheart-ashgrove",
+  "cover": "grave",
+  "title": {
+   "de": "Die Gräber von Ashgrove",
+   "en": "The Graves of Ashgrove"
+  },
+  "blurb": {
+   "de": "Jemand hat den Stein gestohlen, der die Toten der Abtei schlafen ließ. Jetzt klopft es nachts an jede Tür, und in der Gruft wartet ein Ritter.",
+   "en": "Someone stole the stone that kept the abbey's dead asleep. Now there is knocking at every door at night, and a knight waits in the crypt."
+  },
+  "meta": {
+   "de": [
+    "4 Spieler",
+    "Stufe 1",
+    "3–4 Std.",
+    "4 Akte"
+   ],
+   "en": [
+    "4 players",
+    "Level 1",
+    "3–4 h",
+    "4 acts"
+   ]
+  },
+  "tag": {
+   "de": "Untote",
+   "en": "Undead"
+  }
+ },
+ {
+  "id": "saltmarrow",
+  "system": "daggerheart",
+  "href": "daggerheart/?s=saltmarrow",
+  "sheets": "daggerheart-saltmarrow",
+  "cover": "lighthouse",
+  "title": {
+   "de": "Salz und Laterne",
+   "en": "Salt and Lantern"
+  },
+  "blurb": {
+   "de": "Piraten haben den Leuchtturmwärter entführt, um Schiffe auf die Klippen zu locken. Entzündet das Licht, bevor das nächste Schiff zerschellt.",
+   "en": "Pirates kidnapped the lighthouse keeper to lure ships onto the cliffs. Light the beacon before the next ship breaks apart."
+  },
+  "meta": {
+   "de": [
+    "4 Spieler",
+    "Stufe 1",
+    "3–4 Std.",
+    "4 Akte"
+   ],
+   "en": [
+    "4 players",
+    "Level 1",
+    "3–4 h",
+    "4 acts"
+   ]
+  },
+  "tag": {
+   "de": "Piraten",
+   "en": "Pirates"
+  }
+ },
+ {
+  "id": "slender",
+  "system": "kdm",
+  "href": "kdm/#slender",
+  "sheets": "kdm-slenderman",
+  "cover": "slender",
+  "title": {
+   "de": "Das Loch im Gedächtnis",
+   "en": "The Hole in Memory"
+  },
+  "blurb": {
+   "de": "Ein Kind ist verschwunden, und auf jeder Schlafmatte liegt eine Warnung in der eigenen Schrift. Wer im Wald vergisst, warum er kämpft, kommt nicht zurück.",
+   "en": "A child is gone, and on every sleeping mat lies a warning in your own handwriting. Whoever forgets in the woods why they fight never returns."
+  },
+  "meta": {
+   "de": [
+    "Slenderman Lv 1",
+    "4 Survivors",
+    "90–120 Min.",
+    "Finaler Showdown"
+   ],
+   "en": [
+    "Slenderman lv 1",
+    "4 survivors",
+    "90–120 min",
+    "Final showdown"
+   ]
+  },
+  "tag": {
+   "de": "Erweiterung nötig",
+   "en": "Expansion needed"
+  }
+ },
+ {
+  "id": "watcher",
+  "system": "kdm",
+  "href": "kdm/#watcher",
+  "sheets": "kdm-watcher",
+  "cover": "watcher",
+  "title": {
+   "de": "Die letzte Laterne",
+   "en": "The Last Lantern"
+  },
+  "blurb": {
+   "de": "Nach zwanzig Jahren erlöschen die Laternen der Siedlung, eine nach der anderen. Die Ältesten stellen sich dem, was sie die ganze Zeit beobachtet hat.",
+   "en": "After twenty years the settlement's lanterns go out one by one. The elders face what has been watching them all along."
+  },
+  "meta": {
+   "de": [
+    "Watcher",
+    "4 Survivors",
+    "2–3 Std.",
+    "Finaler Showdown"
+   ],
+   "en": [
+    "Watcher",
+    "4 survivors",
+    "2–3 h",
+    "Final showdown"
+   ]
+  },
+  "tag": {
+   "de": "Kampagnenende",
+   "en": "Campaign finale"
+  }
+ },
+ {
+  "id": "manhunter",
+  "system": "kdm",
+  "href": "kdm/#manhunter",
+  "sheets": "kdm-manhunter",
+  "cover": "hat",
+  "title": {
+   "de": "Der Mann mit dem Hut",
+   "en": "The Man in the Hat"
+  },
+  "blurb": {
+   "de": "Ein Fremder mit Hut und Pistole zeigt auf einen von euch und beginnt zu graben. Gibt die Siedlung nach, oder stellt sie sich ihm?",
+   "en": "A stranger with a hat and pistol points at one of you and starts to dig. Does the settlement give in, or face him?"
+  },
+  "meta": {
+   "de": [
+    "Manhunter Lv 1",
+    "4 Survivors",
+    "90–120 Min.",
+    "Finaler Showdown"
+   ],
+   "en": [
+    "Manhunter lv 1",
+    "4 survivors",
+    "90–120 min",
+    "Final showdown"
+   ]
+  },
+  "tag": {
+   "de": "Erweiterung nötig",
+   "en": "Expansion needed"
+  }
+ },
+ {
+  "id": "flower",
+  "system": "kdm",
+  "href": "kdm/#flower",
+  "sheets": "kdm-flower-knight",
+  "cover": "flower",
+  "title": {
+   "de": "Das Märchen der Alten",
+   "en": "The Crone's Tale"
+  },
+  "blurb": {
+   "de": "Die alte Hesse ist ihrer eigenen Geschichte in den Wald gefolgt. Dort wartet ein Ritter aus Blüten, und der Duft macht es schwer, wieder zu gehen.",
+   "en": "Old Hesse followed her own story into the forest. A knight of blossoms waits there, and the scent makes it hard to leave."
+  },
+  "meta": {
+   "de": [
+    "Flower Knight Lv 1",
+    "4 Survivors",
+    "90–120 Min.",
+    "Finaler Showdown"
+   ],
+   "en": [
+    "Flower Knight lv 1",
+    "4 survivors",
+    "90–120 min",
+    "Final showdown"
+   ]
+  },
+  "tag": {
+   "de": "Erweiterung nötig",
+   "en": "Expansion needed"
+  }
+ },
+ {
+  "id": "pariah",
+  "system": "kdm",
+  "href": "kdm/#pariah",
+  "sheets": "kdm-pariah",
+  "cover": "pariah",
+  "title": {
+   "de": "Geschenke von unten",
+   "en": "Gifts from Below"
+  },
+  "blurb": {
+   "de": "Ein Ausgestoßener klopft kopfüber ans Tor und bringt Geschenke. Wer sie annimmt, spürt später jeden Schlag gegen ihn im eigenen Körper.",
+   "en": "An outcast knocks at the gate upside down, bearing gifts. Whoever accepts them later feels every blow against it in their own body."
+  },
+  "meta": {
+   "de": [
+    "Pariah Lv 1",
+    "4 Survivors",
+    "90–120 Min.",
+    "Finaler Showdown"
+   ],
+   "en": [
+    "Pariah lv 1",
+    "4 survivors",
+    "90–120 min",
+    "Final showdown"
+   ]
+  },
+  "tag": {
+   "de": "Erweiterung nötig",
+   "en": "Expansion needed"
+  }
+ }
 ]
