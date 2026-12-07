@@ -23,8 +23,8 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - Alle Vignetten im zweisprachigen Format (auch Lion, Phoenix, Witch, Hollowmere; verlustfrei umgewandelt)
 - assets/vg.js: Bibliothek aus der Datenbank, Werkzeuge übernehmen Änderungen (Cache + Hintergrund-Aktualisierung)
 - GM-Werkzeuge im Stil ihrer Welt (KDM grimdark, Daggerheart arkane Nacht), Mitgliederbereich wechselt den Stil je nach Kampagne
+- Vorschaubild für geteilte Links (assets/og.png), Favicon, App-Icons, Manifest; Kontraste geprüft (alle ≥ 4,5:1)
 - RPG-Supabase in eigener Organisation, Admin gesetzt, Test-Konten gelöscht
 
 ## Offen
-1. Open-Graph-Bild, Favicon/Manifest, helleres Grau für Nebentexte
-2. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)
+1. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)
