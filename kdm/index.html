@@ -269,6 +269,7 @@ const KEY="kdm-gm-v2";
 let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){all={}}
 let lang=all._lang==="en"?"en":"de";
 let cur=all._cur&&A.de[all._cur]?all._cur:"lion";
+{const h=(location.hash||"").slice(1);if(A.de[h])cur=h;}
 let view=all._view==="ch"?"ch":"gm";
 let resetArm=false;
 const L=()=>T[lang];
@@ -488,6 +489,7 @@ document.addEventListener("click",e=>{
     s.dieV=[ty,r,txt];log((ty==="w"?t.scent:t.die+ty)+": "+r);render();return}
   if(b.id==="reset"){if(!resetArm){resetArm=true;sheet();return}resetArm=false;all[cur]=fresh(cur);render();return}
 });
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(A.de[h]){cur=h;render()}});
 document.addEventListener("input",e=>{const s=S();if(e.target.id==="notes"){s.notes=e.target.value;save()}if(e.target.id==="endname"){s.name=e.target.value;save()}});
 render();
 }
