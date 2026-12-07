@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-world="kdm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,6 +63,21 @@ textarea{min-height:90px;resize:vertical;width:100%}
 <script src="../assets/vendor/supabase.min.js"></script>
 <script src="../assets/sb.js"></script>
 <script src="../assets/vg.js"></script>
+<style id="worlds">
+/* Two worlds: the member area takes the look of the campaign's system (or of the last world chosen on the start page) */
+html[data-world=kdm]{--bg:#0b0a09;--card:#12100e;--card2:#1a1714;--line:#2f2a24;--ink:#d9d0bd;--mute:#a59b87;--gold:#c9a96a;--blood:#8c1d15;--violet:#8c1d15;--red:#d0645a}
+html[data-world=kdm] h1,html[data-world=kdm] h2,html[data-world=kdm] h3{font-family:Cinzel,Georgia,serif!important;letter-spacing:.05em}
+html[data-world=kdm] h1{text-transform:uppercase}
+html[data-world=kdm] .panel,html[data-world=kdm] .sheet,html[data-world=kdm] .camp,html[data-world=kdm] .arow,html[data-world=kdm] .btn,html[data-world=kdm] input,html[data-world=kdm] textarea,html[data-world=kdm] select,html[data-world=kdm] .codebox{border-radius:2px!important}
+html[data-world=kdm] .btn.gold{background:#8c1d15;border-color:#b0281d;color:#efe6d4}
+html[data-world=kdm] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-world=daggerheart]{--bg:#0f0c22;--card:#1a1636;--card2:#221d45;--line:#3a3270;--ink:#efe9fb;--mute:#b0a8d2;--gold:#f0c25c;--blood:#9d7cf2;--violet:#9d7cf2;--red:#e8786d}
+html[data-world=daggerheart] body{background-image:radial-gradient(1200px 600px at 80% -10%,rgba(157,124,242,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(240,194,92,.08),transparent 60%);background-attachment:fixed}
+html[data-world=daggerheart] .panel,html[data-world=daggerheart] .sheet,html[data-world=daggerheart] .camp{border-radius:16px}
+html[data-world=daggerheart] .btn{border-radius:999px}
+html,body{transition:background-color .4s}
+html[data-world] body>header{background:color-mix(in srgb,var(--bg) 92%,transparent)!important;border-bottom-color:var(--line)!important}
+</style>
 </head>
 <body>
 <header class="bar"><div class="bar-in">
@@ -205,7 +220,9 @@ async function setUser(s){ME=s?s.user:null;PROF=null;ADMIN=false;
   header();}
 function header(){document.documentElement.lang=lang;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
   $("who").innerHTML=ME?`${esc(PROF?PROF.display_name:ME.email)} · <button class="btn sm" id="logout">${t().logout}</button>`:"";}
+function setWorld(w){if(!w){try{w=localStorage.getItem("rpg-world")}catch(_){}}document.documentElement.dataset.world=w==="daggerheart"?"daggerheart":"kdm"}
 function route(h){if(h&&location.hash!==h){location.hash=h;return}
+  setWorld();
   if(ch){sb.removeChannel(ch);ch=null}CUR=null;delArm=false;
   const hash=location.hash||"";
   if(hash==="#reset"&&ME){viewReset();return}
@@ -253,7 +270,7 @@ async function viewCampaign(id){const tt=t();$("view").innerHTML=`<p class="load
   if(c.error||!c.data){$("view").innerHTML=`<p class="msg err">${esc(errText(c.error||"not found"))}</p><p><a class="btn" href="#">${tt.back}</a></p>`;return}
   CUR={c:c.data,members:m.data||[],sheets:Object.fromEntries((s.data||[]).map(r=>[r.pc,r]))};
   CUR.me=CUR.members.find(x=>x.user_id===ME.id);CUR.gm=CUR.me&&CUR.me.role==="gm";
-  renderCampaign();
+  setWorld(CUR.c.system);renderCampaign();
   ch=sb.channel("camp-"+id).on("postgres_changes",{event:"*",schema:"public",table:"sheets",filter:`campaign_id=eq.${id}`},p=>{if(!CUR)return;const r=p.new;if(!r||!r.pc)return;const mine=pending[r.pc];if(mine)return;CUR.sheets[r.pc]=r;renderSheets()})
    .on("postgres_changes",{event:"*",schema:"public",table:"campaign_members",filter:`campaign_id=eq.${id}`},async()=>{const {data}=await sb.from("campaign_members").select("user_id,role,pc,profile:profiles(display_name)").eq("campaign_id",id);if(CUR){CUR.members=data||[];CUR.me=CUR.members.find(x=>x.user_id===ME.id);renderCampaign()}}).subscribe();}
 const DHof=vg=>DH[vg]||DH.hollowmere;const DHC=()=>DHof(CUR&&CUR.c?CUR.c.vignette:"hollowmere");

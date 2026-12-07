@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daggerheart GM Screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Spectral:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday hobby tool, warm and encouraging for a first-time GM
    IDEA a GM screen built around the two Duality Dice: gold Hope, violet Fear
@@ -22,6 +22,19 @@ button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.tip:focus-visible{outline:2px solid var(--hope);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="world-dh">
+/* World look: Daggerheart — night indigo, Hope gold, Fear violet; soft rounded cards; faint starlight */
+:root{--bg:#0f0c22;--card:#1a1636;--card2:#221d45;--line:#3a3270;--ink:#efe9fb;--mute:#b0a8d2;--hope:#f0c25c;--fear:#9d7cf2;--red:#e8786d}
+html,body{background:#0f0c22}
+body{background-image:radial-gradient(1200px 600px at 80% -10%,rgba(157,124,242,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(240,194,92,.08),transparent 60%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff6dc,transparent),radial-gradient(1px 1px at 68% 9%,#fff6dc,transparent),radial-gradient(1.4px 1.4px at 84% 32%,#fff6dc,transparent),radial-gradient(1px 1px at 33% 64%,#fff6dc,transparent),radial-gradient(1px 1px at 91% 78%,#fff6dc,transparent),radial-gradient(1.2px 1.2px at 47% 41%,#fff6dc,transparent),radial-gradient(1px 1px at 6% 88%,#fff6dc,transparent)}
+body>*{position:relative;z-index:1}
+.read{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:400;font-size:19px}
+.panel,.sheet,.enc{border-radius:16px;box-shadow:0 10px 30px rgba(8,5,25,.35)}
+.btn,.next,.seg{border-radius:999px}
+.opt,details.gmx{border-radius:14px}
+.sctabs button[aria-pressed=true]{background:linear-gradient(135deg,#f0c25c,#d99a2b);border-color:transparent;color:#1d1406}
 </style>
 </head>
 <body>

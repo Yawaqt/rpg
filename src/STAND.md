@@ -22,9 +22,9 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
   duplizieren, löschen/wiederherstellen, Karte bearbeiten, Inhalt im Text- oder JSON-Modus mit Prüfung
 - Alle Vignetten im zweisprachigen Format (auch Lion, Phoenix, Witch, Hollowmere; verlustfrei umgewandelt)
 - assets/vg.js: Bibliothek aus der Datenbank, Werkzeuge übernehmen Änderungen (Cache + Hintergrund-Aktualisierung)
+- GM-Werkzeuge im Stil ihrer Welt (KDM grimdark, Daggerheart arkane Nacht), Mitgliederbereich wechselt den Stil je nach Kampagne
 - RPG-Supabase in eigener Organisation, Admin gesetzt, Test-Konten gelöscht
 
 ## Offen
-1. GM-Tools und Mitgliederbereich im Stil der jeweiligen Welt
-2. Open-Graph-Bild, Favicon/Manifest, helleres Grau für Nebentexte
-3. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)
+1. Open-Graph-Bild, Favicon/Manifest, helleres Grau für Nebentexte
+2. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)
