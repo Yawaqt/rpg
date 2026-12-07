@@ -50,33 +50,57 @@
   async function refresh(system) {
     if (!SB) return { changed: false };
     const old = cached(system), prev = {}; (old && old.rows || []).forEach(r => prev[r.id] = r);
-    const list = await rest("vignettes?select=id,position,updated_at,has_content&system=eq." + system + "&order=position");
+    const list = await rest("vignettes?select=id,position,updated_at,has_content,wip&system=eq." + system + "&order=position");
     const need = list.filter(r => r.has_content && !(prev[r.id] && prev[r.id].updated_at === r.updated_at && prev[r.id].content));
     const got = {};
     if (need.length) (await rest("vignettes?select=id,content&id=in.(" + need.map(r => r.id).join(",") + ")")).forEach(r => got[r.id] = r.content);
-    const rows = list.map(r => ({ id: r.id, position: r.position, updated_at: r.updated_at, content: r.has_content ? (got[r.id] || (prev[r.id] && prev[r.id].content) || null) : null }));
-    const sig = x => JSON.stringify((x || []).map(r => [r.id, r.position, r.updated_at]));
+    const rows = list.map(r => ({ id: r.id, position: r.position, updated_at: r.updated_at, wip: !!r.wip, content: r.has_content ? (got[r.id] || (prev[r.id] && prev[r.id].content) || null) : null }));
+    const sig = x => JSON.stringify((x || []).map(r => [r.id, r.position, r.updated_at, !!r.wip]));
     const changed = !old || sig(old.rows) !== sig(rows);
     try { localStorage.setItem(KEY(system), JSON.stringify({ rows, at: Date.now() })); } catch (e) {}
     return { changed, first: !old, rows };
   }
   function reorder(obj, ids) { const copy = { ...obj }; Object.keys(obj).forEach(k => delete obj[k]); ids.forEach(k => { if (copy[k]) obj[k] = copy[k]; }); }
 
+  // drafts: ?draft=<id> opens an unpublished scenario with the signed-in user's own access
+  const QS = new URLSearchParams(location.search), DRAFT = QS.get("draft");
+  if (QS.get("wip") === "1") window.RPG_WIPOK = true;
+  const draftCached = () => { try { return JSON.parse(sessionStorage.getItem("rpg-draft-" + DRAFT) || "null"); } catch (e) { return null; } };
+  function token() { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { const o = JSON.parse(localStorage.getItem(k)); return o && (o.access_token || (o.currentSession && o.currentSession.access_token)); } } } catch (e) {} return null; }
+  async function fetchDraft() {
+    if (!DRAFT || !SB) return false; const tk = token(); if (!tk) return false;
+    const r = await fetch(SB.url + "/rest/v1/vignettes?select=id,system,content,updated_at&id=eq." + encodeURIComponent(DRAFT), { headers: { apikey: SB.key, Authorization: "Bearer " + tk } });
+    if (!r.ok) return false; const row = (await r.json())[0]; if (!row || !row.content) return false;
+    const old = draftCached(); if (old && old.updated_at === row.updated_at) return false;
+    try { sessionStorage.setItem("rpg-draft-" + DRAFT, JSON.stringify(row)); } catch (e) { return false; }
+    return true;
+  }
+  function draftBadge() {
+    const go = () => { const b = document.createElement("div"); b.textContent = (document.documentElement.lang || "de").startsWith("de") ? "Vorschau: Entwurf" : "Preview: draft";
+      b.style.cssText = "position:fixed;right:12px;top:12px;z-index:99;background:#c9a96a;color:#1b1406;font:700 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;pointer-events:none"; document.body.appendChild(b); };
+    if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
+  }
   // apply cached list to the KDM tool's data (A, D, MODS, TIPS)
   function applyKdm(A, D, MODS, TIPS) {
+    const dr = draftCached();
+    if (DRAFT && dr && dr.system === "kdm") { try { const o = kdm(dr.content); A.de[DRAFT] = o.de; A.en[DRAFT] = o.en; D.de[DRAFT] = o.chDe; D.en[DRAFT] = o.chEn; Object.assign(MODS, o.mods); Object.assign(TIPS.de, o.tipsDe); Object.assign(TIPS.en, o.tipsEn); draftBadge(); } catch (e) { console.warn("draft", e); } }
     const c = cached("kdm"); if (!c || !c.rows || !c.rows.length) return;
+    window.RPG_WIP = c.rows.filter(r => r.wip).map(r => r.id);
     for (const r of c.rows) if (r.content) { try { const o = kdm(r.content); A.de[r.id] = o.de; A.en[r.id] = o.en; D.de[r.id] = o.chDe; D.en[r.id] = o.chEn; Object.assign(MODS, o.mods); Object.assign(TIPS.de, o.tipsDe); Object.assign(TIPS.en, o.tipsEn); } catch (e) { console.warn("vignette", r.id, e); } }
-    const ids = c.rows.map(r => r.id).filter(k => A.de[k]); if (!ids.length) return;
+    const ids = c.rows.map(r => r.id).filter(k => A.de[k]); if (DRAFT && A.de[DRAFT] && !ids.includes(DRAFT)) ids.push(DRAFT); if (!ids.length) return;
     reorder(A.de, ids); reorder(A.en, ids); reorder(D.de, ids); reorder(D.en, ids);
   }
   // apply cached list to the Daggerheart tool's scenario table SC
   function applyDh(SC) {
-    const c = cached("daggerheart"); if (!c || !c.rows || !c.rows.length) return;
+    const c = cached("daggerheart") || { rows: [] };
+    window.RPG_WIP = (c.rows || []).filter(r => r.wip).map(r => r.id);
     const hm = c.rows.find(r => r.id === "hollowmere" && r.content);
     if (hm) { try { SC.hollowmere = dh(hm.content, null, null); } catch (e) { console.warn(e); } }
     const be = SC.hollowmere && SC.hollowmere.L.en, bd = SC.hollowmere && SC.hollowmere.L.de;
     for (const r of c.rows) if (r.content && r.id !== "hollowmere") { try { SC[r.id] = dh(r.content, be, bd); } catch (e) { console.warn("scenario", r.id, e); } }
-    const ids = c.rows.map(r => r.id).filter(k => SC[k]); if (ids.length) reorder(SC, ids);
+    const dr = draftCached();
+    if (DRAFT && dr && dr.system === "daggerheart") { try { SC[DRAFT] = dh(dr.content, be, bd); draftBadge(); } catch (e) { console.warn("draft", e); } }
+    const ids = c.rows.map(r => r.id).filter(k => SC[k]); if (DRAFT && SC[DRAFT] && !ids.includes(DRAFT)) ids.push(DRAFT); if (ids.length) reorder(SC, ids);
   }
 
   // ---- card library (custom card texts from the admin area) ----
@@ -108,6 +132,7 @@
   }
   // background refresh; shows a small banner when the library changed
   function watch(system, builtIn) {
+    if (DRAFT) fetchDraft().then(ch => { if (ch) location.reload(); }).catch(() => {});
     Promise.all([refresh(system), refreshCards(system).catch(() => ({ changed: false }))]).then(([res, cr]) => {
       if (!res.changed && cr.changed) res = { changed: true, first: false };
       if (!res.changed) return;
@@ -127,8 +152,8 @@
   }
   // library for the start page / member area: [{id, system, ...meta}]
   async function library() {
-    const rows = await rest("vignettes?select=id,system,position,meta&order=position");
-    return rows.map(r => ({ id: r.id, system: r.system, ...r.meta }));
+    const rows = await rest("vignettes?select=id,system,position,meta,wip&order=position");
+    return rows.map(r => ({ id: r.id, system: r.system, ...r.meta, wip: !!r.wip }));
   }
   window.RPGVG = { kdm, dh, refresh, applyKdm, applyDh, applyCards, refreshCards, watch, library, sp, L };
 })();

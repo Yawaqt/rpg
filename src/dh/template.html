@@ -300,7 +300,7 @@ let lang=all.lang==="de"?"de":"en",view=["gm","ch","ru"].includes(all.view)?all.
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t=()=>T[lang],X=()=>L[lang],EN=L.en;
-const ROM=["I","II","III","IV"];
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 const PCS=C.pcs.map(p=>p.n);
 const sgn=v=>(v>=0?"+":"")+v;
 const nm=x=>(X().names||{})[x]||x;
@@ -346,7 +346,7 @@ function applyFx(list,sign,src){
     if(w==="mod"){if(sign>0)S.mods.push([k,src]);else{const i=S.mods.findIndex(m=>m[0]===k);if(i>=0)S.mods.splice(i,1)}continue}
     if(w==="fear"){S.fear=clamp(S.fear+k*sign,0,12);continue}
     if(w==="cd"){S.cdAdj[k]=(S.cdAdj[k]||0)+v*sign;if(S.cd[k]!=null)S.cd[k]=Math.max(0,S.cd[k]+v*sign);continue}
-    if(w==="foe"){const op=sign>0?k:(k==="+"?"-":"+");S.foeMod.push([op,v]);const list3=S.inst[3];if(list3){if(op==="+")list3.push(newInst(v));else{const j=list3.findIndex(x=>x.k===v&&!x.def);if(j>=0)list3.splice(j,1)}}continue}
+    if(w==="foe"){const op=sign>0?k:(k==="+"?"-":"+");S.foeMod.push([op,v]);const list3=S.inst[FIN()];if(list3){if(op==="+")list3.push(newInst(v));else{const j=list3.findIndex(x=>x.k===v&&!x.def);if(j>=0)list3.splice(j,1)}}continue}
     const targets=w==="all"?PCS.map((_,i)=>i):[pIdx(w)];
     for(const i of targets){const p=S.pcs[i];if(!p)continue;const c=C.pcs[i];
       if(k==="+item"){if(sign>0)p.items.push(v);else{const j=p.items.lastIndexOf(v);if(j>=0)p.items.splice(j,1)}}
@@ -362,11 +362,11 @@ const fName=k=>(FX(k).name)||k;
 const newInst=k=>({k,hp:0,st:0,def:false});
 function insts(){const a=ACT();if(!a.enc||!a.enc.foes.length)return null;
   if(!S.inst[S.act]){const l=[];a.enc.foes.forEach(([k,n])=>{for(let i=0;i<n;i++)l.push(newInst(k))});
-    if(S.act===3)S.foeMod.forEach(([op,k])=>{if(op==="+")l.push(newInst(k));else{const j=l.findIndex(x=>x.k===k);if(j>=0)l.splice(j,1)}});
+    if(S.act===FIN())S.foeMod.forEach(([op,k])=>{if(op==="+")l.push(newInst(k));else{const j=l.findIndex(x=>x.k===k);if(j>=0)l.splice(j,1)}});
     S.inst[S.act]=l}
   return S.inst[S.act]}
 function bpOf(list){let m=0,b=0;list.forEach(x=>{const d=FD(x.k);if(d.type==="Minion")m++;else b+=d.bp});return b+Math.ceil(m/4)}
-function planned(){const a=EN.acts[3];const l=[];a.enc.foes.forEach(([k,n])=>{for(let i=0;i<n;i++)l.push({k})});S.foeMod.forEach(([op,k])=>{if(op==="+")l.push({k});else{const j=l.findIndex(x=>x.k===k);if(j>=0)l.splice(j,1)}});return l}
+function planned(){const a=EN.acts[FIN()];const l=[];a.enc.foes.forEach(([k,n])=>{for(let i=0;i<n;i++)l.push({k})});S.foeMod.forEach(([op,k])=>{if(op==="+")l.push({k});else{const j=l.findIndex(x=>x.k===k);if(j>=0)l.splice(j,1)}});return l}
 
 /* rendering */
 function header(){const tt=t();$("title").textContent=X().title;$("sub").textContent=X().sub;
@@ -374,12 +374,14 @@ function header(){const tt=t();$("title").textContent=X().title;$("sub").textCon
   [["vGm","gm"],["vCh","ch"],["vRu","ru"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",view===v));
   $("lEn").setAttribute("aria-pressed",lang==="en");$("lDe").setAttribute("aria-pressed",lang==="de");
   $("foot").textContent=tt.attr;document.documentElement.lang=lang;document.title=X().title+(lang==="de"?" · SL-Schirm":" · GM screen");
+  $("stops").style.gridTemplateColumns=`repeat(${EN.acts.length},minmax(0,1fr))`;
   $("stops").innerHTML=EN.acts.map((a,i)=>`<button class="stop ${a.kind==="final"?"fin":""} ${i<S.act?"done":""} ${i===S.act?"on":""}" data-act="${i}" aria-current="${i===S.act?"step":"false"}"><span class="pin">${ROM[i]}</span><span class="nm">${esc(X().acts[i].t)}</span><span class="ty">${a.kind==="final"?tt.fin:tt.story}</span></button>`).join("");
   drawRoad();}
 const rsvg=$("roadSvg");
-function drawRoad(){const W=rsvg.clientWidth;if(!W)return;const n=4,a=S.act,y=49,xs=[0,1,2,3].map(i=>W*(i+.5)/n);
+const FIN=()=>{const i=EN.acts.findIndex(a=>a.kind==="final");return i<0?EN.acts.length-1:i};
+function drawRoad(){const W=rsvg.clientWidth;if(!W)return;const n=EN.acts.length,a=S.act,y=49,xs=[...Array(n).keys()].map(i=>W*(i+.5)/n);
   const seg=m=>{let p=`M${xs[0]},${y}`;for(let i=1;i<=m;i++){const mx=(xs[i-1]+xs[i])/2;p+=` Q${mx},${y+(i%2?16:-16)} ${xs[i]},${y}`}return p};
-  rsvg.innerHTML=`<path d="${seg(3)}" fill="none" stroke="#363b48" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`+(a?`<path d="${seg(a)}" fill="none" stroke="#e8b54a" stroke-width="3" stroke-linecap="round"/>`:"");}
+  rsvg.innerHTML=`<path d="${seg(n-1)}" fill="none" stroke="#363b48" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`+(a?`<path d="${seg(a)}" fill="none" stroke="#e8b54a" stroke-width="3" stroke-linecap="round"/>`:"");}
 const roadObs=new ResizeObserver(drawRoad);roadObs.observe(rsvg);
 
 function scene(){const a=ACT(),ax=AX(),tt=t();
@@ -392,13 +394,13 @@ function scene(){const a=ACT(),ax=AX(),tt=t();
   (a.choices||[]).forEach((c,ci)=>{const key=S.act+"-"+ci,sel=S.ch[key],cx=ax.choices[ci];
     h+=`<div class="choice"><h3><span class="cn">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}"><b>${esc(cx.opts[oi].l)}</b><span class="fl">${esc(cx.opts[oi].e)}</span><span class="fxs">${o.fx.map(f=>{const[cl,tx]=fxText(f);const d=f[1]==="+item"?tipOf(f[2]):"";return `<span class="fx ${cl} ${d?"tip":""}" ${d?`data-tip="${esc(d)}"`:""}>${esc(tx)}</span>`}).join("")}</span></button>`).join("")}</div></div>`});
   if(a.enc){const ex=ax.enc||{};
-    const list=S.act===3?planned():a.enc.foes.flatMap(([k,n])=>Array(n).fill({k}));
+    const list=S.act===FIN()?planned():a.enc.foes.flatMap(([k,n])=>Array(n).fill({k}));
     const counts={};list.forEach(x=>counts[x.k]=(counts[x.k]||0)+1);
     h+=`<div class="enc"><h3>${esc(ex.name||a.enc.name)}</h3>${list.length?`<ul>${Object.entries(counts).map(([k,n])=>`<li>${n} × ${esc(fName(k))} <span class="bp">(${FD(k).type})</span></li>`).join("")}</ul><p class="bp">${tt.bp(bpOf(list),14)}</p>`:""}<p style="margin:6px 0 0;font-size:15px">${linkT(ex.note||a.enc.note)}</p></div>`;}
   if(a.kind==="final"){h+=`<div class="choice"><h3>${tt.outcome}</h3><div class="outc">${[["win",(ax.outs||{}).win||tt.oWin],["cracked",(ax.outs||{}).cracked||tt.oCrack],["lose",(ax.outs||{}).lose||tt.oLose]].map(([k,l])=>`<button class="btn ${S.out===k?"pri":""}" data-out="${k}">${l}</button>`).join("")}</div>`;
     if(S.out)h+=`<span class="lbl">${tt.read}</span><div class="read">${ax[S.out].map(p=>`<p>${esc(p)}</p>`).join("")}</div><span class="lbl">${tt.after}</span><p>${esc(ax.after)}</p>`;
     h+=`</div>`}
-  h+=`<div class="navrow"><button class="btn" id="prev" ${S.act===0?"disabled":""}>${tt.back}</button><button class="btn pri" id="next" ${S.act===3?"disabled":""}>${tt.next}</button></div>`;
+  h+=`<div class="navrow"><button class="btn" id="prev" ${S.act===0?"disabled":""}>${tt.back}</button><button class="btn pri" id="next" ${S.act===EN.acts.length-1?"disabled":""}>${tt.next}</button></div>`;
   $("scene").innerHTML=h;}
 
 function tools(){const tt=t(),a=ACT();let h=`<div class="tools">`;

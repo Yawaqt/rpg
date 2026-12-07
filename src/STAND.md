@@ -34,4 +34,6 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - Entscheidungen mit Voraussetzung (`req: [Figur, Gegenstand]` an Frage oder Antwort): Manhunter (Münze), Pariah (Zahn), Watcher (Chronik), Flower Knight (Blüte).
 - Fehlende Kartentexte ergänzt: Flower Addiction, Timeless Eye, Mighty Strike. Prüfskript: /home/claude/checks/sim.py (alle Entscheidungswege).
 - Kartensammlung (Tabelle cards, Admin → Karten), Vorbereitungsliste (#c=<id>/prep, #prep=<id>), Spielhistorie (play_history), Spieleransicht für die Spielleitung.
-- Idee für später: Kampagnen-Editor für alle (noch nicht gebaut).
+- WIP-Schalter (vignettes.wip): Karte mit WIP-Maske, nicht klickbar, nicht für Kampagnen wählbar, in den Werkzeugen gesperrt (?wip=1 zum Testen).
+- Szenario-Editor für alle (#mine, #edit=u-…): geführte Schritte, Autosave, Vorlagen, Prüfung, Vorschau im Werkzeug (?draft=<id>), Einreichen; Admin veröffentlicht oder gibt mit Notiz zurück. Spalten owner/status/review_note, Autoren-RLS, Trigger vignettes_guard. Quelltext: /home/claude/editor_snippet.js (in app/index.html zwischen EDITOR START/END).
+- Daggerheart-Werkzeug: Finale wird gesucht (kind=final) statt fest Akt IV; beliebig viele Akte.

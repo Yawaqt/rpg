@@ -23,7 +23,13 @@ def dh():
     s = common(s)
     a = ';\nconst SIDS=Object.keys(SC);'
     assert a in s
-    s = s.replace(a, ';\nconst __builtIn=Object.keys(SC);if(window.RPGVG){RPGVG.applyDh(SC);RPGVG.applyCards("daggerheart",SC)}\nconst SIDS=Object.keys(SC);', 1)
+    s = s.replace(a, ';\nconst __builtIn=Object.keys(SC);if(window.RPGVG){RPGVG.applyDh(SC);RPGVG.applyCards("daggerheart",SC)}\nconst SIDS=Object.keys(SC);const __wip=k=>(window.RPG_WIP||[]).includes(k)&&!window.RPG_WIPOK;', 1)
+    a = "if(!SC[SID])SID='hollowmere';"
+    assert a in s
+    s = s.replace(a, "if(!SC[SID]||__wip(SID))SID=SIDS.find(k=>!__wip(k))||'hollowmere';", 1)
+    a = '<button data-sc="${k}" aria-pressed="${k===SID}">${esc(SC[k].L[lang].title)}</button>'
+    assert a in s
+    s = s.replace(a, '<button data-sc="${k}" aria-pressed="${k===SID}" ${__wip(k)?"disabled":""}>${esc(SC[k].L[lang].title)}${__wip(k)?" · WIP":""}</button>', 1)
     a = 'let S=all.s||fresh();'
     assert a in s
     s = s.replace(a, 'let S=CAMP?fresh():(all.s||fresh());', 1)
@@ -70,13 +76,16 @@ def kdm():
     assert a in s
     s = s.replace(a, 'let cur=all._cur&&A.de[all._cur]?all._cur:(A.de.lion?"lion":Object.keys(A.de)[0]);', 1)
     a = 'let cur=all._cur&&A.de[all._cur]?all._cur:(A.de.lion?"lion":Object.keys(A.de)[0]);'
-    s = s.replace(a, a + '\n{const h=(location.hash||"").slice(1);if(A.de[h])cur=h;}\nif(CAMP){const keep={_lang:all._lang,_view:all._view};all=keep;}', 1)
+    s = s.replace(a, a + '\nconst __wip=k=>(window.RPG_WIP||[]).includes(k)&&!window.RPG_WIPOK;if(__wip(cur))cur=Object.keys(A.de).find(k=>!__wip(k))||cur;\n{const h=(location.hash||"").slice(1);if(A.de[h]&&!__wip(h))cur=h;}\nif(CAMP){const keep={_lang:all._lang,_view:all._view};all=keep;}', 1)
     a = 'const save=()=>{all._cur=cur;'
     assert a in s
     s = s.replace(a, 'const save=()=>{if(CAMP){try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");o._lang=lang;o._view=view;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}window.__campSave&&window.__campSave();return}all._cur=cur;', 1)
+    a = '<button class="tab" data-sc="${k}" aria-pressed="${k===cur}">${esc(A[lang][k].name)}</button>'
+    assert a in s
+    s = s.replace(a, '<button class="tab" data-sc="${k}" aria-pressed="${k===cur}" ${__wip(k)?"disabled":""}>${esc(A[lang][k].name)}${__wip(k)?" · WIP":""}</button>', 1)
     a = 'document.addEventListener("input",e=>{const s=S();if(e.target.id==="notes")'
     assert a in s
-    s = s.replace(a, 'window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(A.de[h]&&!CAMP){cur=h;render()}});\n' + a, 1)
+    s = s.replace(a, 'window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(A.de[h]&&!CAMP&&!__wip(h)){cur=h;render()}});\n' + a, 1)
     sync = BANNER + r'''
 if(CAMP){
  const tb=document.getElementById("tabs");if(tb)tb.style.display="none";

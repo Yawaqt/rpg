@@ -43,6 +43,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 html[data-world=daggerheart] .caps{font-family:Inter,system-ui,sans-serif;letter-spacing:.12em;font-weight:600;font-size:12px}
 .w-kdm,.w-dh{display:none!important}
 html[data-world=kdm] .w-kdm{display:revert!important}html[data-world=daggerheart] .w-dh{display:revert!important}
+
+.card.wip{cursor:not-allowed}
+.card.wip .cover,.card.wip .body{filter:grayscale(.85) brightness(.55);pointer-events:none;user-select:none}
+.card.wip:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.card.wip:hover .cover svg{transform:none}
+.wipmask{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.18) 0 18px,rgba(0,0,0,.34) 18px 36px);border-radius:inherit}
+.wipb{font:700 34px/1 Cinzel,"EB Garamond",serif;letter-spacing:.2em;padding:10px 22px 8px;border:2px solid var(--acc);color:var(--acc);background:color-mix(in srgb,var(--bg) 85%,transparent);transform:rotate(-8deg)}
+html[data-world=daggerheart] .wipb{border-radius:999px}
+.wipmask small{color:var(--ink);font-weight:600;letter-spacing:.04em;background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 10px;border-radius:6px}
+.by{margin:-4px 0 8px;color:var(--mute);font-size:14px;font-style:italic}
 </style>
 </head>
 <body>
@@ -291,8 +301,10 @@ const COVERS={
  flower:frame("#b0281d",`<circle cx="160" cy="80" r="10"/><g><path d="M160 70q-8-18 0-26q8 8 0 26M170 80q18-8 26 0q-8 8-26 0M160 90q8 18 0 26q-8-8 0-26M150 80q-18 8-26 0q8-8 26 0"/></g><path d="M160 116v38"/><path d="M118 152l84-96" stroke="#b0281d"/><g stroke="#6d6253"><circle cx="110" cy="152" r="3"/><circle cx="130" cy="156" r="3"/><circle cx="190" cy="156" r="3"/><circle cx="210" cy="152" r="3"/></g>`),
  pariah:frame("#8c1d15",`<path d="M100 44h120" stroke="#6d6253"/><g stroke="#a88a52"><circle cx="128" cy="52" r="5"/><circle cx="192" cy="52" r="5"/></g><path d="M128 57l14 30M192 57l-14 30"/><path d="M142 87h36v26h-36z"/><circle cx="160" cy="128" r="12"/><path d="M152 132q8 6 16 0" stroke="#8c1d15"/><path d="M142 98l-16 22M178 98l16 22"/>`)};
 
+const wipCard=v=>{const u=UI[lang];return `<article class="card wip" aria-disabled="true"><div class="cover">${COVERS[v.cover]||""}</div><div class="body"><h3>${esc(v.title[lang])}</h3><p>${esc(v.blurb[lang])}</p><div class="meta">${(v.meta&&v.meta[lang]||[]).map(m=>`<span>${esc(m)}</span>`).join("")}</div></div><div class="wipmask" aria-label="${lang==="de"?"In Arbeit, noch nicht spielbar":"Work in progress, not playable yet"}"><span class="wipb">WIP</span><small>${lang==="de"?"In Arbeit · bald spielbar":"Work in progress · coming soon"}</small></div></article>`};
+const authorLine=v=>v.author?`<p class="by">${lang==="de"?"von":"by"} ${esc(v.author)}</p>`:"";
 function cards(){const u=UI[lang];const list=V.filter(v=>v.system===world);
-  document.getElementById("grid").innerHTML=list.length?list.map(v=>`<article class="card"><div class="cover">${COVERS[v.cover]||""}${v.tag?`<span class="tag caps">${esc(v.tag[lang])}</span>`:""}</div><div class="body"><h3>${esc(v.title[lang])}</h3><p>${esc(v.blurb[lang])}</p><div class="meta">${v.meta[lang].map(m=>`<span>${esc(m)}</span>`).join("")}</div><div class="acts"><a class="btn hot" href="${esc(v.href)}">${world==="kdm"?u.open:u.openD}</a>${v.sheets?`<span class="sh caps">${u.sheets}<a href="sheets/${esc(v.sheets)}-de.pdf" aria-label="${u.sheets} DE (PDF)">DE</a><a href="sheets/${esc(v.sheets)}-en.pdf" aria-label="${u.sheets} EN (PDF)">EN</a></span>`:""}</div></div></article>`).join(""):`<p class="empty">${u.none}</p>`;}
+  document.getElementById("grid").innerHTML=list.length?list.map(v=>v.wip?wipCard(v):`<article class="card"><div class="cover">${COVERS[v.cover]||""}${v.tag?`<span class="tag caps">${esc(v.tag[lang])}</span>`:""}</div><div class="body"><h3>${esc(v.title[lang])}</h3>${authorLine(v)}<p>${esc(v.blurb[lang])}</p><div class="meta">${(v.meta[lang]||[]).map(m=>`<span>${esc(m)}</span>`).join("")}</div><div class="acts"><a class="btn hot" href="${esc(v.href)}">${world==="kdm"?u.open:u.openD}</a>${v.sheets?`<span class="sh caps">${u.sheets}<a href="sheets/${esc(v.sheets)}-de.pdf" aria-label="${u.sheets} DE (PDF)">DE</a><a href="sheets/${esc(v.sheets)}-en.pdf" aria-label="${u.sheets} EN (PDF)">EN</a></span>`:""}</div></div></article>`).join(""):`<p class="empty">${u.none}</p>`;}
 function render(){document.documentElement.lang=lang;document.documentElement.dataset.world=world;
   document.querySelectorAll("[data-de]").forEach(el=>el.textContent=el.dataset[lang]);
   document.querySelectorAll("[data-de-html]").forEach(el=>el.innerHTML=el.dataset[lang+"Html"]);

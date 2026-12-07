@@ -293,7 +293,8 @@ const KEY="kdm-gm-v2";
 let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){all={}}
 let lang=all._lang==="en"?"en":"de";
 let cur=all._cur&&A.de[all._cur]?all._cur:(A.de.lion?"lion":Object.keys(A.de)[0]);
-{const h=(location.hash||"").slice(1);if(A.de[h])cur=h;}
+const __wip=k=>(window.RPG_WIP||[]).includes(k)&&!window.RPG_WIPOK;if(__wip(cur))cur=Object.keys(A.de).find(k=>!__wip(k))||cur;
+{const h=(location.hash||"").slice(1);if(A.de[h]&&!__wip(h))cur=h;}
 if(CAMP){const keep={_lang:all._lang,_view:all._view};all=keep;}
 let view=all._view==="ch"?"ch":"gm";
 let resetArm=false;
@@ -304,7 +305,7 @@ const DD=()=>D.de[cur];
 const DX=()=>D[lang][cur];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ROM=["I","II","III","IV"];
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 const STATN={Movement:"Mov",Accuracy:"Acc",Strength:"Str",Evasion:"Eva",Luck:"Luck",Speed:"Spd"};
 const nm=x=>lang==="en"?((A.en[cur].names||{})[x]||x):x;
 const modT=x=>lang==="en"?(MODS[x]||x):x;
@@ -361,7 +362,7 @@ function applyFx(list,sign,src){
 const srcText=src=>{if(!Array.isArray(src))return src;const[ai,ci,oi]=src;return L().act+" "+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l};
 
 function tabs(){const t=L();
-  $("tabs").innerHTML=Object.keys(A.de).map(k=>`<button class="tab" data-sc="${k}" aria-pressed="${k===cur}">${esc(A[lang][k].name)}</button>`).join("");
+  $("tabs").innerHTML=Object.keys(A.de).map(k=>`<button class="tab" data-sc="${k}" aria-pressed="${k===cur}" ${__wip(k)?"disabled":""}>${esc(A[lang][k].name)}${__wip(k)?" · WIP":""}</button>`).join("");
   $("tabs").setAttribute("aria-label",t.choose);
   $("vGm").textContent=t.gm;$("vCh").textContent=t.ch;
   $("vGm").setAttribute("aria-pressed",view==="gm");$("vCh").setAttribute("aria-pressed",view==="ch");
@@ -520,7 +521,7 @@ document.addEventListener("click",e=>{
     s.dieV=[ty,r,txt];log((ty==="w"?t.scent:t.die+ty)+": "+r);render();return}
   if(b.id==="reset"){if(!resetArm){resetArm=true;sheet();return}resetArm=false;all[cur]=fresh(cur);render();return}
 });
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(A.de[h]&&!CAMP){cur=h;render()}});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(A.de[h]&&!CAMP&&!__wip(h)){cur=h;render()}});
 document.addEventListener("input",e=>{const s=S();if(e.target.id==="notes"){s.notes=e.target.value;save()}if(e.target.id==="endname"){s.name=e.target.value;save()}});
 
 const campBar=(m,warn)=>{let b=document.getElementById("campBar");if(!b){b=document.createElement("div");b.id="campBar";document.body.prepend(b)}b.style.cssText="position:sticky;top:0;z-index:60;padding:8px max(4vw,16px);font:600 14px Inter,sans-serif;border-bottom:1px solid "+(warn?"#d0564b;background:#3a1d1a;color:#ffd9d4":"#e8b54a;background:#2b2615;color:#fbecc4");b.innerHTML=m};
