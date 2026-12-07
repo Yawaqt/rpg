@@ -47,12 +47,12 @@ if(CAMP){
   if(!session){campBar(campT('Für die Kampagne bitte zuerst <a href="../app/">anmelden</a>.','Please <a href="../app/">sign in</a> first to open the campaign.'),1);return}
   const [c,g,sh]=await Promise.all([sb.from("campaigns").select("name").eq("id",CAMP).maybeSingle(),sb.from("campaign_gm").select("state").eq("campaign_id",CAMP).maybeSingle(),sb.from("sheets").select("pc,data").eq("campaign_id",CAMP)]);
   if(!g.data){campBar(campT("Nur die Spielleitung dieser Kampagne kann das GM-Werkzeug öffnen.","Only this campaign's game master can open the GM tool."),1);return}
-  const st=g.data.state||{};S=Object.assign(fresh(),st);S.pcs=fresh().pcs;applySheets(sh.data||[]);ready=true;
+  (sh.data||[]).forEach(r=>{if(r.data&&r.data.own)injectPc({...r.data.own,n:r.pc,fromSheet:true})});const st=g.data.state||{};S=Object.assign(fresh(),st);initParty();S.pcs=fresh().pcs;applySheets(sh.data||[]);ready=true;
   campBar(campT("Kampagne: ","Campaign: ")+(c.data?c.data.name.replace(/[<>&]/g,""):"")+campT(" · wird live gespeichert · ",' · saved live · ')+'<a href="../app/#c='+CAMP+'">'+campT("zur Kampagne","back to campaign")+'</a>');
   render();
-  sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).subscribe();
+  sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).on("postgres_changes",{event:"INSERT",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{const r=p.new;if(!r)return;if(r.data&&r.data.own&&!PCS.includes(r.pc)){const i=injectPc({...r.data.own,n:r.pc,fromSheet:true});S.pcs.push(pcState(C.pcs[i]))}applySheets([r]);render()}).subscribe();
  })();
- window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);
+ window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);{const pr={act:S.act,ch:S.ch||{},own:S.own||{},pick:S.pick||{},out:S.out||null};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
   for(let i=0;i<PCS.length;i++){const pk=pick(S.pcs[i]),js=JSON.stringify(pk);if(js===last[PCS[i]])continue;last[PCS[i]]=js;
    const cur=await sb.from("sheets").select("data").eq("campaign_id",CAMP).eq("pc",PCS[i]).maybeSingle();
    await sb.from("sheets").update({data:{...((cur.data&&cur.data.data)||{}),...pk}}).eq("campaign_id",CAMP).eq("pc",PCS[i])}},600)};
@@ -107,6 +107,7 @@ if(CAMP){
   sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).subscribe();
  })();
  window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const s=S(),st={...s};delete st.sv;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);
+  {const pr={act:s.act,ch:s.ch||{},own:s.own||{},pick:s.pick||{},out:s.out||null,holder:s.holder==null?null:(s.holder>=0?(D.de[cur][s.holder]||{}).n||null:"")};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
   const nm=names();for(let i=0;i<nm.length;i++){const pk=pick(s.sv[i]),js=JSON.stringify(pk);if(js===last[nm[i]])continue;last[nm[i]]=js;
    const cr=await sb.from("sheets").select("data").eq("campaign_id",CAMP).eq("pc",nm[i]).maybeSingle();
    await sb.from("sheets").update({data:{...((cr.data&&cr.data.data)||{}),...pk}}).eq("campaign_id",CAMP).eq("pc",nm[i])}},600)};

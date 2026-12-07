@@ -48,6 +48,6 @@ def load(order):
                 for o in c["opts"]:
                     for f in o["fx"]:
                         if len(f)>2 and f[1] in ("+gear","-gear","+ab","+fa","+dis") and f[2] not in known: print("WARN no tip:",vid,f)
-                        if f[0] not in ("all","mod","trk","holder") and f[0] not in [c["n"] for c in ch_de[vid]]: print("WARN unknown char:",vid,f)
+                        if f[0] not in ("all","?","mod","trk","holder") and f[0] not in [c["n"] for c in ch_de[vid]]: print("WARN unknown char:",vid,f)
                         if f[0]=="trk" and f[1] not in [t["id"] for t in V["trackers"]]: print("WARN tracker:",vid,f)
     return out_de,out_en,ch_de,ch_en,mods,tips_de,tips_en

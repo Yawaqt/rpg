@@ -5,7 +5,7 @@ LANG = sys.argv[1] if len(sys.argv) > 1 else "de"
 D = json.load(open("/home/claude/kdm-gm/data.json"))
 sys.path.insert(0,"/home/claude/kdm-gm")
 from vgload import load as _vgl
-_NEW=["slender","watcher","manhunter","flower","pariah"]
+_NEW=["lion","phoenix","witch","slender","watcher","manhunter","flower","pariah"]
 _nde,_nen,_cde,_cen,*_ = _vgl(_NEW)
 D["chars"].update(_cde)
 if LANG == "en":

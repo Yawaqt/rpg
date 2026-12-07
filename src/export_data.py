@@ -12,13 +12,13 @@ for sid in ['ashgrove','saltmarrow']:
 json.dump(DH,open('/home/claude/rpg/data/daggerheart.json','w'),ensure_ascii=False)
 # KDM: add new vignettes to the existing export
 K=json.load(open('/home/claude/rpg/data/kdm.json'))
-NEW=['slender','watcher','manhunter','flower','pariah']
+NEW=['lion','phoenix','witch','slender','watcher','manhunter','flower','pariah']
 nde,nen,cde,cen,mods,tde,ten=vgl(NEW)
 for k in NEW:
     K['chars']['de'][k]=cde[k]; K['chars']['en'][k]=cen[k]
     K['items']['de'][k]=nde[k]['items']; K['items']['en'][k]=nen[k]['items']
     K['names'][k]=nen[k]['names']; K['titles']['de'][k]=nde[k]['name']; K['titles']['en'][k]=nen[k]['name']
-    K.setdefault('years',{})[k]=False
+    K.setdefault('years',{}).setdefault(k,False)
 K['tips']['de'].update(tde); K['tips']['en'].update(ten)
 json.dump(K,open('/home/claude/rpg/data/kdm.json','w'),ensure_ascii=False)
 print('exported', list(DH), list(K['chars']['de']))

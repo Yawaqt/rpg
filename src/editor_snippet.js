@@ -10,11 +10,11 @@ items:"Eigene Karten der Vignette",itemsK:"Gegenstände und Fähigkeiten, die es
 acts:"Akte",addAct:"+ Akt",act:"Akt",actTitle:"Titel des Akts",read:"Vorlesetext (Absätze mit Leerzeile trennen)",gm:"Hinweise für die Spielleitung (einer pro Zeile)",steps2:"Ablauf für die Spielleitung (ein Schritt pro Zeile)",npcs:"Nichtspielerfiguren",addNpc:"+ NSC",npcDesc:"Beschreibung",
 choices:"Entscheidungen",addChoice:"+ Entscheidung",q:"Frage an die Gruppe",req:"Nur wenn",reqNone:"immer",reqHas:"hat",opt:"Antwort",addOpt:"+ Antwort",optL:"Antwort",optE:"Was dann passiert (kurz)",fx:"Folgen",addFx:"+ Folge",
 fxk:{kdm:{"+gear":"bekommt Karte","-gear":"verliert Karte","+fa":"bekommt Fighting Art","+dis":"bekommt Disorder","+ab":"bekommt Fähigkeit",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",stat:"Wert ändern",trk:"Tracker ändern",holder:"trägt das Bündel",mod:"Regel für den Showdown"},daggerheart:{"+item":"bekommt Gegenstand",hope:"Hope",stress:"Stress",hp:"Hit Points markieren",fear:"Fear der Spielleitung",cd:"Countdown ändern",foe:"Gegner im Finale",mod:"Regel für das Finale"}},
-all:"Alle",who:"Wer",val:"Wert",ruleText:"Regel",foeAdd:"+ dazu",foeRem:"− weg",
+all:"Alle",groupPick:"Wahl der Gruppe",who:"Wer",val:"Wert",ruleText:"Regel",foeAdd:"+ dazu",foeRem:"− weg",
 wenn:"Wenn die Spieler …",wennA:"… dann",addWenn:"+ Tipp",help:"Hilfe für die Spielleitung (optional)",
 sd:"Showdown",sdTitle:"Titel",setup:"Aufbau und Hinweise (einer pro Zeile)",events:"Story-Ereignisse",addEvent:"+ Ereignis",evTr:"Auslöser",evN:"Name",evR:"Vorlesen",evX:"Wirkung",win:"Sieg (vorlesen)",lose:"Niederlage (vorlesen)",big:"Großer Sieg: Bedingung und Belohnung",camp:"Danach in der Kampagne (eine Zeile pro Punkt)",endQ:"Abschlussfrage an die Gruppe",
 trackers:"Tracker (z. B. Laternenglut)",addTrk:"+ Tracker",tName:"Name",tStart:"Start",tMin:"Min",tMax:"Max",tLose:"Verloren ab (leer = nie)",tTick:"Pro Monster Phase ändern um",tHelp:"Erklärung",
-pool:"Figur aus dem Vorrat wählen",poolK:"Daggerheart-Figuren brauchen viele Regelwerte. Darum wählst du fertige Figuren und passt Namen und Geschichte an.",addPc:"Hinzufügen",pron:"Pronomen",look:"Aussehen",play:"So spielst du sie",conn:"Verbindung zu den anderen",
+pool:"Figur aus dem Vorrat wählen",poolK:"Optional. Ohne vorgefertigte Figuren bringen die Spieler eigene Charaktere mit und tragen sie zu Spielbeginn ein. Wenn du Figuren vorgeben willst, wähle fertige aus dem Vorrat und passe Namen und Geschichte an.",ownHint:"Tipp für mitgebrachte Charaktere: Gib Folgen an „Alle“ oder „Wahl der Gruppe“ statt an eine bestimmte Figur.",addPc:"Hinzufügen",pron:"Pronomen",look:"Aussehen",play:"So spielst du sie",conn:"Verbindung zu den anderen",
 foes:"Gegner",addFoePool:"Gegner aus dem Vorrat",addFoeOwn:"+ Eigener Gegner",fType:"Typ",fDiff:"Difficulty",fHp:"HP",fStress:"Stress",fThr:"Schwellen (z. B. 7/13)",fAtk:"Angriffsbonus",fAtt:"Angriff (Name · Reichweite · Schaden)",fBp:"Battle Points",fDesc:"Beschreibung",fMot:"Motive",fF:"Fähigkeiten (eine pro Zeile)",
 cds:"Countdowns",addCd:"+ Countdown",cKind:"Art",cStd:"Standard (läuft runter)",cProg:"Progress (die Gruppe arbeitet daran)",cAuto:"Sinkt automatisch bei jedem Aktionswurf",activeCds:"In diesem Akt aktive Countdowns",
 fin:"Finale",enc:"Begegnung",encName:"Name der Begegnung",encFoes:"Gegner und Anzahl",encNote:"Hinweis zur Begegnung",reinf:"Verstärkung, die dazukommen kann",outWin:"Sieg",outCrack:"Teilerfolg",outLose:"Niederlage",outName:"Bezeichnung",outText:"Vorlesetext",after:"Danach (Frage an die Gruppe)",
@@ -29,11 +29,11 @@ items:"The vignette's own cards",itemsK:"Items and abilities that only exist in 
 acts:"Acts",addAct:"+ Act",act:"Act",actTitle:"Act title",read:"Read-aloud text (separate paragraphs with a blank line)",gm:"Notes for the GM (one per line)",steps2:"Steps for the GM (one per line)",npcs:"Non-player characters",addNpc:"+ NPC",npcDesc:"Description",
 choices:"Decisions",addChoice:"+ Decision",q:"Question to the group",req:"Only if",reqNone:"always",reqHas:"has",opt:"Answer",addOpt:"+ Answer",optL:"Answer",optE:"What happens (short)",fx:"Effects",addFx:"+ Effect",
 fxk:{kdm:{"+gear":"gains card","-gear":"loses card","+fa":"gains fighting art","+dis":"gains disorder","+ab":"gains ability",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",stat:"Change stat",trk:"Change tracker",holder:"carries the bundle",mod:"Rule for the showdown"},daggerheart:{"+item":"gains item",hope:"Hope",stress:"Stress",hp:"Mark hit points",fear:"GM Fear",cd:"Change countdown",foe:"Adversary in the finale",mod:"Rule for the finale"}},
-all:"All",who:"Who",val:"Value",ruleText:"Rule",foeAdd:"+ add",foeRem:"− remove",
+all:"All",groupPick:"Group's choice",who:"Who",val:"Value",ruleText:"Rule",foeAdd:"+ add",foeRem:"− remove",
 wenn:"If the players…",wennA:"…then",addWenn:"+ Tip",help:"Help for the GM (optional)",
 sd:"Showdown",sdTitle:"Title",setup:"Setup and notes (one per line)",events:"Story events",addEvent:"+ Event",evTr:"Trigger",evN:"Name",evR:"Read aloud",evX:"Effect",win:"Victory (read aloud)",lose:"Defeat (read aloud)",big:"Great victory: condition and reward",camp:"Afterwards in the campaign (one line per point)",endQ:"Closing question to the group",
 trackers:"Trackers (e.g. lantern glow)",addTrk:"+ Tracker",tName:"Name",tStart:"Start",tMin:"Min",tMax:"Max",tLose:"Lost at (empty = never)",tTick:"Change per monster phase",tHelp:"Explanation",
-pool:"Pick a character from the pool",poolK:"Daggerheart characters need many rule values, so you pick ready-made characters and adapt name and story.",addPc:"Add",pron:"Pronouns",look:"Look",play:"How to play them",conn:"Connection to the others",
+pool:"Pick a character from the pool",poolK:"Optional. Without ready-made characters, the players bring their own and enter them when the game starts. If you want to provide characters, pick ready-made ones from the pool and adapt name and story.",ownHint:"Tip for brought characters: give effects to “All” or “Group's choice” instead of a specific character.",addPc:"Add",pron:"Pronouns",look:"Look",play:"How to play them",conn:"Connection to the others",
 foes:"Adversaries",addFoePool:"Adversary from the pool",addFoeOwn:"+ Own adversary",fType:"Type",fDiff:"Difficulty",fHp:"HP",fStress:"Stress",fThr:"Thresholds (e.g. 7/13)",fAtk:"Attack bonus",fAtt:"Attack (name · range · damage)",fBp:"Battle points",fDesc:"Description",fMot:"Motives",fF:"Features (one per line)",
 cds:"Countdowns",addCd:"+ Countdown",cKind:"Kind",cStd:"Standard (runs down)",cProg:"Progress (the group works on it)",cAuto:"Ticks down on every action roll",activeCds:"Countdowns active in this act",
 fin:"Finale",enc:"Encounter",encName:"Encounter name",encFoes:"Adversaries and number",encNote:"Note on the encounter",reinf:"Reinforcements that can join",outWin:"Victory",outCrack:"Partial success",outLose:"Defeat",outName:"Label",outText:"Read-aloud text",after:"Afterwards (question to the group)",
@@ -56,7 +56,7 @@ function kdmBlank(id){return {id,name:"",sub:"",trackers:[],items:{},tips:{},
   chars:["Survivor 1","Survivor 2","Survivor 3","Survivor 4"].map(kdmChar),
   acts:[{t:"",read:[""],gm:[],choices:[{q:"",opts:[{l:"",e:"",fx:[]},{l:"",e:"",fx:[]}]}],gmx:gmx0()},
         {t:"",show:true,final:true,read:[""],gm:[],events:[],win:[""],lose:[""],big:"",camp:[],name:"",gmx:gmx0()}]}}
-function dhBlank(pool){const pcs=pool.pcs.slice(0,4);const c={title:"",sub:"",pcs:[],feat:{},cards:{},items:{},acts:[],gmx:[],cds:{},foes:{}};
+function dhBlank(pool){const pcs=[];const c={title:"",sub:"",pcs:[],feat:{},cards:{},items:{},acts:[],gmx:[],cds:{},foes:{}};
   pcs.forEach(p=>addPoolPc(c,p));
   const f=pool.foes[0];if(f)c.foes[f.k]=JSON.parse(JSON.stringify(f.o));
   c.acts=[{t:"",kind:"story",read:[""],steps:[],npcs:[],choices:[],cds:[]},
@@ -182,7 +182,7 @@ function fxKind(f,sys){if(f[0]==="mod")return "mod";if(f[0]==="holder")return "h
 function fxHtml(p){const tt=et(),sys=E.row.system,list=getP(E.c,p)||[];const K=tt.fxk[sys];
   return `<div class="efx"><span class="kick" style="margin:0">${tt.fx}</span>${list.map((f,j)=>{const k=fxKind(f,sys),fp=`${p}.${j}`;
     const kindSel=`<select data-fxk="${fp}" aria-label="${tt.fx}">${FXK[sys].map(x=>`<option value="${x}" ${x===k?"selected":""}>${esc(K[x])}</option>`).join("")}</select>`;
-    const whoSel=`<select data-fxw="${fp}" aria-label="${tt.who}"><option value="all" ${f[0]==="all"?"selected":""}>${tt.all}</option>${figs().map(n=>`<option ${f[0]===n?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
+    const whoSel=`<select data-fxw="${fp}" aria-label="${tt.who}"><option value="?" ${f[0]==="?"?"selected":""}>${tt.groupPick}</option><option value="all" ${f[0]==="all"?"selected":""}>${tt.all}</option>${figs().map(n=>`<option ${f[0]===n?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
     let rest="";
     if(k==="mod")rest=`<input type="text" class="grow" data-fxmod="${fp}" ${sys==="daggerheart"?'data-swap="1"':""} data-el="0" value="${esc(Ls(f[1],sys==="daggerheart"?1:0))}" placeholder="${tt.ruleText}" maxlength="400">${E.en?`<input type="text" class="grow" data-fxmod="${fp}" ${sys==="daggerheart"?'data-swap="1"':""} data-el="1" value="${esc(Ls(f[1],sys==="daggerheart"?0:1))}" placeholder="EN" maxlength="400">`:""}`;
     else if(k==="holder")rest=`<select data-fxv="${fp}" data-pos="1"><option value="" ${!f[1]?"selected":""}>${lang==="de"?"niemand":"nobody"}</option>${figs().map(n=>`<option ${f[1]===n?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
@@ -194,7 +194,7 @@ function fxHtml(p){const tt=et(),sys=E.row.system,list=getP(E.c,p)||[];const K=t
     else if(["surv","ins","cou","und","years","hope","stress","hp"].includes(k))rest=whoSel+`<input type="number" data-fxv="${fp}" data-pos="2" value="${f[2]}">`;
     else rest=whoSel+`<input type="text" class="grow" ${sys==="kdm"?'list="kcards"':""} data-fxv="${fp}" data-pos="2" value="${esc(f[2]||"")}" maxlength="60">`;
     return `<div class="efxrow">${kindSel}${rest}${btn("✕",`data-ea="del" data-p="${p}" data-i="${j}" aria-label="${tt.remove}"`,"red")}</div>`}).join("")}${btn(tt.addFx,`data-ea="add" data-p="${p}" data-tpl="fx"`)}</div>`}
-function fxTemplate(kind){const sys=E.row.system,w=figs()[0]||"all";
+function fxTemplate(kind){const sys=E.row.system,w=figs()[0]||"?";
   switch(kind){case "mod":return ["mod",""];case "holder":return ["holder",figs()[0]||""];case "years":return [w,"years",1];case "trk":return ["trk",(E.c.trackers[0]||{}).id||"",-1];case "fear":return ["fear",1];case "cd":return ["cd",Object.keys(E.c.cds||{})[0]||"",-1];
     case "foe":return ["foe","+",Object.keys(E.c.foes||{})[0]||""];case "stat":return [w,"Strength",1];
     case "surv":case "ins":case "cou":case "und":case "hope":return [w,kind,1];case "stress":case "hp":return [w,kind,1];default:return [w,kind,""]}}
@@ -208,7 +208,7 @@ function kdmShowdown(){const tt=et(),acts=E.c.acts;if(acts.findIndex(a=>a.show&&
   <section class="panel eform">${fLines(tt.win,`${p}.win`,{para:true,rows:3})}${fLines(tt.lose,`${p}.lose`,{para:true,rows:3})}${fT(tt.big,`${p}.big`,{area:true,rows:2})}${fLines(tt.camp,`${p}.camp`,{rows:3})}${fT(tt.endQ,`${p}.name`)}</section>${wennHtml(i)}`}
 // ----- Daggerheart -----
 function dhChars(){const tt=et(),ps=E.c.pcs;
-  return `<p class="kick">${tt.poolK}</p>`+ps.map((pc,i)=>`<section class="panel eform"><div class="erow"><h3>${esc(pc.n)} <small>${esc(pc.cls)} (${esc(pc.sub)}) · ${esc(pc.anc)} · ${esc(pc.com)}</small></h3>${ctrl("pcs",i,ps.length)}</div>
+  return `<p class="kick">${tt.poolK}</p>${!ps.length?`<p class="msg">${tt.ownHint}</p>`:""}`+ps.map((pc,i)=>`<section class="panel eform"><div class="erow"><h3>${esc(pc.n)} <small>${esc(pc.cls)} (${esc(pc.sub)}) · ${esc(pc.anc)} · ${esc(pc.com)}</small></h3>${ctrl("pcs",i,ps.length)}</div>
    <div class="pair"><label class="ef">${tt.name}<input type="text" data-rename="${i}" value="${esc(pc.n)}" maxlength="40"></label>${fT(tt.role,`pcs.${i}.txt.role`)}</div>
    <div class="pair">${fT(tt.pron,`pcs.${i}.txt.pron`,{max:40})}${fT(tt.look,`pcs.${i}.txt.look`)}</div>${fT(tt.bg,`pcs.${i}.txt.bg`,{area:true,rows:3})}
    <div class="pair">${fT(tt.play,`pcs.${i}.txt.play`,{area:true,rows:2})}${fT(tt.goal,`pcs.${i}.txt.goal`,{area:true,rows:2})}</div>${fT(tt.conn,`pcs.${i}.txt.conn`,{area:true,rows:2})}</section>`).join("")+
@@ -234,7 +234,7 @@ function dhFinale(){const tt=et();if(E.c.acts.findIndex(a=>a.kind==="final")<0){
 // ---------- validation ----------
 function validate(){const tt=et(),V=tt.v,sys=E.row.system,c=E.c,errs=[],warns=[];const de=x=>Ls(x,0).trim();
   if(!(E.meta.title&&E.meta.title.de||"").trim())errs.push([V.title,0]);if(!(E.meta.blurb&&E.meta.blurb.de||"").trim())warns.push([V.blurb,0]);
-  const names=figs();if(!names.length)errs.push([V.noChar,1]);if(names.some(n=>!n.trim()))errs.push([V.charName,1]);
+  const names=figs();if(!names.length&&sys==="kdm")errs.push([V.noChar,1]);if(names.some(n=>!n.trim()))errs.push([V.charName,1]);
   names.forEach((n,i)=>{if(names.indexOf(n)!==i)errs.push([V.dupChar(n),1])});
   const story=c.acts.filter(a=>sys==="kdm"?!a.show:a.kind!=="final");if(!story.length)errs.push([V.noAct,3]);
   const have={};names.forEach(n=>have[n]=new Set(sys==="kdm"?[...(c.chars.find(x=>x.n===n).gear||[])]:(c.pcs.find(x=>x.n===n).items||[])));
@@ -245,14 +245,14 @@ function validate(){const tt=et(),V=tt.v,sys=E.row.system,c=E.c,errs=[],warns=[]
     (a.choices||[]).forEach((ch,ci)=>{if(!de(ch.q))errs.push([V.q(k,ci+1),3]);if(ch.opts.length<2)errs.push([V.opts(k,ci+1),3]);if(ch.opts.some(o=>!de(o.l)))errs.push([V.optL(k,ci+1),3]);
       if(ch.req&&ch.req[0]&&!names.includes(ch.req[0]))errs.push([V.who(ch.req[0],`${et().act} ${k}`),3]);
       ch.opts.forEach(o=>(o.fx||[]).forEach(f=>{const where=`${et().act} ${k} · ${de(ch.q)||"?"} → ${de(o.l)||"?"}`;const kd=fxKind(f,sys);
-        if(!["mod","trk","fear","cd","foe","holder"].includes(kd)&&f[0]!=="all"&&!names.includes(f[0]))errs.push([V.who(f[0],where),3]);
+        if(!["mod","trk","fear","cd","foe","holder"].includes(kd)&&f[0]!=="all"&&f[0]!=="?"&&!names.includes(f[0]))errs.push([V.who(f[0],where),3]);
         if(kd==="holder"&&f[1]&&!names.includes(f[1]))errs.push([V.who(f[1],where),3]);
         if(kd==="trk"&&!(c.trackers||[]).some(t=>t.id===f[1]))errs.push([V.who(f[1]||"?",where),3]);
         if(kd==="cd"&&!(c.cds||{})[f[1]])errs.push([V.cdGone(f[1]||"?",where),3]);
         if(kd==="foe"&&!(c.foes||{})[f[2]])errs.push([V.foeGone(f[2]||"?",where),3]);
         if(sys==="kdm"&&["+gear","+fa","+dis","+ab","-gear"].includes(kd)&&f[2]&&!cardText(f[2]))missing.add(f[2]);
-        if(kd==="+gear"||kd==="+item"){(f[0]==="all"?names:[f[0]]).forEach(n=>have[n]&&have[n].add(f[2]))}
-        if(kd==="-gear"){const ws=f[0]==="all"?names:[f[0]];ws.forEach(n=>{if(have[n]&&!have[n].has(f[2]))warns.push([V.lost(n,f[2],where),3])})}}))})});
+        if(kd==="+gear"||kd==="+item"){(f[0]==="all"||f[0]==="?"?names:[f[0]]).forEach(n=>have[n]&&have[n].add(f[2]))}
+        if(kd==="-gear"){if(f[0]==="?"){if(!names.some(n=>have[n]&&have[n].has(f[2])))warns.push([V.lost(tt.groupPick,f[2],where),3])}else{const ws=f[0]==="all"?names:[f[0]];ws.forEach(n=>{if(have[n]&&!have[n].has(f[2]))warns.push([V.lost(n,f[2],where),3])})}}}))})});
   if(sys==="kdm"){const sd=c.acts.find(a=>a.show&&a.final);if(sd){if(!(sd.read||[]).some(x=>de(x)))errs.push([V.sdRead,4]);if(!(sd.win||[]).some(x=>de(x)))errs.push([V.win,4]);if(!(sd.lose||[]).some(x=>de(x)))errs.push([V.lose,4]);}
     (c.trackers||[]).forEach(t=>{if(!(t.start>=t.min&&t.start<=t.max))errs.push([V.trk(de(t.n)),4])})}
   else{const fin=c.acts.find(a=>a.kind==="final");if(fin){if(!(fin.read||[]).some(x=>de(x)))errs.push([V.sdRead,4]);if(!(fin.enc&&fin.enc.foes||[]).some(x=>x[1]>0))errs.push([V.noFoe,4]);

@@ -22,6 +22,8 @@ button{cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.tip:focus-visible{outline:2px solid var(--hope);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .opt.own{border-style:dashed}
+.addpc{margin-top:16px}.addpc summary{cursor:pointer;font-weight:600}.addgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}.addgrid label{display:grid;gap:4px;font-size:14px}.addgrid input{min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit}.erow2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pickrow{grid-column:1/-1;padding:10px 12px;border:1px dashed var(--hope,#e8b54a);border-radius:8px;display:grid;gap:8px}.pickopen{color:#f3c2bc;font-weight:600}
 .ownl{display:grid;gap:6px;margin-top:10px;font-size:14px;color:var(--mute)}
 .ownl input{min-height:42px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:inherit;font:inherit}
 </style>
@@ -317,6 +319,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const t=()=>T[lang],X=()=>L[lang],EN=L.en;
 const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 const PCS=C.pcs.map(p=>p.n);
+// characters the players bring along (not part of the scenario): minimal values, the rest is on their own sheet
+function mkPc(d){return {n:d.n,cls:d.cls||"",sub:d.sub||"",anc:d.anc||"",com:d.com||"",spell:null,traits:d.traits||{},evasion:+d.evasion||10,hp:+d.hp||6,stress:+d.stress||6,armor:+d.armor||3,thr:Array.isArray(d.thr)?d.thr.map(Number):[6,12],prof:+d.prof||1,weapons:[],armorN:"",armorF:"",exp:[],features:[],cards:[],items:[],own:true,fromSheet:!!d.fromSheet}}
+function injectPc(d){if(!d||!d.n)return -1;if(PCS.includes(d.n))return PCS.indexOf(d.n);const c=mkPc(d);C.pcs.push(c);PCS.push(c.n);
+  for(const lg of ["de","en"]){L[lg].pcs=L[lg].pcs||{};L[lg].pcs[c.n]={role:[c.cls&&c.cls+(c.sub?" ("+c.sub+")":""),c.anc,c.com].filter(Boolean).join(" · ")||(lg==="de"?"Mitgebrachter Charakter":"Brought character"),pron:"",look:"",bg:"",play:"",goal:"",conn:""}}
+  return PCS.length-1}
+const pcState=c=>({hope:2,hp:0,stress:0,armor:0,items:[...c.items],conds:[]});
+function initParty(){(S.party||[]).forEach(d=>injectPc(d));while(S.pcs.length<C.pcs.length)S.pcs.push(pcState(C.pcs[S.pcs.length]))}
+const PICK=()=>{S.pick=S.pick||{};return S.pick};
+const rfx=(fx,key,only)=>{const w=PICK()[key];return fx.filter(f=>only?f[0]==="?":true).filter(f=>f[0]!=="?"||w).map(f=>f[0]==="?"?[w,...f.slice(1)]:f)};
+const hasQ=fx=>fx.some(f=>f[0]==="?");
+function pickRow(key){const cur=PICK()[key];return `<div class="pickrow"><b>${lang==="de"?"Wen trifft es? Die Gruppe wählt:":"Who is it? The group picks:"}</b>${cur===undefined?` <span class="pickopen">${lang==="de"?"Noch offen":"Still open"}</span>`:""}<div class="chips">${PCS.map(n=>`<button class="chip" data-pick="${key}" data-who="${esc(n)}" aria-pressed="${cur===n}">${esc(n)}</button>`).join("")}</div></div>`}
 const sgn=v=>(v>=0?"+":"")+v;
 const nm=x=>(X().names||{})[x]||x;
 const modT=x=>lang==="de"?(MODSDE[x]||x):x;
@@ -352,7 +365,7 @@ function fxText(f){const [w,k,v]=f,tt=t();
   if(w==="fear")return["f",tt.fearFx(k)];
   if(w==="cd")return["",tt.cdFx(cdName(k),v)];
   if(w==="foe")return["r",(k==="+"?tt.foeAdd:tt.foeRem)+v];
-  const who=w==="all"?tt.all:w;
+  const who=w==="all"?tt.all:w==="?"?(lang==="de"?"Wahl der Gruppe":"Group's choice"):w;
   if(k==="+item")return["g",`${who} ${tt.gets} ${nm(v)}`];
   if(k==="hope")return["",`${who} ${sgn(v)} ${tt.hopeFx}`];
   if(k==="stress")return[v>0?"r":"",`${who} ${v>0?tt.markS+" "+v:"−"+(-v)} ${tt.stressFx}`];
@@ -402,14 +415,14 @@ function drawRoad(){const W=rsvg.clientWidth;if(!W)return;const n=EN.acts.length
 const roadObs=new ResizeObserver(drawRoad);roadObs.observe(rsvg);
 
 function scene(){const a=ACT(),ax=AX(),tt=t();
-  let h=`<h2>${tt.act} ${ROM[S.act]}: ${esc(ax.t)}</h2><p class="kick">${a.kind==="final"?tt.fin:tt.story}</p>`;
+  let h=(!C.pcs.length?`<p class="banner">${lang==="de"?"Noch keine Charaktere: Tragt sie unter „Charaktere“ ein, bevor ihr loslegt.":"No characters yet: enter them under “Characters” before you start."}</p>`:"")+`<h2>${tt.act} ${ROM[S.act]}: ${esc(ax.t)}</h2><p class="kick">${a.kind==="final"?tt.fin:tt.story}</p>`;
   h+=`<span class="lbl">${tt.read}</span><div class="read">${ax.read.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
   h+=`<span class="lbl">${tt.steps}</span><ol class="steps">${ax.steps.map(s=>`<li>${linkT(s)}</li>`).join("")}</ol>`;
   if(ax.npcs&&ax.npcs.length)h+=`<span class="lbl">${tt.npcs}</span><dl class="npc">${ax.npcs.map(n=>`<dt>${esc(n[0])}</dt><dd>${linkT(n[1])}</dd>`).join("")}</dl>`;
   const g=X().gmx[S.act];
   if(g)h+=`<details class="gmx"><summary>${tt.gmx}</summary><div class="gb"><h4>${tt.wenn}</h4><dl>${g.wenn.map(w=>`<dt>${esc(w[0])}</dt><dd>${linkT(w[1])}</dd>`).join("")}</dl><h4>${tt.dials}</h4><div class="dials"><div><b>${tt.easier}</b><ul>${(g.dial.easier||[]).map(x=>`<li>${linkT(x)}</li>`).join("")}</ul></div><div><b>${tt.harder}</b><ul>${(g.dial.harder||[]).map(x=>`<li>${linkT(x)}</li>`).join("")}</ul></div></div><h4>${tt.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>`;
   (a.choices||[]).forEach((c,ci)=>{const key=S.act+"-"+ci,sel=S.ch[key],cx=ax.choices[ci];
-    h+=`<div class="choice"><h3><span class="cn">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}"><b>${esc(cx.opts[oi].l)}</b><span class="fl">${esc(cx.opts[oi].e)}</span><span class="fxs">${o.fx.map(f=>{const[cl,tx]=fxText(f);const d=f[1]==="+item"?tipOf(f[2]):"";return `<span class="fx ${cl} ${d?"tip":""}" ${d?`data-tip="${esc(d)}"`:""}>${esc(tx)}</span>`}).join("")}</span></button>`).join("")}<button class="opt own" data-own="${key}" aria-pressed="${OWN()[key]!==undefined}"><b>${esc(OWNT().own)}</b><span class="fl">${esc(OWNT().ownE)}</span></button></div>${OWN()[key]!==undefined?`<label class="ownl">${esc(OWNT().ownH)}<input type="text" data-ownt="${key}" value="${esc(OWN()[key])}" placeholder="${esc(OWNT().ownPh)}" maxlength="200"></label>`:""}</div>`});
+    h+=`<div class="choice"><h3><span class="cn">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}"><b>${esc(cx.opts[oi].l)}</b><span class="fl">${esc(cx.opts[oi].e)}</span><span class="fxs">${o.fx.map(f=>{const[cl,tx]=fxText(f);const d=f[1]==="+item"?tipOf(f[2]):"";return `<span class="fx ${cl} ${d?"tip":""}" ${d?`data-tip="${esc(d)}"`:""}>${esc(tx)}</span>`}).join("")}</span></button>`).join("")}${sel!==undefined&&hasQ(c.opts[sel].fx)?pickRow(key):""}<button class="opt own" data-own="${key}" aria-pressed="${OWN()[key]!==undefined}"><b>${esc(OWNT().own)}</b><span class="fl">${esc(OWNT().ownE)}</span></button></div>${OWN()[key]!==undefined?`<label class="ownl">${esc(OWNT().ownH)}<input type="text" data-ownt="${key}" value="${esc(OWN()[key])}" placeholder="${esc(OWNT().ownPh)}" maxlength="200"></label>`:""}</div>`});
   if(a.enc){const ex=ax.enc||{};
     const list=S.act===FIN()?planned():a.enc.foes.flatMap(([k,n])=>Array(n).fill({k}));
     const counts={};list.forEach(x=>counts[x.k]=(counts[x.k]||0)+1);
@@ -424,7 +437,7 @@ function tools(){const tt=t(),a=ACT();let h=`<div class="tools">`;
   h+=`<section class="panel sec"><h3>${tt.fear}</h3><div class="fearrow"><span class="fearnum">${S.fear}</span><div class="step"><button data-fear="-1" aria-label="Fear −1">−</button><button data-fear="1" aria-label="Fear +1">+</button></div><div class="pips">${[...Array(12)].map((_,i)=>`<button class="pip ${i<S.fear?"on":""}" data-fearset="${i+1}" aria-label="Fear ${i+1}"></button>`).join("")}</div></div><p class="kick" style="margin:8px 0 0">${linkT(tt.fearH)}</p></section>`;
   h+=rollerHtml();
   const il=insts();
-  if(il)h+=atkHtml(il);
+  if(il&&C.pcs.length)h+=atkHtml(il);
   h+=`<section class="panel sec"><h3>${tt.pcs}</h3>${C.pcs.map((c,i)=>pcRow(c,i)).join("")}</section>`;
   const cds=actCds();
   if(cds.length)h+=`<section class="panel sec"><h3>${tt.cds}</h3>${cds.map(k=>{const v=cdCur(k),cx=X().cds[k];return `<div class="cd ${v===0?"zero":""}"><b>${esc(cx.n)}</b><span class="step"><button data-cd="${k}" data-d="-1" aria-label="${esc(cx.n)} −1">−</button><output>${v}</output><button data-cd="${k}" data-d="1" aria-label="${esc(cx.n)} +1">+</button><button class="btn" data-cdr="${k}" style="min-width:auto">${tt.reset}</button></span><span class="h">${linkT(cx.h)} (Start ${cdStart(k)})</span></div>`}).join("")}</section>`;
@@ -435,7 +448,7 @@ function tools(){const tt=t(),a=ACT();let h=`<div class="tools">`;
   $("tools").innerHTML=h+`</div>`;}
 
 let R={pc:0,trait:"Agility",diff:12,adv:0,exps:[],cd:""};
-function rollerHtml(){const tt=t(),c=C.pcs[R.pc],cds=actCds().filter(k=>EN.cds[k].kind==="progress");
+function rollerHtml(){if(!C.pcs.length)return "";if(!C.pcs[R.pc])R.pc=0;const tt=t(),c=C.pcs[R.pc],cds=actCds().filter(k=>EN.cds[k].kind==="progress");
   if(!cds.includes(R.cd))R.cd="";
   let h=`<section class="panel sec"><h3>${tt.roller}</h3><div class="form">
   <label>${tt.who}<select id="rPc">${C.pcs.map((p,i)=>`<option value="${i}" ${i===R.pc?"selected":""}>${p.n} (${S.pcs[i].hope} Hope)</option>`).join("")}</select></label>
@@ -495,6 +508,10 @@ function foeRow(x,j){const d=FD(x.k),fx=FX(x.k),tt=t();const mn=d.type==="Minion
 
 function chview(){const tt=t();let h=`<p class="kick">${tt.sheetIntro}</p><div class="sheets">`;
   h+=C.pcs.map((c,i)=>{const p=S.pcs[i],x=X().pcs[c.n];
+    if(c.own)return `<article class="sheet own"><div class="erow2"><h2>${esc(c.n)}</h2>${c.fromSheet?"":`<button class="btn" data-rmpc="${i}">${lang==="de"?"Entfernen":"Remove"}</button>`}</div><div class="role">${esc(x.role)}</div>
+      <div class="vit"><span><b>${linkT("Evasion")}</b> ${c.evasion}</span><span><b>HP</b> ${c.hp-p.hp}/${c.hp}</span><span><b>${linkT("Stress")}</b> ${p.stress}/${c.stress}</span><span><b>${tt.armorS}</b> ${c.armor-p.armor}/${c.armor}</span><span><b>${linkT("Thresholds")}</b> ${c.thr[0]}/${c.thr[1]}</span><span><b>${linkT("Hope")}</b> ${p.hope}</span></div>
+      <p class="note">${lang==="de"?"Mitgebrachter Charakter. Waffen, Fähigkeiten und Karten stehen auf dem eigenen Bogen des Spielers.":"Brought character. Weapons, features and cards are on the player's own sheet."}</p>
+      ${p.items.length?`<h4>${tt.items}</h4><ul>${p.items.map(it=>`<li>${esc(nm(it))}</li>`).join("")}</ul>`:""}</article>`;
     return `<article class="sheet"><h2>${c.n}</h2><div class="role">${esc(x.role)} · ${esc(x.pron)} · ${c.anc} · ${c.com} · ${c.cls} (${c.sub})</div>
     <div class="traits">${Object.entries(c.traits).map(([k,v])=>`<div class="tr6"><b>${sgn(v)}</b><span>${k}${c.spell===k?" ✦":""}</span></div>`).join("")}</div>
     <div class="vit"><span><b>${linkT("Evasion")}</b> ${c.evasion}</span><span><b>HP</b> ${c.hp-p.hp}/${c.hp}</span><span><b>${linkT("Stress")}</b> ${p.stress}/${c.stress}</span><span><b>${tt.armorS}</b> ${c.armor-p.armor}/${c.armor}</span><span><b>${linkT("Thresholds")}</b> ${c.thr[0]}/${c.thr[1]}</span><span><b>${linkT("Hope")}</b> ${p.hope}</span><span><b>${linkT("Proficiency")}</b> ${c.prof}</span>${c.spell?`<span><b>${tt.spell}</b> ${c.spell}</span>`:""}</div>
@@ -507,7 +524,12 @@ function chview(){const tt=t();let h=`<p class="kick">${tt.sheetIntro}</p><div c
     <h4>${tt.items}</h4><ul>${p.items.map(it=>`<li>${esc(nm(it))}${X().items[it]&&!/Start|Starting/.test(X().items[it])?`<span class="note">${esc(X().items[it])}</span>`:""}</li>`).join("")}</ul>
     ${x.sayings?`<h4>${tt.sayings}</h4><ul>${x.sayings.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
     <h4>${tt.bg}</h4><p>${esc(x.bg)}</p><h4>${tt.play}</h4><p>${esc(x.play)}</p><h4>${tt.goal}</h4><p>${esc(x.goal)}</p><h4>${tt.conn}</h4><p>${esc(x.conn)}</p></article>`}).join("");
-  $("chView").innerHTML=h+`</div>`;}
+  const de=lang==="de";
+  h+=`</div>${!C.pcs.length?`<p class="banner">${de?"Noch keine Charaktere. Tragt die mitgebrachten Charaktere hier ein.":"No characters yet. Enter the brought characters here."}</p>`:""}
+  <details class="panel addpc" ${!C.pcs.length||window.__addOpen?"open":""}><summary>${de?"+ Mitgebrachten Charakter eintragen":"+ Enter a brought character"}</summary><div class="addgrid">
+  ${[["n",de?"Name":"Name","text"],["cls",de?"Klasse":"Class","text"],["sub",de?"Unterklasse":"Subclass","text"],["anc",de?"Abstammung":"Ancestry","text"],["com",de?"Gemeinschaft":"Community","text"],["evasion","Evasion","number",10],["hp","HP","number",6],["stress","Stress","number",6],["armor",de?"Rüstungsfelder":"Armor slots","number",3],["maj",de?"Schwelle Major":"Major threshold","number",6],["sev",de?"Schwelle Severe":"Severe threshold","number",12]].map(([k,l,ty,v])=>`<label>${l}<input type="${ty}" id="ap-${k}" ${v!=null?`value="${v}"`:""} ${ty==="text"?'maxlength="40"':'min="0" max="40"'}></label>`).join("")}
+  </div><button class="btn pri" id="addPc">${de?"Hinzufügen":"Add"}</button></details>`;
+  $("chView").innerHTML=h;}
 function ruview(){const tt=t(),G=X().guide;
   let h=`<div class="guide">${G.map(s=>`<section class="panel"><h3>${esc(s.h)}</h3><ul>${s.li.map(x=>`<li>${linkT(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
   h+=`<section class="panel" style="margin-top:16px"><h3>Glossary · Glossar</h3><dl class="gl">${Object.entries(GL()).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>`;
@@ -527,16 +549,22 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.dataset.act!==undefined){S.act=+b.dataset.act;render();return}
   if(b.id==="prev"){S.act--;render();scrollTo({top:0});return}
   if(b.id==="next"){S.act++;log(tt.lNext+ROM[S.act]);render();scrollTo({top:0});return}
-  if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=EN.acts[ai].choices[ci],old=S.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(c.opts[old].fx,-1);delete S.ch[key]}OWN()[key]="";log(tt.lDec+" "+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
+  if(b.id==="addPc"){const g=k=>{const el=document.getElementById("ap-"+k);return el?el.value.trim():""};const n=g("n");if(!n||PCS.includes(n))return;
+    const d={n,cls:g("cls"),sub:g("sub"),anc:g("anc"),com:g("com"),evasion:+g("evasion")||10,hp:+g("hp")||6,stress:+g("stress")||6,armor:+g("armor")||3,thr:[+g("maj")||6,+g("sev")||12]};
+    window.__addOpen=true;S.party=S.party||[];S.party.push(d);const i=injectPc(d);S.pcs.push(pcState(C.pcs[i]));log((lang==="de"?"Charakter eingetragen: ":"Character added: ")+n);render();return}
+  if(b.dataset.rmpc!==undefined){const i=+b.dataset.rmpc,c=C.pcs[i];if(!c||!c.own||c.fromSheet)return;S.party=(S.party||[]).filter(d=>d.n!==c.n);C.pcs.splice(i,1);PCS.splice(i,1);S.pcs.splice(i,1);render();return}
+  if(b.dataset.pick){const key=b.dataset.pick,who=b.dataset.who,[ai,ci]=key.split("-").map(Number),c=EN.acts[ai].choices[ci],oi=S.ch[key];if(oi===undefined||PICK()[key]===who)return;const fx=c.opts[oi].fx;
+    if(PICK()[key]!==undefined)applyFx(rfx(fx,key,true),-1);PICK()[key]=who;applyFx(rfx(fx,key,true),1,[ai,ci,oi]);log((lang==="de"?"Gewählt: ":"Picked: ")+who);render();return}
+  if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=EN.acts[ai].choices[ci],old=S.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(rfx(c.opts[old].fx,key),-1);delete S.ch[key];delete PICK()[key]}OWN()[key]="";log(tt.lDec+" "+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
   if(b.dataset.ch){const key=b.dataset.ch,oi=+b.dataset.o,[ai,ci]=key.split("-").map(Number),c=EN.acts[ai].choices[ci],old=S.ch[key];if(old===oi)return;delete OWN()[key];
-    if(old!==undefined)applyFx(c.opts[old].fx,-1);applyFx(c.opts[oi].fx,1,[ai,ci,oi]);S.ch[key]=oi;log(tt.lDec+" "+ROM[ai]+": "+X().acts[ai].choices[ci].opts[oi].l);render();return}
+    if(old!==undefined)applyFx(rfx(c.opts[old].fx,key),-1);delete PICK()[key];applyFx(rfx(c.opts[oi].fx,key),1,[ai,ci,oi]);S.ch[key]=oi;log(tt.lDec+" "+ROM[ai]+": "+X().acts[ai].choices[ci].opts[oi].l);render();return}
   if(b.dataset.out){S.out=b.dataset.out;render();return}
   if(b.dataset.fear){S.fear=clamp(S.fear+(+b.dataset.fear),0,12);render();return}
   if(b.dataset.fearset){const v=+b.dataset.fearset;S.fear=S.fear===v?v-1:v;render();return}
   if(b.dataset.exp!==undefined){const j=+b.dataset.exp;R.exps=R.exps.includes(j)?R.exps.filter(x=>x!==j):[...R.exps,j];tools();return}
   if(b.id==="rRoll"){doRoll(1+Math.floor(Math.random()*12),1+Math.floor(Math.random()*12));return}
   if(b.id==="rUse"){const h=+$("rH").value,f=+$("rF").value;if(h>=1&&h<=12&&f>=1&&f<=12)doRoll(h,f);return}
-  if(b.id==="aRoll"){const il=insts(),x=il[A2.i],d=FD(x.k),c=C.pcs[A2.pc];const d20=1+Math.floor(Math.random()*20),tot=d20+d.atk,nat20=d20===20,hit=nat20||tot>=c.evasion;
+  if(b.id==="aRoll"&&C.pcs.length){const il=insts(),x=il[A2.i],d=FD(x.k),c=C.pcs[A2.pc];const d20=1+Math.floor(Math.random()*20),tot=d20+d.atk,nat20=d20===20,hit=nat20||tot>=c.evasion;
     let dmg=0,expr=d.att.split("·").pop().trim().replace(/ (phy|mag)$/,"");if(hit)dmg=rollExpr(expr,nat20);
     S.atk={pc:A2.pc,d20,atk:d.atk,tot,hit,nat20,dmg,expr,hpN:hpFrom(dmg,c.thr)};log(tt.lAtk(fName(x.k).split(" (")[0],c.n,hit?`${dmg} ${tt.dmg}`:tt.miss));render();return}
   if(b.dataset.takehp!==undefined){const i=+b.dataset.pc,c=C.pcs[i],p=S.pcs[i];if(b.dataset.arm)p.armor=Math.min(c.armor,p.armor+1);p.hp=Math.min(c.hp,p.hp+(+b.dataset.takehp));S.atk=null;render();return}
@@ -557,6 +585,7 @@ document.addEventListener("change",e=>{const id=e.target.id,v=e.target.value;
   if(id==="rPc"){R.pc=+v;R.exps=[];tools()}else if(id==="rTrait")R.trait=v;else if(id==="rDiff")R.diff=+v||12;else if(id==="rAdv")R.adv=+v;else if(id==="rCd")R.cd=v;
   else if(id==="aFoe"){A2.i=+v}else if(id==="aPc"){A2.pc=+v}});
 document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.ownt!==undefined){OWN()[e.target.dataset.ownt]=e.target.value;save();return}if(e.target.id==="notes"){S.notes=e.target.value;save()}});
+initParty();
 
 const campBar=(m,warn)=>{let b=document.getElementById("campBar");if(!b){b=document.createElement("div");b.id="campBar";document.body.prepend(b)}b.style.cssText="position:sticky;top:0;z-index:60;padding:8px max(4vw,16px);font:600 14px Inter,sans-serif;border-bottom:1px solid "+(warn?"#d0564b;background:#3a1d1a;color:#ffd9d4":"#e8b54a;background:#2b2615;color:#fbecc4");b.innerHTML=m};
 const campT=(de,en)=>((typeof lang!=="undefined"&&lang==="en")?en:de);
@@ -571,12 +600,12 @@ if(CAMP){
   if(!session){campBar(campT('Für die Kampagne bitte zuerst <a href="../app/">anmelden</a>.','Please <a href="../app/">sign in</a> first to open the campaign.'),1);return}
   const [c,g,sh]=await Promise.all([sb.from("campaigns").select("name").eq("id",CAMP).maybeSingle(),sb.from("campaign_gm").select("state").eq("campaign_id",CAMP).maybeSingle(),sb.from("sheets").select("pc,data").eq("campaign_id",CAMP)]);
   if(!g.data){campBar(campT("Nur die Spielleitung dieser Kampagne kann das GM-Werkzeug öffnen.","Only this campaign's game master can open the GM tool."),1);return}
-  const st=g.data.state||{};S=Object.assign(fresh(),st);S.pcs=fresh().pcs;applySheets(sh.data||[]);ready=true;
+  (sh.data||[]).forEach(r=>{if(r.data&&r.data.own)injectPc({...r.data.own,n:r.pc,fromSheet:true})});const st=g.data.state||{};S=Object.assign(fresh(),st);initParty();S.pcs=fresh().pcs;applySheets(sh.data||[]);ready=true;
   campBar(campT("Kampagne: ","Campaign: ")+(c.data?c.data.name.replace(/[<>&]/g,""):"")+campT(" · wird live gespeichert · ",' · saved live · ')+'<a href="../app/#c='+CAMP+'">'+campT("zur Kampagne","back to campaign")+'</a>');
   render();
-  sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).subscribe();
+  sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).on("postgres_changes",{event:"INSERT",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{const r=p.new;if(!r)return;if(r.data&&r.data.own&&!PCS.includes(r.pc)){const i=injectPc({...r.data.own,n:r.pc,fromSheet:true});S.pcs.push(pcState(C.pcs[i]))}applySheets([r]);render()}).subscribe();
  })();
- window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);
+ window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);{const pr={act:S.act,ch:S.ch||{},own:S.own||{},pick:S.pick||{},out:S.out||null};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
   for(let i=0;i<PCS.length;i++){const pk=pick(S.pcs[i]),js=JSON.stringify(pk);if(js===last[PCS[i]])continue;last[PCS[i]]=js;
    const cur=await sb.from("sheets").select("data").eq("campaign_id",CAMP).eq("pc",PCS[i]).maybeSingle();
    await sb.from("sheets").update({data:{...((cur.data&&cur.data.data)||{}),...pk}}).eq("campaign_id",CAMP).eq("pc",PCS[i])}},600)};

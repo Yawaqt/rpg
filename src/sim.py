@@ -29,8 +29,8 @@ def run(path):
                 if w=='holder':
                     if k and k not in names: probs.add(f"Träger unbekannt {k}: {where}")
                     continue
-                if w!='all' and w not in names: probs.add(f"Figur unbekannt '{w}': {where}");continue
-                who=list(names) if w=='all' else [w]
+                if w not in('all','?') and w not in names: probs.add(f"Figur unbekannt '{w}': {where}");continue
+                who=list(names) if w=='all' else ([n for n in names if k!='-gear' or v in gear[n]][:1] or [sorted(names)[0]]) if w=='?' else [w]
                 if k=='+gear':
                     ref(v,'gear',where)
                     for x in who: gear[x].append(v)

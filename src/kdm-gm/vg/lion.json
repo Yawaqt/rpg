@@ -13,15 +13,16 @@
   }
  ],
  "items": {
-  "Mutters Halskette ¦ Mother's Necklace": "Item. +1 Luck. Einmal pro Showdown darf der Träger einen Treffer ignorieren, solange er das Bündel trägt. ¦ Item. +1 Luck. Once per showdown, the wearer may ignore one hit while carrying the bundle.",
+  "Mutters Halskette ¦ Mother's Necklace": "Item. +1 Luck. Einmal pro Showdown darf der Träger einen Treffer ignorieren, solange er das Bündel trägt oder neben dem Bündelträger steht. ¦ Item. +1 luck. Once per showdown, the wearer may ignore one hit while carrying the bundle or standing next to its carrier.",
   "Ölkrug ¦ Oil Jug": "Item. Einmal pro Showdown: Activation neben der Laterne ausgeben, Laternenglut +3 (höchstens 6). ¦ Item. Once per showdown: spend an activation next to the lantern, lantern glow +3 (max 6).",
   "Antilopenfell ¦ Antelope Hide": "Armor. +1 Armor an Body und Waist. ¦ Armor. +1 armor at body and waist.",
   "Knochenpfeife ¦ Bone Whistle": "Item. Einmal pro Showdown: Die nächste Witterung zielt auf den Pfeifer statt auf den Bündelträger. ¦ Item. Once per showdown: the next Scent targets the whistler instead of the bundle carrier.",
   "Steinsplitter-Speer ¦ Stone Shard Spear": "Waffe, Spear. Speed 2, Accuracy 7+, Strength 2. Bricht nach dem Showdown. ¦ Weapon, spear. Speed 2, accuracy 7+, strength 2. Breaks after the showdown.",
-  "Vaterschwur ¦ Father's Oath": "Ability. Solange dieser Survivor das Bündel trägt, hat er +1 Strength. ¦ Ability. While this survivor carries the bundle, +1 strength.",
   "Feuerwache ¦ Fire Keeper": "Ability. Glut schüren bringt +3 statt +2. ¦ Ability. Stoking the glow gives +3 instead of +2.",
   "Hebammenhände ¦ Midwife's Hands": "Ability. Activation ausgeben: Ein benachbarter Survivor bekommt +1 Survival oder verliert 1 Bleeding Token. ¦ Ability. Spend an activation: an adjacent survivor gains +1 survival or removes 1 bleeding token.",
-  "Spurenleser ¦ Tracker": "Ability. In Runde 1 darf dieser Survivor 3 Felder vor der Gruppe starten und den Löwen vor dem ersten Monster-Zug einmal angreifen. ¦ Ability. In round 1, this survivor may start 3 spaces ahead of the group and attack the lion once before its first turn."
+  "Spurenleser ¦ Tracker": "Ability. In Runde 1 darf dieser Survivor 3 Felder vor der Gruppe starten und den Löwen vor dem ersten Monster-Zug einmal angreifen. Trägt er dabei das Bündel, zielt Witterung in Runde 1 immer auf ihn. ¦ Ability. In round 1, this survivor may start 3 spaces ahead of the group and attack the lion once before its first turn. If they carry the bundle, Scent always targets them in round 1.",
+  "Trägerschwur ¦ Carrier's Oath": "Ability. Solange dieser Survivor das Bündel trägt, hat er +1 Strength. ¦ Ability. While this survivor carries the bundle, +1 strength.",
+  "Wachsam ¦ Watchful": "Ability. In Runde 1 kann der Löwe keine Survivors angreifen, die neben diesem Survivor stehen. ¦ Ability. In round 1 the lion can't attack survivors standing next to this survivor."
  },
  "acts": [
   {
@@ -33,7 +34,7 @@
    "gm": [
     "Jeder Spieler wählt einen Survivor und bekommt seinen Charakterbogen. Lass jeden Hintergrund und persönliches Ziel still lesen. ¦ Each player picks a survivor and gets their character sheet. Let everyone read background and personal goal quietly.",
     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Löwe kommt. ¦ Don't set up the board yet. The players should not know when the lion will come.",
-    "Drei Entscheidungen. Lass in Rolle diskutieren, entscheiden muss aber Ilse (oder wer sie spielt). ¦ Three decisions. Let them argue in character, but Ilse (or whoever plays her) has the final word."
+    "Drei Entscheidungen. Lass die Gruppe in Rolle diskutieren; bei Gleichstand entscheidet Ilse als Anführerin. ¦ Three decisions. Let the group argue in character; on a tie Ilse decides as the leader."
    ],
    "choices": [
     {
@@ -99,7 +100,7 @@
      "opts": [
       {
        "l": "Brann",
-       "e": "Er lässt es niemand anderem. ¦ He won't let anyone else.",
+       "e": "Er hat es seit der Geburt nicht abgelegt und will es auch jetzt nicht hergeben. ¦ He hasn't put it down since the birth and won't give it up now.",
        "fx": [
         [
          "holder",
@@ -108,13 +109,13 @@
         [
          "Brann",
          "+ab",
-         "Vaterschwur"
+         "Trägerschwur"
         ]
        ]
       },
       {
        "l": "Oskar",
-       "e": "Der Jüngste will sich beweisen. Brann ist dagegen und kann an nichts anderes denken. ¦ The youngest wants to prove himself. Brann objects and can think of nothing else.",
+       "e": "Der Jüngste will sich beweisen. Brann ist dagegen und kann an nichts anderes mehr denken. ¦ The youngest wants to prove himself. Brann objects and can think of nothing else.",
        "fx": [
         [
          "holder",
@@ -123,7 +124,7 @@
         [
          "Oskar",
          "+ab",
-         "Vaterschwur"
+         "Trägerschwur"
         ],
         [
          "Brann",
@@ -134,11 +135,16 @@
       },
       {
        "l": "Hedda",
-       "e": "Die Hebamme trägt das Kind. Ihre Darts bekommt Oskar. ¦ The midwife carries the child. Oskar gets her darts.",
+       "e": "Die Hebamme nimmt das Kind. Ihre Darts gibt sie Oskar, sie braucht beide Arme. ¦ The midwife takes the child. She gives her darts to Oskar, she needs both arms.",
        "fx": [
         [
          "holder",
          "Hedda"
+        ],
+        [
+         "Hedda",
+         "+ab",
+         "Trägerschwur"
         ],
         [
          "Hedda",
@@ -149,6 +155,25 @@
          "Oskar",
          "+gear",
          "Bone Darts"
+        ]
+       ]
+      },
+      {
+       "l": "Ilse",
+       "e": "Laterne in der einen Hand, das Kind in der anderen. Niemand widerspricht der Anführerin. ¦ Lantern in one hand, the child in the other. Nobody contradicts the leader.",
+       "fx": [
+        [
+         "holder",
+         "Ilse"
+        ],
+        [
+         "Ilse",
+         "+ab",
+         "Trägerschwur"
+        ],
+        [
+         "mod",
+         "Solange Ilse Laterne und Bündel zugleich trägt, kann sie nicht angreifen. ¦ While Ilse carries both lantern and bundle, she can't attack."
         ]
        ]
       },
@@ -197,16 +222,16 @@
        ]
       },
       {
-       "l": "Ilses Tuch dazuwickeln ¦ Wrap it in Ilse's cloth",
-       "e": "Ilse friert, das Kind nicht. ¦ Ilse freezes, the child doesn't.",
+       "l": "Ein Tuch dazuwickeln ¦ Wrap it in a cloth",
+       "e": "Wer sein Tuch hergibt, friert, das Kind nicht. ¦ Whoever gives up their cloth freezes, the child doesn't.",
        "fx": [
         [
-         "Ilse",
+         "?",
          "-gear",
          "Cloth"
         ],
         [
-         "Ilse",
+         "?",
          "ins",
          1
         ]
@@ -242,7 +267,7 @@
     ],
     "dial": {
      "leichter": [
-      "Die Mutter flüstert vor dem Tod einen Namen: Wer ihn erfährt, bekommt +1 Survival. ¦ The mother whispers a name before she dies: whoever hears it gains +1 survival."
+      "In der Hand der Mutter steckt ein Holzstück mit einem eingeritzten Namen. Wer es an sich nimmt, bekommt +1 Survival. ¦ In the mother's hand is a piece of wood with a carved name. Whoever takes it gains +1 survival."
      ],
      "haerter": [
       "Im Gras knackt es schon. Die Option Begraben gibt es nicht. ¦ Something is already cracking in the grass. The option Bury her is not available."
@@ -333,10 +358,10 @@
      "opts": [
       {
        "l": "Häuten ¦ Skin it",
-       "e": "Oskar macht sich ein Fell daraus. Das dauert. ¦ Oskar makes himself a hide. It takes time.",
+       "e": "Daraus wird ein grobes Fell für einen von ihnen. Das dauert. ¦ It becomes a rough hide for one of them. That takes time.",
        "fx": [
         [
-         "Oskar",
+         "?",
          "+gear",
          "Antilopenfell"
         ],
@@ -359,10 +384,10 @@
       },
       {
        "l": "Einen Knochen mitnehmen ¦ Take a bone",
-       "e": "Hedda schnitzt eine Pfeife daraus. ¦ Hedda carves a whistle from it.",
+       "e": "Jemand schnitzt unterwegs eine Pfeife daraus. ¦ Someone carves a whistle from it on the way.",
        "fx": [
         [
-         "Hedda",
+         "?",
          "+gear",
          "Knochenpfeife"
         ]
@@ -374,64 +399,16 @@
      "q": "Die Spuren verlieren sich im hohen Gras. Schickt die Gruppe jemanden voraus? ¦ The tracks vanish in the tall grass. Does the group send someone ahead?",
      "opts": [
       {
-       "l": "Oskar läuft voraus ¦ Oskar runs ahead",
-       "e": "Der Jüngste brennt darauf. Er kommt mit leuchtenden Augen zurück. ¦ The youngest is burning to go. He comes back with shining eyes.",
+       "l": "Jemand läuft voraus ¦ Someone runs ahead",
+       "e": "Die Gruppe wählt, wer geht. Allein im Gras hört man Dinge, die man nicht hören will. ¦ The group picks who goes. Alone in the grass you hear things you don't want to hear.",
        "fx": [
         [
-         "Oskar",
+         "?",
          "+ab",
          "Spurenleser"
         ],
         [
-         "Oskar",
-         "+fa",
-         "Thrill Seeker"
-        ]
-       ]
-      },
-      {
-       "l": "Hedda läuft voraus ¦ Hedda runs ahead",
-       "e": "Sie liest den Boden wie einen Körper. Allein im Gras hört sie Dinge, die sie nicht hören will. ¦ She reads the ground like a body. Alone in the grass she hears things she doesn't want to hear.",
-       "fx": [
-        [
-         "Hedda",
-         "+ab",
-         "Spurenleser"
-        ],
-        [
-         "Hedda",
-         "ins",
-         1
-        ]
-       ]
-      },
-      {
-       "l": "Ilse läuft voraus ¦ Ilse runs ahead",
-       "e": "Die Anführerin geht selbst. Die Laterne bleibt so lange unbewacht zurück. ¦ The leader goes herself. The lantern is left unguarded meanwhile.",
-       "fx": [
-        [
-         "Ilse",
-         "+ab",
-         "Spurenleser"
-        ],
-        [
-         "trk",
-         "glut",
-         -1
-        ]
-       ]
-      },
-      {
-       "l": "Brann läuft voraus ¦ Brann runs ahead",
-       "e": "Er traut niemandem außer sich selbst. Die anderen sehen ihm beunruhigt nach. ¦ He trusts no one but himself. The others watch him go, uneasy.",
-       "fx": [
-        [
-         "Brann",
-         "+ab",
-         "Spurenleser"
-        ],
-        [
-         "all",
+         "?",
          "ins",
          1
         ]
@@ -498,7 +475,7 @@
    ],
    "gm": [
     "Das ist die letzte Rast vor dem Showdown. Jede Entscheidung verändert den Kampf direkt. ¦ This is the last rest before the showdown. Every decision changes the fight directly.",
-    "Lass Ilse eine Rede halten, wenn der Spieler mag. Lies danach die Wahl vor. ¦ Let Ilse give a speech if the player wants. Then read out the choice."
+    "Wenn jemand mag, sagt eine Figur ein paar Worte an die Gruppe. Lies danach die Wahl vor. ¦ If someone wants to, a character says a few words to the group. Then read out the choice."
    ],
    "choices": [
     {
@@ -506,25 +483,25 @@
      "opts": [
       {
        "l": "Eine Falle stellen ¦ Set a trap",
-       "e": "Hedda opfert ihren Dolch als Pflock. ¦ Hedda sacrifices her dagger as a stake.",
+       "e": "Ein Dolch wird als Pflock geopfert. Wer ihn hergibt, baut die Falle. ¦ A dagger is sacrificed as a stake. Whoever gives it up builds the trap.",
        "fx": [
         [
-         "Hedda",
+         "?",
          "-gear",
          "Bone Dagger"
         ],
         [
          "mod",
-         "Vor Runde 1 würfelt Hedda W10: Bei 7+ startet der Löwe knocked down. ¦ Before round 1 Hedda rolls d10: on 7+ the lion starts knocked down."
+         "Vor Runde 1 würfelt, wer die Falle gebaut hat, W10: Bei 7+ startet der Löwe knocked down. ¦ Before round 1, whoever built the trap rolls d10: on 7+ the lion starts knocked down."
         ]
        ]
       },
       {
        "l": "Einen Speer aus Stein schlagen ¦ Knap a spear from stone",
-       "e": "Brann bekommt eine richtige Waffe. ¦ Brann gets a real weapon.",
+       "e": "Einer von ihnen bekommt eine richtige Waffe. ¦ One of them gets a proper weapon.",
        "fx": [
         [
-         "Brann",
+         "?",
          "+gear",
          "Steinsplitter-Speer"
         ]
@@ -549,11 +526,11 @@
      ]
     },
     {
-     "q": "Ilse spricht zur Gruppe. ¦ Ilse speaks to the group.",
+     "q": "Vor dem Aufbruch: Was sagen sie einander? ¦ Before setting out: what do they tell each other?",
      "opts": [
       {
        "l": "Mut machen ¦ Give them courage",
-       "e": "„Wir bringen es nach Hause. Alle.“ ¦ \"We bring it home. All of us.\"",
+       "e": "„Wir bringen es nach Hause. Alle.“ ¦ “We bring it home. All of us.”",
        "fx": [
         [
          "all",
@@ -564,7 +541,7 @@
       },
       {
        "l": "Die Wahrheit sagen ¦ Tell the truth",
-       "e": "„Nicht alle von uns kommen an.“ Oskar zittert. ¦ \"Not all of us will make it.\" Oskar trembles.",
+       "e": "„Nicht alle von uns kommen an.“ Einen von ihnen trifft das besonders. ¦ “Not all of us will make it.” It hits one of them especially hard.",
        "fx": [
         [
          "all",
@@ -572,7 +549,7 @@
          1
         ],
         [
-         "Oskar",
+         "?",
          "+dis",
          "Monster Panic"
         ]
@@ -580,7 +557,7 @@
       },
       {
        "l": "Schweigen und die Laterne hüten ¦ Stay silent and guard the lantern",
-       "e": "Ilse lässt das Feuer nicht aus den Augen. ¦ Ilse doesn't take her eyes off the flame.",
+       "e": "Ilse, die Hüterin der Laterne, lässt das Feuer nicht aus den Augen. ¦ Ilse, keeper of the lantern, never takes her eyes off the fire.",
        "fx": [
         [
          "Ilse",
@@ -592,27 +569,22 @@
      ]
     },
     {
-     "q": "Hedda nutzt die Rast. ¦ Hedda uses the rest.",
+     "q": "Die Rast ist kurz. Wofür nutzen sie sie? ¦ The rest is short. What do they use it for?",
      "opts": [
       {
-       "l": "Sie zeigt Oskar, wie man fällt ¦ She shows Oskar how to fall",
-       "e": "Er lernt schnell. ¦ He learns fast.",
+       "l": "Abrollen üben ¦ Practise rolling",
+       "e": "Hedda zeigt einem von ihnen, wie man fällt, ohne liegen zu bleiben. ¦ Hedda shows one of them how to fall without staying down.",
        "fx": [
         [
-         "Oskar",
+         "?",
          "+fa",
          "Tumble"
-        ],
-        [
-         "Hedda",
-         "ins",
-         1
         ]
        ]
       },
       {
-       "l": "Sie versorgt alle ¦ She tends to everyone",
-       "e": "Ihre Hände wissen, was zu tun ist. ¦ Her hands know what to do.",
+       "l": "Wunden versorgen ¦ Tend wounds",
+       "e": "Hedda war Hebamme. Ihre Hände wissen, was zu tun ist. ¦ Hedda was a midwife. Her hands know what to do.",
        "fx": [
         [
          "Hedda",
@@ -622,12 +594,13 @@
        ]
       },
       {
-       "l": "Sie hält Wache ¦ She keeps watch",
-       "e": "Sie sieht den Löwen als Erste. ¦ She sees the lion first.",
+       "l": "Wache halten ¦ Keep watch",
+       "e": "Einer bleibt wach und sieht den Löwen als Erster. ¦ One stays awake and sees the lion first.",
        "fx": [
         [
-         "mod",
-         "Der Löwe kann in Runde 1 keine Survivors angreifen, die neben Hedda stehen. ¦ In round 1 the lion can't attack survivors standing next to Hedda."
+         "?",
+         "+ab",
+         "Wachsam"
         ]
        ]
       }
@@ -659,7 +632,7 @@
     },
     "desc": [
      "Der Lichtpunkt der Siedlung flackert genauso wie ihre Laterne. ¦ The settlement's point of light flickers just like their lantern.",
-     "Niemand isst. Brann wiegt das Kind. ¦ No one eats. Brann rocks the child."
+     "Niemand isst. Wer das Kind trägt, wiegt es leise. ¦ Nobody eats. Whoever carries the child rocks it quietly."
     ]
    }
   },
@@ -669,12 +642,13 @@
    "final": true,
    "read": [
     "Dann bleibt es stehen. Das Gras teilt sich. Der Löwe hat lange genug gewartet. ¦ Then it stops. The grass parts. The lion has waited long enough.",
-    "Ilse stellt die Laterne auf den Boden und hebt die Axt. „Hinter mich. Alle.“ ¦ Ilse sets the lantern on the ground and raises the axe. \"Behind me. All of you.\""
+    "Ilse stellt die Laterne auf den Boden. „Hinter mich. Alle.“ ¦ Ilse sets the lantern on the ground. “Behind me. All of you.”"
    ],
    "gm": [
-    "Board laut Dokument aufbauen: Laterne in die Mitte, Survivors daneben, Löwe ins Tall Grass. Danach alle Showdown-Modifikatoren aus Akt I–III anwenden (Liste rechts). ¦ Set up the board as in the document: lantern in the middle, survivors next to it, lion in the tall grass. Then apply all showdown modifiers from Acts I–III (list on the right).",
+    "Board aufbauen: Laterne in die Mitte, die Survivors auf Felder daneben, der Löwe 6 Felder entfernt auf einem Tall-Grass-Feld. Dazu 2 weitere Tall-Grass-Felder und 1 Giant Stone Face, wo du willst. Danach alle Showdown-Regeln aus Akt I–III anwenden (Liste rechts). ¦ Set up the board: lantern in the middle, survivors on spaces next to it, the lion 6 spaces away on a tall grass space. Add 2 more tall grass spaces and 1 giant stone face wherever you like. Then apply all showdown rules from Acts I–III (list on the right).",
     "Gear, Fighting Arts und Disorders aus den Entscheidungen gelten. Sie stehen auf der Charaktere-Ansicht und sollten auf den Bögen eingetragen sein. ¦ Gear, fighting arts and disorders from the decisions apply. They are in the Characters view and should be written on the sheets.",
-    "Witterung: Ist der Bündelträger in Reichweite, W10 würfeln; bei 1–4 (1–7 wenn das Kind schreit) wird er zum Ziel. ¦ Scent: if the bundle carrier is in range, roll d10; on 1–4 (1–7 if the child is crying) he becomes the target.",
+    "Witterung: Ist der Bündelträger in Reichweite, W10 würfeln; bei 1–4 (1–7, wenn das Kind schreit) wird er zum Ziel. Liegt das Bündel am Boden, zielt Witterung immer darauf. ¦ Scent: if the bundle carrier is in range, roll d10; on 1–4 (1–7 if the child is crying) they become the target. If the bundle lies on the ground, Scent always targets it.",
+    "Das Bündel: Der Träger kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben an einen Nachbarn kostet die Movement-Aktion, Aufheben eine Activation. ¦ The bundle: the carrier can't use two-handed weapons and gains no speed bonuses. Handing it to a neighbour costs the movement action, picking it up an activation.",
     "Verloren, wenn der Löwe auf dem liegenden Bündel endet oder der Träger mit dem Bündel stirbt. ¦ Lost if the lion ends its move on the dropped bundle or the carrier dies holding the bundle."
    ],
    "events": [
@@ -710,7 +684,7 @@
     }
    ],
    "win": [
-    "Der weiße Körper sackt in sich zusammen. Wer das Bündel trägt, öffnet das Fell, und zum ersten Mal öffnet das Kind die Augen. ¦ The white body slumps. Whoever carries the bundle opens the fur, and for the first time the child opens its eyes.",
+    "Der weiße Körper sackt in sich zusammen. Jemand öffnet das Fell, und zum ersten Mal öffnet das Kind die Augen. ¦ The white body slumps. Someone opens the fur, and for the first time the child opens its eyes.",
     "Es schaut nicht die Survivors an, sondern das, was von der Laterne übrig ist. Sie tragen es nach Hause, und dazu so viel Fell, wie sie schleppen können. ¦ It doesn't look at the survivors, but at what is left of the lantern. They carry it home, along with as much fur as they can drag."
    ],
    "lose": [
@@ -797,10 +771,10 @@
   },
   {
    "n": "Brann",
-   "role": "Träger des Bündels ¦ Bundle carrier",
+   "role": "Gefährte der Mutter ¦ The mother's companion",
    "bg": "Brann war der Gefährte der Mutter. Ob das Kind von ihm ist, weiß niemand, und er fragt nicht. Er hat es seit der Geburt nicht ein einziges Mal abgelegt. ¦ Brann was the mother's companion. Whether the child is his, nobody knows, and he doesn't ask. He hasn't put it down once since the birth.",
    "voice": "Leise, zärtlich zum Kind, gereizt zu allen anderen. Er summt, wenn er Angst hat. ¦ Quiet, tender with the child, irritable with everyone else. He hums when he's afraid.",
-   "goal": "Lass das Bündel nie fallen. Trägt Brann es bei Showdown-Ende noch, bekommt er +1 Understanding. ¦ Never drop the bundle. If Brann still carries it at the end of the showdown, he gains +1 understanding.",
+   "goal": "Bring das Kind heim. Endet der Showdown mit einem Sieg und das Bündel lag nie am Boden, bekommt Brann +1 Understanding. ¦ Bring the child home. If the showdown ends in victory and the bundle never lay on the ground, Brann gains +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -824,7 +798,6 @@
     "Tough"
    ],
    "special": [
-    "Das Bündel: Der Träger kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben kostet seine Movement-Aktion. ¦ The bundle: the carrier can't use two-handed weapons and gains no speed bonuses. Handing it over costs his movement action.",
     "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
    ]
   },
@@ -891,5 +864,7 @@
    ]
   }
  ],
- "tips": {}
+ "tips": {
+  "Das Bündel": "Wer das Bündel trägt, kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben an einen Nachbarn kostet die Movement-Aktion. Aufheben: daneben stehen und eine Activation ausgeben. ¦ Whoever carries the bundle can't use two-handed weapons and gains no speed bonuses. Handing it to a neighbour costs the movement action. Picking it up: stand next to it and spend an activation."
+ }
 }

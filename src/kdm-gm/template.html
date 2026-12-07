@@ -23,6 +23,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .choice.off{opacity:.6}.opt:disabled{opacity:.45;cursor:not-allowed}
 .opt.own{border-style:dashed}
+.pickrow{grid-column:1/-1;padding:10px 12px;border:1px dashed var(--glow,#c9a96a);border-radius:8px;display:grid;gap:8px}.pickopen{color:#e7a07a;font-weight:600}
 .ownl{display:grid;gap:6px;margin-top:10px;font-size:14px;color:var(--mute)}
 .ownl input{min-height:42px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:inherit;font:inherit}
 </style>
@@ -257,7 +258,7 @@ de:{gm:"Spielleitung",ch:"Charaktere",foot:"Inoffizielles Fan-Szenario für King
  dust:"Zu Staub zerfallen. Kein Zurückspulen.",ageMov:"−1 Movement",ageStr:"−1 Strength, −1 Evasion",lostW:(n,l)=>n+" bei "+l+": Die Vignette ist verloren.",dark:"Finsternis: Survivors −1 Accuracy, Löwe +1 Accuracy und +1 Movement.",carrierDead:"Der Träger des Bündels ist tot: Die Vignette ist verloren.",droppedSd:"Das Bündel liegt am Boden. Endet der Löwe darauf, ist die Vignette verloren. Aufheben: benachbart stehen und eine Activation ausgeben, dann bei „Trägt das Bündel“ eintragen.",droppedStory:"Niemand trägt das Kind. Im Showdown liegt es an einer Board-Kante, und Witterung zielt immer darauf.",allDead:"Alle Beschützer sind tot: Die Vignette ist verloren.",
  chIntro:"Aktueller Stand aller Survivors, mit allen Änderungen aus den Entscheidungen. Neue Dinge sind hervorgehoben, verlorene durchgestrichen. Zum Ausdrucken gibt es die Startbögen als PDF; Änderungen dort von Hand eintragen.",
  wp:"Weapon Proficiency",gear:"Gear",fas:"Fighting Arts",abs:"Abilities aus der Vignette",diss:"Disorders",special:"Spezialregeln",bg:"Hintergrund",goal:"Persönliches Ziel",goalDone:"Erfüllt",goalMark:"Als erfüllt markieren",keine:"Keine",gloss:"Gear und Abilities dieser Vignette",
- all:"Alle",gets:"erhält",loses:"verliert",carries:"trägt das Bündel",nobodyCarries:"Niemand trägt das Bündel",sdPre:"Showdown: ",
+ all:"Alle",gets:"erhält",loses:"verliert",carries:"trägt das Bündel",groupPick:"Wahl der Gruppe",pickQ:"Wen trifft es? Die Gruppe wählt:",pickOpen:"Noch offen",lPick:(n,q)=>n+" gewählt bei: "+q,nobodyCarries:"Niemand trägt das Bündel",sdPre:"Showdown: ",
  lNext:"Weiter zu Akt ",lDec:"Entscheidung Akt ",lRoad:"Wegereignis gewürfelt: ",lCarry:"Übertrag angewendet: Survival 2, Fesseln, Bleeding und Kreise zurückgesetzt",lOut:"Ausgang: ",lEndL:n=>"Ende Monster Phase: Laternenglut −"+n,lEndW:n=>"Ende Monster Phase: "+n+" Blutkreis(e) gelegt (besiegte Witches mit − korrigieren)",lEnd:"Ende Monster Phase",
  lLanOn:"Ilse trägt die Laterne",lLanOff:"Ilse stellt die Laterne ab",lThread:"Faden durchtrennt: Zeitspirale −1",lDust:n=>n+" zerfällt zu Staub",lDead:n=>n+" ist tot",lHold:n=>n+" trägt jetzt das Bündel",lDrop:n=>n+" legt das Bündel ab",reqSkip:(w,i)=>`Entfällt: ${w} hat ${i} nicht.`,reqOpt:(w,i)=>`Nur wenn ${w} ${i} hat`,
  lYoung:(n,f)=>n+" nimmt die Jugend an: Lebensjahre 0, Fighting Arts verloren"+(f?" (Versprechen: keine Spirale)":", Zeitspirale +1"),lRew:n=>n+" wird zurückgespult: Startfeld, knocked down, Survival 1, Lebensjahre −2, Zeitspirale +1",lEv:"Ereignis: ",lGoal:"Persönliches Ziel erfüllt: ",
@@ -275,7 +276,7 @@ en:{gm:"Game master",ch:"Characters",foot:"Unofficial fan scenario for Kingdom D
  dust:"Turned to dust. No rewind.",ageMov:"−1 movement",ageStr:"−1 strength, −1 evasion",lostW:(n,l)=>n+" at "+l+": the vignette is lost.",dark:"Darkness: survivors −1 accuracy, lion +1 accuracy and +1 movement.",carrierDead:"The bundle carrier is dead: the vignette is lost.",droppedSd:"The bundle is on the ground. If the lion ends its move on it, the vignette is lost. Pick it up: stand adjacent and spend an activation, then mark them as “Carries the bundle”.",droppedStory:"Nobody carries the child. In the showdown it lies at a board edge, and Scent always targets it.",allDead:"All protectors are dead: the vignette is lost.",
  chIntro:"Current state of all survivors, with every change from the decisions. New things are highlighted, lost ones struck through. For printing there are the starting sheets as PDF; write changes on them by hand.",
  wp:"Weapon proficiency",gear:"Gear",fas:"Fighting arts",abs:"Abilities from the vignette",diss:"Disorders",special:"Special rules",bg:"Background",goal:"Personal goal",goalDone:"Fulfilled",goalMark:"Mark as fulfilled",keine:"None",gloss:"Gear and abilities of this vignette",
- all:"All",gets:"gains",loses:"loses",carries:"carries the bundle",nobodyCarries:"Nobody carries the bundle",sdPre:"Showdown: ",
+ all:"All",gets:"gains",loses:"loses",carries:"carries the bundle",groupPick:"Group's choice",pickQ:"Who is it? The group picks:",pickOpen:"Still open",lPick:(n,q)=>n+" picked for: "+q,nobodyCarries:"Nobody carries the bundle",sdPre:"Showdown: ",
  lNext:"On to act ",lDec:"Decision act ",lRoad:"Road event rolled: ",lCarry:"Carry-over applied: survival 2, shackles, bleeding and circles reset",lOut:"Outcome: ",lEndL:n=>"End of monster phase: lantern glow −"+n,lEndW:n=>"End of monster phase: "+n+" blood circle(s) placed (correct with − for defeated witches)",lEnd:"End of monster phase",
  lLanOn:"Ilse carries the lantern",lLanOff:"Ilse sets the lantern down",lThread:"Thread cut: time spiral −1",lDust:n=>n+" turns to dust",lDead:n=>n+" is dead",lHold:n=>n+" now carries the bundle",lDrop:n=>n+" puts the bundle down",reqSkip:(w,i)=>`Skipped: ${w} doesn't have ${i}.`,reqOpt:(w,i)=>`Only if ${w} has ${i}`,
  lYoung:(n,f)=>n+" accepts youth: years 0, fighting arts lost"+(f?" (Promise: no spiral)":", time spiral +1"),lRew:n=>n+" is rewound: starting space, knocked down, survival 1, years −2, time spiral +1",lEv:"Event: ",lGoal:"Personal goal fulfilled: ",
@@ -323,7 +324,7 @@ function fxText(f){
   if(w==="mod")return ["m",t.sdPre+modT(k)];
   if(w==="trk")return ["",tname(k)+" "+(v>0?"+":"")+v];
   if(w==="holder")return ["",k?k+" "+t.carries:t.nobodyCarries];
-  const who=w==="all"?t.all:w;
+  const who=w==="all"?t.all:w==="?"?t.groupPick:w;
   if(k==="+gear")return ["g",who+" "+t.gets+" "+nm(v)];
   if(k==="-gear")return ["g",who+" "+t.loses+" "+nm(v)];
   if(k==="+fa")return ["g",who+": Fighting Art "+v];
@@ -373,15 +374,20 @@ function gmxBlock(){const g=AX().gmx[S().act],t=L();if(!g)return "";
   if(g.dial.leichter.length||g.dial.haerter.length)h+=`<h4>${t.dials}</h4><div class="dials"><div><b>${t.easier}</b><ul>${g.dial.leichter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><b>${t.harder}</b><ul>${g.dial.haerter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
   if(g.desc.length)h+=`<h4>${t.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   return h+`</div></details>`;}
+const PICK=()=>{const x=S();x.pick=x.pick||{};return x.pick};
+const rfx=(fx,key,only)=>{const w=PICK()[key];return fx.filter(f=>only?f[0]==="?":true).filter(f=>f[0]!=="?"||w).map(f=>f[0]==="?"?[w,...f.slice(1)]:f)};
+const hasQ=fx=>fx.some(f=>f[0]==="?");
 const hasReq=r=>{if(!r)return true;const x=S().sv[idx(r[0])];return !!x&&x.gear.includes(r[1])};
 const OWN=()=>{const x=S();x.own=x.own||{};return x.own};
 const OWNT=()=>(lang==="de"?{own:"Etwas anderes …",ownE:"Die Gruppe hat eine eigene Idee. Keine festen Folgen.",ownH:"Was macht die Gruppe? Gib höchstens eine kleine passende Folge von Hand (z. B. +1 Survival oder −1 auf einen Tracker).",ownPh:"Kurz notieren …",lOwn:"Eigene Lösung"}:{own:"Something else…",ownE:"The group has its own idea. No fixed effects.",ownH:"What does the group do? Give at most one small fitting effect by hand (e.g. +1 survival or −1 on a tracker).",ownPh:"Note it briefly…",lOwn:"Own solution"});
+function pickRow(key,fx){const t=L(),s=S(),cur=PICK()[key];const need=fx.filter(f=>f[0]==="?"&&f[1]==="-gear").map(f=>f[2]);
+  return `<div class="pickrow"><b>${t.pickQ}</b>${cur===undefined?` <span class="pickopen">${t.pickOpen}</span>`:""}<div class="chips">${DD().map((c,i)=>{const x=s.sv[i];const ok=!x.dead&&(c.n===cur||need.every(g=>x.gear.includes(g)));return `<button class="chip" data-pick="${key}" data-who="${esc(c.n)}" aria-pressed="${cur===c.n}" ${ok?"":"disabled"}>${esc(c.n)}</button>`}).join("")}</div></div>`}
 function choicesBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();let h="";
   (a.choices||[]).forEach((c,ci)=>{const key=s.act+"-"+ci,cx=ax.choices[ci];
-    if(s.ch[key]!==undefined&&(!hasReq(c.req)||!hasReq(c.opts[s.ch[key]].req))){applyFx(c.opts[s.ch[key]].fx,-1);delete s.ch[key]}
+    if(s.ch[key]!==undefined&&(!hasReq(c.req)||!hasReq(c.opts[s.ch[key]].req))){applyFx(rfx(c.opts[s.ch[key]].fx,key),-1);delete s.ch[key];delete PICK()[key]}
     const sel=s.ch[key];
     if(!hasReq(c.req)){h+=`<div class="choice off"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><p class="kick">${esc(t.reqSkip(c.req[0],nm(c.req[1])))}</p></div>`;return}
-    h+=`<div class="choice"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}" ${hasReq(o.req)?"":"disabled"}><b>${esc(cx.opts[oi].l)}</b>${o.req&&!hasReq(o.req)?`<span class="fl"><i>${esc(t.reqOpt(o.req[0],nm(o.req[1])))}</i></span>`:""}<span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}<button class="opt own" data-own="${key}" aria-pressed="${OWN()[key]!==undefined}"><b>${esc(OWNT().own)}</b><span class="fl">${esc(OWNT().ownE)}</span></button></div>${OWN()[key]!==undefined?`<label class="ownl">${esc(OWNT().ownH)}<input type="text" data-ownt="${key}" value="${esc(OWN()[key])}" placeholder="${esc(OWNT().ownPh)}" maxlength="200"></label>`:""}</div>`});
+    h+=`<div class="choice"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}" ${hasReq(o.req)?"":"disabled"}><b>${esc(cx.opts[oi].l)}</b>${o.req&&!hasReq(o.req)?`<span class="fl"><i>${esc(t.reqOpt(o.req[0],nm(o.req[1])))}</i></span>`:""}<span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}${sel!==undefined&&hasQ(c.opts[sel].fx)?pickRow(key,c.opts[sel].fx):""}<button class="opt own" data-own="${key}" aria-pressed="${OWN()[key]!==undefined}"><b>${esc(OWNT().own)}</b><span class="fl">${esc(OWNT().ownE)}</span></button></div>${OWN()[key]!==undefined?`<label class="ownl">${esc(OWNT().ownH)}<input type="text" data-ownt="${key}" value="${esc(OWN()[key])}" placeholder="${esc(OWNT().ownPh)}" maxlength="200"></label>`:""}</div>`});
   return h;}
 function act(){
   const s=S(),a=ACT(),ax=ACTX(),t=L();
@@ -481,9 +487,11 @@ document.addEventListener("click",e=>{
   if(b.dataset.act!==undefined){s.act=+b.dataset.act;render();return}
   if(b.id==="prev"){s.act--;render();window.scrollTo({top:0});return}
   if(b.id==="next"){s.act++;log(t.lNext+ROM[s.act]+": "+AX().acts[s.act].t);if(d.acts[s.act].show){s.round=1;s.phase=d.acts[s.act].first||"Monster"}render();window.scrollTo({top:0});return}
-  if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(c.opts[old].fx,-1);delete s.ch[key]}OWN()[key]="";log(t.lDec+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
+  if(b.dataset.pick){const key=b.dataset.pick,who=b.dataset.who,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],oi=s.ch[key];if(oi===undefined||PICK()[key]===who)return;const fx=c.opts[oi].fx;
+    if(PICK()[key]!==undefined)applyFx(rfx(fx,key,true),-1);PICK()[key]=who;applyFx(rfx(fx,key,true),1,[ai,ci,oi]);log(t.lPick(who,AX().acts[ai].choices[ci].q));render();return}
+  if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(rfx(c.opts[old].fx,key),-1);delete s.ch[key];delete PICK()[key]}OWN()[key]="";log(t.lDec+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
   if(b.dataset.ch){const key=b.dataset.ch,oi=+b.dataset.o,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];
-    if(old===oi)return;delete OWN()[key];if(old!==undefined)applyFx(c.opts[old].fx,-1);applyFx(c.opts[oi].fx,1,[ai,ci,oi]);s.ch[key]=oi;log(t.lDec+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l);render();return}
+    if(old===oi)return;delete OWN()[key];if(old!==undefined)applyFx(rfx(c.opts[old].fx,key),-1);delete PICK()[key];applyFx(rfx(c.opts[oi].fx,key),1,[ai,ci,oi]);s.ch[key]=oi;log(t.lDec+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l);render();return}
   if(b.id==="wroll"){const r=1+Math.floor(Math.random()*10);s.roll=[s.act,r];log(t.lRoad+r);render();return}
   if(b.id==="carry"){s.sv.forEach(x=>{if(!x.dead)x.surv=2});AD().trackers.forEach(x=>s.t[x.id]=x.start);log(t.lCarry);render();return}
   if(b.dataset.out){s.out=b.dataset.out;log(t.lOut+(s.out==="win"?t.win:t.lose));render();return}
