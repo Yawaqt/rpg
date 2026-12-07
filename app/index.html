@@ -90,6 +90,25 @@ html[data-world=daggerheart] .panel,html[data-world=daggerheart] .sheet,html[dat
 html[data-world=daggerheart] .btn{border-radius:999px}
 html,body{transition:background-color .4s}
 html[data-world] body>header{background:color-mix(in srgb,var(--bg) 92%,transparent)!important;border-bottom-color:var(--line)!important}
+
+.alist{display:grid;gap:14px;margin-top:14px}
+.asset.hid{opacity:.8;border-style:dashed}
+.ahead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ahead small{color:var(--mute);margin-left:6px}
+.aimg{display:block;max-width:100%;max-height:70vh;margin:12px auto;border-radius:8px}
+.abody{white-space:normal;margin:10px 0}
+.ahint{padding:8px 12px;border-left:3px solid var(--gold);background:rgba(0,0,0,.2)}
+.asol{color:var(--mute)}
+.ans{margin:6px 0;padding-left:1.1em}
+.ansf input{flex:1}
+.mapg{display:grid;width:100%;max-height:78vh;margin:10px auto 0;background-size:100% 100%;border:1px solid var(--line);touch-action:none;user-select:none;overflow:hidden}
+.mc{background-size:100% 100%;background-color:var(--fog,#050404);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04)}
+.mapg:not(.gm) .mc.on{background-color:transparent;box-shadow:none}
+.mapg.gm .mc{background-color:rgba(5,4,10,.78);cursor:pointer}
+.mapg.gm .mc.on{background-color:transparent;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
+html[data-world=kdm]{--fog:#060505}
+html[data-world=daggerheart]{--fog:#0b0920}
+.mapg:not(.gm) .mc:not(.on){background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.03),transparent 60%)}
 </style>
 </head>
 <body>
@@ -187,7 +206,7 @@ de:{signin:"Anmelden",signup:"Registrieren",email:"E-Mail",pw:"Passwort",name:"A
  back:"← Meine Kampagnen",invite:"Spieler einladen mit dem Code",copy:"Kopieren",copied:"Kopiert",openTool:"GM-Werkzeug öffnen",members:"Mitglieder",remove:"entfernen",pickH:"Wähle deinen Charakter",taken:"vergeben",free:"frei",party:"Die Gruppe",yourSheet:"Dein Charakterbogen",allSheets:"Alle Charakterbögen (live)",noSheet:"noch kein Spieler",leave:"Kampagne verlassen",del:"Kampagne löschen",delSure:"Wirklich löschen? Klick nochmal.",
  hope:"Hope",hp:"HP",stress:"Stress",armor:"Armor",ev:"Evasion",thr:"Schwellen",items:"Inventar",addItem:"Gegenstand hinzufügen",add:"+",feats:"Fähigkeiten",cards:"Domain-Karten",exp:"Experiences",weapons:"Waffen",notes:"Notizen",saving:"Speichert …",savedAt:"Gespeichert",story:"Hintergrund",goal:"Persönliches Ziel",conds:["Vulnerable","Restrained","Hidden"],
  surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",gear:"Gear",fa:"Fighting Arts",ab:"Abilities",dis:"Disorders",dead:"Tot",goalDone:"Ziel erfüllt",addGear:"Gear hinzufügen",addFa:"Fighting Art hinzufügen",addDis:"Disorder hinzufügen",
- adminLink:"Admin-Bereich",admin:"Admin-Bereich",aUsers:"Konten",aVig:"Vignetten",uName:"Name",uMail:"E-Mail",uSince:"Seit",uLast:"Zuletzt",uCamps:"Kampagnen",never:"nie",unconf:"unbestätigt",isAdmin:"Admin",makeAdmin:"Zum Admin machen",dropAdmin:"Admin entziehen",delUser:"Konto löschen",delUserSure:"Wirklich löschen? Nochmal klicken.",you:"du",gmOf:n=>`leitet ${n}`,
+ adminLink:"Admin-Bereich",asH:"Karten, Handouts & Rätsel",addMap:"+ Karte",addHandout:"+ Handout",addPuzzle:"+ Rätsel",kMap:"Karte",kHandout:"Handout",kPuzzle:"Rätsel",aTitle:"Titel",aText:"Text",aImage:"Bild",aOptImage:"Bild (optional)",aCols:"Spalten",aRows:"Zeilen",aHintSecret:"Hinweis (erst nach Freigabe sichtbar)",aSolution:"Lösung (nur für dich)",aUpload:"Anlegen",aCancel:"Abbrechen",aVisible:"Für Spieler sichtbar",aHidden:"Verborgen",aShow:"Freigeben",aHide:"Verbergen",aDel:"Löschen",aDelSure:"Wirklich löschen?",aRevealAll:"Alles aufdecken",aHideAll:"Alles verdecken",aMapHelp:"Felder antippen oder darüber wischen, um sie aufzudecken oder zu verdecken.",aShowHint:"Hinweis zeigen",aHintShown:"Hinweis gezeigt",aAnswers:"Antworten",aNoAnswers:"Noch keine Antworten.",aYourAnswer:"Deine Antwort",aSend:"Senden",aHint:"Hinweis",aSolutionL:"Lösung",aUploading:n=>`Wird hochgeladen … ${n}`,aNone:"Noch nichts freigegeben.",aNoneGm:"Noch nichts angelegt. Lade eine Karte hoch oder lege ein Handout oder Rätsel an.",aImgErr:"Das Bild konnte nicht gelesen werden.",aOpen:"Öffnen",aClose:"Schließen",admin:"Admin-Bereich",aUsers:"Konten",aVig:"Vignetten",uName:"Name",uMail:"E-Mail",uSince:"Seit",uLast:"Zuletzt",uCamps:"Kampagnen",never:"nie",unconf:"unbestätigt",isAdmin:"Admin",makeAdmin:"Zum Admin machen",dropAdmin:"Admin entziehen",delUser:"Konto löschen",delUserSure:"Wirklich löschen? Nochmal klicken.",you:"du",gmOf:n=>`leitet ${n}`,
  vgOrig:"Original",vgEdited:"Bearbeitet",vgCopy:"Eigene",vgHidden:"Ausgeblendet",vgShow:"Einblenden",vgHide:"Ausblenden",vgEdit:"Bearbeiten",vgDup:"Duplizieren",vgDel:"Löschen",vgDelSure:"Wirklich löschen? Nochmal klicken.",restoreH:"Gelöschte Originale",restore:"Wiederherstellen",up:"Nach oben",down:"Nach unten",
  metaH:"Karte in der Bibliothek",fTitle:"Titel",fBlurb:"Beschreibung",fTag:"Schlagwort",fMeta:"Eckdaten (durch Komma getrennt)",fCover:"Bild",fSheets:"Bögen (Dateiname ohne -de/-en.pdf)",contentH:"Inhalt",modeText:"Texte",modeJson:"JSON (Struktur)",check:"Prüfen",saveContent:"Inhalt speichern",resetOrig:"Auf Original zurücksetzen",resetSure:"Bearbeitung verwerfen? Nochmal klicken.",openInTool:"Im Werkzeug ansehen",checkOk:"Alles in Ordnung.",checkErr:"Fehler: ",saved:"Gespeichert.",loadingContent:"Inhalt wird geladen …",textHint:"Links Deutsch, rechts Englisch. Für neue Entscheidungen, Werte oder Effekte den JSON-Modus nutzen.",jsonHint:"Jeder Text steht als \"Deutsch ¦ English\". Effekte (fx) verweisen auf Charakternamen und Gegenstände.",
  errGeneric:"Das hat nicht geklappt: ",notAllowed:"Nur Admins dürfen Kampagnen erstellen.",codeNF:"Diesen Code gibt es nicht.",takenErr:"Dieser Charakter ist schon vergeben."},
@@ -196,7 +215,7 @@ en:{signin:"Sign in",signup:"Register",email:"Email",pw:"Password",name:"Display
  back:"← My campaigns",invite:"Invite players with the code",copy:"Copy",copied:"Copied",openTool:"Open GM tool",members:"Members",remove:"remove",pickH:"Pick your character",taken:"taken",free:"free",party:"The party",yourSheet:"Your character sheet",allSheets:"All character sheets (live)",noSheet:"no player yet",leave:"Leave campaign",del:"Delete campaign",delSure:"Really delete? Click again.",
  hope:"Hope",hp:"HP",stress:"Stress",armor:"Armor",ev:"Evasion",thr:"Thresholds",items:"Inventory",addItem:"Add item",add:"+",feats:"Features",cards:"Domain cards",exp:"Experiences",weapons:"Weapons",notes:"Notes",saving:"Saving…",savedAt:"Saved",story:"Background",goal:"Personal goal",conds:["Vulnerable","Restrained","Hidden"],
  surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",gear:"Gear",fa:"Fighting arts",ab:"Abilities",dis:"Disorders",dead:"Dead",goalDone:"Goal fulfilled",addGear:"Add gear",addFa:"Add fighting art",addDis:"Add disorder",
- adminLink:"Admin area",admin:"Admin area",aUsers:"Accounts",aVig:"Vignettes",uName:"Name",uMail:"Email",uSince:"Since",uLast:"Last seen",uCamps:"Campaigns",never:"never",unconf:"unconfirmed",isAdmin:"Admin",makeAdmin:"Make admin",dropAdmin:"Remove admin",delUser:"Delete account",delUserSure:"Really delete? Click again.",you:"you",gmOf:n=>`runs ${n}`,
+ adminLink:"Admin area",asH:"Maps, handouts & puzzles",addMap:"+ Map",addHandout:"+ Handout",addPuzzle:"+ Puzzle",kMap:"Map",kHandout:"Handout",kPuzzle:"Puzzle",aTitle:"Title",aText:"Text",aImage:"Image",aOptImage:"Image (optional)",aCols:"Columns",aRows:"Rows",aHintSecret:"Hint (visible only once you show it)",aSolution:"Solution (only for you)",aUpload:"Create",aCancel:"Cancel",aVisible:"Visible to players",aHidden:"Hidden",aShow:"Share",aHide:"Hide",aDel:"Delete",aDelSure:"Really delete?",aRevealAll:"Reveal all",aHideAll:"Cover all",aMapHelp:"Tap squares or swipe across them to reveal or cover them.",aShowHint:"Show hint",aHintShown:"Hint shown",aAnswers:"Answers",aNoAnswers:"No answers yet.",aYourAnswer:"Your answer",aSend:"Send",aHint:"Hint",aSolutionL:"Solution",aUploading:n=>`Uploading… ${n}`,aNone:"Nothing shared yet.",aNoneGm:"Nothing here yet. Upload a map or create a handout or puzzle.",aImgErr:"The image could not be read.",aOpen:"Open",aClose:"Close",admin:"Admin area",aUsers:"Accounts",aVig:"Vignettes",uName:"Name",uMail:"Email",uSince:"Since",uLast:"Last seen",uCamps:"Campaigns",never:"never",unconf:"unconfirmed",isAdmin:"Admin",makeAdmin:"Make admin",dropAdmin:"Remove admin",delUser:"Delete account",delUserSure:"Really delete? Click again.",you:"you",gmOf:n=>`runs ${n}`,
  vgOrig:"Original",vgEdited:"Edited",vgCopy:"Custom",vgHidden:"Hidden",vgShow:"Show",vgHide:"Hide",vgEdit:"Edit",vgDup:"Duplicate",vgDel:"Delete",vgDelSure:"Really delete? Click again.",restoreH:"Deleted originals",restore:"Restore",up:"Move up",down:"Move down",
  metaH:"Card in the library",fTitle:"Title",fBlurb:"Description",fTag:"Tag",fMeta:"Key facts (comma separated)",fCover:"Picture",fSheets:"Sheets (file name without -de/-en.pdf)",contentH:"Content",modeText:"Texts",modeJson:"JSON (structure)",check:"Check",saveContent:"Save content",resetOrig:"Reset to original",resetSure:"Discard edits? Click again.",openInTool:"View in tool",checkOk:"All good.",checkErr:"Error: ",saved:"Saved.",loadingContent:"Loading content…",textHint:"German on the left, English on the right. Use JSON mode for new choices, values or effects.",jsonHint:"Every text is written as \"Deutsch ¦ English\". Effects (fx) refer to character names and items.",
  errGeneric:"That didn't work: ",notAllowed:"Only admins can create campaigns.",codeNF:"That code doesn't exist.",takenErr:"That character is already taken."}};
@@ -283,8 +302,10 @@ async function viewCampaign(id){const tt=t();$("view").innerHTML=`<p class="load
   if(c.error||!c.data){$("view").innerHTML=`<p class="msg err">${esc(errText(c.error||"not found"))}</p><p><a class="btn" href="#">${tt.back}</a></p>`;return}
   CUR={c:c.data,members:m.data||[],sheets:Object.fromEntries((s.data||[]).map(r=>[r.pc,r]))};
   CUR.me=CUR.members.find(x=>x.user_id===ME.id);CUR.gm=CUR.me&&CUR.me.role==="gm";
-  setWorld(CUR.c.system);renderCampaign();
+  setWorld(CUR.c.system);AS={list:[],secrets:{},answers:[],form:null,open:{},msg:null};renderCampaign();loadAssets();
   ch=sb.channel("camp-"+id).on("postgres_changes",{event:"*",schema:"public",table:"sheets",filter:`campaign_id=eq.${id}`},p=>{if(!CUR)return;const r=p.new;if(!r||!r.pc)return;const mine=pending[r.pc];if(mine)return;CUR.sheets[r.pc]=r;renderSheets()})
+   .on("postgres_changes",{event:"*",schema:"public",table:"campaign_assets",filter:`campaign_id=eq.${id}`},()=>{if(CUR&&!AS.busy)loadAssets()})
+   .on("postgres_changes",{event:"INSERT",schema:"public",table:"campaign_puzzle_answers",filter:`campaign_id=eq.${id}`},()=>{if(CUR)loadAnswers()})
    .on("postgres_changes",{event:"*",schema:"public",table:"campaign_members",filter:`campaign_id=eq.${id}`},async()=>{const {data}=await sb.from("campaign_members").select("user_id,role,pc,profile:profiles(display_name)").eq("campaign_id",id);if(CUR){CUR.members=data||[];CUR.me=CUR.members.find(x=>x.user_id===ME.id);renderCampaign()}}).subscribe();}
 const DHof=vg=>DH[vg]||DH.hollowmere;const DHC=()=>DHof(CUR&&CUR.c?CUR.c.vignette:"hollowmere");
 function pcsOf(){const c=CUR.c;if(c.system==="daggerheart")return DHC().pcs.map(p=>({n:p.n,sub:DHC().txt[lang].pcs[p.n].role}));return KD.chars[lang][c.vignette].map(p=>({n:p.n,sub:p.role}))}
@@ -295,9 +316,10 @@ function renderCampaign(){const tt=t(),c=CUR.c,v=vig(c.vignette);
   h+=`<div class="panel" style="margin-top:18px"><h3>${tt.members}</h3><div class="members">${CUR.members.map(mb=>`<span class="mem"><span class="role ${mb.role}">${mb.role==="gm"?tt.gm:tt.player}</span>${esc(mb.profile?mb.profile.display_name:"?")}${mb.pc?` · <b>${esc(mb.pc)}</b>`:""}${CUR.gm&&mb.role!=="gm"?`<button data-kick="${mb.user_id}" aria-label="${tt.remove}">✕</button>`:""}</span>`).join("")}</div></div>`;
   if(!CUR.gm&&CUR.me&&!CUR.me.pc){const takenBy=Object.fromEntries(CUR.members.filter(x=>x.pc).map(x=>[x.pc,x]));
     h+=`<div class="panel" style="margin-top:18px"><h3>${tt.pickH}</h3><div class="pick">${pcsOf().map(p=>`<button data-claim="${esc(p.n)}" ${takenBy[p.n]?"disabled":""}><b>${esc(p.n)}</b><span>${esc(p.sub)} · ${takenBy[p.n]?tt.taken:tt.free}</span></button>`).join("")}</div></div>`}
+  h+=`<section id="assets" class="assets"></section>`;
   h+=`<h2 style="margin-top:28px;font-size:24px">${CUR.gm?tt.allSheets:CUR.me&&CUR.me.pc?tt.yourSheet:""}</h2><div class="sheets" id="sheets"></div>`;
   h+=`<p style="margin-top:28px">${CUR.gm?`<button class="btn red" id="delCamp">${delArm?tt.delSure:tt.del}</button>`:`<button class="btn red" id="leave">${tt.leave}</button>`}</p>`;
-  $("view").innerHTML=h;renderSheets();}
+  $("view").innerHTML=h;renderSheets();renderAssets();}
 function renderSheets(){const el=$("sheets");if(!el||!CUR)return;const tt=t();
   const pcs=CUR.gm?pcsOf().map(p=>p.n):(CUR.me&&CUR.me.pc?[CUR.me.pc]:[]);
   const active=document.activeElement&&document.activeElement.id;
@@ -381,6 +403,107 @@ document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target
     location.hash="#c="+data;return}
   if(f.id==="profForm"){const name=$("pName").value.trim();const {error}=await sb.from("profiles").update({display_name:name}).eq("id",ME.id);if(!error&&PROF)PROF.display_name=name;flash=error?["err",errText(error)]:["ok",tt.savedAt];header();viewHome();return}
 });
+
+/* maps, handouts, puzzles */
+let AS={list:[],secrets:{},answers:[],form:null,open:{},msg:null};const URLS={};let paintTimer=null;
+const apath=(a,f)=>`${a.campaign_id}/${a.id}/${f}`;
+async function loadAssets(){if(!CUR)return;const cid=CUR.c.id;
+  const {data}=await sb.from("campaign_assets").select("*").eq("campaign_id",cid).order("position").order("created_at");
+  AS.list=data||[];
+  if(CUR.gm){const {data:sec}=await sb.from("campaign_asset_secrets").select("*").eq("campaign_id",cid);AS.secrets=Object.fromEntries((sec||[]).map(x=>[x.asset_id,x]))}
+  await loadAnswers(true);await signAll();renderAssets()}
+async function loadAnswers(quiet){if(!CUR)return;const {data}=await sb.from("campaign_puzzle_answers").select("id,asset_id,user_id,answer,created_at,profile:profiles(display_name)").eq("campaign_id",CUR.c.id).order("created_at");AS.answers=data||[];if(!quiet)renderAssets()}
+async function signAll(){const need=[];const now=Date.now();
+  for(const a of AS.list){if(a.kind==="map"){if(CUR.gm)need.push(apath(a,"full.webp"));else for(const c of a.cells)need.push(apath(a,`t${c}.webp`))}else if(a.has_image)need.push(apath(a,"img.webp"))}
+  const todo=need.filter(p=>!URLS[p]||URLS[p].exp<now+60000);if(!todo.length)return;
+  for(let i=0;i<todo.length;i+=100){const chunk=todo.slice(i,i+100);const {data}=await sb.storage.from("campaign").createSignedUrls(chunk,6*3600);
+    (data||[]).forEach(r=>{if(r.signedUrl&&!r.error)URLS[r.path]={url:r.signedUrl,exp:now+6*3600*1000}})}}
+const url=p=>URLS[p]&&URLS[p].url;
+function renderAssets(){const el=$("assets");if(!el||!CUR)return;const tt=t(),gm=CUR.gm;
+  const vis=AS.list.filter(a=>gm||a.revealed);
+  if(!gm&&!vis.length){el.innerHTML="";return}
+  let h=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px"><h2 style="font-size:24px;margin:0">${tt.asH}</h2>${gm?`<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-aform="map">${tt.addMap}</button><button class="btn sm" data-aform="handout">${tt.addHandout}</button><button class="btn sm" data-aform="puzzle">${tt.addPuzzle}</button></div>`:""}</div>`;
+  if(gm&&AS.form)h+=assetForm(AS.form);
+  if(AS.msg)h+=`<p class="msg ${AS.msg[0]}">${esc(AS.msg[1])}</p>`;
+  if(!vis.length)h+=`<p class="empty">${gm?tt.aNoneGm:tt.aNone}</p>`;
+  h+=`<div class="alist">${vis.map(assetCard).join("")}</div>`;
+  el.innerHTML=h;}
+function assetForm(kind){const tt=t();
+  return `<form class="panel form" id="assetForm" data-kind="${kind}" style="margin-top:14px"><h3>${kind==="map"?tt.addMap:kind==="handout"?tt.addHandout:tt.addPuzzle}</h3>
+   <label>${tt.aTitle}<input type="text" id="afTitle" required maxlength="120"></label>
+   ${kind!=="map"?`<label>${tt.aText}<textarea id="afText" rows="4" maxlength="4000"></textarea></label>`:""}
+   <label>${kind==="map"?tt.aImage:tt.aOptImage}<input type="file" id="afFile" accept="image/*" ${kind==="map"?"required":""}></label>
+   ${kind==="map"?`<div class="pair"><label>${tt.aCols}<input type="number" id="afCols" min="2" max="40" value="12"></label><label>${tt.aRows}<input type="number" id="afRows" min="2" max="40" value="8"></label></div><p class="kick" style="margin:0">${tt.aMapHelp}</p>`:""}
+   ${kind==="puzzle"?`<label>${tt.aHintSecret}<input type="text" id="afHint" maxlength="1000"></label><label>${tt.aSolution}<input type="text" id="afSol" maxlength="1000"></label>`:""}
+   <div class="row" style="gap:8px"><button class="btn gold" type="submit">${tt.aUpload}</button><button class="btn" type="button" data-aform="">${tt.aCancel}</button></div><p class="kick" id="afProg" style="margin:0"></p></form>`}
+function mapGrid(a,gm){const tt=t(),n=a.cols*a.rows,cells=new Set(a.cells),full=gm?url(apath(a,"full.webp")):null;
+  let g=`<div class="mapg ${gm?"gm":""}" data-map="${a.id}" style="aspect-ratio:${a.img_w||4}/${a.img_h||3};width:min(100%,calc(78vh * ${a.img_w||4} / ${a.img_h||3}));grid-template-columns:repeat(${a.cols},1fr);grid-template-rows:repeat(${a.rows},1fr);${full?`background-image:url('${full}')`:""}">`;
+  for(let i=0;i<n;i++){const on=cells.has(i);const tile=!gm&&on?url(apath(a,`t${i}.webp`)):null;
+    g+=`<div class="mc ${on?"on":""}" data-cell="${i}" ${tile?`style="background-image:url('${tile}')"`:""}></div>`}
+  return g+`</div>`}
+function assetCard(a){const tt=t(),gm=CUR.gm,sec=AS.secrets[a.id]||{},open=AS.open[a.id]!==false;
+  const badge=a.kind==="map"?tt.kMap:a.kind==="handout"?tt.kHandout:tt.kPuzzle;
+  let h=`<article class="panel asset ${a.revealed?"":"hid"}"><div class="ahead"><div><span class="role">${badge}</span> <b>${esc(a.title)}</b>${gm?` <small>${a.revealed?tt.aVisible:tt.aHidden}</small>`:""}</div>
+   ${gm?`<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ${a.revealed?"":"gold"}" data-ashow="${a.id}">${a.revealed?tt.aHide:tt.aShow}</button><button class="btn sm red" data-adel="${a.id}">${AS.arm===a.id?tt.aDelSure:tt.aDel}</button></div>`:""}</div>`;
+  if(a.kind==="map"){
+    if(gm)h+=`<div class="row" style="gap:6px;flex-wrap:wrap;margin:10px 0"><button class="btn sm" data-aall="${a.id}" data-v="1">${tt.aRevealAll}</button><button class="btn sm" data-aall="${a.id}" data-v="0">${tt.aHideAll}</button><span class="kick" style="margin:0;align-self:center">${tt.aMapHelp}</span></div>`;
+    h+=mapGrid(a,gm)}
+  else{const img=a.has_image?url(apath(a,"img.webp")):null;
+    if(img)h+=`<img class="aimg" src="${img}" alt="${esc(a.title)}" loading="lazy">`;
+    if(a.body)h+=`<p class="abody">${esc(a.body).replace(/\n/g,"<br>")}</p>`;
+    if(a.kind==="puzzle"){
+      if(a.hint)h+=`<p class="ahint"><b>${tt.aHint}:</b> ${esc(a.hint)}</p>`;
+      if(gm){h+=`<p class="asol"><b>${tt.aSolutionL}:</b> ${esc(sec.solution||"–")}${sec.hint&&!a.hint?` · <button class="btn sm" data-ahint="${a.id}">${tt.aShowHint}</button>`:""}</p>`;
+        const ans=AS.answers.filter(x=>x.asset_id===a.id);h+=`<h4>${tt.aAnswers}</h4>${ans.length?`<ul class="ans">${ans.map(x=>`<li><b>${esc(x.profile?x.profile.display_name:"?")}</b>: ${esc(x.answer)}</li>`).join("")}</ul>`:`<p class="kick">${tt.aNoAnswers}</p>`}`}
+      else{const mine=AS.answers.filter(x=>x.asset_id===a.id&&x.user_id===ME.id);
+        h+=`${mine.length?`<ul class="ans">${mine.map(x=>`<li>${esc(x.answer)}</li>`).join("")}</ul>`:""}<form class="row ansf" data-aans="${a.id}" style="gap:8px;margin-top:8px"><input type="text" maxlength="500" required placeholder="${tt.aYourAnswer}" aria-label="${tt.aYourAnswer}"><button class="btn gold" type="submit">${tt.aSend}</button></form>`}}}
+  return h+`</article>`}
+// image helpers
+async function readImage(file,maxSide){const bmp=await createImageBitmap(file);const k=Math.min(1,maxSide/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return c}
+const toBlob=(c,q=.82)=>new Promise(r=>c.toBlob(b=>r(b),"image/webp",q));
+async function upload(path,blob){const {error}=await sb.storage.from("campaign").upload(path,blob,{contentType:blob.type||"image/webp",upsert:true,cacheControl:"86400"});if(error)throw error}
+async function createAsset(kind){const tt=t(),f=$("afFile").files[0],title=$("afTitle").value.trim();const prog=$("afProg");
+  AS.busy=true;try{
+  let canvas=null;if(f){try{canvas=await readImage(f,kind==="map"?2400:1600)}catch(e){throw new Error(tt.aImgErr)}}
+  const row={campaign_id:CUR.c.id,kind,title,body:kind!=="map"?($("afText").value||""):"",position:AS.list.length};
+  if(kind==="map"){row.cols=Math.max(2,Math.min(40,+$("afCols").value||12));row.rows=Math.max(2,Math.min(40,+$("afRows").value||8));row.img_w=canvas.width;row.img_h=canvas.height}
+  const {data,error}=await sb.from("campaign_assets").insert(row).select().single();if(error)throw error;const a=data;
+  if(kind==="puzzle")await sb.from("campaign_asset_secrets").insert({asset_id:a.id,campaign_id:a.campaign_id,solution:$("afSol").value||"",hint:$("afHint").value||""});
+  if(canvas&&kind!=="map"){prog.textContent=tt.aUploading("");await upload(apath(a,"img.webp"),await toBlob(canvas));await sb.from("campaign_assets").update({has_image:true}).eq("id",a.id)}
+  if(kind==="map"){const W=canvas.width,H=canvas.height,cols=a.cols,rows=a.rows,jobs=[];
+    jobs.push(async()=>upload(apath(a,"full.webp"),await toBlob(canvas,.8)));
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x0=Math.round(c*W/cols),x1=Math.round((c+1)*W/cols),y0=Math.round(r*H/rows),y1=Math.round((r+1)*H/rows);
+      jobs.push(async()=>{const t=document.createElement("canvas");t.width=x1-x0;t.height=y1-y0;t.getContext("2d").drawImage(canvas,x0,y0,t.width,t.height,0,0,t.width,t.height);await upload(apath(a,`t${r*cols+c}.webp`),await toBlob(t,.8))})}
+    let done=0;const total=jobs.length;prog.textContent=tt.aUploading(`0/${total}`);
+    const worker=async()=>{while(jobs.length){const j=jobs.shift();await j();done++;prog.textContent=tt.aUploading(`${done}/${total}`)}};
+    await Promise.all(Array.from({length:6},worker));await sb.from("campaign_assets").update({has_image:true}).eq("id",a.id)}
+  AS.form=null;AS.msg=null}catch(e){AS.msg=["err",errText(e)]}
+  AS.busy=false;await loadAssets()}
+// map painting (GM): tap or drag across cells
+let paint=null;
+function cellAt(ev){const t=document.elementFromPoint(ev.clientX,ev.clientY);return t&&t.closest&&t.closest(".mapg.gm .mc")}
+document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest(".mapg.gm .mc");if(!c||!CUR||!CUR.gm)return;e.preventDefault();
+  const g=c.parentElement,a=AS.list.find(x=>x.id===g.dataset.map);if(!a)return;paint={a,on:!c.classList.contains("on"),seen:new Set()};paintCell(c)});
+document.addEventListener("pointermove",e=>{if(!paint)return;const c=cellAt(e);if(c)paintCell(c)});
+document.addEventListener("pointerup",()=>{if(paint){const a=paint.a;paint=null;saveCells(a)}});
+function paintCell(c){const i=+c.dataset.cell;if(paint.seen.has(i))return;paint.seen.add(i);c.classList.toggle("on",paint.on);
+  const s=new Set(paint.a.cells);paint.on?s.add(i):s.delete(i);paint.a.cells=[...s].sort((x,y)=>x-y)}
+function saveCells(a){clearTimeout(paintTimer);AS.busy=true;paintTimer=setTimeout(async()=>{await sb.from("campaign_assets").update({cells:a.cells}).eq("id",a.id);AS.busy=false},250)}
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!CUR)return;const tt=t();
+  if(b.dataset.aform!==undefined){AS.form=b.dataset.aform||null;AS.msg=null;renderAssets();return}
+  if(b.dataset.ashow){const a=AS.list.find(x=>x.id===b.dataset.ashow);await sb.from("campaign_assets").update({revealed:!a.revealed}).eq("id",a.id);await loadAssets();return}
+  if(b.dataset.adel){const id=b.dataset.adel,a=AS.list.find(x=>x.id===id);if(AS.arm!==id){AS.arm=id;renderAssets();return}AS.arm=null;
+    const files=a.kind==="map"?["full.webp",...Array.from({length:a.cols*a.rows},(_,i)=>`t${i}.webp`)]:["img.webp"];
+    for(let i=0;i<files.length;i+=100)await sb.storage.from("campaign").remove(files.slice(i,i+100).map(f=>apath(a,f)));
+    await sb.from("campaign_assets").delete().eq("id",id);await loadAssets();return}
+  if(b.dataset.aall){const a=AS.list.find(x=>x.id===b.dataset.aall);a.cells=b.dataset.v==="1"?Array.from({length:a.cols*a.rows},(_,i)=>i):[];renderAssets();saveCells(a);return}
+  if(b.dataset.ahint){const a=AS.list.find(x=>x.id===b.dataset.ahint),sec=AS.secrets[a.id];await sb.from("campaign_assets").update({hint:sec.hint}).eq("id",a.id);await loadAssets();return}
+});
+document.addEventListener("submit",async e=>{const f=e.target;
+  if(f.id==="assetForm"){e.preventDefault();e.stopImmediatePropagation();await createAsset(f.dataset.kind);return}
+  if(f.dataset&&f.dataset.aans){e.preventDefault();e.stopImmediatePropagation();const inp=f.querySelector("input"),v=inp.value.trim();if(!v)return;
+    const a=AS.list.find(x=>x.id===f.dataset.aans);const {error}=await sb.from("campaign_puzzle_answers").insert({asset_id:a.id,campaign_id:a.campaign_id,answer:v});if(error){AS.msg=["err",errText(error)]}inp.value="";await loadAnswers()}},true);
 
 /* admin */
 let AU=[],arm=null;

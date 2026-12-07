@@ -27,4 +27,4 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - RPG-Supabase in eigener Organisation, Admin gesetzt, Test-Konten gelöscht
 
 ## Offen
-1. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)
+1. Erledigt: Karten mit Nebel (Kachelraster, Storage-RLS pro Kachel), Handouts, Rätsel mit Antworten (Stufe 3)
