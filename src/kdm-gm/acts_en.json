@@ -1,0 +1,285 @@
+{
+"lion": {
+ "name":"Fang in the Snow","sub":"White Lion · Level 1 · final showdown in Act IV",
+ "trackers":[{"n":"Lantern glow","h":"Drops by 1 at the end of each Monster Phase (by 2 if Ilse carries the lantern). Stoke the glow: spend an activation next to the lantern, +2."}],
+ "names":{"Mutters Halskette":"Mother's Necklace","Ölkrug":"Oil Jug","Antilopenfell":"Antelope Hide","Knochenpfeife":"Bone Whistle","Steinsplitter-Speer":"Stone Shard Spear","Vaterschwur":"Father's Oath","Feuerwache":"Fire Keeper","Hebammenhände":"Midwife's Hands","Spurenleser":"Tracker"},
+ "items":{
+  "Mutters Halskette":"Item. +1 Luck. Once per showdown, the wearer may ignore one hit while carrying the bundle.",
+  "Ölkrug":"Item. Once per showdown: spend an activation next to the lantern, lantern glow +3 (max 6).",
+  "Antilopenfell":"Armor. +1 armor at body and waist.",
+  "Knochenpfeife":"Item. Once per showdown: the next Scent targets the whistler instead of the bundle carrier.",
+  "Steinsplitter-Speer":"Weapon, spear. Speed 2, accuracy 7+, strength 2. Breaks after the showdown.",
+  "Vaterschwur":"Ability. While this survivor carries the bundle, +1 strength.",
+  "Feuerwache":"Ability. Stoking the glow gives +3 instead of +2.",
+  "Hebammenhände":"Ability. Spend an activation: an adjacent survivor gains +1 survival or removes 1 bleeding token.",
+  "Spurenleser":"Ability. In round 1, this survivor may start 3 spaces ahead of the group and attack the lion once before its first turn."
+ },
+ "acts":[
+  {"t":"The Hollow","read":["The child was born in a hollow between the stone faces, far out where the stones were still warm from the last light. Its mother did not survive the night.","Now it lies wrapped in fur, and everyone is looking at Ilse."],
+   "gm":["Each player picks a survivor and gets their character sheet. Let everyone read background and personal goal quietly.","Don't set up the board yet. The players should not know when the lion will come.","Three decisions. Let them argue in character, but Ilse (or whoever plays her) has the final word."],
+   "choices":[
+    {"q":"What happens to the mother?","opts":[
+     {"l":"Bury her","e":"Costs time and oil. Brann takes her necklace."},
+     {"l":"Leave her","e":"No time to grieve. Hedda could not save her."},
+     {"l":"Take her belongings","e":"Ilse finds a half-full oil jug. Brann never forgives her."}]},
+    {"q":"Who carries the child?","opts":[
+     {"l":"Brann","e":"He won't let anyone else."},
+     {"l":"Oskar","e":"The youngest wants to prove himself. Brann objects and can think of nothing else."},
+     {"l":"Hedda","e":"The midwife carries the child. Oskar gets her darts."}]},
+    {"q":"The child is breathing weakly. What do they do?","opts":[
+     {"l":"Warm it at the lantern","e":"Costs oil, but the child calms down."},
+     {"l":"Wrap it in Ilse's cloth","e":"Ilse freezes, the child doesn't."},
+     {"l":"Nothing, they have to go","e":"The child grows restless."}]}
+   ]},
+  {"t":"Tracks in the Grass","read":["Four lantern-lengths to the settlement. The lantern flickers, the oil won't last much longer.","Behind them in the tall grass something white is moving, silent, always the same distance away."],
+   "gm":["From now on the players know they are being followed. Make it felt, but never show the lion fully.","Three decisions, then roll once on the road event."],
+   "choices":[
+    {"q":"Which way do they take?","opts":[
+     {"l":"Straight through the tall grass","e":"Fast, but blind."},
+     {"l":"Around the stone faces","e":"Slow, but clear."},
+     {"l":"Through the dry riverbed","e":"Cold and narrow, but no grass."}]},
+    {"q":"A dead antelope calf lies in the grass.","opts":[
+     {"l":"Skin it","e":"Oskar makes himself a hide. It takes time."},
+     {"l":"Leave it as bait","e":"Maybe he eats first."},
+     {"l":"Take a bone","e":"Hedda carves a whistle from it."}]},
+    {"q":"Oskar wants to run ahead and read the tracks.","opts":[
+     {"l":"Let him","e":"He comes back with shining eyes."},
+     {"l":"Hold him back","e":"He obeys and sulks."}]}
+   ],
+   "roll":{"n":"Road event (d10)","rows":[["1–3","Bone field: one survivor of the group's choice gains +1 insanity."],["4–7","Silence. Only the grass and the child's breathing."],["8–10","A toppled oil jug: lantern glow +1 (max 6)."]]}},
+  {"t":"The Last Lantern-Length","read":["They can already see the settlement, a tiny point of light on the horizon. Between them and the light lies an open plain.","The lion knows it too. This is where it will come."],
+   "gm":["This is the last rest before the showdown. Every decision changes the fight directly.","Let Ilse give a speech if the player wants. Then read out the choice."],
+   "choices":[
+    {"q":"How do they prepare?","opts":[
+     {"l":"Set a trap","e":"Hedda sacrifices her dagger as a stake."},
+     {"l":"Knap a spear from stone","e":"Brann gets a real weapon."},
+     {"l":"Sleep","e":"Everyone rests, the lantern keeps burning."}]},
+    {"q":"Ilse speaks to the group.","opts":[
+     {"l":"Give them courage","e":"\"We bring it home. All of us.\""},
+     {"l":"Tell the truth","e":"\"Not all of us will make it.\" Oskar trembles."},
+     {"l":"Stay silent and guard the lantern","e":"Ilse doesn't take her eyes off the flame."}]},
+    {"q":"Hedda uses the rest.","opts":[
+     {"l":"She shows Oskar how to fall","e":"He learns fast."},
+     {"l":"She tends to everyone","e":"Her hands know what to do."},
+     {"l":"She keeps watch","e":"She sees the lion first."}]}
+   ]},
+  {"t":"The Lion","read":["Then it stops. The grass parts. The lion has waited long enough.","Ilse sets the lantern on the ground and raises the axe. \"Behind me. All of you.\""],
+   "gm":["Set up the board as in the document: lantern in the middle, survivors next to it, lion in the tall grass. Then apply all showdown modifiers from Acts I–III (list on the right).","Gear, fighting arts and disorders from the decisions apply. They are in the Characters view and should be written on the sheets.","Scent: if the bundle carrier is in range, roll d10; on 1–4 (1–7 if the child is crying) he becomes the target.","Lost if the lion ends its move on the dropped bundle or the carrier dies holding the bundle."],
+   "events":[
+    {"tr":"Glow drops to 0 for the first time","n":"Eyes in the Dark","r":"The light goes out. Only two amber points, coming closer.","x":"Every survivor +1 insanity. Anyone with 3 or more afterwards immediately moves 1 space toward the lantern."},
+    {"tr":"3rd wound on the lion","n":"Retreat into the Grass","r":"The lion roars, turns away and disappears into the tall grass.","x":"The lion moves its full movement to the nearest tall grass (no tall grass: to the board edge). Next attack +1 accuracy."},
+    {"tr":"Start of survivor phase: d10 = 1","n":"The Child Cries","r":"A thin cry cuts through the silence.","x":"Until the end of the next Monster Phase, Scent applies on 1–7."},
+    {"tr":"A survivor dies","n":"One Name Less","r":"No one has time to grieve.","x":"All remaining survivors +1 survival and +1 insanity."},
+    {"tr":"2 or fewer cards in the AI deck","n":"Last Stand","r":"Blood in the snow, and the lion only grows wilder.","x":"The lion gains +1 speed until the end of the showdown."}],
+   "win":["The white body slumps. Brann opens the fur, and for the first time the child opens its eyes.","It doesn't look at the survivors, but at what is left of the lantern. They carry it home, along with as much fur as they can drag."],
+   "lose":["The lion takes what it came for and disappears into the grass without hurry.","The lantern keeps burning a while longer, for no one."],
+   "big":"Great victory: lantern glow at least 1 and no survivor dead.",
+   "camp":["Victory: new settlement with the survivors, their gear from the vignette and the White Lion resources (level 1). The child is a new survivor with +1 survival, on a great victory also +1 courage. Fulfilled personal goals count.","Defeat: settlement with the survivors, each gains a random disorder."],
+   "name":"What is the child's name?"}
+ ],
+ "gmx":[
+  {"wenn":[["The players want to abandon the child","Allow it, but not cheaply: in the showdown the bundle lies at a board edge and Scent always targets it. Whoever brings it back gains +1 courage."],["Someone wants to carry the mother along","Her body lies next to the lantern as terrain in the showdown. Everyone +1 insanity, Brann +1 survival."],["The group argues for too long","Make the lantern flicker: lantern glow −1. That ends any discussion."]],
+   "dial":{"leichter":["The mother whispers a name before she dies: whoever hears it gains +1 survival."],"haerter":["Something is already cracking in the grass. The option Bury her is not available."]},
+   "desc":["Warm blood, cold stone, wet fur.","The child makes no sound. Brann holds his ear to its chest.","The stone faces all look in the same direction, toward the settlement."]},
+  {"wenn":[["The players want to attack the lion now","It is never where they strike. Whoever tries gains +1 insanity, and the group loses glow (−1)."],["Someone wants to go back to the hollow","Describe the hollow as empty. No body anymore. Everyone +1 insanity."],["Oskar runs off alone against the group's will","He gets Tracker, but starts the showdown knocked down."]],
+   "dial":{"leichter":["Roll the road event twice, the group picks."],"haerter":["Everyone rolls d10: on a 1 that survivor loses 1 survival."]},
+   "desc":["The grass is as tall as a man, the tips white with frost.","A breath that isn't theirs.","Hedda raises two fingers: two prints, as big as plates."]},
+  {"wenn":[["The players want to run for the settlement","They make it halfway. The showdown starts anyway, but everyone starts with −1 survival and the lion goes first."],["Someone wants to offer the child to the lion to save the others","That is a real choice. If the group agrees, the vignette ends without a showdown: everyone survives, everyone gains Traumatized, and the child is gone."],["A player plays their character especially well","Grant their personal goal as fulfilled now, if it fits the scene."]],
+   "dial":{"leichter":["The group may pick two preparations instead of one."],"haerter":["Sleep costs −2 glow instead of −1."]},
+   "desc":["The settlement's point of light flickers just like their lantern.","No one eats. Brann rocks the child."]},
+  {"wenn":[["The fight is too easy","Trigger Last Stand already at 4 cards in the AI deck."],["The group is on the ground","Let the child cry, but the other way round: the lion hesitates, loses its next activation, and the glow rises by 1."],["Someone throws the lantern as a weapon","Allowed: 1 automatic hit with strength 3. Afterwards the glow is 0 and can't be stoked anymore."],["After the victory someone is dead","Let the players name the dead. The child's name may honor them."]],
+   "dial":{"leichter":["Stoking gives +3.","Scent only on 1–3."],"haerter":["After Retreat into the Grass the lion gains Ambush.","Darkness also gives the lion +1 speed."]},
+   "desc":["When the lion hits: no roar, only fur on skin.","As the glow sinks, all shadows point toward the lion.","Critical hit: the lion screams like a child, and Brann flinches."]}
+ ]
+},
+"phoenix": {
+ "name":"Ashes of Time","sub":"Phoenix · Level 1 · final showdown in Act IV",
+ "trackers":[{"n":"Time spiral","h":"Each step gives the Phoenix +1 toughness. At 4 the vignette is lost. Critical wound: −1."}],
+ "names":{"Gretas Sanduhr":"Greta's Hourglass","Glutfeder":"Ember Feather","Asche-Salbe":"Ash Salve","Eierschalen-Helm":"Eggshell Helm","Phoenix-Ei":"Phoenix Egg","Junges Herz":"Young Heart","Alte Wunden":"Old Wounds","Zweites Gesicht":"Second Sight","Das Versprechen":"The Promise"},
+ "items":{
+  "Gretas Sanduhr":"Item. Once per showdown: when the time spiral would rise, it doesn't.",
+  "Glutfeder":"Item. Once per showdown: a survivor within 2 spaces loses 1 year.",
+  "Asche-Salbe":"Item. At the start of the showdown +1 survival for the wearer and one adjacent survivor.",
+  "Eierschalen-Helm":"Armor. +2 armor at the head. The Phoenix gains +1 accuracy against the wearer.",
+  "Phoenix-Ei":"Item. The Phoenix prefers to target the carrier (on ties). On victory: +1 additional Phoenix resource.",
+  "Junges Herz":"Ability. While this survivor has 0 years, +1 speed.",
+  "Alte Wunden":"Ability. From 3 years on, +1 strength.",
+  "Zweites Gesicht":"Ability. At the start of each round, this survivor may look at the Phoenix's top AI card.",
+  "Das Versprechen":"Ability. Once, this survivor may accept youth without the time spiral rising."
+ },
+ "acts":[
+  {"t":"The Last Ones","read":["Aldo counts the scars on his hands and gets a different number every time. Mira says that's age. Tobin says it's the bird.","They are the last of the first generation, and the young ones whisper that the Phoenix gives back lost years."],
+   "gm":["Each player picks a veteran and reads sheet and goal. Ask each to describe one scar.","Greta is the voice of reason, Tobin wants to believe the rumor. Let them argue."],
+   "choices":[
+    {"q":"Do they swear Greta's oath: no one accepts the bird's offer?","opts":[
+     {"l":"They swear","e":"An oath among the old."},
+     {"l":"They don't swear","e":"Tobin has already decided."}]},
+    {"q":"What do they take from the settlement?","opts":[
+     {"l":"Greta's hourglass","e":"An old thing nobody understands."},
+     {"l":"A feather from the last hunt","e":"Tobin has hidden it all these years."},
+     {"l":"Ash salve","e":"Mira made it for her children, back then."}]},
+    {"q":"Aldo doesn't remember the way. Who leads?","opts":[
+     {"l":"Aldo anyway","e":"He finds it, the long way round."},
+     {"l":"Greta","e":"She reads the stars. Aldo stays silent, ashamed."},
+     {"l":"Mira","e":"She walks ahead on aching knees."}]}
+   ]},
+  {"t":"The Burning Plain","read":["The sky over the plain begins to burn. Feathers of ember drift down.","For a moment Aldo sees his hands without a single scar."],
+   "gm":["Each player describes which younger self their survivor sees in the feathers.","Three decisions, then roll the road event."],
+   "choices":[
+    {"q":"What do they do with the vision?","opts":[
+     {"l":"Look","e":"They see themselves young, and it feels good."},
+     {"l":"Look away","e":"\"Don't look,\" says Greta."},
+     {"l":"Tobin walks toward it alone","e":"The others don't stop him."}]},
+    {"q":"A burning feather falls right in front of Mira.","opts":[
+     {"l":"Pick it up","e":"It doesn't burn, it warms."},
+     {"l":"Stamp it out","e":"Mira stamps it out. The plain goes quiet for a moment."}]},
+    {"q":"An old campsite full of ash. Others hunted here before them.","opts":[
+     {"l":"Search it","e":"Among the bones lies an eggshell, as big as a helmet."},
+     {"l":"Bury the dead","e":"It takes strength, but it feels right."},
+     {"l":"Move on","e":"Greta says nothing."}]}
+   ],
+   "roll":{"n":"Road event (d10)","rows":[["1–3","Ember rain: a random survivor gains 1 year."],["4–7","Ash as far as the eye can see."],["8–10","Old trail: one survivor of choice gains +1 survival."]]}},
+  {"t":"The Nest","read":["On a rock at the end of the plain lies a nest of molten glass. Inside, a single egg that knocks softly.","The Phoenix isn't here. Not yet."],
+   "gm":["The last scene before the showdown. Every decision changes the fight.","Tobin's request is the emotional peak. Give the player room."],
+   "choices":[
+    {"q":"What do they do with the egg?","opts":[
+     {"l":"Smash it","e":"A scream that comes from every direction."},
+     {"l":"Take it","e":"Aldo carries it like a child."},
+     {"l":"Leave it","e":"They step back and wait."}]},
+    {"q":"Tobin asks: \"Let me talk to him when he comes.\"","opts":[
+     {"l":"Allow it","e":"Greta turns away."},
+     {"l":"Forbid it","e":"Tobin obeys, but he weeps."}]},
+    {"q":"The last night before the bird.","opts":[
+     {"l":"Tell stories","e":"Of the first days, when everything was dark."},
+     {"l":"Keep watch","e":"No one sleeps, everyone is ready."},
+     {"l":"Mira spars with Aldo","e":"Old bones, old tricks."}]}
+   ]},
+  {"t":"The Bird","read":["The bird lands without a sound. It looks at them as if it expected them, and perhaps it has done this many times.","\"Don't look,\" says Greta. \"That's what it wants.\""],
+   "gm":["Setup as in the document: Phoenix in the middle, survivors on the 4 starting spaces. Then apply all showdown modifiers from Acts I–III.","Every Phoenix hit gives 1 year: 2 = −1 movement, 4 = also −1 strength and −1 evasion, 6 = dust.","If a survivor dies another way: Rewind. Accepting youth: Youth button."],
+   "events":[
+    {"tr":"Time spiral reaches 1 for the first time","n":"Déjà vu","r":"\"We've done this before,\" says Mira. No one contradicts her.","x":"Everyone +1 insanity. The rewound survivor +1 survival."},
+    {"tr":"First accepted youth","n":"Young Hands","r":"He stands upright as he hasn't in decades, but he holds his weapon like a stranger.","x":"All others +1 insanity. The young survivor +1 speed on his next attack."},
+    {"tr":"5th wound on the Phoenix","n":"Feather Storm","r":"Glowing feathers fall like rain.","x":"Everyone within 3 spaces of the Phoenix gains 1 year, unless they spend 1 survival to dodge."},
+    {"tr":"Time spiral reaches 3","n":"The Dream Sets","r":"The plain blurs. The stone columns are suddenly somewhere else.","x":"Swap both stone columns with two survivors (those with the most years first)."},
+    {"tr":"2 or fewer cards in the AI deck","n":"Last Fire","r":"The bird burns brighter, it burns itself up.","x":"Phoenix +1 accuracy. Lord of the Loop no longer applies."}],
+   "win":["The bird falls as ash, and with it time falls back into place.","Aldo counts the scars on his hands, and this time he gets the same number every time. On the way home he is quieter than ever."],
+   "lose":["They hunt the bird. They hunt it again. Mira says: \"We've done this before.\"","No one contradicts her, and no one remembers how often she has said it."],
+   "big":"Great victory: time spiral 0 and no one accepted youth.",
+   "camp":["Victory: Phoenix resources (level 1), gear from the vignette stays. Whoever accepted youth has +1 movement permanently but no fighting arts. −1 movement per remaining year (minimum 3) or retirement.","Defeat: the veterans count as dead, without bodies. Every survivor in the settlement +1 insanity."],
+   "name":"What do they carve into the settlement stone in remembrance?"}
+ ],
+ "gmx":[
+  {"wenn":[["Someone refuses to swear","The group must swear unanimously, otherwise They don't swear applies. Greta won't forget."],["The players ask what exactly the rumor promises","Each player invents a version their survivor heard. The darkest becomes true: remember it for the epilogue."],["Aldo mixes up names","Encourage the player. Each time he does it at the table, the group gets +1 survival for a survivor of choice (max twice)."]],
+   "dial":{"leichter":["Each veteran +1 survival if they tell their scar well."],"haerter":["A random veteran starts with 1 year. He has been to the bird before."]},
+   "desc":["Young survivors watch them leave, nobody waves.","Aldo's spear is older than half the settlement."]},
+  {"wenn":[["A survivor wants to run into the feathers alone","He gains 2 years, but his first attack in the showdown is automatically critical if it hits."],["The group disagrees on the vision","Then the choice applies individually. Enter the years for each survivor yourself."]],
+   "dial":{"leichter":["Looking away costs nothing."],"haerter":["Looking gives 2 years instead of 1."]},
+   "desc":["The plain is smooth as glass, beneath it lie feathers that never burned.","Each sees themselves young, and the young self looks back sadly."]},
+  {"wenn":[["The players want to hatch the egg","Allowed: Aldo carries it, and in round 3 of the showdown a chick hatches. It is a survivor ally with movement 3 and one attack at strength 1, and the Phoenix never attacks it."],["Tobin wants to leave secretly","Let the player decide. If he goes, Tobin starts the showdown next to the Phoenix and has already accepted youth."]],
+   "dial":{"leichter":["Two of the last-night options may be combined."],"haerter":["Leave it is not available: the egg hatches as soon as they hesitate (like Smash it, but without the wound)."]},
+   "desc":["The egg knocks to the beat of a heart. It is Aldo's.","The nest smells of hair that got too close to the fire."]},
+  {"wenn":[["The time spiral rises too fast","On a rewind, let the player tell a memory. If it's told well, the spiral doesn't rise."],["No one accepts youth","The Phoenix offers it louder: each round the survivor with the most years gains +1 insanity."],["The Phoenix can't reach the survivors","It materializes right next to the survivor with the most years."],["The group loses","Ask each player what their survivor does again every day in the loop. That is the epilogue."]],
+   "dial":{"leichter":["Years only on hits that deal damage.","Rewind lowers years by 3."],"haerter":["The spiral also rises when someone turns to dust.","Each spiral step also gives +1 accuracy."]},
+   "desc":["A Phoenix hit: for a moment the survivor sees what he will look like in 20 years.","Rewound, he stands at the start, and his footprints still lead to the Phoenix.","Critical hit: ash that smells of smoke and childhood."]}
+ ]
+},
+"witch": {
+ "name":"The Red Circle","sub":"Red Witches · 3 showdowns: Braal, Braal + Nico, all three",
+ "trackers":[{"n":"Blood circles on the board","h":"Each witch places a circle at the end of the Monster Phase. Wipe: spend an activation on or next to the circle."},
+  {"n":"Sela's shackles","h":"A witch hit on Sela gives 1 shackle instead of damage. Release: spend an activation next to Sela. At 3 she is dragged away."},
+  {"n":"Sela's bleeding tokens","h":"Broken Silence costs 1. At 5 Sela dies."}],
+ "names":{"Initiaten-Maske":"Initiate's Mask","Braals Kette":"Braal's Chain","Selas Faden":"Sela's Thread","Roter Mantelfetzen":"Red Cloak Scrap","Schildwall":"Shield Wall","Laternenzeichen":"Lantern Signs","Wort der Stille":"Word of Stillness","Blutsprecherin":"Blood Speaker"},
+ "items":{
+  "Initiaten-Maske":"Armor. +2 armor at the head. The wearer gains no bleeding token on a blood circle.",
+  "Braals Kette":"Weapon, whip. Speed 2, accuracy 6+, strength 3. +1 strength against witches.",
+  "Selas Faden":"Item. Once per showdown: immediately remove 1 shackle from Sela.",
+  "Roter Mantelfetzen":"Armor. +1 armor at the body. Witches prefer the wearer as target on ties.",
+  "Schildwall":"Ability. Adjacent survivors have +1 evasion against witch attacks.",
+  "Laternenzeichen":"Ability. This survivor can wipe blood circles with their movement action instead of their activation.",
+  "Wort der Stille":"Ability (Sela). Third word for Broken Silence: a witch cannot move during her next activation.",
+  "Blutsprecherin":"Ability (Sela). Broken Silence costs 2 insanity instead of a bleeding token."
+ },
+ "acts":[
+  {"t":"Dark Lanterns","read":["Sela came to the settlement three lantern years ago, barefoot, her lips sewn shut. When she speaks, the lanterns grow a little brighter.","Tonight the lanterns grew darker. At the edge of the light stands a figure in red, and around her feet runs a circle of something wet.","\"Braal,\" Sela whispers. \"She never comes alone.\""],
+   "gm":["Each player picks a survivor. Whoever plays Sela gets Broken Silence explained.","This is the only pure story act. Three showdowns follow, each with decisions beforehand.","Runa doesn't trust Sela. Let that conflict play out at the table."],
+   "choices":[
+    {"q":"Where do they put Sela?","opts":[
+     {"l":"In the middle, between them","e":"Everyone protects her together."},
+     {"l":"Hidden behind Kael","e":"Kael alone against the rest."}]},
+    {"q":"Does anyone talk to Braal?","opts":[
+     {"l":"Kael negotiates","e":"d10 before showdown I: 8–10 Braal hesitates, 1–7 she is insulted."},
+     {"l":"Fenn asks her questions","e":"Braal even answers. What she says makes everything worse."},
+     {"l":"No one, weapons up","e":"Not a word to the enemy."}]},
+    {"q":"A hooded initiate creeps around the camp.","opts":[
+     {"l":"Runa catches him","e":"She pulls off his mask. Underneath is a child."},
+     {"l":"Sela recognizes him","e":"She lets him go. He was her student."},
+     {"l":"Chase him off","e":"He vanishes into the dark, and now Braal knows how many they are."}]}
+   ]},
+  {"t":"Braal","read":["Braal sets off, without hurry, without a sound. With every step the circle around her feet grows larger."],
+   "gm":["Showdown I: Braal alone, stats and decks from the expansion rulebook (one-witch showdown). Sela in the middle, the others at most 2 spaces away, Braal at a long edge. The monster goes first.","Apply modifiers from Act I (list on the right).","Once Braal is defeated she retreats as the rulebook describes. Then on to Act III."],
+   "events":[
+    {"tr":"Sela speaks for the first time","n":"Her Voice","r":"The lanterns flare. Braal takes a step back, for the first time.","x":"Braal is pushed 1 space away from Sela. Every survivor +1 survival."},
+    {"tr":"Sela's 2nd shackle","n":"Memory","r":"Sela stops resisting. Her lips move without a sound.","x":"Sela can't speak next round. Kael +1 strength until the end of the showdown."},
+    {"tr":"A survivor dies","n":"Blood for the Circle","r":"The red beneath him spreads.","x":"Place a blood circle on his space. Sela +2 insanity."},
+    {"tr":"Braal is defeated","n":"Retreat","r":"Braal sinks to one knee, rises again and walks backward out of the light. \"We'll be back, two of us.\"","x":"Showdown I won. On to Act III."}]},
+  {"t":"Nico","read":["They get an hour of rest. Then they hear the laughter.","\"You've gotten dirty, sister,\" Nico says to Sela. Braal stands silently beside her, wounds roughly bandaged."],
+   "gm":["First press carry-over from the last showdown, then the three rest decisions, then set up showdown II.","Showdown II: Braal and Nico as in the rulebook's two-witch showdown. Both place blood circles.","Nico hates Braal. Use it if the players try."],
+   "choices":[
+    {"q":"Braal left her chain behind.","opts":[
+     {"l":"Runa takes it","e":"The chain is heavy and warm."},
+     {"l":"Kael takes it","e":"He holds it like a burden."},
+     {"l":"Sela destroys it","e":"She speaks one word, and the iron crumbles."}]},
+    {"q":"How do they tend their wounds?","opts":[
+     {"l":"Bandage and rest","e":"Slow but reliable."},
+     {"l":"Sela heals with a blood word","e":"Everyone feels better. Sela looks worse."}]},
+    {"q":"What do they practice during the hour of rest?","opts":[
+     {"l":"Sela teaches Fenn the lantern signs","e":"He understands faster than expected."},
+     {"l":"Kael drills the shield wall","e":"Everyone stands closer together."},
+     {"l":"Runa and Sela talk","e":"For the first time without a fight. Sela gives Runa a thread from her lips."}]}
+   ],
+   "events":[
+    {"tr":"Nico is wounded for the first time","n":"Sisters' Quarrel","r":"Nico snaps at Braal that she should have finished this the first time.","x":"Braal and Nico can't attack the same target this round."},
+    {"tr":"Sela's 2nd shackle","n":"Memory","r":"Sela stops resisting. Her lips move without a sound.","x":"Sela can't speak next round. Kael +1 strength until the end of the showdown."},
+    {"tr":"A witch is defeated","n":"The Circle Breaks","r":"The blood circles hiss and evaporate.","x":"Remove half of the circles (round up), the remaining witch +1 speed."},
+    {"tr":"A survivor dies","n":"Blood for the Circle","r":"The red beneath him spreads.","x":"Place a blood circle on his space. Sela +2 insanity."},
+    {"tr":"Both witches defeated","n":"Silence","r":"Braal and Nico retreat, supporting each other. Behind them, in the dark, a third figure stands motionless.","x":"Showdown II won. On to Act IV."}]},
+  {"t":"The Seer","read":["She doesn't come out of the darkness. She is simply there, in the middle of the light, as if she always had been. Braal and Nico stand behind her.","\"I've had this conversation many times,\" says Seer. \"It always ends the same.\""],
+   "gm":["First press carry-over, then the decisions, then showdown III: all three witches as in the rulebook's three-witch showdown.","The ritual completes only at 8 blood circles here, because three witches place circles.","Foresight: at the start of each survivor phase, reveal Seer's top AI card face up. Anyone who ends their activation in its target area gets −1 evasion against it."],
+   "choices":[
+    {"q":"Sela wants to go to Seer alone.","opts":[
+     {"l":"Let her go","e":"No one hears what passes between the two."},
+     {"l":"Everyone goes together","e":"Kael won't leave her alone."}]},
+    {"q":"Rest or move on at once?","opts":[
+     {"l":"Rest briefly","e":"Everyone recovers, but the circle grows."},
+     {"l":"Move on at once","e":"Sela urges haste."}]},
+    {"q":"Someone pulls on a scrap of red cloak.","opts":[
+     {"l":"Fenn, as a decoy","e":"He wants to lure the witches away from Sela."},
+     {"l":"No one","e":"The thing reeks of iron."}]}
+   ],
+   "events":[
+    {"tr":"Seer's AI deck half empty","n":"A Different Ending","r":"For the first time Seer opens her eyes. She looks confused.","x":"Foresight no longer applies. Seer +1 accuracy."},
+    {"tr":"Sela speaks for the first time in showdown III","n":"The Sister","r":"\"You taught me to speak,\" says Sela. Seer hesitates.","x":"Seer loses her next activation."},
+    {"tr":"A witch is defeated","n":"The Circle Breaks","r":"The blood circles hiss and evaporate.","x":"Remove half of the circles (round up), the remaining witches +1 speed."},
+    {"tr":"A survivor dies","n":"Blood for the Circle","r":"The red beneath him spreads.","x":"Place a blood circle on his space. Sela +2 insanity."}],
+   "win":["Sela burns the three red cloaks in the lantern fire. Then she says something no one understands, and every lantern in the settlement burns bright at once.","No one will come anymore, she says. This time everyone believes her."],
+   "lose":["In the morning the ground around the lantern is red, and Sela is gone.","No one heard her scream. That is the worst of it."],
+   "big":"Great victory: no survivor died in any of the three showdowns.",
+   "camp":["Victory: rewards per the Red Witches rulebook, gear from the vignette stays. Sela stays in the settlement, on a great victory with +1 understanding and +1 luck.","Defeat: Sela counts as dead. Every survivor gains a random disorder."],
+   "name":"What word does Sela say by the fire?"}
+ ],
+ "gmx":[
+  {"wenn":[["The players want to hand Sela over","Allow it, at a price: Braal takes her and leaves. Showdown I is skipped, showdown II becomes a rescue, Sela starts with 2 shackles at the far end of the board."],["Runa accuses Sela","Let Sela stay silent. Whoever defends Sela gains +1 insanity and +1 courage."],["The players want to flee","The witches always find them. Fleeing costs everyone 1 survival and showdown I starts without preparation."]],
+   "dial":{"leichter":["Sela may speak for free in round 1 of showdown I."],"haerter":["At the start of showdown I there is already a blood circle on Sela's space."]},
+   "desc":["Braal's cloak is so heavy and wet it drags as she walks.","The circle around her feet never dries, no matter how cold the night."]},
+  {"wenn":[["The blood circles grow too fast","Let a settlement lantern fall and extinguish a circle. Once per showdown."],["Sela is dragged away","One last chance: for one round she can be pulled back at the board edge. Whoever stands next to her removes 2 shackles instead of 1."],["Braal is too strong","Let her withdraw earlier: from half her AI deck she retreats, showdown I counts as won."]],
+   "dial":{"leichter":["Wiping a circle also works with the movement action."],"haerter":["Blood circles give 2 bleeding tokens instead of 1."]},
+   "desc":["Braal fights without hatred. She is just doing her job.","When Sela speaks: all lights grow brighter, and the circles hiss."]},
+  {"wenn":[["The players want to turn Braal and Nico against each other","A survivor stirs up a quarrel in character: d10 8+, Nico attacks Braal during her next activation."],["A survivor died in showdown I","Let the group say goodbye during the rest. Everyone gains +1 courage."],["The group is badly battered","Allow both wound-tending options."]],
+   "dial":{"leichter":["Nico places no blood circles."],"haerter":["Nico gains +1 speed while Braal stands."]},
+   "desc":["Nico laughs at every hit, even the ones she takes.","Braal's bandage is red, but not with her own blood."]},
+  {"wenn":[["The players try to persuade Seer","Seer answers before they finish. If a player says something truly unexpected, Seer loses her next activation."],["Foresight is too strong","Reveal the card only after every survivor has moved."],["Sela survived","Ask Sela what she says by the fire. Let the player phrase it."],["Sela is lost","Ask each player what their survivor dreams the night after."]],
+   "dial":{"leichter":["Carry-over: survival to 3.","Braal and Nico start with one wound each."],"haerter":["Seer starts with blood circles equal to dead survivors plus 1."]},
+   "desc":["Seer moves before you see her move.","Her closed eyes follow every survivor."]}
+ ]
+}
+}

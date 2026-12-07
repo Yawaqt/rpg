@@ -1,0 +1,97 @@
+"""Copy the built GM tools into the rpg site and add the site-only parts:
+back link, Supabase scripts and campaign sync (?c=<campaign id>)."""
+import re
+HEAD_JS = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>\n<script src="../assets/sb.js"></script>\n</head>'
+BACK = '<a href="../" style="display:inline-block;margin:12px max(4vw,16px) 0;color:#a7a293;font:600 14px Inter,sans-serif;text-decoration:none;min-height:32px">← Monolith RPG</a>\n'
+BANNER = r'''
+const campBar=(m,warn)=>{let b=document.getElementById("campBar");if(!b){b=document.createElement("div");b.id="campBar";document.body.prepend(b)}b.style.cssText="position:sticky;top:0;z-index:60;padding:8px max(4vw,16px);font:600 14px Inter,sans-serif;border-bottom:1px solid "+(warn?"#d0564b;background:#3a1d1a;color:#ffd9d4":"#e8b54a;background:#2b2615;color:#fbecc4");b.innerHTML=m};
+const campT=(de,en)=>((typeof lang!=="undefined"&&lang==="en")?en:de);
+'''
+
+def common(s):
+    s = s.replace('</head>', HEAD_JS, 1)
+    assert '<header class="top">' in s
+    s = s.replace('<header class="top">', BACK + '<header class="top">', 1)
+    s = s.replace('<script>\n{\n', '<script>\n{\nconst CAMP=new URLSearchParams(location.search).get("c");\n', 1)
+    return s
+
+def dh():
+    s = open('/home/claude/dh/index.html').read()
+    s = common(s)
+    a = 'let S=all.s||fresh();'
+    assert a in s
+    s = s.replace(a, 'let S=CAMP?fresh():(all.s||fresh());', 1)
+    a = 'const save=()=>{all.s=S;'
+    assert a in s
+    s = s.replace(a, 'const save=()=>{if(CAMP){all.lang=lang;all.view=view;try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");o.lang=lang;o.view=view;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}window.__campSave&&window.__campSave();return}all.s=S;', 1)
+    sync = BANNER + r'''
+if(CAMP){
+ if(!window.rpgClient){campBar(campT("Kampagnen-Verbindung nicht verfügbar.","Campaign connection unavailable."),1)}else{
+ const sb=rpgClient();let ready=false,tm=null;const last={};
+ const pick=p=>({hope:p.hope,hp:p.hp,stress:p.stress,armor:p.armor,items:p.items,conds:p.conds});
+ const applySheets=rows=>{rows.forEach(r=>{const i=PCS.indexOf(r.pc);if(i<0)return;const d=r.data||{},p=S.pcs[i];["hope","hp","stress","armor"].forEach(k=>{if(typeof d[k]==="number")p[k]=d[k]});if(Array.isArray(d.items))p.items=[...d.items];if(Array.isArray(d.conds))p.conds=[...d.conds];last[r.pc]=JSON.stringify(pick(p))})};
+ (async()=>{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){campBar(campT('Für die Kampagne bitte zuerst <a href="../app/">anmelden</a>.','Please <a href="../app/">sign in</a> first to open the campaign.'),1);return}
+  const [c,g,sh]=await Promise.all([sb.from("campaigns").select("name").eq("id",CAMP).maybeSingle(),sb.from("campaign_gm").select("state").eq("campaign_id",CAMP).maybeSingle(),sb.from("sheets").select("pc,data").eq("campaign_id",CAMP)]);
+  if(!g.data){campBar(campT("Nur die Spielleitung dieser Kampagne kann das GM-Werkzeug öffnen.","Only this campaign's game master can open the GM tool."),1);return}
+  const st=g.data.state||{};S=Object.assign(fresh(),st);S.pcs=fresh().pcs;applySheets(sh.data||[]);ready=true;
+  campBar(campT("Kampagne: ","Campaign: ")+(c.data?c.data.name.replace(/[<>&]/g,""):"")+campT(" · wird live gespeichert · ",' · saved live · ')+'<a href="../app/#c='+CAMP+'">'+campT("zur Kampagne","back to campaign")+'</a>');
+  render();
+  sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).subscribe();
+ })();
+ window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);
+  for(let i=0;i<PCS.length;i++){const pk=pick(S.pcs[i]),js=JSON.stringify(pk);if(js===last[PCS[i]])continue;last[PCS[i]]=js;
+   const cur=await sb.from("sheets").select("data").eq("campaign_id",CAMP).eq("pc",PCS[i]).maybeSingle();
+   await sb.from("sheets").update({data:{...((cur.data&&cur.data.data)||{}),...pk}}).eq("campaign_id",CAMP).eq("pc",PCS[i])}},600)};
+ }}
+'''
+    a = '\nrender();\n}\n</script>'
+    assert s.count(a) == 1
+    s = s.replace(a, '\n' + sync + 'render();\n}\n</script>', 1)
+    open('/home/claude/rpg/daggerheart/index.html', 'w').write(s)
+
+def kdm():
+    s = open('/home/claude/kdm-gm/index.html').read()
+    s = common(s)
+    a = 'let cur=all._cur&&A.de[all._cur]?all._cur:"lion";'
+    assert a in s
+    s = s.replace(a, a + '\n{const h=(location.hash||"").slice(1);if(A.de[h])cur=h;}\nif(CAMP){const keep={_lang:all._lang,_view:all._view};all=keep;}', 1)
+    a = 'const save=()=>{all._cur=cur;'
+    assert a in s
+    s = s.replace(a, 'const save=()=>{if(CAMP){try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");o._lang=lang;o._view=view;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}window.__campSave&&window.__campSave();return}all._cur=cur;', 1)
+    a = 'document.addEventListener("input",e=>{const s=S();if(e.target.id==="notes")'
+    assert a in s
+    s = s.replace(a, 'window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(A.de[h]&&!CAMP){cur=h;render()}});\n' + a, 1)
+    sync = BANNER + r'''
+if(CAMP){
+ const tb=document.getElementById("tabs");if(tb)tb.style.display="none";
+ if(!window.rpgClient){campBar(campT("Kampagnen-Verbindung nicht verfügbar.","Campaign connection unavailable."),1)}else{
+ const sb=rpgClient();let ready=false,tm=null;const last={};
+ const F=["stats","surv","ins","cou","und","gear","fa","ab","dis","lost","dead","years","young","goal"];
+ const pick=x=>{const o={};F.forEach(k=>o[k]=x[k]);return o};
+ const names=()=>D.de[cur].map(c=>c.n);
+ const applySheets=rows=>{const s=S();rows.forEach(r=>{const i=names().indexOf(r.pc);if(i<0)return;const d=r.data||{},x=s.sv[i];F.forEach(k=>{if(d[k]!==undefined)x[k]=JSON.parse(JSON.stringify(d[k]))});last[r.pc]=JSON.stringify(pick(x))})};
+ (async()=>{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){campBar(campT('Für die Kampagne bitte zuerst <a href="../app/">anmelden</a>.','Please <a href="../app/">sign in</a> first to open the campaign.'),1);return}
+  const [c,g,sh]=await Promise.all([sb.from("campaigns").select("name,vignette").eq("id",CAMP).maybeSingle(),sb.from("campaign_gm").select("state").eq("campaign_id",CAMP).maybeSingle(),sb.from("sheets").select("pc,data").eq("campaign_id",CAMP)]);
+  if(!g.data||!c.data){campBar(campT("Nur die Spielleitung dieser Kampagne kann das GM-Werkzeug öffnen.","Only this campaign's game master can open the GM tool."),1);return}
+  if(A.de[c.data.vignette])cur=c.data.vignette;
+  const st=g.data.state||{};all[cur]=Object.assign(fresh(cur),st);all[cur].sv=fresh(cur).sv;applySheets(sh.data||[]);ready=true;
+  campBar(campT("Kampagne: ","Campaign: ")+c.data.name.replace(/[<>&]/g,"")+campT(" · wird live gespeichert · ",' · saved live · ')+'<a href="../app/#c='+CAMP+'">'+campT("zur Kampagne","back to campaign")+'</a>');
+  render();
+  sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).subscribe();
+ })();
+ window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const s=S(),st={...s};delete st.sv;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);
+  const nm=names();for(let i=0;i<nm.length;i++){const pk=pick(s.sv[i]),js=JSON.stringify(pk);if(js===last[nm[i]])continue;last[nm[i]]=js;
+   const cr=await sb.from("sheets").select("data").eq("campaign_id",CAMP).eq("pc",nm[i]).maybeSingle();
+   await sb.from("sheets").update({data:{...((cr.data&&cr.data.data)||{}),...pk}}).eq("campaign_id",CAMP).eq("pc",nm[i])}},600)};
+ }}
+'''
+    a = '\nrender();\n}\n</script>'
+    assert s.count(a) == 1
+    s = s.replace(a, '\n' + sync + 'render();\n}\n</script>', 1)
+    open('/home/claude/rpg/kdm/index.html', 'w').write(s)
+
+dh(); kdm(); print("deployed")

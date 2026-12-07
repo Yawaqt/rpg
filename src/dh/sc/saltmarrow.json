@@ -1,0 +1,1127 @@
+{
+ "title": "Salz und Laterne ¦ Salt and Lantern",
+ "sub": "Daggerheart-One-Shot · 4 Charaktere auf Stufe 1 · etwa 3–4 Stunden ¦ Daggerheart one-shot · 4 level-1 characters · about 3–4 hours",
+ "pcs": [
+  {
+   "n": "Lirra",
+   "cls": "Bard",
+   "sub": "Wordsmith",
+   "anc": "Halfling",
+   "com": "Seaborne",
+   "spell": "Presence",
+   "traits": {
+    "Agility": 0,
+    "Strength": -1,
+    "Finesse": 1,
+    "Instinct": 0,
+    "Presence": 2,
+    "Knowledge": 1
+   },
+   "evasion": 11,
+   "hp": 5,
+   "stress": 6,
+   "armor": 3,
+   "thr": [
+    6,
+    12
+   ],
+   "prof": 1,
+   "weapons": [
+    {
+     "n": "Rapier",
+     "t": "Presence",
+     "r": "Melee",
+     "d": "1d8 phy",
+     "b": "One-Handed",
+     "f": "Quick"
+    },
+    {
+     "n": "Small Dagger",
+     "t": "Finesse",
+     "r": "Melee",
+     "d": "1d8 phy",
+     "b": "One-Handed",
+     "f": "Paired"
+    }
+   ],
+   "armorN": "Gambeson Armor",
+   "armorF": "Flexible",
+   "exp": [
+    [
+     "Harbour Gossip",
+     2
+    ],
+    [
+     "Sea Shanties",
+     2
+    ]
+   ],
+   "features": [
+    "Make a Scene",
+    "Rally",
+    "Rousing Speech",
+    "Heart of a Poet",
+    "Luckbringer",
+    "Internal Compass",
+    "Know the Tide"
+   ],
+   "cards": [
+    "Inspirational Words",
+    "Deft Deceiver"
+   ],
+   "items": [
+    "Torch",
+    "50 ft of rope",
+    "Basic supplies",
+    "Handful of gold",
+    "Minor Stamina Potion",
+    "Romance novel"
+   ],
+   "txt": {
+    "role": "Bard · Worte, Mut, Unterstützung ¦ Bard · words, courage, support",
+    "pron": "sie ¦ she/her",
+    "look": "Kleine Halblingsfrau mit salzverkrustetem Hut und einer Stimme, die über jeden Sturm trägt. ¦ Small halfling woman with a salt-crusted hat and a voice that carries over any storm.",
+    "bg": "Lirra singt jeden Abend in der Hafenkneipe von Saltmarrow. Der verschwundene Leuchtturmwärter Garrick ist ihr Onkel. Er hat ihr jedes Lied beigebracht, das sie kennt. ¦ Lirra sings every evening in Saltmarrow's harbour tavern. The missing lighthouse keeper Garrick is her uncle. He taught her every song she knows.",
+    "play": "Laut, warm, frech. Redet mit jedem, auch mit Piraten. Macht aus allem eine Geschichte. ¦ Loud, warm, cheeky. Talks to everyone, pirates included. Turns everything into a story.",
+    "goal": "Hol Onkel Garrick lebend zurück. ¦ Bring Uncle Garrick back alive.",
+    "conn": "Frag Tobiah: Warum hast du mich damals aus dem Hafenbecken gezogen und nie ein Wort darüber verloren? ¦ Ask Tobiah: why did you pull me out of the harbour back then and never say a word about it?"
+   }
+  },
+  {
+   "n": "Kess",
+   "cls": "Rogue",
+   "sub": "Syndicate",
+   "anc": "Goblin",
+   "com": "Underborne",
+   "spell": "Finesse",
+   "traits": {
+    "Agility": 1,
+    "Strength": -1,
+    "Finesse": 2,
+    "Instinct": 0,
+    "Presence": 1,
+    "Knowledge": 0
+   },
+   "evasion": 13,
+   "hp": 6,
+   "stress": 6,
+   "armor": 3,
+   "thr": [
+    6,
+    12
+   ],
+   "prof": 1,
+   "weapons": [
+    {
+     "n": "Dagger",
+     "t": "Finesse",
+     "r": "Melee",
+     "d": "1d8+1 phy",
+     "b": "One-Handed",
+     "f": ""
+    },
+    {
+     "n": "Small Dagger",
+     "t": "Finesse",
+     "r": "Melee",
+     "d": "1d8 phy",
+     "b": "One-Handed",
+     "f": "Paired"
+    }
+   ],
+   "armorN": "Gambeson Armor",
+   "armorF": "Flexible",
+   "exp": [
+    [
+     "Smuggler's Tunnels",
+     2
+    ],
+    [
+     "Fast Talker",
+     2
+    ]
+   ],
+   "features": [
+    "Rogue's Dodge",
+    "Cloaked",
+    "Sneak Attack",
+    "Well-Connected",
+    "Surefooted",
+    "Danger Sense",
+    "Low-Light Living"
+   ],
+   "cards": [
+    "Uncanny Disguise",
+    "Pick and Pull"
+   ],
+   "items": [
+    "Torch",
+    "50 ft of rope",
+    "Basic supplies",
+    "Handful of gold",
+    "Minor Health Potion",
+    "Forgery tools"
+   ],
+   "txt": {
+    "role": "Rogue · schleichen, täuschen, zustechen ¦ Rogue · sneak, deceive, stab",
+    "pron": "they ¦ they/them",
+    "look": "Schmächtige Goblinperson mit großen Ohren voller Ringe und einem Mantel mit zu vielen Taschen. ¦ Slight goblin with big ears full of rings and a coat with too many pockets.",
+    "bg": "Kess schmuggelt seit Jahren für die Rote Möwe, das Schiff von Kapitän Jory Flint. Gestern hat Flint Garrick entführt, um den Leuchtturm zu löschen. Das war nie Teil des Deals. ¦ Kess has smuggled for the Red Gull, Captain Jory Flint's ship, for years. Yesterday Flint kidnapped Garrick to put out the lighthouse. That was never part of the deal.",
+    "play": "Grinsend, ausweichend, kennt immer jemanden. Hat ein schlechtes Gewissen und versteckt es hinter Witzen. ¦ Grinning, evasive, always knows someone. Has a guilty conscience and hides it behind jokes.",
+    "goal": "Mach es wieder gut, ohne dass die anderen erfahren, dass du dazugehört hast. ¦ Make it right without the others finding out you were part of it.",
+    "conn": "Frag Ysolde: Was hast du gesehen, als du letzte Woche über dem Hafen geflogen bist? ¦ Ask Ysolde: what did you see when you flew over the harbour last week?"
+   }
+  },
+  {
+   "n": "Tobiah",
+   "cls": "Guardian",
+   "sub": "Vengeance",
+   "anc": "Giant",
+   "com": "Wanderborne",
+   "spell": null,
+   "traits": {
+    "Agility": 1,
+    "Strength": 2,
+    "Finesse": -1,
+    "Instinct": 0,
+    "Presence": 1,
+    "Knowledge": 0
+   },
+   "evasion": 8,
+   "hp": 8,
+   "stress": 7,
+   "armor": 4,
+   "thr": [
+    8,
+    16
+   ],
+   "prof": 1,
+   "weapons": [
+    {
+     "n": "Battleaxe",
+     "t": "Strength",
+     "r": "Melee",
+     "d": "1d10+3 phy",
+     "b": "Two-Handed",
+     "f": ""
+    }
+   ],
+   "armorN": "Chainmail Armor",
+   "armorF": "Heavy",
+   "exp": [
+    [
+     "Dockworker",
+     2
+    ],
+    [
+     "Wanderer of Coasts",
+     2
+    ]
+   ],
+   "features": [
+    "Frontline Tank",
+    "Unstoppable",
+    "At Ease",
+    "Revenge",
+    "Endurance",
+    "Reach",
+    "Nomadic Pack"
+   ],
+   "cards": [
+    "I Am Your Shield",
+    "Forceful Push"
+   ],
+   "items": [
+    "Torch",
+    "50 ft of rope",
+    "Basic supplies",
+    "Handful of gold",
+    "Minor Health Potion",
+    "Secret key"
+   ],
+   "txt": {
+    "role": "Guardian · Schild, Rache, Reichweite ¦ Guardian · shield, vengeance, reach",
+    "pron": "er ¦ he/him",
+    "look": "Ein Riese, selbst für einen Riesen, mit Netzflicken auf der Rüstung und einem Schlüssel um den Hals. ¦ A giant, even for a giant, with net patches on his armour and a key around his neck.",
+    "bg": "Tobiah kam vor drei Jahren mit einem Wrack an den Strand, ohne Erinnerung, nur mit einem Schlüssel. Saltmarrow hat ihn aufgenommen. Er schuldet diesem Dorf alles. ¦ Tobiah washed up on the beach three years ago with a wreck, no memory, only a key. Saltmarrow took him in. He owes this village everything.",
+    "play": "Langsam, freundlich, unerschütterlich, bis jemand die Schwachen angreift. Dann nicht mehr freundlich. ¦ Slow, friendly, unshakeable, until someone attacks the weak. Then no longer friendly.",
+    "goal": "Niemand aus Saltmarrow stirbt heute Nacht. ¦ No one from Saltmarrow dies tonight.",
+    "conn": "Frag Kess: Warum schaust du jedes Mal weg, wenn die Rote Möwe im Hafen liegt? ¦ Ask Kess: why do you look away every time the Red Gull is in harbour?"
+   }
+  },
+  {
+   "n": "Ysolde",
+   "cls": "Seraph",
+   "sub": "Winged Sentinel",
+   "anc": "Galapa",
+   "com": "Highborne",
+   "spell": "Strength",
+   "traits": {
+    "Agility": 0,
+    "Strength": 2,
+    "Finesse": 0,
+    "Instinct": 1,
+    "Presence": 1,
+    "Knowledge": -1
+   },
+   "evasion": 8,
+   "hp": 7,
+   "stress": 6,
+   "armor": 5,
+   "thr": [
+    9,
+    17
+   ],
+   "prof": 1,
+   "weapons": [
+    {
+     "n": "Hallowed Axe",
+     "t": "Strength",
+     "r": "Melee",
+     "d": "1d8+1 mag",
+     "b": "One-Handed",
+     "f": ""
+    },
+    {
+     "n": "Round Shield",
+     "t": "Strength",
+     "r": "Melee",
+     "d": "1d4 phy",
+     "b": "One-Handed",
+     "f": "Protective"
+    }
+   ],
+   "armorN": "Chainmail Armor",
+   "armorF": "Heavy",
+   "exp": [
+    [
+     "Temple of the Tides",
+     2
+    ],
+    [
+     "Storm Flyer",
+     2
+    ]
+   ],
+   "features": [
+    "Prayer Dice",
+    "Life Support",
+    "Wings of Light",
+    "Shell",
+    "Retract",
+    "Privilege"
+   ],
+   "cards": [
+    "Bolt Beacon",
+    "Reassurance"
+   ],
+   "items": [
+    "Torch",
+    "50 ft of rope",
+    "Basic supplies",
+    "Handful of gold",
+    "Minor Health Potion",
+    "Tide-shell bell"
+   ],
+   "txt": {
+    "role": "Seraph · Flügel aus Licht, Heilung, Schutz ¦ Seraph · wings of light, healing, protection",
+    "pron": "sie ¦ she/her",
+    "look": "Galapa mit perlmuttfarbenem Panzer, aus dem bei Gebet Flügel aus Licht wachsen. ¦ Galapa with a mother-of-pearl shell from which wings of light grow when she prays.",
+    "bg": "Ysolde ist Priesterin des Gezeitentempels und Tochter des Hafenmeisters. Die Leute halten sie für hochnäsig. Sie hält sich für einsam. Das Licht im Leuchtturm ist für sie heilig. ¦ Ysolde is a priestess of the Temple of the Tides and the harbourmaster's daughter. People think she is haughty. She thinks herself lonely. The lighthouse light is sacred to her.",
+    "play": "Würdevoll, förmlich, wird weich, wenn jemand verletzt ist. Spricht mit dem Meer, als wäre es ein Gott. ¦ Dignified, formal, softens when someone is hurt. Speaks to the sea as if it were a god.",
+    "goal": "Entzünde das Leuchtfeuer selbst. ¦ Light the beacon yourself.",
+    "conn": "Frag Lirra: Welches Lied singst du, wenn du glaubst, dass niemand zuhört? ¦ Ask Lirra: which song do you sing when you think no one is listening?"
+   }
+  }
+ ],
+ "feat": {
+  "Rousing Speech": "Unterklasse (einmal pro Long Rest). Eine mitreißende Rede: Alle Verbündeten in Far heilen 2 Stress. ¦ Subclass (once per long rest). A heartfelt speech: all allies within Far clear 2 Stress.",
+  "Heart of a Poet": "Unterklasse. Nach einem Wurf zum Beeindrucken, Überzeugen oder Beleidigen darfst du 1 Hope ausgeben und 1W4 addieren. ¦ Subclass. After a roll to impress, persuade or offend, you may spend a Hope to add 1d4.",
+  "Luckbringer": "Abstammung. Zu Sitzungsbeginn bekommt jeder in deiner Gruppe 1 Hope. ¦ Ancestry. At the start of each session, everyone in your party gains a Hope.",
+  "Internal Compass": "Abstammung. Zeigt dein Hope-Würfel eine 1, darfst du ihn neu würfeln. ¦ Ancestry. When your Hope Die shows a 1, you may reroll it.",
+  "Know the Tide": "Gemeinschaft. Bei jedem Wurf mit Fear lege einen Marker auf die Karte (höchstens 1). Vor einem Aktionswurf Marker ausgeben für +1 je Marker. ¦ Community. On every roll with Fear, place a token on the card (max 1). Before an action roll, spend tokens for +1 each.",
+  "Well-Connected": "Unterklasse. In jeder größeren Stadt kennst du jemanden. Gib ihm einen Namen und wähle, was zwischen euch steht (schuldet dir etwas, will etwas, steckt in Ärger, alte Liebe, im Streit getrennt). ¦ Subclass. In every prominent town you know someone. Name them and choose what lies between you (owes you, wants something, in trouble, old flame, parted badly).",
+  "Surefooted": "Abstammung. Du ignorierst Nachteil bei Agility-Würfen. ¦ Ancestry. You ignore disadvantage on Agility rolls.",
+  "Danger Sense": "Abstammung (einmal pro Rast). 1 Stress markieren: Ein Gegner muss einen Angriff gegen dich oder einen Verbündeten in Very Close neu würfeln. ¦ Ancestry (once per rest). Mark a Stress: an adversary must reroll an attack against you or an ally within Very Close.",
+  "Low-Light Living": "Gemeinschaft. In Dämmerlicht oder tiefem Schatten Vorteil beim Verstecken, Untersuchen und Wahrnehmen. ¦ Community. In low light or heavy shadow, advantage on rolls to hide, investigate or perceive.",
+  "At Ease": "Unterklasse. Ein zusätzliches Stress-Feld (schon eingerechnet). ¦ Subclass. An additional Stress slot (already included).",
+  "Revenge": "Unterklasse. Trifft dich ein Gegner in Melee, darfst du 2 Stress markieren, damit er 1 HP markiert. ¦ Subclass. When an adversary in Melee hits you, you may mark 2 Stress to make it mark a Hit Point.",
+  "Endurance": "Abstammung. Ein zusätzliches HP-Feld (schon eingerechnet). ¦ Ancestry. An additional Hit Point slot (already included).",
+  "Reach": "Abstammung. Alles mit Melee-Reichweite zählt für dich als Very Close. ¦ Ancestry. Anything with Melee range counts as Very Close for you.",
+  "Nomadic Pack": "Gemeinschaft (einmal pro Sitzung). 1 Hope ausgeben und einen passenden Alltagsgegenstand aus dem Rucksack ziehen. ¦ Community (once per session). Spend a Hope to pull a useful mundane item from your pack.",
+  "Wings of Light": "Unterklasse. Du kannst fliegen. Im Flug: 1 Stress markieren, um ein Wesen deiner Größe zu tragen; 1 Hope ausgeben für +1W8 Schaden bei einem Treffer. ¦ Subclass. You can fly. While flying: mark a Stress to carry a creature your size; spend a Hope for +1d8 damage on a hit.",
+  "Shell": "Abstammung. +Proficiency (+1) auf deine Schadensschwellen (schon eingerechnet). ¦ Ancestry. +Proficiency (+1) to your damage thresholds (already included).",
+  "Retract": "Abstammung. 1 Stress markieren, um dich in den Panzer zurückzuziehen: Resistenz gegen physischen Schaden, Nachteil auf Aktionswürfe, keine Bewegung. ¦ Ancestry. Mark a Stress to retract into your shell: resistance to physical damage, disadvantage on action rolls, can't move.",
+  "Privilege": "Gemeinschaft. Vorteil beim Umgang mit Adel, Preisverhandlungen oder wenn du deinen Ruf einsetzt. ¦ Community. Advantage when consorting with nobles, negotiating prices or leveraging your reputation."
+ },
+ "cards": {
+  "Deft Deceiver": "Grace-Fähigkeit, Stufe 1. 1 Hope ausgeben für Vorteil, wenn du jemanden belügst oder täuschst. ¦ Grace ability, level 1. Spend a Hope for advantage on a roll to deceive or trick someone.",
+  "Uncanny Disguise": "Midnight-Zauber, Stufe 1. Mit ein paar Minuten Vorbereitung 1 Stress markieren und das Aussehen einer Person annehmen. Vorteil auf Presence gegen Entlarvung. Marker gleich Spellcast-Trait (2): jede Aktion verbraucht einen, beim letzten fällt die Verkleidung. ¦ Midnight spell, level 1. With a few minutes to prepare, mark a Stress to take on someone's appearance. Advantage on Presence to avoid scrutiny. Tokens equal to Spellcast trait (2): each action spends one, the disguise drops after the last.",
+  "Reassurance": "Splendor-Fähigkeit, Stufe 1 (einmal pro Rast). Nach dem Aktionswurf eines Verbündeten, vor den Folgen: Er darf seine Würfel neu würfeln. ¦ Splendor ability, level 1 (once per rest). After an ally's action roll, before consequences: they may reroll their dice."
+ },
+ "items": {
+  "Romance novel": "Klassengegenstand. „Die Braut des Leuchtturms“, abgegriffen und voller Randnotizen. ¦ Class item. 'The Lighthouse Bride', dog-eared and full of margin notes.",
+  "Forgery tools": "Klassengegenstand. Siegelwachs, Federn, drei falsche Hafenpässe. ¦ Class item. Sealing wax, quills, three forged harbour passes.",
+  "Secret key": "Klassengegenstand. Ein Schlüssel ohne Schloss. Bis heute. ¦ Class item. A key without a lock. Until today.",
+  "Tide-shell bell": "Klassengegenstand. Eine Muschelglocke des Gezeitentempels. ¦ Class item. A shell bell from the Temple of the Tides.",
+  "Lamp Oil": "Einmal: Öl für das Leuchtfeuer. Im finalen Kampf: Das Leuchtfeuer entzünden −1 sofort. ¦ Once: oil for the beacon. In the final fight: Light the Beacon −1 at once.",
+  "Flint's Map": "Die Karte der Roten Möwe. Wer sie liest, weiß, wo die Piraten anlegen: kein Hinterhalt zu Beginn des finalen Kampfes. ¦ The Red Gull's map. Whoever reads it knows where the pirates will land: no ambush at the start of the final fight.",
+  "Smoke Bomb": "Einmal: Alle in Close-Reichweite werden Hidden bis zu ihrer nächsten Aktion. ¦ Once: everyone within Close becomes Hidden until their next action.",
+  "Garrick's Spyglass": "Vorteil auf Würfe, um auf See oder am Strand etwas Fernes zu erkennen. ¦ Advantage on rolls to spot something distant at sea or on the shore."
+ },
+ "acts": [
+  {
+   "t": "Der dunkle Turm ¦ The Dark Tower",
+   "kind": "story",
+   "read": [
+    "Seit vierzig Jahren brennt das Leuchtfeuer von Saltmarrow jede Nacht. Heute ist es dunkel. Draußen auf See blinken Laternen, die nicht zu Fischerbooten gehören. ¦ For forty years Saltmarrow's beacon has burned every night. Tonight it is dark. Out at sea, lanterns blink that don't belong to fishing boats.",
+    "Am Hafen stehen die Leute und starren hinauf. Die Tür des Leuchtturms steht offen. Garrick ist fort, und auf seinem Tisch liegt eine rote Möwenfeder. ¦ At the harbour people stand staring up. The lighthouse door stands open. Garrick is gone, and on his table lies a red gull feather."
+   ],
+   "steps": [
+    "Gib jedem Spieler seinen Bogen und fünf Minuten zum Lesen. Erklär nur drei Dinge: die zwei W12, Hope und die Experiences. ¦ Give every player their sheet and five minutes to read. Explain only three things: the two d12s, Hope, and Experiences.",
+    "Jeder stellt seinen Charakter in zwei Sätzen vor und stellt dann seine Verbindungsfrage. ¦ Everyone introduces their character in two sentences, then asks their connection question.",
+    "Lies den Text vor und frag: Was tut ihr? ¦ Read the text aloud and ask: what do you do?",
+    "Die Rote Möwe will Schiffe auf die Klippen locken und die Wracks plündern. Ohne Leuchtfeuer geht das. Kess weiß das, sagt es aber nicht freiwillig. ¦ The Red Gull wants to lure ships onto the cliffs and loot the wrecks. Without the beacon that works. Kess knows this but won't say so voluntarily.",
+    "Drei Entscheidungen unten. Würfe nur, um etwas herauszufinden. ¦ Three decisions below. Rolls only to find things out."
+   ],
+   "npcs": [
+    [
+     "Hafenmeisterin Brina ¦ Harbourmaster Brina",
+     "Ysoldes Mutter. Streng, praktisch, will das Licht vor dem nächsten Handelsschiff wieder an. Hat Lampenöl. ¦ Ysolde's mother. Strict, practical, wants the light back before the next merchant ship. Has lamp oil."
+    ],
+    [
+     "Old Pell ¦ Old Pell",
+     "Fischer, der die Rote Möwe kennt. Erzählt gegen ein Bier, wo Flint ankert: in der Grotte unter den Klippen. ¦ Fisherman who knows the Red Gull. For a beer he tells where Flint anchors: in the grotto beneath the cliffs."
+    ],
+    [
+     "Nimm ¦ Nim",
+     "Kess' alte Kontaktperson, Schankjunge mit Piratenfreunden. Weiß, dass Garrick lebt und im Schiffsbauch sitzt. ¦ Kess's old contact, a pot boy with pirate friends. Knows Garrick is alive and held in the ship's hold."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Wo fangen sie an? ¦ Where do they start?",
+     "opts": [
+      {
+       "l": "Den Leuchtturm untersuchen ¦ Search the lighthouse",
+       "e": "Kampfspuren, ein zerbrochenes Fernrohr, Blut an der Treppe. Garrick hat sich gewehrt. ¦ Signs of a fight, a broken spyglass, blood on the stairs. Garrick fought back.",
+       "fx": [
+        [
+         "Lirra",
+         "+item",
+         "Garrick's Spyglass"
+        ],
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Kess fragt Nim ¦ Kess asks Nim",
+       "e": "Nim verrät die Route der Möwe, aber will etwas dafür. ¦ Nim gives away the Gull's route, but wants something for it.",
+       "fx": [
+        [
+         "Kess",
+         "+item",
+         "Flint's Map"
+        ],
+        [
+         "Kess",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Old Pell im Hafen ¦ Old Pell at the harbour",
+       "e": "Er erzählt von der Grotte und einem Schmugglerweg. ¦ He tells of the grotto and a smuggler's path.",
+       "fx": [
+        [
+         "mod",
+         "Act II: the party may take the smuggler's path and skip the Cliff Climb. ¦ Akt II: Die Gruppe darf den Schmugglerpfad nehmen und den Klippenaufstieg auslassen."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Brina will, dass zuerst das Licht brennt. Lirra will zuerst Garrick. ¦ Brina wants the light burning first. Lirra wants Garrick first.",
+     "opts": [
+      {
+       "l": "Zuerst das Licht ¦ Light first",
+       "e": "Brina gibt ihnen Öl. Lirra ist wütend. ¦ Brina gives them oil. Lirra is furious.",
+       "fx": [
+        [
+         "Ysolde",
+         "+item",
+         "Lamp Oil"
+        ],
+        [
+         "Lirra",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Zuerst Garrick ¦ Garrick first",
+       "e": "Er kennt das Leuchtfeuer am besten. Ohne ihn wird es schwer. ¦ He knows the beacon best. Without him it will be hard.",
+       "fx": [
+        [
+         "cd",
+         "beacon",
+         1
+        ],
+        [
+         "Lirra",
+         "hope",
+         2
+        ]
+       ]
+      },
+      {
+       "l": "Beides, aufgeteilt ¦ Both, split up",
+       "e": "Ysolde fliegt zum Turm, die anderen zur Grotte. Mutig, riskant. ¦ Ysolde flies to the tower, the others to the grotto. Brave, risky.",
+       "fx": [
+        [
+         "fear",
+         2
+        ],
+        [
+         "cd",
+         "beacon",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Die Dorfbewohner wollen helfen. ¦ The villagers want to help.",
+     "opts": [
+      {
+       "l": "Mitnehmen ¦ Take them along",
+       "e": "Fischer mit Harpunen. Mutig, aber keine Kämpfer. ¦ Fishers with harpoons. Brave, but not fighters.",
+       "fx": [
+        [
+         "foe",
+         "-",
+         "Jagged Knife Lackey"
+        ],
+        [
+         "foe",
+         "-",
+         "Jagged Knife Lackey"
+        ],
+        [
+         "all",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Den Hafen verbarrikadieren lassen ¦ Have them barricade the harbour",
+       "e": "Die Piraten können nicht so leicht anlegen. ¦ The pirates can't land so easily.",
+       "fx": [
+        [
+         "cd",
+         "raid",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Nach Hause schicken ¦ Send them home",
+       "e": "Niemand wird verletzt. Außer vielleicht ihr. ¦ No one gets hurt. Except maybe you.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "cds": []
+  },
+  {
+   "t": "Die Klippen ¦ The Cliffs",
+   "kind": "story",
+   "read": [
+    "Der Weg zur Grotte führt die Klippen hinab, nass, steil, im Wind. Unten kracht die Brandung. ¦ The way to the grotto leads down the cliffs, wet, steep, in the wind. Below, the surf crashes.",
+    "Auf halber Höhe hören sie Stimmen: zwei Piraten, die rauchen und über den Alten im Schiffsbauch lachen. ¦ Halfway down they hear voices: two pirates smoking and laughing about the old man in the hold."
+   ],
+   "steps": [
+    "Dieser Akt bringt Countdowns bei. Klettern sie, starte einen Progress-Countdown bei 4. Erfolg mit Hope −2, mit Fear −1, Krit −3, Fehlschlag 0. ¦ This act teaches countdowns. If they climb, start a progress countdown at 4. Success with Hope −2, with Fear −1, crit −3, failure 0.",
+    "Bei einem Fehlschlag mit Fear darfst du 1 Fear ausgeben: Eine Welle reißt einen Charakter fast herunter, Agility-Reaktion (12) oder 1W6+1 Schaden. ¦ On a failure with Fear you may spend a Fear: a wave nearly tears a PC off, Agility reaction (12) or 1d6+1 damage.",
+    "Die zwei Wachen: 1 Pirate Tough und 2 Jagged Knife Lackeys. Kampf, Schleichen oder Reden, alles geht. ¦ The two guards: 1 Pirate Tough and 2 Jagged Knife Lackeys. Fight, sneak or talk, anything goes.",
+    "Wenn sie rasten wollen, erklär die Short Rest. ¦ If they want to rest, explain the short rest."
+   ],
+   "npcs": [
+    [
+     "Bosun Harl ¦ Bosun Harl",
+     "Pirate Tough. Mag Flint nicht, fürchtet ihn aber. Wer ihm Gold oder einen Ausweg anbietet, kann ihn umdrehen. ¦ Pirate Tough. Doesn't like Flint but fears him. Whoever offers him gold or a way out can turn him."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Wie kommen sie hinunter? ¦ How do they get down?",
+     "opts": [
+      {
+       "l": "Klettern ¦ Climb",
+       "e": "Bringt den Progress-Countdown bei (4). ¦ Teaches the progress countdown (4).",
+       "fx": [
+        [
+         "mod",
+         "Run the Cliff Climb: progress countdown 4, waves on failures with Fear. ¦ Klippenaufstieg spielen: Progress-Countdown 4, Wellen bei Fehlschlägen mit Fear."
+        ]
+       ]
+      },
+      {
+       "l": "Schmugglerpfad (nur mit Pells Hinweis) ¦ Smuggler's path (only with Pell's hint)",
+       "e": "Ein Tunnel im Fels, trocken und still. ¦ A tunnel in the rock, dry and quiet.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Ysolde fliegt alle einzeln hinunter ¦ Ysolde flies everyone down one by one",
+       "e": "Schnell, aber sie ist danach erschöpft. ¦ Fast, but she is exhausted afterwards.",
+       "fx": [
+        [
+         "Ysolde",
+         "stress",
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Bosun Harl hält Wache. ¦ Bosun Harl keeps watch.",
+     "opts": [
+      {
+       "l": "Ihn bestechen ¦ Bribe him",
+       "e": "Er nimmt das Gold und verschwindet in die Nacht. ¦ He takes the gold and vanishes into the night.",
+       "fx": [
+        [
+         "foe",
+         "-",
+         "Pirate Tough"
+        ]
+       ]
+      },
+      {
+       "l": "Ihn überwältigen ¦ Overpower him",
+       "e": "Laut. Auf dem Schiff hört man es. ¦ Loud. They hear it on the ship.",
+       "fx": [
+        [
+         "cd",
+         "raid",
+         -1
+        ],
+        [
+         "Tobiah",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Kess verkleidet sich als Pirat ¦ Kess disguises themself as a pirate",
+       "e": "Harl kennt Kess. Kurzer Schreck, dann lacht er und lässt sie durch. ¦ Harl knows Kess. A brief shock, then he laughs and lets them through.",
+       "fx": [
+        [
+         "Kess",
+         "+item",
+         "Smoke Bomb"
+        ],
+        [
+         "mod",
+         "The party knows where the pirates will strike: no Ambush on the Rocks at the start of the fight. ¦ Die Gruppe weiß, wo die Piraten zuschlagen: kein „Hinterhalt an den Felsen“ zu Beginn des Kampfes."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "cds": [
+    "cliff"
+   ]
+  },
+  {
+   "t": "Die Rote Möwe ¦ The Red Gull",
+   "kind": "story",
+   "read": [
+    "In der Grotte liegt die Rote Möwe, ein schlankes Schiff mit rotem Segel. An Deck lärmen Piraten, im Bauch weint jemand. ¦ In the grotto lies the Red Gull, a slender ship with a red sail. Pirates carouse on deck, someone weeps in the hold.",
+    "Kapitän Jory Flint steht am Bug, mit einem Hut, der zu groß ist, und einem Lächeln, das zu breit ist. Er erkennt Kess sofort. ¦ Captain Jory Flint stands at the bow, with a hat that is too big and a smile that is too wide. He recognises Kess at once."
+   ],
+   "steps": [
+    "Flint will Kess zurück und ist bereit zu verhandeln. Spiel ihn charmant und gefährlich. Kess' Geheimnis kann hier herauskommen. ¦ Flint wants Kess back and is willing to negotiate. Play him charming and dangerous. Kess's secret may come out here.",
+    "Garrick sitzt gefesselt im Schiffsbauch. Wer ihn befreit, bekommt Hilfe beim Leuchtfeuer. ¦ Garrick sits bound in the hold. Whoever frees him gains help with the beacon.",
+    "Drei Entscheidungen, dann direkt Akt IV: Der finale Kampf findet am Leuchtturm statt, wohin die Piraten nachsetzen. ¦ Three decisions, then straight to act IV: the final fight takes place at the lighthouse, where the pirates follow."
+   ],
+   "npcs": [
+    [
+     "Kapitän Jory Flint ¦ Captain Jory Flint",
+     "Pirate Captain. Eitel, witzig, grausam. Verhandelt gern, hält Versprechen nie. Liebt seinen Hut mehr als seine Mannschaft. ¦ Pirate Captain. Vain, witty, cruel. Loves to negotiate, never keeps promises. Loves his hat more than his crew."
+    ],
+    [
+     "Garrick ¦ Garrick",
+     "Lirras Onkel, siebzig, zäh. Weiß, wie man das Leuchtfeuer in Sekunden entzündet, wenn man ihn lässt. ¦ Lirra's uncle, seventy, tough. Knows how to light the beacon in seconds, if allowed."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Flint verrät vor allen, dass Kess für ihn geschmuggelt hat. ¦ Flint reveals in front of everyone that Kess smuggled for him.",
+     "opts": [
+      {
+       "l": "Kess gesteht ¦ Kess confesses",
+       "e": "Stille. Dann legt Tobiah Kess die Hand auf die Schulter. ¦ Silence. Then Tobiah lays a hand on Kess's shoulder.",
+       "fx": [
+        [
+         "Kess",
+         "hope",
+         2
+        ],
+        [
+         "all",
+         "stress",
+         -1
+        ]
+       ]
+      },
+      {
+       "l": "Kess lügt ¦ Kess lies",
+       "e": "Die anderen glauben es halb. Flint lacht. ¦ The others half believe it. Flint laughs.",
+       "fx": [
+        [
+         "Kess",
+         "stress",
+         2
+        ],
+        [
+         "fear",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Lirra lenkt ab mit einem Lied ¦ Lirra distracts with a song",
+       "e": "Die halbe Mannschaft singt mit. Flint ist beleidigt. ¦ Half the crew sings along. Flint is offended.",
+       "fx": [
+        [
+         "foe",
+         "-",
+         "Pirate Raiders"
+        ],
+        [
+         "Lirra",
+         "stress",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Garrick im Schiffsbauch. ¦ Garrick in the hold.",
+     "opts": [
+      {
+       "l": "Befreien ¦ Free him",
+       "e": "Tobiahs Schlüssel passt auf die Ketten. Niemand weiß, warum. ¦ Tobiah's key fits the chains. No one knows why.",
+       "fx": [
+        [
+         "cd",
+         "beacon",
+         -2
+        ],
+        [
+         "Tobiah",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Später holen ¦ Fetch him later",
+       "e": "Flint nimmt ihn als Geisel mit zum Turm. ¦ Flint takes him as a hostage to the tower.",
+       "fx": [
+        [
+         "mod",
+         "Flint keeps Garrick as a hostage: the first PC who attacks Flint must mark a Stress. ¦ Flint behält Garrick als Geisel: Der erste Charakter, der Flint angreift, markiert 1 Stress."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Das Schiff. ¦ The ship.",
+     "opts": [
+      {
+       "l": "Das Segel anzünden ¦ Set the sail on fire",
+       "e": "Die Möwe brennt. Die Piraten sind wütend, aber weniger. ¦ The Gull burns. The pirates are furious, but fewer.",
+       "fx": [
+        [
+         "foe",
+         "-",
+         "Jagged Knife Lackey"
+        ],
+        [
+         "fear",
+         2
+        ]
+       ]
+      },
+      {
+       "l": "Die Ruder stehlen ¦ Steal the oars",
+       "e": "Sie können nicht fliehen. Das macht sie gefährlich. ¦ They can't flee. That makes them dangerous.",
+       "fx": [
+        [
+         "cd",
+         "raid",
+         -1
+        ]
+       ]
+      },
+      {
+       "l": "Nichts, nur raus ¦ Nothing, just get out",
+       "e": "Schnell zurück zum Turm. ¦ Back to the tower quickly.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "cds": []
+  },
+  {
+   "t": "Das Leuchtfeuer ¦ The Beacon",
+   "kind": "final",
+   "read": [
+    "Sie erreichen den Leuchtturm, als die ersten Ruderboote an den Felsen anlegen. Draußen auf See kommt ein Handelsschiff direkt auf die Klippen zu. ¦ They reach the lighthouse as the first rowing boats land on the rocks. Out at sea a merchant ship heads straight for the cliffs.",
+    "Flint springt an Land, zieht den Hut und den Säbel. „Ich wollte heute eigentlich nur reich werden.“ ¦ Flint leaps ashore, doffs his hat and draws his cutlass. 'I really only wanted to get rich tonight.'"
+   ],
+   "steps": [
+    "Aufbau: Leuchtturm mit Treppe in der Mitte, Felsen und Boote ringsum, Piraten an Land. Alle Showdown-Modifikatoren rechts anwenden. ¦ Setup: lighthouse with stairs in the middle, rocks and boats around, pirates ashore. Apply every showdown modifier on the right.",
+    "Drei Countdowns: Das Leuchtfeuer entzünden (Progress), Das Handelsschiff (Standard, −1 bei jedem Aktionswurf), Plünderer (Loop: bei 0 landet ein weiteres Pirate Raiders-Boot in Far-Reichweite, dann neu). ¦ Three countdowns: Light the Beacon (progress), The Merchant Ship (standard, −1 on every action roll), Raiders (loop: at 0 another Pirate Raiders boat lands at Far range, then it resets).",
+    "Leuchtfeuer: Ein Charakter oben im Turm würfelt Strength oder Knowledge (13). Der Wurf tickt den Progress-Countdown. Bei 0 brennt das Licht, das Schiff dreht ab, die Piraten verlieren den Mut. ¦ Beacon: a PC at the top of the tower rolls Strength or Knowledge (13). The roll ticks the progress countdown. At 0 the light burns, the ship turns away, the pirates lose heart.",
+    "Dein Zug: Wenn ein Charakter verfehlt oder mit Fear würfelt, nimm das Spotlight. Ein Gegner handelt, mit 1 Fear ein weiterer. ¦ Your turn: when a PC fails or rolls with Fear, take the spotlight. One enemy acts, spend a Fear for another.",
+    "Gib Fear aus! Nutze Flints No Quarter, wenn drei Piraten um jemanden stehen, und Reinforcements einmal. ¦ Spend Fear! Use Flint's No Quarter when three pirates surround someone, and Reinforcements once.",
+    "Markiert ein Charakter sein letztes HP, lies ihm die drei Death Moves vor. ¦ If a PC marks their last HP, read them the three death moves."
+   ],
+   "npcs": [
+    [
+     "Kapitän Jory Flint ¦ Captain Jory Flint",
+     "Pirate Captain. Kämpft am liebsten, wenn er gewinnt. Verliert er, bietet er Kess einen Platz auf dem Schiff an, um die Gruppe zu spalten. ¦ Pirate Captain. Likes fighting best when winning. When losing, he offers Kess a place on the ship to split the party."
+    ]
+   ],
+   "enc": {
+    "name": "Finaler Kampf am Leuchtturm ¦ Final fight at the lighthouse",
+    "foes": [
+     [
+      "Pirate Captain",
+      1
+     ],
+     [
+      "Pirate Tough",
+      1
+     ],
+     [
+      "Pirate Raiders",
+      2
+     ],
+     [
+      "Jagged Knife Lackey",
+      4
+     ]
+    ],
+    "note": "Battle Points für 4 Charaktere: (3 × 4) + 2 = 14. Die Grundgruppe kostet 12; Plünderer bringen über die Zeit mehr. Entscheidungen aus Akt I–III haben Gegner hinzugefügt oder entfernt. ¦ Battle points for 4 PCs: (3 × 4) + 2 = 14. The base group costs 12; Raiders add more over time. Decisions in acts I–III added or removed enemies."
+   },
+   "events": [
+    {
+     "tr": "Kampfbeginn, außer die Gruppe weiß, wo die Piraten zuschlagen ¦ Start of the fight, unless the party knows where the pirates strike",
+     "n": "Hinterhalt an den Felsen ¦ Ambush on the Rocks",
+     "r": "Hinter den Felsen tauchen Säbel auf. ¦ Cutlasses appear from behind the rocks.",
+     "x": "Du bekommst 2 Fear, und das Spotlight geht sofort an einen Gegner. ¦ You gain 2 Fear and the spotlight goes straight to an enemy."
+    },
+    {
+     "tr": "Flint markiert sein erstes HP ¦ Flint marks his first HP",
+     "n": "Alle Mann an Land ¦ All Hands Ashore",
+     "r": "Er pfeift. Aus den Booten springen weitere Piraten. ¦ He whistles. More pirates leap from the boats.",
+     "x": "Reinforcements: eine Pirate Raiders-Horde in Far-Reichweite (einmal pro Szene). ¦ Reinforcements: a Pirate Raiders horde at Far range (once per scene)."
+    },
+    {
+     "tr": "Das Leuchtfeuer entzünden erreicht die Hälfte ¦ Light the Beacon reaches half",
+     "n": "Ein Funke ¦ A Spark",
+     "r": "Oben glimmt das Feuer auf. Draußen auf dem Schiff ruft jemand. ¦ Up above the fire glimmers. Out on the ship someone shouts.",
+     "x": "Alle Charaktere bekommen 1 Hope. Die Lackeys fliehen. ¦ All PCs gain a Hope. The lackeys flee."
+    },
+    {
+     "tr": "Das Handelsschiff erreicht 0 ¦ The Merchant Ship reaches 0",
+     "n": "Auf den Klippen ¦ On the Cliffs",
+     "r": "Ein furchtbares Krachen. Das Schiff sitzt auf den Felsen. ¦ A terrible crash. The ship sits on the rocks.",
+     "x": "Das Schiff ist gestrandet, die Besatzung lebt. Das Leuchtfeuer kann noch brennen, aber der Sieg ist nur halb. ¦ The ship is stranded, its crew alive. The beacon can still burn, but the victory is only half."
+    },
+    {
+     "tr": "Das Leuchtfeuer entzünden erreicht 0 ¦ Light the Beacon reaches 0",
+     "n": "Das Licht von Saltmarrow ¦ The Light of Saltmarrow",
+     "r": "Das Feuer lodert auf. Das Licht fällt über das Meer, und das Schiff dreht ab. ¦ The fire flares. The light falls over the sea, and the ship turns away.",
+     "x": "Die Piraten fliehen oder ergeben sich. Flint versucht zu entkommen. Der Kampf ist gewonnen. ¦ The pirates flee or surrender. Flint tries to escape. The fight is won."
+    }
+   ],
+   "win": [
+    "Das Leuchtfeuer brennt. Das Handelsschiff fährt sicher in den Hafen, und die ganze Mannschaft winkt zum Turm hinauf. ¦ The beacon burns. The merchant ship sails safely into the harbour, and the whole crew waves up at the tower.",
+    "In der Hafenkneipe singt Lirra bis zum Morgen. Garrick sitzt in der ersten Reihe und weint. ¦ In the harbour tavern Lirra sings until morning. Garrick sits in the front row and weeps."
+   ],
+   "cracked": [
+    "Das Licht brennt, aber zu spät: Das Handelsschiff sitzt auf den Klippen. Alle leben, die Ladung ist verloren. ¦ The light burns, but too late: the merchant ship sits on the cliffs. Everyone lives, the cargo is lost.",
+    "Saltmarrow wird den Winter knapp überstehen. Aber das Licht brennt wieder. ¦ Saltmarrow will barely get through the winter. But the light burns again."
+   ],
+   "lose": [
+    "Der Turm bleibt dunkel. Am Morgen treiben Kisten und Planken an den Strand. ¦ The tower stays dark. In the morning crates and planks drift onto the beach.",
+    "Die Rote Möwe segelt davon, schwer beladen, und Flint winkt mit seinem Hut. ¦ The Red Gull sails away, heavily laden, and Flint waves his hat."
+   ],
+   "outs": {
+    "win": "Das Licht brennt ¦ The light burns",
+    "cracked": "Licht an, Schiff gestrandet ¦ Light on, ship stranded",
+    "lose": "Niederlage ¦ Defeat"
+   },
+   "after": "Frag jeden Spieler: Was tut dein Charakter am Morgen danach? Dann frag Kess, ob sie in Saltmarrow bleibt, und Tobiah, was er mit dem Schlüssel jetzt anfängt. ¦ Ask each player: what does your character do the morning after? Then ask Kess whether they stay in Saltmarrow, and Tobiah what he does with the key now.",
+   "cds": [
+    "beacon",
+    "ship",
+    "raid"
+   ]
+  }
+ ],
+ "gmx": [
+  {
+   "wenn": [
+    [
+     "Die Spieler wollen sofort zur See ¦ The players want to head out to sea at once",
+     "Ohne Boot geht nichts. Old Pell leiht ihnen seins, aber es ist undicht: alle 1 Stress. ¦ Nothing works without a boat. Old Pell lends them his, but it leaks: everyone marks a Stress."
+    ],
+    [
+     "Jemand verdächtigt Kess ¦ Someone suspects Kess",
+     "Lass es offen. Kess' Spieler entscheidet, wie viel herauskommt. ¦ Leave it open. Kess's player decides how much comes out."
+    ],
+    [
+     "Die Spieler sind schüchtern ¦ The players are shy",
+     "Frag direkt: Ysolde, was hat deine Mutter dir verboten zu tun? ¦ Ask directly: Ysolde, what did your mother forbid you to do?"
+    ]
+   ],
+   "dial": {
+    "leichter": [
+     "Brina gibt allen einen Minor Health Potion. ¦ Brina gives everyone a Minor Health Potion."
+    ],
+    "haerter": [
+     "Am Hafen greifen schon 2 Jagged Knife Lackeys an. ¦ At the harbour 2 Jagged Knife Lackeys already attack."
+    ]
+   },
+   "desc": [
+    "Das Meer ist schwarz, nur die fremden Laternen blinken. ¦ The sea is black, only the strange lanterns blink.",
+    "Salz in der Luft, Teer an den Händen. ¦ Salt in the air, tar on the hands.",
+    "Die Leuchtturmtür schlägt im Wind auf und zu. ¦ The lighthouse door bangs open and shut in the wind."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Die Gruppe will die Wachen umgehen ¦ The group wants to avoid the guards",
+     "Gut, mit Finesse oder Agility (12). Bei einem Fehlschlag folgen sie ihnen später (+1 Pirate Tough im Finale). ¦ Fine, with Finesse or Agility (12). On a failure they follow later (+1 Pirate Tough in the finale)."
+    ],
+    [
+     "Jemand fällt ins Meer ¦ Someone falls into the sea",
+     "Dramatisch, nicht tödlich. Die Brandung trägt ihn in die Grotte. ¦ Dramatic, not deadly. The surf carries them into the grotto."
+    ]
+   ],
+   "dial": {
+    "leichter": [
+     "Klippenaufstieg nur 3. ¦ Cliff climb only 3."
+    ],
+    "haerter": [
+     "Die Wachen haben einen Hund: Überraschung unmöglich. ¦ The guards have a dog: surprise impossible."
+    ]
+   },
+   "desc": [
+    "Gischt bis über die Köpfe. ¦ Spray up over their heads.",
+    "Möwen schreien, auch nachts. ¦ Gulls scream, even at night.",
+    "Der Fels ist glitschig von Algen und Teer. ¦ The rock is slick with algae and tar."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Die Spieler wollen Flint auf dem Schiff angreifen ¦ The players want to attack Flint on the ship",
+     "Lass es zu, aber der finale Kampf findet dann an Deck statt, mit allen Piraten gleichzeitig. Das Leuchtfeuer wird zur Flucht auf den Turm. ¦ Allow it, but then the final fight takes place on deck, with all pirates at once. The beacon becomes a flight to the tower."
+    ],
+    [
+     "Kess will die Seite wechseln ¦ Kess wants to switch sides",
+     "Sprich mit dem Spieler unter vier Augen. Das ist eine große Geschichte, aber kein Spaß, wenn es die anderen überrumpelt. ¦ Talk to the player privately. It's a big story, but no fun if it blindsides the others."
+    ]
+   ],
+   "dial": {
+    "leichter": [
+     "Garrick ist schon frei und wartet am Turm. ¦ Garrick is already free and waiting at the tower."
+    ],
+    "haerter": [
+     "Flint behält Garrick in jedem Fall als Geisel. ¦ Flint keeps Garrick as a hostage in any case."
+    ]
+   },
+   "desc": [
+    "Die Grotte hallt von Gelächter. ¦ The grotto echoes with laughter.",
+    "Flints Hut hat eine echte Möwenfeder. Rot gefärbt. ¦ Flint's hat has a real gull feather. Dyed red.",
+    "Im Schiffsbauch riecht es nach Fisch und Angst. ¦ The hold smells of fish and fear."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Der Kampf ist zu leicht ¦ The fight is too easy",
+     "Gib Fear aus: No Quarter gegen den Charakter mit den meisten Piraten um sich, oder tick die Plünderer herunter. ¦ Spend Fear: No Quarter against the PC with the most pirates around them, or tick the Raiders down."
+    ],
+    [
+     "Ein Charakter steht kurz vor dem Tod ¦ A PC is about to die",
+     "Erinnere an Prayer Dice, Rally und Tränke. Flint bietet einen Deal: Lasst mich gehen. ¦ Remind them of Prayer Dice, Rally and potions. Flint offers a deal: let me go."
+    ],
+    [
+     "Jemand rennt sofort zum Turm ¦ Someone runs straight to the tower",
+     "Bester Plan! Aber die Treppe ist lang, und die Piraten wissen, was oben passiert. ¦ Best plan! But the stairs are long, and the pirates know what's happening up there."
+    ],
+    [
+     "Die Spieler fragen, was Flint tut ¦ The players ask what Flint does",
+     "Er jagt den, der zum Leuchtfeuer will. Wenn es brennt, rennt er zu den Booten. ¦ He hunts whoever goes for the beacon. Once it burns, he runs for the boats."
+    ]
+   ],
+   "dial": {
+    "leichter": [
+     "Das Leuchtfeuer entzünden startet bei 5. ¦ Light the Beacon starts at 5."
+    ],
+    "haerter": [
+     "Plünderer startet bei 3. ¦ Raiders starts at 3."
+    ]
+   },
+   "desc": [
+    "Der Wind reißt an der Laterne oben im Turm. ¦ The wind tears at the lantern atop the tower.",
+    "Säbel klirren gegen Fels. ¦ Cutlasses clang against rock.",
+    "Draußen auf See ruft das Handelsschiff mit einer Glocke um Hilfe. ¦ Out at sea the merchant ship rings a bell for help."
+   ]
+  }
+ ],
+ "cds": {
+  "beacon": {
+   "n": "Das Leuchtfeuer entzünden ¦ Light the Beacon",
+   "kind": "progress",
+   "start": 6,
+   "h": "Progress-Countdown. Ein Charakter oben im Turm würfelt Strength oder Knowledge (13). Erfolg mit Hope −2, mit Fear −1, Krit −3, Fehlschlag 0. Bei 0 brennt das Licht. ¦ Progress countdown. A PC at the top of the tower rolls Strength or Knowledge (13). Success with Hope −2, with Fear −1, crit −3, failure 0. At 0 the light burns."
+  },
+  "ship": {
+   "n": "Das Handelsschiff ¦ The Merchant Ship",
+   "kind": "standard",
+   "start": 8,
+   "auto": true,
+   "h": "Standard-Countdown: −1 bei jedem Aktionswurf eines Charakters. Bei 0 strandet das Schiff an den Klippen. ¦ Standard countdown: −1 on every action roll a PC makes. At 0 the ship runs aground on the cliffs."
+  },
+  "raid": {
+   "n": "Plünderer ¦ Raiders",
+   "kind": "loop",
+   "start": 5,
+   "auto": true,
+   "h": "Loop-Countdown: −1 bei jedem Aktionswurf. Bei 0 landet eine Pirate Raiders-Horde in Far-Reichweite, dann neu. Endet, wenn das Licht brennt. ¦ Loop countdown: −1 on every action roll. At 0 a Pirate Raiders horde lands at Far range, then it resets. Stops when the light burns."
+  },
+  "cliff": {
+   "n": "Klippenaufstieg ¦ Cliff Climb",
+   "kind": "progress",
+   "start": 4,
+   "h": "Progress-Countdown für Akt II. Erfolg mit Hope −2, mit Fear −1, Krit −3. ¦ Progress countdown for act II. Success with Hope −2, with Fear −1, crit −3."
+  }
+ },
+ "foes": {
+  "Pirate Captain": {
+   "type": "Leader",
+   "bp": 3,
+   "diff": 14,
+   "thr": "7/14",
+   "hp": 7,
+   "stress": 5,
+   "atk": 4,
+   "att": "Cutlass · Melee · 1d12+2 phy",
+   "exp": "Commander +2, Sailor +3",
+   "desc": "Ein charismatischer Seebär mit eindrucksvollem Hut. ¦ A charismatic sea dog with an impressive hat, eager to raid and plunder.",
+   "mot": "Befehlen, über die Planke schicken, plündern, überfallen. ¦ Command, make 'em walk the plank, plunder, raid.",
+   "f": [
+    "Swashbuckler (passiv): Markiert der Captain durch einen Melee-Angriff 2 oder weniger HP, markiert der Angreifer 1 Stress. ¦ Swashbuckler (passive): when the Captain marks 2 or fewer HP from a Melee attack, the attacker marks a Stress.",
+    "Reinforcements (Aktion): Einmal pro Szene 1 Stress markieren: eine Pirate Raiders-Horde erscheint in Far. ¦ Reinforcements (action): once per scene, mark a Stress: a Pirate Raiders horde appears at Far range.",
+    "No Quarter (Aktion): 1 Fear ausgeben gegen ein Ziel mit drei oder mehr Piraten in Melee. Presence-Reaktion: Fehlschlag 1W4+1 Stress, Erfolg 1 Stress. ¦ No Quarter (action): spend a Fear against a target with three or more pirates in Melee. Presence reaction: failure 1d4+1 Stress, success 1 Stress.",
+    "Momentum (Reaktion): Trifft der Captain einen Charakter, bekommst du 1 Fear. ¦ Momentum (reaction): when the Captain hits a PC, you gain a Fear."
+   ],
+   "name": "Jory Flint (Pirate Captain) ¦ Jory Flint (Pirate Captain)"
+  },
+  "Pirate Tough": {
+   "type": "Bruiser",
+   "bp": 4,
+   "diff": 13,
+   "thr": "8/15",
+   "hp": 5,
+   "stress": 3,
+   "atk": 1,
+   "att": "Massive Fists · Melee · 2d6 phy",
+   "exp": "Sailor +2",
+   "desc": "Ein muskelbepackter, tätowierter Pirat mit Fäusten wie Melonen. ¦ A thickly muscled and tattooed pirate with melon-sized fists.",
+   "mot": "Plündern, überfallen, zerschlagen, terrorisieren. ¦ Plunder, raid, smash, terrorize.",
+   "f": [
+    "Swashbuckler (passiv): Markiert er durch einen Melee-Angriff 2 oder weniger HP, markiert der Angreifer 1 Stress. ¦ Swashbuckler (passive): when he marks 2 or fewer HP from a Melee attack, the attacker marks a Stress.",
+    "Clear the Decks (Aktion): Angriff in Very Close. Bei Erfolg 1 Stress markieren: in Melee vorrücken, 3W4 physisch, Ziel auf Close zurückgestoßen. ¦ Clear the Decks (action): attack within Very Close. On a success mark a Stress: move into Melee, 3d4 physical, target knocked back to Close."
+   ]
+  },
+  "Pirate Raiders": {
+   "type": "Horde",
+   "bp": 2,
+   "diff": 12,
+   "thr": "5/11",
+   "hp": 4,
+   "stress": 3,
+   "atk": 1,
+   "att": "Cutlass · Melee · 1d8+2 phy",
+   "exp": "Sailor +3",
+   "desc": "Seeräuber, die als plündernde Meute ziehen (3 pro HP). ¦ Seafaring scoundrels moving in a ravaging pack (3 per HP).",
+   "mot": "Zu mehreren angreifen, plündern, überfallen. ¦ Gang up, plunder, raid.",
+   "f": [
+    "Horde (1W4+1) (passiv): Ab der Hälfte markierter HP macht ihr Standardangriff nur noch 1W4+1. ¦ Horde (1d4+1) (passive): once half their HP is marked, their standard attack deals only 1d4+1.",
+    "Swashbuckler (passiv): Markieren sie durch einen Melee-Angriff 2 oder weniger HP, markiert der Angreifer 1 Stress. ¦ Swashbuckler (passive): when they mark 2 or fewer HP from a Melee attack, the attacker marks a Stress."
+   ]
+  },
+  "Jagged Knife Lackey": {
+   "type": "Minion",
+   "bp": 0.25,
+   "diff": 9,
+   "thr": "–",
+   "hp": 1,
+   "stress": 1,
+   "atk": -2,
+   "att": "Daggers · Melee · 2 phy",
+   "exp": "Thief +2",
+   "desc": "Ein Dieb in einfacher Kleidung mit kleinen Dolchen, hier auf Piratenlohn. ¦ A thief with simple clothes and small daggers, here on pirate pay.",
+   "mot": "Fliehen, profitieren, Rauch werfen. ¦ Escape, profit, throw smoke.",
+   "f": [
+    "Minion (3) (passiv): Jeder Schaden besiegt ihn. Pro 3 Schaden fällt ein weiterer Minion in Reichweite. ¦ Minion (3) (passive): any damage defeats it. For every 3 damage, another minion in range falls.",
+    "Group Attack (Aktion): 1 Fear ausgeben, alle Lackeys in Close eines Ziels greifen gemeinsam an. Je 2 physischer Schaden, zusammengezählt. ¦ Group Attack (action): spend a Fear, all lackeys within Close of a target make one shared attack. 2 physical damage each, combined."
+   ]
+  }
+ }
+}

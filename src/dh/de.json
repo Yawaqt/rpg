@@ -1,0 +1,747 @@
+{
+ "title": "Die stumme Glocke von Hollowmere",
+ "sub": "Daggerheart-One-Shot · 4 Charaktere auf Stufe 1 · ca. 3–4 Stunden",
+ "pcs": {
+  "Hilde": {
+   "role": "Guardian · der Schild der Gruppe",
+   "pron": "sie",
+   "look": "Breitschultrige Zwergin mit grauem, geflochtenem Bartband und verbeultem Milizhelm.",
+   "bg": "Hilde hat zwanzig Jahre an Hollowmeres Palisade Wache gestanden. In der Nacht, in der die Glocke gestohlen wurde, ist sie auf ihrem Posten eingeschlafen. Seitdem schläft sie schlecht.",
+   "play": "Sprich langsam und schlicht. Stell dich vor die anderen. Wenn jemand verletzt wird, ist es persönlich.",
+   "goal": "Sei diejenige, die die Glocke nach Hause trägt.",
+   "conn": "Frag Finch: Warum setzt du dich in der Taverne immer neben mich, obwohl ich nie rede?"
+  },
+  "Wick": {
+   "role": "Rogue · leise, schnell, tödlich aus dem Schatten",
+   "pron": "er",
+   "look": "Schlanker Katari mit eingerissenem Ohr, geflicktem Mantel voller Taschen und sehr weichen Stiefeln.",
+   "bg": "Wick war bis vor einem Jahr bei der Jagged-Knife-Bande. Er weiß, wie sie denken, und Vessa Krell, ihre Anführerin, will ihn immer noch zurück. In Hollowmere weiß das niemand außer Odile.",
+   "play": "Mach Witze, wenn es angespannt ist. Kenn immer die Ausgänge. Lüg mühelos, aber nie deine Freunde an.",
+   "goal": "Sorg dafür, dass Vessa nie wieder nach Hollowmere kommt, ohne dass die anderen deine Vergangenheit auf die harte Tour erfahren.",
+   "conn": "Frag Odile: Warum hast du mein Geheimnis bewahrt, als du es herausgefunden hast?"
+  },
+  "Odile": {
+   "role": "Seraph · heilige Kriegerin und Heilerin",
+   "pron": "sie",
+   "look": "Große Menschenfrau im Kettenhemd unter einem verblassten blauen Wappenrock, ein glockenförmiges Zeichen an einer Schnur um den Hals.",
+   "bg": "Odile dient der Stillen Herrin, Göttin der Schwellen und Glocken. Hollowmeres Glocke wurde in ihrem Tempel gesegnet. Für Odile ist der Diebstahl eine Wunde in der Welt.",
+   "play": "Ruhig, warm, ein bisschen streng. Zitier deine drei Leitsätze. Erst heilen, dann Fragen stellen.",
+   "goal": "Hör die Glocke noch einmal in der Abenddämmerung läuten.",
+   "conn": "Frag Hilde: Was habe ich dir in der Nacht versprochen, in der die Glocke gestohlen wurde?",
+   "sayings": [
+    "Schütze die Kleinen.",
+    "Jede Glocke hat eine Stimme.",
+    "Eine Schuld wird ganz bezahlt."
+   ]
+  },
+  "Finch": {
+   "role": "Bard · Musik, Worte und Unterstützung",
+   "pron": "they / Finch",
+   "look": "Schmale elfische Person in einem Flickenmantel, Laute auf dem Rücken, Tintenflecken an den Fingern.",
+   "bg": "Finch kam nach Hollowmere, um das alte Glockenlied aufzuschreiben, das das Dorf in der Abenddämmerung singt. Ohne die Glocke erinnert sich niemand mehr an die letzte Strophe.",
+   "play": "Erzähl alles, als wäre es schon eine Ballade. Feuere die anderen an. Hasse die Stille.",
+   "goal": "Finde die letzte Strophe des Glockenlieds, bevor die Nacht vorbei ist.",
+   "conn": "Frag Wick: Was hast du mir bei unserem ersten Treffen gestohlen, und hast du es je zurückgegeben?"
+  }
+ },
+ "feat": {
+  "Unstoppable": "Klassenfähigkeit (einmal pro Long Rest). Werde Unstoppable mit einem W4 als Unstoppable-Würfel, Startwert 1. Jedes Mal, wenn dein Schadenswurf ein Ziel HP markieren lässt, erhöhe den Würfel um 1; würde er über 4 steigen oder endet die Szene, endet der Zustand. Solange Unstoppable: physischer Schaden gegen dich sinkt um eine Stufe, du addierst den Würfelwert zum Schaden, und du kannst nicht Restrained oder Vulnerable werden.",
+  "Frontline Tank": "Hope-Fähigkeit. 3 Hope ausgeben, um 2 Armor Slots zu leeren.",
+  "Unwavering": "Stalwart-Grundlage. +1 auf beide Schadensschwellen (auf dem Bogen schon eingerechnet).",
+  "Iron Will": "Stalwart-Grundlage. Bei physischem Schaden darfst du einen zusätzlichen Armor Slot markieren, um den Schaden noch eine Stufe zu senken.",
+  "Thick Skin": "Zwerg. Bei Minor-Schaden darfst du 2 Stress statt 1 HP markieren.",
+  "Increased Fortitude": "Zwerg. 3 Hope ausgeben, um eingehenden physischen Schaden zu halbieren.",
+  "Steady": "Ridgeborne. Advantage auf Würfe, um gefährliche Klippen und Vorsprünge zu überwinden, sich in rauer Umgebung zurechtzufinden und Überlebenswissen zu nutzen.",
+  "Cloaked": "Klassenfähigkeit. Immer wenn du Hidden wärst, bist du stattdessen Cloaked: wie Hidden, aber du bleibst unsichtbar, wenn du dich nicht bewegst, während ein Gegner an eine Stelle kommt, von der er dich sehen könnte. Endet, wenn du angreifst oder eine Bewegung im Sichtfeld eines Gegners beendest.",
+  "Sneak Attack": "Klassenfähigkeit. Triffst du, während du Cloaked bist oder ein Verbündeter in Melee-Reichweite deines Ziels steht, addiere 1W6 Schaden (1 Würfel pro Tier).",
+  "Rogue's Dodge": "Hope-Fähigkeit. 3 Hope ausgeben für +2 Evasion, bis dich ein Angriff trifft (oder bis zur nächsten Rast).",
+  "Shadow Stepper": "Nightwalker-Grundlage. Wenn du dich in Dunkelheit oder einen Schatten bewegst, darfst du 1 Stress markieren, verschwinden und in einem anderen Schatten in Far-Reichweite wieder auftauchen. Du tauchst Cloaked auf.",
+  "Feline Instincts": "Katari. Bei einem Agility-Wurf darfst du 2 Hope ausgeben, um deinen Hope-Würfel neu zu würfeln.",
+  "Retracting Claws": "Katari. Agility-Wurf, um ein Ziel in Melee-Reichweite zu kratzen. Bei Erfolg wird es vorübergehend Vulnerable.",
+  "Scoundrel": "Slyborne. Advantage auf Würfe, um mit Kriminellen zu verhandeln, Lügen zu erkennen oder ein sicheres Versteck zu finden.",
+  "Prayer Dice": "Klassenfähigkeit. Zu Beginn der Sitzung 2W4 würfeln (so viele wie dein Spellcast-Trait, Strength +2) und behalten. Gib einen Würfel für dich oder einen Verbündeten in Far-Reichweite aus: eingehenden Schaden um den Wert senken, den Wert nach dem Wurf addieren oder so viel Hope bekommen. Nicht genutzte Würfel verfallen am Sitzungsende.",
+  "Life Support": "Hope-Fähigkeit. 3 Hope ausgeben, um bei einem Verbündeten in Close-Reichweite 1 HP zu heilen.",
+  "Spirit Weapon": "Divine-Wielder-Grundlage. Deine Melee-Waffe kann fliegen, einen Gegner in Close-Reichweite treffen und zurückkehren. 1 Stress markieren, um mit demselben Wurf ein weiteres Ziel zu treffen.",
+  "Sparing Touch": "Divine-Wielder-Grundlage. Einmal pro Long Rest eine Kreatur berühren und 2 HP oder 2 Stress heilen.",
+  "High Stamina": "Mensch. Ein zusätzlicher Stress-Slot (schon eingerechnet: 7).",
+  "Adaptability": "Mensch. Misslingt ein Wurf, bei dem du eine Experience genutzt hast, darfst du 1 Stress markieren und neu würfeln.",
+  "Dedicated": "Orderborne. Einmal pro Rast, wenn du nach einem deiner drei Leitsätze handelst, darfst du einen W20 als Hope-Würfel nehmen.",
+  "Rally": "Klassenfähigkeit (einmal pro Sitzung). Feuere die Gruppe an: du und jeder Verbündete bekommt einen W6 als Rally-Würfel. Jeder kann seinen ausgeben, um ihn zu einem Aktions-, Reaktions- oder Schadenswurf zu addieren oder so viel Stress zu heilen.",
+  "Make a Scene": "Hope-Fähigkeit. 3 Hope ausgeben, um ein Ziel in Close-Reichweite vorübergehend abzulenken (Distracted): seine Difficulty sinkt um 2.",
+  "Gifted Performer": "Troubadour-Grundlage. Drei Lieder, jedes einmal pro Long Rest. Beruhigendes Lied: du und Verbündete in Close-Reichweite heilen 1 HP. Episches Lied: ein Ziel in Close-Reichweite wird vorübergehend Vulnerable. Herzzerreißendes Lied: du und Verbündete in Close-Reichweite bekommen 1 Hope.",
+  "Quick Reactions": "Elf. 1 Stress markieren für Advantage auf einen Reaktionswurf.",
+  "Celestial Trance": "Elf. Während einer Rast kannst du in Trance fallen und einen zusätzlichen Downtime-Move wählen.",
+  "Well-Read": "Loreborne. Advantage auf Würfe zu Geschichte, Kultur oder Politik einer bekannten Person oder eines bekannten Ortes."
+ },
+ "cards": {
+  "I Am Your Shield": "Valor-Fähigkeit, Stufe 1. Würde ein Verbündeter in Very-Close-Reichweite Schaden nehmen, markiere 1 Stress und nimm den Treffer selbst. Du darfst beliebig viele Armor Slots dagegen markieren.",
+  "Forceful Push": "Valor-Fähigkeit, Stufe 1. Greif ein Ziel in Melee mit deiner Primärwaffe an. Bei Treffer Schaden und das Ziel wird auf Close-Reichweite zurückgestoßen; bei Erfolg mit Hope +1W6 Schaden. Du kannst zusätzlich 1 Hope ausgeben, um es vorübergehend Vulnerable zu machen.",
+  "Pick and Pull": "Midnight-Fähigkeit, Stufe 1. Advantage auf Würfe, um nicht-magische Schlösser zu knacken, nicht-magische Fallen zu entschärfen oder Dinge zu stehlen.",
+  "Rain of Blades": "Midnight-Zauber, Stufe 1. 1 Hope ausgeben und einen Spellcast-Wurf (Finesse) gegen jedes Ziel in Very-Close-Reichweite machen. Getroffene nehmen 1W8+2 magischen Schaden (+1W8 gegen Vulnerable).",
+  "Bolt Beacon": "Splendor-Zauber, Stufe 1. Spellcast-Wurf (Strength) gegen ein Ziel in Far-Reichweite. Bei Treffer 1 Hope ausgeben für 1W8+2 magischen Schaden; das Ziel leuchtet und ist vorübergehend Vulnerable.",
+  "Mending Touch": "Splendor-Zauber, Stufe 1. Nimm dir ein paar Minuten für jemanden und gib 2 Hope aus, um 1 HP oder 1 Stress zu heilen. Einmal pro Long Rest: Teilt ihr dabei etwas Persönliches, heile 2 statt 1.",
+  "Inspirational Words": "Grace-Fähigkeit, Stufe 1. Nach einem Long Rest 2 Marker auf die Karte legen (dein Presence). Sprichst du mit einem Verbündeten, gib einen Marker aus: er heilt 1 Stress, heilt 1 HP oder bekommt 1 Hope.",
+  "Enrapture": "Grace-Zauber, Stufe 1. Spellcast-Wurf (Presence) gegen ein Ziel in Close-Reichweite. Bei Erfolg ist es vorübergehend Enraptured: es kann sich nur auf dich konzentrieren. Einmal pro Rast darfst du 1 Stress markieren, damit es auch 1 Stress markiert."
+ },
+ "items": {
+  "Minor Health Potion": "Trinken: 1W4 HP heilen.",
+  "Minor Stamina Potion": "Trinken: 1W4 Stress heilen.",
+  "Mentor's totem": "Klassengegenstand. Ein geschnitzter Bär vom alten Milizhauptmann.",
+  "Grappling hook": "Klassengegenstand. Zum Klettern, Schwingen oder Ziehen.",
+  "Sigil of her god": "Klassengegenstand. Eine kleine Bronzeglocke, die nie läutet.",
+  "A letter never opened": "Klassengegenstand. Finch trägt ihn seit Jahren mit sich.",
+  "Torch": "Startausrüstung.",
+  "50 ft of rope": "Startausrüstung.",
+  "Basic supplies": "Startausrüstung.",
+  "Handful of gold": "Startausrüstung.",
+  "Bell-Ringer's Horn": "Vignetten-Gegenstand. Einmal im finalen Kampf hineinblasen (ohne Wurf): der Countdown Glocke läuten sinkt um 1.",
+  "Smith's Tongs": "Vignetten-Gegenstand. Advantage auf einen Wurf, um die heiße Glocke oder die Esse anzufassen.",
+  "Pip's Chalk Map": "Vignetten-Gegenstand. Pips Kinderkarte einer Abkürzung durch den Briarwood. Die Gruppe kann den Fluss umgehen.",
+  "Bell Clapper": "Vignetten-Gegenstand. Der eiserne Klöppel der Glocke. Ohne ihn läutet sie nicht richtig.",
+  "Bramble Sap": "Vignetten-Gegenstand. Auf die Haut gerieben, scheuen die Dornen davor zurück: Tangle Brambles würfeln mit Disadvantage gegen den Träger.",
+  "Vessa's Old Coin": "Vignetten-Gegenstand. Wicks alte Bandenmünze. Advantage auf einen Presence-Wurf gegen Vessa Krell.",
+  "Hexer's Chalk": "Vignetten-Gegenstand. Einmal den Fluch (Curse) des Hexers ignorieren.",
+  "Village Goodwill": "Segen. Das Dorf steht hinter euch. Einmal darf ein beliebiger Charakter 1 Hope bekommen, wenn er von Hollowmere spricht."
+ },
+ "names": {
+  "Bell-Ringer's Horn": "Horn des Glöckners",
+  "Smith's Tongs": "Schmiedezange",
+  "Pip's Chalk Map": "Pips Kreidekarte",
+  "Bell Clapper": "Glockenklöppel",
+  "Bramble Sap": "Dornensaft",
+  "Vessa's Old Coin": "Vessas alte Münze",
+  "Hexer's Chalk": "Hexerkreide",
+  "Village Goodwill": "Dank des Dorfes",
+  "Minor Health Potion": "Kleiner Heiltrank",
+  "Minor Stamina Potion": "Kleiner Ausdauertrank",
+  "Mentor's totem": "Totem des Mentors",
+  "Grappling hook": "Enterhaken",
+  "Sigil of her god": "Zeichen ihrer Göttin",
+  "A letter never opened": "Ein nie geöffneter Brief",
+  "Torch": "Fackel",
+  "50 ft of rope": "15 m Seil",
+  "Basic supplies": "Grundausrüstung",
+  "Handful of gold": "Eine Handvoll Gold"
+ },
+ "gloss": {
+  "Duality Dice": "Zwei W12 in verschiedenen Farben: einer ist Hope, einer ist Fear. Beide würfeln, zusammenzählen, Modifikatoren addieren und mit der Difficulty vergleichen.",
+  "Hope": "Währung der Spieler (max. 6, Start 2). Du bekommst 1, wenn dein Hope-Würfel höher ist. Ausgeben, um eine Experience zu nutzen (+2), um zu helfen (Help an Ally: W6 Advantage würfeln) oder für Fähigkeiten.",
+  "Fear": "Währung der Spielleitung (max. 12). Die SL bekommt 1, wenn der Fear-Würfel eines Spielers höher ist. Ausgeben, um zu unterbrechen und zu handeln, um weitere Gegner ins Rampenlicht zu holen oder für Fear-Fähigkeiten.",
+  "Difficulty": "Die Zahl, die ein Wurf erreichen oder übertreffen muss. Gegner haben eine feste Difficulty, sonst legt die SL sie fest: 10 leicht, 12–13 normal, 15 schwer, 20 sehr schwer.",
+  "Evasion": "Wie schwer du zu treffen bist. Der Angriff eines Gegners (W20 + Angriffsbonus) muss sie erreichen oder übertreffen.",
+  "Thresholds": "Zwei Zahlen (Major/Severe). Schaden unter Major = 1 HP markieren. Mindestens Major = 2 HP. Mindestens Severe = 3 HP.",
+  "Armor Slots": "Nimmst du Schaden, markiere 1 Armor Slot, um ihn eine Stufe zu senken (Severe→Major→Minor→nichts). Wird bei einer Rast repariert.",
+  "Stress": "Geistige und körperliche Belastung. Manche Fähigkeiten kosten Stress, die SL kann dich Stress markieren lassen. Markierst du den letzten, bist du Vulnerable.",
+  "HP": "Hit Points (Lebenspunkte). Markierst du den letzten, musst du einen Death Move wählen.",
+  "Experience": "Eine kurze Formulierung wie „Hold the Line +2“. 1 Hope ausgeben, um sie zu einem passenden Wurf zu addieren. Vor dem Wurf ansagen.",
+  "Advantage": "Einen zusätzlichen W6 würfeln und addieren. Disadvantage: einen W6 würfeln und abziehen. Beide heben sich gegenseitig auf.",
+  "Spotlight": "Das Rampenlicht: auf wen die Geschichte gerade schaut. Es gibt keine Initiative; das Spotlight geht an den, der gerade passt oder lange nichts getan hat. Ein misslungener Wurf oder ein Wurf mit Fear gibt es der SL.",
+  "Reaction roll": "Ein Wurf, um etwas auszuweichen (Falle, Zauber). Bringt weder Hope noch Fear, und niemand kann helfen.",
+  "Group action": "Ein Charakter führt und würfelt. Alle anderen machen einen Reaktionswurf: jeder Erfolg gibt dem Anführer +1, jeder Fehlschlag −1.",
+  "Tag Team": "Einmal pro Sitzung und Spieler: 3 Hope ausgeben. Zwei Charaktere würfeln beide, dann wählt ihr eines der beiden Ergebnisse für beide Aktionen. Bei Treffer werden beide Schadenswürfe addiert.",
+  "Vulnerable": "Alle Würfe gegen dieses Ziel haben Advantage.",
+  "Restrained": "Kann sich nicht bewegen, aber von seinem Platz aus handeln.",
+  "Hidden": "Außer Sicht. Würfe gegen dich haben Disadvantage, bis du gesehen wirst oder angreifst.",
+  "Proficiency": "Wie viele Schadenswürfel du mit Waffen würfelst. Auf Stufe 1 ist das 1.",
+  "Spellcast Roll": "Ein Trait-Wurf mit dem Zauber-Trait deiner Klasse (z. B. Presence bei Finch).",
+  "Countdown": "Ein Würfel oder eine Reihe Kästchen, die herunterzählt. Bei 0 passiert etwas. Standard: sinkt bei jedem Aktionswurf. Fortschritt oder Konsequenz: sinkt je nach Wurfergebnis.",
+  "Minion": "Stirbt bei jedem Schaden. Für je X Schaden fällt ein weiterer Minion in der Nähe (X steht im Werteblock).",
+  "Horde": "Ein Schwarm, der als einer handelt. Ab halben HP macht er weniger Schaden.",
+  "Leader": "Befehligt andere Gegner und kann Verstärkung rufen.",
+  "Death move": "Markiert ein Charakter seinen letzten HP, wählt der Spieler: Blaze of Glory (eine letzte kritische Aktion, dann der Tod), Avoid Death (bewusstlos; Hope-Würfel würfeln, bei 1 gibt es eine Narbe) oder Risk It All (Duality Dice würfeln: Hope höher = aufstehen und heilen, Fear höher = Tod, Pasch = vollständig heilen).",
+  "Rest": "Short Rest (1 Stunde): jeder Charakter wählt 2 Downtime-Moves: 1W4+1 HP heilen, 1W4+1 Stress heilen, 1W4+1 Armor reparieren oder Prepare (+1 Hope, gemeinsam +2 für jeden). Die SL bekommt 1W4 Fear."
+ },
+ "acts": [
+  {
+   "t": "Hollowmere in der Dämmerung",
+   "read": [
+    "Hollowmere liegt dort, wo die Straße endet und der Briarwood beginnt. Zweihundert Jahre lang läutete jeden Abend die Silberglocke im Turm, und der Dornenwald hielt Abstand.",
+    "Vor drei Nächten wurde die Glocke gestohlen. Jetzt kriechen die Dornen jede Dämmerung näher. Letzte Nacht holten sie sich den Ziegenstall der Fennicks. Heute Nacht erreichen sie die Häuser.",
+    "Die Dorfälteste Maud Fennick steht im leeren Turm und hält das durchtrennte Seil. „Ihr vier“, sagt sie. „Ihr seid alles, was wir haben.“"
+   ],
+   "steps": [
+    "Vor dem Start: Gib jedem Spieler einen Charakterbogen. Lass ihn fünf Minuten lesen. Erklär nur drei Dinge: die zwei W12, Hope und die Experiences.",
+    "Jeder stellt seinen Charakter in zwei Sätzen vor: Name, Aussehen, eine Sache aus dem Hintergrund. Dann stellt jeder die Verbindungsfrage von seinem Bogen.",
+    "Lies den Text links vor. Dann frag: „Was tut ihr?“ und warte. Stille ist in Ordnung.",
+    "Versucht jemand etwas Riskantes, verlang einen Wurf: nenn den Trait, leg die Difficulty fest (im Zweifel 12), sag, was bei einem Fehlschlag passiert, dann würfeln lassen. Die Würfelhilfe rechts sagt dir, was das Ergebnis bedeutet.",
+    "Lass die Gruppe die drei Entscheidungen unten in ihren Rollen treffen. Zum Entscheiden braucht es keine Würfe, aber sie dürfen würfeln, um Dinge herauszufinden."
+   ],
+   "npcs": [
+    [
+     "Dorfälteste Maud Fennick",
+     "Alt, müde, scharfsinnig. Will die Glocke zurück, bevor die Dornen das Dorf holen. Bietet die letzten Schätze des Dorfes an."
+    ],
+    [
+     "Oren der Schmied",
+     "Brummig. Hat nachts einen Karren mit einer großen abgedeckten Form wegfahren sehen: vier Reiter, eine in feinem Ledermantel, einer mit grün leuchtendem Stab. Difficulty 12, um Details ohne Bestechung zu bekommen."
+    ],
+    [
+     "Pip",
+     "Zehn Jahre alt, viel zu mutig. Ist dem Karren bis zum Waldrand gefolgt und hat eine Kreidekarte gemalt. Erzählt es nur jemandem, der Pip wie eine erwachsene Person behandelt."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Wie finden sie die Spur der Diebe?",
+     "opts": [
+      {
+       "l": "Oren den Schmied befragen",
+       "e": "Er beschreibt die Reiter. Eine trug einen Mantel mit aufgestickten gezackten Messern."
+      },
+      {
+       "l": "Den leeren Glockenturm durchsuchen",
+       "e": "Grüne Kreidesymbole auf dem Boden: Jemand hat die Glocke verhext, bevor er sie abgeschnitten hat."
+      },
+      {
+       "l": "Pips Vertrauen gewinnen",
+       "e": "Pip zeigt eine Kreidekarte mit einer Abkürzung durch den Wald."
+      }
+     ]
+    },
+    {
+     "q": "Maud bietet an, was das Dorf noch hat. Was nehmen sie?",
+     "opts": [
+      {
+       "l": "Die letzten Heiltränke",
+       "e": "Vier kleine Tonfläschchen."
+      },
+      {
+       "l": "Das alte Horn des Glöckners",
+       "e": "Damit rief man das Dorf zusammen, bevor es die Glocke gab."
+      },
+      {
+       "l": "Nichts: Das Dorf braucht es mehr",
+       "e": "Maud kommen die Tränen."
+      }
+     ]
+    },
+    {
+     "q": "Die Dämmerung bricht an, die Dornen erreichen den Zaun. Bleiben sie und kämpfen?",
+     "opts": [
+      {
+       "l": "Am Zaun stehen (Übungskampf)",
+       "e": "Spiel den kurzen Kampf „Dornennacht“ unten. Gut, um das Kämpfen zu lernen."
+      },
+      {
+       "l": "Sofort aufbrechen",
+       "e": "Hinter sich hören sie den Zaun brechen, als sie den Wald betreten."
+      }
+     ]
+    }
+   ],
+   "enc": {
+    "name": "Dornennacht (optionaler Übungskampf)",
+    "note": "4 Tangle Brambles kriechen über den Zaun. Sie sind Minions: jeder Treffer tötet einen, und je 4 Schaden fällt ein weiterer in der Nähe. Nutz den Kampf zum Erklären: Angriffswurf gegen Difficulty 11, Schaden, und wie der W20-Angriff der SL gegen Evasion funktioniert. Gib einmal 1 Fear für Group Attack aus, damit die Spieler es sehen."
+   }
+  },
+  {
+   "t": "In den Briarwood",
+   "read": [
+    "Nach einer Stunde hat der Briarwood die Straße verschluckt. Dornen hängen wie Finger über dem Weg. Irgendwo vorne rauscht ein Fluss.",
+    "Die Karrenspuren sind tief. Was die Diebe tragen, ist schwer. Und sie haben es nicht eilig: Sie glauben, niemand folgt ihnen."
+   ],
+   "steps": [
+    "Dieser Akt bringt Countdowns bei. Durchquert die Gruppe den Fluss, starte einen Fortschritts-Countdown bei 4 (Tracker rechts). Jeder Wurf zählt herunter: Erfolg mit Hope 2, Erfolg mit Fear 1, kritisch 3, Fehlschläge 0.",
+    "Bei einem Fehlschlag mit Fear am Fluss darfst du 1 Fear für Undertow ausgeben: Der Charakter macht einen Agility-Reaktionswurf oder wird mitgerissen (1W6+1 Schaden, Vulnerable, bis er aus dem Wasser ist).",
+    "Auf halbem Weg finden sie den verletzten Banditen. Lass Wicks Spieler entscheiden, ob Wick ihn erkennt.",
+    "Wollen sie rasten, erklär den Short Rest: jeder Spieler wählt zwei Downtime-Moves. Du bekommst 1W4 Fear."
+   ],
+   "npcs": [
+    [
+     "Tobb",
+     "Ein junger Jagged-Knife-Handlanger mit gebrochenem Bein, von der Bande zurückgelassen. Verängstigt, geschwätzig, kennt das Lager."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Wie kommen sie über den Fluss?",
+     "opts": [
+      {
+       "l": "Den Fluss durchwaten",
+       "e": "Bringt den Fortschritts-Countdown (4) bei. Gefährlich, aber schnell."
+      },
+      {
+       "l": "Pips Abkürzung nehmen (nur mit der Karte)",
+       "e": "Durch einen alten Druidenhain. Still, unheimlich, sicher."
+      },
+      {
+       "l": "Der Straße außen herum folgen",
+       "e": "Sicher, aber langsam. Die Bande bekommt mehr Zeit."
+      }
+     ]
+    },
+    {
+     "q": "Tobb, ein verletzter Bandit, bettelt um Hilfe.",
+     "opts": [
+      {
+       "l": "Ihn heilen und zuhören",
+       "e": "Er zeichnet das Lager: ein Schütze auf der Steinbruchmauer, die Esse in der Mitte."
+      },
+      {
+       "l": "Ihm drohen",
+       "e": "Er verrät Vessas Schwäche: Sie kämpft nicht, wenn sie glaubt, ihre Beute zu verlieren."
+      },
+      {
+       "l": "Wick redet allein mit ihm",
+       "e": "Tobb erkennt Wick und gibt ihm seine alte Bandenmünze."
+      }
+     ]
+    },
+    {
+     "q": "Die Nacht bricht herein. Rasten sie?",
+     "opts": [
+      {
+       "l": "Short Rest",
+       "e": "Jeder wählt zwei Downtime-Moves. Du bekommst 1W4 Fear (würfeln)."
+      },
+      {
+       "l": "Die Nacht durchmarschieren",
+       "e": "Keine Rast, aber sie kommen an, bevor die Glocke eingeschmolzen ist."
+      }
+     ]
+    }
+   ],
+   "enc": {
+    "name": "Reißender Fluss (wenn sie durchwaten)",
+    "note": "Umgebung, Difficulty 10. Fortschritts-Countdown 4. Undertow (1 Fear ausgeben): Agility-Reaktionswurf, bei Fehlschlag 1W6+1 physischer Schaden, eine Close-Distanz flussabwärts gerissen, Vulnerable bis aus dem Fluss; bei Erfolg 1 Stress markieren."
+   }
+  },
+  {
+   "t": "Das Lager im Steinbruch",
+   "read": [
+    "Im Morgengrauen erreichen sie einen alten Steinbruch. In der Mitte steigt Rauch auf: eine behelfsmäßige Esse, rot glühend. Daneben, auf einem Karren, liegt die Silberglocke, halb unter einer Plane.",
+    "Banditen in Mänteln mit Gezackte-Messer-Abzeichen lungern herum. Auf einer Kiste in der Mitte sitzt eine Frau in feinem Ledermantel und putzt sich mit einem Wurfspeer die Nägel. Vessa Krell."
+   ],
+   "steps": [
+    "Das ist die Planungsszene. Lass die Spieler auskundschaften, reden und planen. Nicht hetzen, das ist der spaßige Teil.",
+    "Schleichen sie gemeinsam, nutz einen Gruppenwurf: einer führt und würfelt, die anderen machen Reaktionswürfe (jeder Erfolg +1, jeder Fehlschlag −1 für den Anführer).",
+    "Jede Entscheidung unten verändert den finalen Kampf. Lies die Folgen laut vor, damit sie spüren, dass ihr Plan zählt.",
+    "Steht der Plan, geh zu Akt IV und bau den Kampf auf."
+   ],
+   "npcs": [
+    [
+     "Vessa Krell",
+     "Leutnantin der Jagged Knives. Charmant, gierig, praktisch. Will Silber, kein Blut. Kennt Wick."
+    ],
+    [
+     "Grell der Hexer",
+     "Alt, murmelnd, grün leuchtender Stab. Glaubt, die Glocke „singt falsch“."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Wie nähern sie sich?",
+     "opts": [
+      {
+       "l": "Hineinschleichen (Gruppenwurf)",
+       "e": "Wick führt. Klappt es, schlagen sie zuerst zu."
+      },
+      {
+       "l": "Hingehen und verhandeln",
+       "e": "Finch redet. Vessa ist neugierig und kommt herüber."
+      },
+      {
+       "l": "Das Vorratszelt anzünden",
+       "e": "Chaos! Die Hälfte der Banditen rennt zum Löschen."
+      }
+     ]
+    },
+    {
+     "q": "Was sabotieren sie zuerst?",
+     "opts": [
+      {
+       "l": "Die Esse löschen",
+       "e": "Eimer aus der Regentonne. Das Feuer zischt klein."
+      },
+      {
+       "l": "Den Klöppel der Glocke stehlen",
+       "e": "Wick steckt den eisernen Klöppel vom Karren ein."
+      },
+      {
+       "l": "Die Karrenpferde losschneiden",
+       "e": "Jetzt kann niemand mit der Glocke davonfahren."
+      }
+     ]
+    },
+    {
+     "q": "Ein letzter Moment, bevor es losgeht.",
+     "opts": [
+      {
+       "l": "Odile betet",
+       "e": "Alle spüren die Hand der Stillen Herrin auf der Schulter."
+      },
+      {
+       "l": "Finch summt das Glockenlied",
+       "e": "Alle schöpfen Mut, und Finch erinnert sich an die Hälfte der letzten Strophe."
+      },
+      {
+       "l": "Hilde legt einen Schwur ab",
+       "e": "„Heute fällt niemand.“ Hilde meint es ernst."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Die Glocke läutet wieder",
+   "read": [
+    "Vessa steht auf und lässt ihren Wurfspeer kreisen. „Wick“, sagt sie lächelnd, „du hast Freunde mitgebracht.“ Rund um die Esse werden Messer gezogen.",
+    "Am Rand des Steinbruchs kriechen die ersten Dornen über die Steine. Die Glocke liegt direkt dort auf dem Karren. Ein kräftiger Zug am Seil, und sie würde läuten."
+   ],
+   "steps": [
+    "Aufbau: Karren mit Glocke in die Mitte, Esse daneben, Vessa nah am Karren, Banditen drumherum. Wende jeden Showdown-Modifikator rechts an.",
+    "Starte drei Countdowns: Glocke läuten (Fortschritt), Die Esse (sinkt um 1 bei jedem Aktionswurf eines Charakters), Dornenflut (Schleife: jedes Mal bei 0 kommen 4 Tangle Brambles in Far-Reichweite herein, dann neu starten).",
+    "Glocke läuten: Ein Charakter neben dem Karren würfelt Strength oder Presence (Difficulty 13), um zu ziehen und zu läuten. Der Wurf zählt Glocke läuten wie einen Fortschritts-Countdown herunter. Bei 0 läutet die Glocke: Die Dornen fliehen und die Banditen verlieren den Mut.",
+    "Dein Zug: Misslingt einem Charakter ein Wurf oder würfelt er mit Fear, übernimm das Spotlight. Hol einen Gegner ins Spotlight (Angriff oder Fähigkeit). Gib 1 Fear aus für einen weiteren. Dann gib zurück: „Was tut ihr?“",
+    "Gib Fear aus! Das ist der Höhepunkt. 6 bis 12 Fear in diesem Kampf sind normal. Nutz Vessas More Where That Came From einmal und Coup de Grace, wenn jemand Vulnerable ist.",
+    "Markiert ein Charakter seinen letzten HP, lies die drei Death Moves aus dem Glossar vor und lass wählen."
+   ],
+   "npcs": [
+    [
+     "Vessa Krell",
+     "Jagged-Knife-Leutnantin. Schickt mit Tactician zwei Verbündete los. Lässt sich gern auf einen Handel ein, wenn sie verliert."
+    ]
+   ],
+   "enc": {
+    "name": "Finaler Kampf im Steinbruch",
+    "note": "Battle Points für 4 Charaktere: (3 × 4) + 2 = 14. Die Grundgruppe kostet 11, die Dornenflut fügt mit der Zeit mehr hinzu. Entscheidungen aus Akt I–III haben Gegner hinzugefügt oder entfernt."
+   },
+   "events": [
+    {
+     "tr": "Kampfbeginn, außer die Gruppe wusste, dass Vessa kommt",
+     "n": "Überraschung!",
+     "r": "Von der Steinbruchmauer regnen Messer und Pfeile.",
+     "x": "Du bekommst 2 Fear und das Spotlight geht sofort an einen Gegner."
+    },
+    {
+     "tr": "Vessa markiert ihren ersten HP",
+     "n": "More Where That Came From",
+     "r": "Vessa pfeift durch die Finger. Aus den Zelten rennen drei weitere Handlanger.",
+     "x": "Ihre Aktion ausgeben: 3 Jagged Knife Lackeys erscheinen in Far-Reichweite."
+    },
+    {
+     "tr": "Glocke läuten erreicht die Hälfte",
+     "n": "Der erste Ton",
+     "r": "Die Glocke erzittert und summt. Jede Dorne im Steinbruch hält inne.",
+     "x": "Tangle Brambles haben Disadvantage bis zum Ende des nächsten SL-Zugs. Finch erinnert sich an die letzte Strophe des Glockenlieds."
+    },
+    {
+     "tr": "Vessa markiert die Hälfte ihrer HP (wenn Tobb es verraten hat)",
+     "n": "Ein Handel",
+     "r": "„Schon gut! Schon gut. Nehmt eure Glocke. Ich nehme den Karren und meine Leute, und wir sind weg.“",
+     "x": "Stimmen die Charaktere zu, ziehen die Banditen ab und der Kampf endet. Ist Wick da, fügt sie hinzu: „Letzte Chance, nach Hause zu kommen, Wick.“"
+    },
+    {
+     "tr": "Die Esse erreicht 0",
+     "n": "Die Glocke bekommt einen Sprung",
+     "r": "Ein schrecklicher Ton, wie ein Schrei aus Metall. Ein Riss läuft durch das Silber.",
+     "x": "Die Glocke kann noch heimgebracht werden, läutet aber nicht mehr richtig. Glocke läuten kann nicht mehr abgeschlossen werden; die Dornen kommen weiter."
+    },
+    {
+     "tr": "Glocke läuten erreicht 0",
+     "n": "Die Glocke läutet wieder",
+     "r": "Der Klang rollt über den Steinbruch, hinunter in den Wald, bis nach Hollowmere. Die Dornen verdorren und fliehen.",
+     "x": "Alle Dornen verschwinden. Übrige Banditen fliehen oder ergeben sich. Der Kampf ist gewonnen."
+    }
+   ],
+   "win": [
+    "Sie bringen die Glocke auf Vessas eigenem Karren nach Hause. Hollowmere wartet an der Palisade, Laternen in der Hand.",
+    "In der Dämmerung läutet die Glocke wieder. Finch singt die letzte Strophe, und zum ersten Mal seit drei Tagen singt das ganze Dorf mit. Am Waldrand ziehen sich die Dornen zurück."
+   ],
+   "cracked": [
+    "Sie bringen die Glocke nach Hause, mit Sprung, aber ganz. Sie läutet nicht mehr, doch wenn der Wind durch den Riss weht, summt sie.",
+    "Maud legt eine Hand auf das Silber. „Wir finden einen Schmied, der sie flicken kann“, sagt sie. „Bis dahin singen wir.“"
+   ],
+   "lose": [
+    "Die Helden erwachen im Staub des Steinbruchs. Der Karren ist weg. Die Esse ist kalt und leer.",
+    "Schweigend gehen sie nach Hause. In der Dämmerung erlöschen am Waldrand von Hollowmere die letzten Laternen, eine nach der anderen."
+   ],
+   "after": "Frag jeden Spieler: Was tut dein Charakter am Morgen danach? Dann frag Finch nach der letzten Strophe des Glockenlieds und lass den Spieler sie erfinden."
+  }
+ ],
+ "gmx": [
+  {
+   "wenn": [
+    [
+     "Die Spieler wollen das Dorf überspringen und direkt in den Wald",
+     "Lass sie. Maud ruft ihnen nach, und sie bekommen keines ihrer Geschenke. Die Dornen brechen trotzdem hinter ihnen durch den Zaun (als hätten sie „Sofort aufbrechen“ gewählt)."
+    ],
+    [
+     "Jemand will im Dorf stehlen",
+     "Lass Finesse würfeln. Bei Erfolg gibt es einen Kleinen Heiltrank, und bei jedem Wurf mit Fear sieht Maud es. Der Dank des Dorfes geht verloren."
+    ],
+    [
+     "Die Spieler sind schüchtern und niemand redet",
+     "Stell jedem eine direkte Frage: „Hilde, du bist auf dem Posten eingeschlafen. Was hast du geträumt?“ Charaktere werden lebendig, wenn man nach ihnen fragt."
+    ]
+   ],
+   "dial": {
+    "easier": [
+     "Alle starten mit 3 Hope statt 2.",
+     "Dornennacht: nur 3 Dornen."
+    ],
+    "harder": [
+     "Dornennacht: eine fünfte Dorne und großzügig Fear ausgeben."
+    ]
+   },
+   "desc": [
+    "Das Glockenseil schwingt im leeren Turm, sauber durchtrennt.",
+    "In der Dämmerung wird das ganze Dorf still, aus Gewohnheit, und wartet auf eine Glocke, die nicht kommt.",
+    "Die Dornen machen ein Geräusch, als würde jemand durch die Zähne einatmen."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Jemand fällt in den Fluss und der Spieler gerät in Panik",
+     "Erinnere daran: Man kann Hope für eine Experience ausgeben oder einen Freund helfen lassen (W6 Advantage). Niemand ertrinkt an einem einzigen Wurf."
+    ],
+    [
+     "Die Spieler töten Tobb",
+     "Ihre Entscheidung. Wick sollte 1 Stress markieren. Später spricht Vessa es an: „Ihr habt einen Jungen mit gebrochenem Bein getötet.“"
+    ],
+    [
+     "Sie wollen den Spuren folgen statt zu würfeln",
+     "Gut. Lass Hildes Spieler Instinct (12) würfeln, mit Advantage durch Steady. Bei Erfolg erfahren sie, wie viele Reiter es sind (vier plus Helfer)."
+    ]
+   ],
+   "dial": {
+    "easier": [
+     "Fluss-Countdown 3 statt 4.",
+     "Kein Undertow."
+    ],
+    "harder": [
+     "1 Fear ausgeben: 3 Tangle Brambles kommen am Ufer aus den Büschen."
+    ]
+   },
+   "desc": [
+    "Die Bäume wachsen hier in Spiralen, als hätte sie vor langer Zeit etwas verdreht.",
+    "Der Fluss hat die Farbe von starkem Tee und ist voller Steine, die wie Zähne aussehen.",
+    "Tobbs Bein ist falsch abgewinkelt. Er entschuldigt sich ständig."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Die Spieler haben einen Plan, der nicht aufgelistet ist",
+     "Lass ihn funktionieren. Nimm die nächstliegende Option für die Folgen oder erfinde selbst einen Modifikator und schreib ihn in die Notizen."
+    ],
+    [
+     "Sie wollen die Glocke ohne Kampf zurückverhandeln",
+     "Möglich! Vessa will Silber. Bieten sie etwas Wertvolleres (Finchs Laute? eine Schuld? Wicks Rückkehr?), lass Presence (13) würfeln. Bei Erfolg endet der Akt ohne Kampf. Sei fair beim Preis."
+    ],
+    [
+     "Jemand will allein auskundschaften",
+     "Wicks Cloaked und Shadow Stepper sind genau dafür gemacht. Lass Finesse würfeln; bei einem Fehlschlag mit Fear wird er entdeckt und der Kampf beginnt sofort."
+    ]
+   ],
+   "dial": {
+    "easier": [
+     "Zwei Sabotage-Optionen erlauben."
+    ],
+    "harder": [
+     "Einen zusätzlichen Jagged Knife Bandit in den finalen Kampf."
+    ]
+   },
+   "desc": [
+    "Die Esse riecht nach heißem Eisen und verbranntem Leder.",
+    "Vessa summt beim Warten. Es ist das Glockenlied, leicht falsch.",
+    "Die Glocke liegt auf der Seite, und das Morgenlicht lässt sie wie einen kleinen Mond leuchten."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Der Kampf ist zu leicht",
+     "Gib Fear aus: Coup de Grace auf einen Vulnerable-Charakter, oder zähl die Dornenflut herunter, damit jetzt Dornen kommen."
+    ],
+    [
+     "Der Kampf läuft schlecht und ein Charakter stirbt gleich",
+     "Erinnere an Prayer Dice, Rally und Tränke. Notfalls bietet Vessa den Handel auch ohne Tobbs Hinweis an."
+    ],
+    [
+     "Jemand will sofort die Glocke läuten",
+     "Lass es versuchen! Es ist der beste Plan. Aber jede Aktion am Karren heißt, dass niemand kämpft, und dafür darfst du sie zahlen lassen."
+    ],
+    [
+     "Die Spieler fragen, was Vessa tut",
+     "Sie ist praktisch: Sie geht auf den los, der läutet, schickt Handlanger auf die Heilerin und flieht, wenn die Glocke läutet."
+    ]
+   ],
+   "dial": {
+    "easier": [
+     "Glocke läuten startet bei 4.",
+     "Der Hexer nutzt Curse nicht."
+    ],
+    "harder": [
+     "Dornenflut-Schleife 3 statt 5.",
+     "+2 auf alle Schadenswürfe der Gegner."
+    ]
+   },
+   "desc": [
+    "Vessas Wurfspeer pfeift an einem Ohr vorbei und schlägt in den Karren.",
+    "Die Esse spuckt Funken, jedes Mal wenn jemand dagegen gestoßen wird.",
+    "Dornen strömen wie eine grüne Flut über den Rand des Steinbruchs, die Stacheln klicken."
+   ]
+  }
+ ],
+ "foes": {
+  "Jagged Knife Lieutenant": {
+   "name": "Vessa Krell (Jagged Knife Lieutenant)",
+   "desc": "Eine erfahrene Banditin in feinem Leder mit kräftiger Stimme und listigem Blick.",
+   "mot": "Einschüchtern, befehlen, profitieren, verstärken.",
+   "f": [
+    "Tactician (Aktion): 1 Stress markieren, um zusätzlich zwei Verbündete in Close-Reichweite ins Spotlight zu holen.",
+    "More Where That Came From (Aktion): 3 Jagged Knife Lackeys in Far-Reichweite herbeirufen.",
+    "Coup de Grace (Aktion): 1 Fear ausgeben, ein Vulnerable-Ziel in Close-Reichweite angreifen: 2W6+12 physischer Schaden und es markiert 1 Stress.",
+    "Momentum (Reaktion): Trifft sie einen Charakter, bekommst du 1 Fear."
+   ]
+  },
+  "Jagged Knife Bandit": {
+   "desc": "Ein gerissener Verbrecher im Mantel mit einem der gezackten Messer der Bande.",
+   "mot": "Fliehen, profitieren, stehlen, Rauch werfen.",
+   "f": [
+    "Climber (passiv): klettert so leicht, wie er rennt.",
+    "From Above (passiv): ein Standardangriff von oben macht stattdessen 1W10+1."
+   ]
+  },
+  "Jagged Knife Hexer": {
+   "name": "Grell (Jagged Knife Hexer)",
+   "desc": "Ein Bandit mit Stab und magischem Plunder, der seine Feinde verflucht.",
+   "mot": "Befehlen, verhexen, profitieren.",
+   "f": [
+    "Curse (Aktion): ein Ziel in Far-Reichweite verfluchen. Solange es verflucht ist, darfst du 1 Stress markieren, wenn es mit Hope würfelt, und den Wurf zu Fear machen.",
+    "Chaotic Flux (Aktion): bis zu 3 Ziele in Very-Close-Reichweite angreifen; 1 Stress markieren für 2W6+3 magischen Schaden an den Getroffenen."
+   ]
+  },
+  "Jagged Knife Sniper": {
+   "desc": "Ein schlaksiger Bandit, der mit Kurzbogen aus der Deckung schießt.",
+   "mot": "Hinterhalt, verstecken, profitieren, Position wechseln.",
+   "f": [
+    "Unseen Strike (passiv): trifft er, während er Hidden ist, macht er stattdessen 1W10+4."
+   ]
+  },
+  "Jagged Knife Lackey": {
+   "desc": "Ein Dieb in einfacher Kleidung mit kleinen Dolchen, will sich beweisen.",
+   "mot": "Fliehen, profitieren, Rauch werfen.",
+   "f": [
+    "Minion (3): jeder Schaden besiegt ihn; je 3 Schaden fällt ein weiterer in Reichweite.",
+    "Group Attack (Aktion): 1 Fear ausgeben, alle Lackeys in Close-Reichweite eines Ziels greifen gemeinsam an; je 2 Schaden, addiert."
+   ]
+  },
+  "Tangle Bramble": {
+   "desc": "Ein lebendiges, blutsaugendes Steppenläufer-Dornenknäuel.",
+   "mot": "Verbinden, aussaugen, umschlingen.",
+   "f": [
+    "Minion (4): jeder Schaden besiegt ihn; je 4 Schaden fällt ein weiterer in Reichweite.",
+    "Group Attack (Aktion): 1 Fear ausgeben, alle Brambles in Close-Reichweite eines Ziels greifen gemeinsam an; je 2 Schaden, addiert.",
+    "Drain and Multiply (Reaktion): Lässt sie ein Ziel HP markieren und sind 3+ Brambles in Close-Reichweite, verbinden sie sich zu einem Tangle Bramble Swarm (HP = Anzahl)."
+   ]
+  },
+  "Tangle Bramble Swarm": {
+   "desc": "Ein Knäuel blutsaugender Dornenbälle, jeder so groß wie ein Kürbis.",
+   "mot": "Verdauen, umschlingen, festhalten.",
+   "f": [
+    "Horde: ab halben HP macht der Angriff stattdessen 1W4+2.",
+    "Encumber (Reaktion): bei Treffer bekommt das Ziel einen Dornenmarker und ist Restrained; ab 3 Markern auch Vulnerable. Entfernen mit Finesse-Wurf (12 + Marker) oder Major-Schaden am Schwarm.",
+    "Crush (Aktion): 1 Stress markieren für 2W6+8 direkten physischen Schaden an einem Ziel mit 3+ Dornenmarkern."
+   ]
+  }
+ },
+ "cds": {
+  "bell": {
+   "n": "Glocke läuten",
+   "h": "Fortschritts-Countdown. Ein Charakter am Karren würfelt Strength oder Presence (13). Erfolg mit Hope −2, Erfolg mit Fear −1, kritisch −3, Fehlschlag 0. Bei 0 läutet die Glocke."
+  },
+  "forge": {
+   "n": "Die Esse",
+   "h": "Standard-Countdown: −1 bei jedem Aktionswurf eines Charakters. Bei 0 bekommt die Glocke einen Sprung."
+  },
+  "tide": {
+   "n": "Dornenflut",
+   "h": "Schleifen-Countdown: −1 bei jedem Aktionswurf. Bei 0 kommen 4 Tangle Brambles in Far-Reichweite herein, dann neu starten. Endet, wenn die Glocke läutet."
+  },
+  "river": {
+   "n": "Flussüberquerung",
+   "h": "Fortschritts-Countdown für Akt II. Erfolg mit Hope −2, Erfolg mit Fear −1, kritisch −3."
+  }
+ },
+ "guide": [
+  {
+   "h": "Vor der Sitzung (15 Minuten)",
+   "li": [
+    "Druck die vier Charakterbögen aus (PDFs im Chat). Einen pro Spieler.",
+    "Würfel: Jeder Spieler braucht zwei W12 in verschiedenen Farben (Hope und Fear). Du brauchst einen W20. Ebenfalls nützlich: W4, W6, W8, W10.",
+    "Marker: eine Handvoll Münzen oder Perlen für Hope (Spieler) und eine Schale für deine Fear.",
+    "Sicherheit: Einigt euch auf ein einfaches Werkzeug, z. B. „jeder darf jederzeit Stopp oder Überspringen sagen, ohne Begründung“. Frag, ob es etwas gibt, das niemand im Spiel haben will (Spinnen, Gewalt gegen Kinder …).",
+    "Lies Akt I einmal durch. Auswendig lernen musst du nichts; diese Seite führt dich durch jede Szene."
+   ]
+  },
+  {
+   "h": "Der Grundablauf",
+   "li": [
+    "1. Beschreib die Szene: Wo sind sie, was sehen, hören, riechen sie?",
+    "2. Stell Fragen und beantworte ihre. Sag ihnen, was ihre Charaktere offensichtlich wissen würden.",
+    "3. Sie sagen, was sie tun. Ist es leicht oder wäre ein Fehlschlag langweilig, klappt es einfach. Ist es riskant, verlang einen Wurf.",
+    "4. Zeig, wie sich die Welt verändert, dann zurück zu 1."
+   ]
+  },
+  {
+   "h": "Einen Wurf verlangen",
+   "li": [
+    "Wähl den Trait (Agility, Strength, Finesse, Instinct, Presence, Knowledge).",
+    "Leg die Difficulty fest: 10 leicht, 12 normal, 15 schwer, 20 sehr schwer. Gegen einen Gegner nimm seine Difficulty.",
+    "Sag, was auf dem Spiel steht: „Wenn es misslingt, bemerkt dich die Wache.“",
+    "Der Spieler darf Hope für eine Experience (+2) ausgeben, andere dürfen helfen (1 Hope ausgeben, W6 würfeln und addieren).",
+    "Sie würfeln beide W12, zählen zusammen, addieren Modifikatoren und sagen z. B. „14 mit Fear“."
+   ]
+  },
+  {
+   "h": "Das Ergebnis lesen",
+   "li": [
+    "Erfolg mit Hope: „Ja, und …“ Es klappt und sie bekommen 1 Hope. Lass sie es beschreiben, dann zeig, wie die Welt reagiert.",
+    "Erfolg mit Fear: „Ja, aber …“ Es klappt, du bekommst 1 Fear und fügst einen kleinen Preis hinzu: 1 Stress markieren, ein Gegner handelt, ein neues Problem taucht auf.",
+    "Fehlschlag mit Hope: „Nein, aber …“ Es klappt nicht, aber sie bekommen 1 Hope. Du übernimmst das Spotlight für einen weichen Move.",
+    "Fehlschlag mit Fear: „Nein, und …“ Es geht schief, du bekommst 1 Fear und machst einen harten Move: Gefahr, Trennung, eine verlorene Chance.",
+    "Pasch (beide Würfel gleich): kritischer Erfolg! Automatisch geschafft mit Bonus, 1 Hope, 1 Stress heilen. Beim Angriff: zusätzlich der Maximalwert der Schadenswürfel."
+   ]
+  },
+  {
+   "h": "Dein Zug als SL (GM Moves)",
+   "li": [
+    "Du handelst, wenn jemandem etwas misslingt, jemand mit Fear würfelt, etwas mit klaren Folgen tut oder dich anschaut, was jetzt passiert.",
+    "Weiche Moves (nach Hope): eine Bedrohung ankündigen, eine unangenehme Wahrheit enthüllen, eine schwere Wahl anbieten, eine Frage stellen.",
+    "Harte Moves (nach Fear): ein Gegner greift an, jemand markiert Stress, die Gruppe wird getrennt, etwas Wichtiges geht verloren.",
+    "Im Kampf: hol einen Gegner ins Spotlight (in Close-Reichweite bewegen und angreifen oder eine Fähigkeit nutzen). 1 Fear für jeden weiteren Gegner. Dann: „Was tut ihr?“",
+    "Gib Fear großzügig aus: 2–4 in einer normalen Szene, 6–12 im finalen Kampf. Die Spieler erzeugen immer neue."
+   ]
+  },
+  {
+   "h": "Angriffe der Gegner und Schaden",
+   "li": [
+    "Würfle W20 + Angriffsbonus des Gegners. Erreicht oder übertrifft das die Evasion des Charakters, trifft er. Eine natürliche 20 ist kritisch (höchsten Würfelwert zum Schaden addieren).",
+    "Würfle den Schaden und vergleich mit den Schwellen des Charakters: unter Major = 1 HP, Major = 2 HP, Severe = 3 HP.",
+    "Der Charakter darf 1 Armor Slot markieren, um das eine Stufe zu senken. Manche Fähigkeiten erlauben mehr.",
+    "Treffen Charaktere Gegner, gelten dieselben Schwellen mit den Werten des Gegners. Minions sterben bei jedem Schaden."
+   ]
+  },
+  {
+   "h": "Wenn es schlecht läuft",
+   "li": [
+    "Wer seinen letzten Stress markiert, ist Vulnerable. Müsste er mehr Stress markieren, markiert er stattdessen HP.",
+    "Wer seinen letzten HP markiert, wählt einen Death Move: Blaze of Glory, Avoid Death oder Risk It All (siehe Glossar). In einem ersten One-Shot ist Avoid Death die freundliche Wahl.",
+    "Rasten: Short Rest = je 2 Downtime-Moves (1W4+1 HP, Stress oder Armor heilen oder Prepare für Hope); du bekommst 1W4 Fear."
+   ]
+  },
+  {
+   "h": "Tipps für die erste Spielleitung",
+   "li": [
+    "Du musst nicht jede Regel kennen. Im Zweifel entscheide, was in der Geschichte Sinn ergibt, und spiel weiter.",
+    "Frag die Spieler nach ihren Charakteren. „Wick, woher kennst du diesen Ort?“ macht das Spiel zu ihrem.",
+    "Jeder Wurf soll zählen. Würde bei einem Fehlschlag nichts Interessantes passieren, lass nicht würfeln.",
+    "Gib das Spotlight herum. Hat jemand lange nichts getan, frag: „Und was machst du in der Zwischenzeit?“",
+    "Es ist okay, kurz innezuhalten und nachzuschauen. Spieler mögen eine SL, die sich einen Moment nimmt, um es richtig zu machen."
+   ]
+  }
+ ]
+}

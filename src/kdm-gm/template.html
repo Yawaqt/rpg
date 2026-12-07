@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDM Vignetten-Spielleitung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Spectral:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby tool with a grim tabletop mood
+   IDEA a GM screen made of stone and bone, lit by one lantern
+   PICTURE the act path: four stations along a lantern-lit trail, the current one burning, showdown stations marked in blood
+   COLOUR stone ground #15130f, bone ink #e9e1cf, blood red #b3261e, lantern glow #f2c46d only as light
+   TYPE Cinzel display + Spectral read-aloud + Inter for controls
+   LAYOUT title + scenario tabs + view switch, act path full width; two columns (act | sheet); stacked on phone */
+:root{color-scheme:dark;--bg:#15130f;--stone:#211e18;--stone2:#2b2720;--line:#3d372d;--ink:#e9e1cf;--mute:#a89f8c;--blood:#b3261e;--blood2:#e0544a;--glow:#f2c46d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:20px max(4vw,16px) 0;max-width:1320px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.head h1{font-size:clamp(28px,4vw,44px);font-weight:800}
+.head p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--stone);border-radius:6px;font-family:Cinzel,serif;font-weight:600}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.views{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;width:max-content;max-width:100%;overflow:hidden}
+.views button{min-height:44px;padding:8px 18px;border:0;background:var(--stone);font-weight:600}
+.views button[aria-pressed=true]{background:var(--glow);color:#2a1d08}
+.trail{position:relative;margin:18px 0 4px;padding:26px 0 8px}
+.trail svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stations{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0 4px 6px;text-align:center}
+.lamp{width:46px;height:46px;border-radius:50%;background:var(--stone2);border:2px solid var(--line);display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;color:var(--mute);transition:box-shadow .4s}
+.st.sd .lamp{border-color:var(--blood)}
+.st .nm{font-family:Cinzel,serif;font-size:14px;color:var(--mute);line-height:1.2}
+.st .ty{font-size:12px;color:var(--mute)}
+.st.sd .ty{color:var(--blood2)}
+.st.done .lamp{border-color:var(--mute);color:var(--ink)}
+.st.on .lamp{background:radial-gradient(circle at 50% 40%,#fff3c9,var(--glow) 45%,#9a6a22);border-color:var(--glow);color:#2a1d08;box-shadow:0 0 0 6px rgba(242,196,109,.12),0 0 34px 6px rgba(242,196,109,.35)}
+.st.on .nm{color:var(--ink)}
+@media(max-width:600px){.st .nm{font-size:12px}.lamp{width:38px;height:38px}.st .ty{display:none}}
+</style>
+<header class="top">
+  <div class="head">
+    <div>
+      <h1 id="title">Fang im Schnee</h1>
+      <p id="sub"></p>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Vignette wählen"></nav>
+  </div>
+  <div class="vrow"><div class="views" role="group" aria-label="Ansicht / View"><button id="vGm" aria-pressed="true">Spielleitung</button><button id="vCh" aria-pressed="false">Charaktere</button></div><div class="views" role="group" aria-label="Sprache / Language"><button id="lDe" aria-pressed="true" lang="de">DE</button><button id="lEn" aria-pressed="false" lang="en">EN</button></div></div>
+  <div class="trail" id="trail">
+    <svg id="trailSvg" aria-hidden="true"></svg>
+    <div class="stations" id="stations"></div>
+  </div>
+</header>
+
+<style>
+.main{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--stone);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,26px)}
+.panel h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+.kick{color:var(--mute);font-size:14px;margin:0 0 14px}
+.read{font-family:Spectral,Georgia,serif;font-style:italic;font-size:18px;line-height:1.6;border-left:3px solid var(--glow);padding:4px 0 4px 16px;margin:10px 0 16px}
+.read p{margin:0 0 10px}
+.lbl{font-family:Cinzel,serif;font-weight:600;font-size:15px;color:var(--glow);display:block;margin-top:14px}
+.gm{margin:8px 0 0;padding-left:20px}
+.gm li{margin-bottom:6px}
+details.gmx{margin-top:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+details.gmx summary{cursor:pointer;padding:12px 14px;font-family:Cinzel,serif;font-weight:600;min-height:44px;list-style-position:inside}
+.gmx-b{padding:0 14px 14px}
+.gmx-b h4{font-family:Cinzel,serif;font-size:15px;margin:14px 0 6px;color:var(--glow)}
+.gmx-b dl{margin:0}
+.gmx-b dt{font-weight:600;margin-top:8px}
+.gmx-b dd{margin:2px 0 0 0;color:var(--ink);font-size:15px;padding-left:12px;border-left:2px solid var(--line)}
+.dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.dials div{background:var(--stone);border-radius:6px;padding:10px 12px;font-size:15px}
+.dials b{display:block;margin-bottom:4px}
+.dials ul,.descs{margin:0;padding-left:18px}
+.descs li{font-family:Spectral,serif;font-style:italic;font-size:16px;margin-bottom:4px}
+.choice{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.choice h3{font-size:18px;margin-bottom:10px}
+.cnum{color:var(--glow)}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--stone2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:44px}
+.opt b{font-family:Cinzel,serif;font-size:16px;display:block;margin-bottom:2px}
+.opt .fl{color:var(--mute);font-size:15px;display:block}
+.opt[aria-pressed=true]{border-color:var(--glow);background:#3a3122}
+.opt[aria-pressed=true] .fl{color:var(--ink)}
+.fxs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fx{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);white-space:normal}
+.fx.g{border-color:#7a6a3e}.fx.d{border-color:var(--blood);color:#ffc9c3}.fx.m{border-style:dashed}
+.roll{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.tbl td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.tbl td:first-child{white-space:nowrap;color:var(--glow);font-weight:600;width:4.5em}
+.tbl tr.hit td{background:#3a3122}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:var(--stone2)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn.red{border-color:var(--blood);color:var(--blood2)}
+.btn:disabled{opacity:.4;cursor:default}
+.outc{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input[type=text],textarea{font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.banner{margin:12px 0 0;padding:10px 14px;border-radius:8px;background:#3a1512;border:1px solid var(--blood);color:#ffd9d4;font-weight:600}
+.banner.ok{background:#2c2a17;border-color:var(--glow);color:#fbecc4}
+.sdhead{margin-top:22px;padding-top:16px;border-top:2px solid var(--blood)}
+.sdhead h3{color:var(--blood2);font-size:20px}
+</style>
+<main class="main" id="gmView">
+  <section class="panel" id="act" aria-live="polite"></section>
+  <aside id="sheet"></aside>
+</main>
+
+<style>
+.sheet{display:grid;gap:16px}
+.sec h3{font-size:18px;margin-bottom:10px}
+.round{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rnum{font-family:Cinzel,serif;font-size:40px;font-weight:800;line-height:1;min-width:1.4em;text-align:center}
+.phase{font-size:14px;color:var(--mute)}
+.trk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.trk:first-of-type{border-top:0}
+.trk .n{font-weight:600}
+.trk .h{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.pips{grid-column:1/-1;display:flex;gap:4px}
+.pip{flex:1;height:10px;border-radius:3px;background:var(--stone2);border:1px solid var(--line)}
+.pip.f{background:var(--glow);border-color:var(--glow)}
+.trk.red .pip.f{background:var(--blood);border-color:var(--blood)}
+.pip.lim{box-shadow:inset 0 0 0 2px var(--blood2)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--stone2);font-size:20px;line-height:1}
+.step output{min-width:2ch;text-align:center;font-family:Cinzel,serif;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.mods{margin:0;padding-left:20px}
+.mods li{margin-bottom:6px}
+.mods .src{color:var(--mute);font-size:13px}
+.sv{border-top:1px solid var(--line);padding:10px 0}
+.sv:first-of-type{border-top:0}
+.sv-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;align-items:baseline}
+.sv-top b{font-family:Cinzel,serif;font-size:17px}
+.sv-top small{color:var(--mute);font-size:13px}
+.sv-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px;align-items:center}
+.mini{display:flex;align-items:center;gap:4px;font-size:14px}
+.mini button{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:var(--stone2)}
+.mini output{min-width:2ch;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.chip{min-height:36px;padding:4px 10px;border-radius:18px;border:1px solid var(--line);background:var(--stone2);font-size:14px}
+.chip[aria-pressed=true]{background:var(--glow);color:#2a1d08;border-color:var(--glow);font-weight:600}
+.sv.dead{opacity:.45}
+.sv.dead b{text-decoration:line-through}
+.chg{font-size:13px;color:var(--mute);margin-top:6px}
+.chg em{font-style:normal;color:var(--ink)}
+.eff{font-size:13px;color:var(--blood2);margin-top:4px}
+.ev{border-top:1px solid var(--line);padding:10px 0}
+.ev:first-of-type{border-top:0}
+.ev button.evb{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:0;min-height:44px}
+.box{flex:none;width:22px;height:22px;border:2px solid var(--mute);border-radius:4px;margin-top:2px}
+.ev.on .box{background:var(--blood);border-color:var(--blood)}
+.ev .tr{font-size:14px;color:var(--mute)}
+.ev .en{font-family:Cinzel,serif;font-weight:600}
+.ev .body{margin:8px 0 0 32px;font-size:15px}
+.ev .body i{font-family:Spectral,serif;font-size:17px;display:block;margin-bottom:4px}
+.dice{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.die{font-family:Cinzel,serif;font-size:34px;font-weight:800;min-width:1.6em;text-align:center}
+.dres{font-size:14px;color:var(--mute);flex-basis:100%}
+.log{max-height:220px;overflow:auto;font-size:14px;margin:0;padding:0;list-style:none}
+.log li{padding:4px 0;border-top:1px solid var(--line)}
+.log time{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+</style>
+
+<style>
+.chview{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px) 48px}
+.chview[hidden],.main[hidden]{display:none}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:20px}
+.card{background:#efe7d4;color:#1d1a15;border-radius:10px;padding:clamp(16px,2.4vw,24px);position:relative}
+.card.dead{opacity:.55}
+.card h2{font-size:30px;font-weight:800}
+.card .role{font-family:Spectral,serif;font-style:italic;font-size:17px;margin:2px 0 12px;color:#4b4335}
+.cstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.cs{border:1.5px solid #1d1a15;border-radius:6px;text-align:center;padding:6px 0 4px}
+.cs b{display:block;font-family:Cinzel,serif;font-size:22px;line-height:1}
+.cs span{font-size:11px;color:#4b4335}
+.cs.up{background:#1d1a15;color:#efe7d4}.cs.up span{color:#d9cfb9}
+.cs.dn{border-color:#9c1f17;color:#9c1f17}
+@media(max-width:480px){.cstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ctr{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-bottom:10px}
+.ctr b{font-family:Cinzel,serif}
+.card h4{font-family:Cinzel,serif;font-size:15px;margin:12px 0 4px;border-bottom:1px solid #b9ad94;padding-bottom:2px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:3px}
+.card .new{color:#7a4f00;font-weight:600}
+.card .gone{text-decoration:line-through;color:#8a7f6a}
+.card .dis{color:#9c1f17;font-weight:600}
+.card .note{font-size:13px;color:#4b4335;display:block;font-weight:400;text-decoration:none}
+.card .tip:hover::after,.card .tip:focus::after{background:#1d1a15}
+.card p{margin:0 0 6px;font-size:15px}
+.card .goal{border:1.5px solid #9c1f17;border-radius:8px;padding:8px 10px;margin-top:12px}
+.card .goal button{min-height:36px;margin-top:6px;border:1.5px solid #9c1f17;border-radius:6px;background:none;color:#9c1f17;padding:4px 10px;font-weight:600}
+.card .goal button[aria-pressed=true]{background:#9c1f17;color:#fff}
+.gloss{margin-top:24px}
+.gloss dl{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 16px;margin:10px 0 0}
+.gloss dt{font-weight:600}
+.gloss dd{margin:0;color:var(--mute)}
+@media(max-width:600px){.gloss dl{grid-template-columns:minmax(0,1fr)}.gloss dd{margin-bottom:8px}}
+.tip{position:relative;border-bottom:1px dotted currentColor;cursor:help}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:max-content;max-width:min(300px,78vw);background:#0d0c0a;color:#efe7d4;border:1px solid var(--glow);border-radius:6px;padding:8px 10px;font:400 14px/1.45 Inter,sans-serif;font-style:normal;text-decoration:none;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.5);pointer-events:none}
+.tip:focus{outline:2px solid var(--glow);outline-offset:1px}
+.fx.tip{border-bottom-style:solid}
+.foot{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 32px}
+</style>
+<section class="chview" id="chView" hidden></section>
+<p class="foot" id="foot"></p>
+
+<script>
+{
+/*DATA*/
+const T={
+de:{gm:"Spielleitung",ch:"Charaktere",foot:"Inoffizielles Fan-Szenario für Kingdom Death: Monster. Werte von Gear, Monstern und Red Witches stammen aus den Original-Karten und Regelheften. Der Spielstand bleibt in diesem Browser gespeichert.",
+ choose:"Vignette wählen",act:"Akt",finalSd:"Finaler Showdown",sd:"Showdown",dec:"Entscheidungen",storyAct:n=>"Erzählakt mit "+n+" Entscheidungen",
+ read:"Vorlesen",forGm:"Für die Spielleitung",gmx:"Spielleiter-Optionen",wenn:"Wenn die Spieler …",dials:"Stellschrauben während des Spiels",easier:"Wenn es zu schwer wird",harder:"Wenn es zu leicht wird",desc:"Beschreibungen zum Improvisieren",
+ beforeSd:"Vor dem Showdown",carryH:"Zuerst: Übertrag aus dem letzten Showdown",carryP:"Tote bleiben tot, Severe Injuries und Insanity bleiben. Survival wird auf 2 gesetzt, Blutkreise, Fesseln und Bleeding werden entfernt. Danach die Entscheidungen treffen.",carryB:"Übertrag anwenden",
+ roll:"W10 würfeln",result:"Ergebnis",outcome:"Ausgang und Epilog",win:"Sieg",lose:"Niederlage",bigYes:"Großer Sieg erreicht.",bigNo:"Kein großer Sieg.",goalsDone:"Erfüllte persönliche Ziele",none:"keine",groupDecides:"Die Gruppe entscheidet",
+ back:"Zurück",next:"Nächster Akt",round:"Runde",phase:p=>(p==="Monster"?"Monster":"Survivor")+" Phase",switchPhase:"Phase wechseln",endM:"Ende Monster Phase",
+ trackers:"Tracker",trackersPre:"Tracker (Startwerte für den Showdown)",lostAt:n=>"verloren bei "+n,lower:"senken",raise:"erhöhen",witchesOn:"Witches auf dem Board",lantern:"Ilse trägt die Laterne",lanternYes:"Ja, Glut −2 pro Runde",lanternNo:"Nein",tough:"Phoenix Toughness-Bonus",thread:"Den Faden durchtrennen (Critical Wound)",
+ mods:"Showdown-Modifikatoren",modsNone:"Noch keine. Entscheidungen fügen hier Regeln für den Showdown hinzu.",survivors:"Survivors",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",
+ holds:"Trägt das Bündel",dead:"Tot",young:"Jugend angenommen",rewind:"Zurückspulen",changed:"Geändert",fa:"FA",dis:"Disorder",events:"Story-Ereignisse",dice:"Würfel",scent:"Witterung",notRolled:"Noch nicht gewürfelt.",
+ log:"Protokoll",noLog:"Noch keine Einträge.",notes:"Notizen",notesPh:"Namen, Verletzungen, offene Fäden",reset:"Vignette zurücksetzen",resetSure:"Wirklich alles zurücksetzen?",
+ dust:"Zu Staub zerfallen. Kein Zurückspulen.",ageMov:"−1 Movement",ageStr:"−1 Strength, −1 Evasion",lostW:(n,l)=>n+" bei "+l+": Die Vignette ist verloren.",dark:"Finsternis: Survivors −1 Accuracy, Löwe +1 Accuracy und +1 Movement.",carrierDead:"Der Träger des Bündels ist tot: Die Vignette ist verloren.",allDead:"Alle Beschützer sind tot: Die Vignette ist verloren.",
+ chIntro:"Aktueller Stand aller Survivors, mit allen Änderungen aus den Entscheidungen. Neue Dinge sind hervorgehoben, verlorene durchgestrichen. Zum Ausdrucken gibt es die Startbögen als PDF; Änderungen dort von Hand eintragen.",
+ wp:"Weapon Proficiency",gear:"Gear",fas:"Fighting Arts",abs:"Abilities aus der Vignette",diss:"Disorders",special:"Spezialregeln",bg:"Hintergrund",goal:"Persönliches Ziel",goalDone:"Erfüllt",goalMark:"Als erfüllt markieren",keine:"Keine",gloss:"Gear und Abilities dieser Vignette",
+ all:"Alle",gets:"erhält",loses:"verliert",carries:"trägt das Bündel",sdPre:"Showdown: ",
+ lNext:"Weiter zu Akt ",lDec:"Entscheidung Akt ",lRoad:"Wegereignis gewürfelt: ",lCarry:"Übertrag angewendet: Survival 2, Fesseln, Bleeding und Kreise zurückgesetzt",lOut:"Ausgang: ",lEndL:n=>"Ende Monster Phase: Laternenglut −"+n,lEndW:n=>"Ende Monster Phase: "+n+" Blutkreis(e) gelegt (besiegte Witches mit − korrigieren)",lEnd:"Ende Monster Phase",
+ lLanOn:"Ilse trägt die Laterne",lLanOff:"Ilse stellt die Laterne ab",lThread:"Faden durchtrennt: Zeitspirale −1",lDust:n=>n+" zerfällt zu Staub",lDead:n=>n+" ist tot",lHold:n=>n+" trägt jetzt das Bündel",
+ lYoung:(n,f)=>n+" nimmt die Jugend an: Lebensjahre 0, Fighting Arts verloren"+(f?" (Versprechen: keine Spirale)":", Zeitspirale +1"),lRew:n=>n+" wird zurückgespult: Startfeld, knocked down, Survival 1, Lebensjahre −2, Zeitspirale +1",lEv:"Ereignis: ",lGoal:"Persönliches Ziel erfüllt: ",
+ scentYes:l=>`Witterung greift (1–${l}): Der Bündelträger wird Ziel.`,scentNo:l=>`Witterung greift nicht (1–${l}): normales Ziel.`,die:"W",rolled:t=>"W"+t+" gewürfelt.",cry:"Das Kind schreit"},
+en:{gm:"Game master",ch:"Characters",foot:"Unofficial fan scenario for Kingdom Death: Monster. Stats for gear, monsters and the Red Witches come from the original cards and rulebooks. Progress is saved in this browser.",
+ choose:"Choose vignette",act:"Act",finalSd:"Final showdown",sd:"Showdown",dec:"Decisions",storyAct:n=>"Story act with "+n+" decisions",
+ read:"Read aloud",forGm:"For the game master",gmx:"Game master options",wenn:"If the players …",dials:"Adjusting during play",easier:"If it gets too hard",harder:"If it gets too easy",desc:"Descriptions to improvise with",
+ beforeSd:"Before the showdown",carryH:"First: carry-over from the last showdown",carryP:"The dead stay dead, severe injuries and insanity remain. Survival is set to 2, blood circles, shackles and bleeding are removed. Then make the decisions.",carryB:"Apply carry-over",
+ roll:"Roll d10",result:"Result",outcome:"Outcome and epilogue",win:"Victory",lose:"Defeat",bigYes:"Great victory achieved.",bigNo:"No great victory.",goalsDone:"Fulfilled personal goals",none:"none",groupDecides:"The group decides",
+ back:"Back",next:"Next act",round:"Round",phase:p=>(p==="Monster"?"Monster":"Survivor")+" phase",switchPhase:"Switch phase",endM:"End of monster phase",
+ trackers:"Trackers",trackersPre:"Trackers (starting values for the showdown)",lostAt:n=>"lost at "+n,lower:"lower",raise:"raise",witchesOn:"Witches on the board",lantern:"Ilse carries the lantern",lanternYes:"Yes, glow −2 per round",lanternNo:"No",tough:"Phoenix toughness bonus",thread:"Cut the thread (critical wound)",
+ mods:"Showdown modifiers",modsNone:"None yet. Decisions add rules for the showdown here.",survivors:"Survivors",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",
+ holds:"Carries the bundle",dead:"Dead",young:"Accepted youth",rewind:"Rewind",changed:"Changed",fa:"FA",dis:"Disorder",events:"Story events",dice:"Dice",scent:"Scent",notRolled:"Not rolled yet.",
+ log:"Log",noLog:"No entries yet.",notes:"Notes",notesPh:"Names, injuries, loose threads",reset:"Reset vignette",resetSure:"Really reset everything?",
+ dust:"Turned to dust. No rewind.",ageMov:"−1 movement",ageStr:"−1 strength, −1 evasion",lostW:(n,l)=>n+" at "+l+": the vignette is lost.",dark:"Darkness: survivors −1 accuracy, lion +1 accuracy and +1 movement.",carrierDead:"The bundle carrier is dead: the vignette is lost.",allDead:"All protectors are dead: the vignette is lost.",
+ chIntro:"Current state of all survivors, with every change from the decisions. New things are highlighted, lost ones struck through. For printing there are the starting sheets as PDF; write changes on them by hand.",
+ wp:"Weapon proficiency",gear:"Gear",fas:"Fighting arts",abs:"Abilities from the vignette",diss:"Disorders",special:"Special rules",bg:"Background",goal:"Personal goal",goalDone:"Fulfilled",goalMark:"Mark as fulfilled",keine:"None",gloss:"Gear and abilities of this vignette",
+ all:"All",gets:"gains",loses:"loses",carries:"carries the bundle",sdPre:"Showdown: ",
+ lNext:"On to act ",lDec:"Decision act ",lRoad:"Road event rolled: ",lCarry:"Carry-over applied: survival 2, shackles, bleeding and circles reset",lOut:"Outcome: ",lEndL:n=>"End of monster phase: lantern glow −"+n,lEndW:n=>"End of monster phase: "+n+" blood circle(s) placed (correct with − for defeated witches)",lEnd:"End of monster phase",
+ lLanOn:"Ilse carries the lantern",lLanOff:"Ilse sets the lantern down",lThread:"Thread cut: time spiral −1",lDust:n=>n+" turns to dust",lDead:n=>n+" is dead",lHold:n=>n+" now carries the bundle",
+ lYoung:(n,f)=>n+" accepts youth: years 0, fighting arts lost"+(f?" (Promise: no spiral)":", time spiral +1"),lRew:n=>n+" is rewound: starting space, knocked down, survival 1, years −2, time spiral +1",lEv:"Event: ",lGoal:"Personal goal fulfilled: ",
+ scentYes:l=>`Scent applies (1–${l}): the bundle carrier becomes the target.`,scentNo:l=>`Scent doesn't apply (1–${l}): normal target.`,die:"d",rolled:t=>"d"+t+" rolled.",cry:"The Child Cries"}};
+const KEY="kdm-gm-v2";
+let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){all={}}
+let lang=all._lang==="en"?"en":"de";
+let cur=all._cur&&A.de[all._cur]?all._cur:"lion";
+let view=all._view==="ch"?"ch":"gm";
+let resetArm=false;
+const L=()=>T[lang];
+const AD=()=>A.de[cur];           // canonical (state, effects)
+const AX=()=>A[lang][cur];        // display
+const DD=()=>D.de[cur];
+const DX=()=>D[lang][cur];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROM=["I","II","III","IV"];
+const STATN={Movement:"Mov",Accuracy:"Acc",Strength:"Str",Evasion:"Eva",Luck:"Luck",Speed:"Spd"};
+const nm=x=>lang==="en"?((A.en[cur].names||{})[x]||x):x;
+const modT=x=>lang==="en"?(MODS[x]||x):x;
+const tipOf=x=>(TIPS[lang]||{})[x]||(AX().items||{})[x]||"";
+const tipSpan=(x,label)=>{const tp=tipOf(x),l=esc(label===undefined?nm(x):label);return tp?`<span class="tip" tabindex="0" data-tip="${esc(tp)}">${l}</span>`:l};
+const tipWords=txt=>esc(txt).replace(/\b(Dodge|Encourage|Surge|Dash)\b/g,w=>{const tp=tipOf(w);return tp?`<span class="tip" tabindex="0" data-tip="${esc(tp)}">${w}</span>`:w});
+const fresh=k=>{const t={};A.de[k].trackers.forEach(x=>t[x.id]=x.start);
+  const hi=A.de[k].holder?D.de[k].findIndex(c=>c.n==="Brann"):null;
+  return {act:0,round:1,phase:"Monster",t,ch:{},ev:{},holder:hi,lantern:false,mods:[],
+    sv:D.de[k].map(c=>({stats:{...c.stats},surv:c.surv,ins:c.ins,cou:c.cou,und:c.und,gear:[...c.gear],fa:[...c.fa],ab:[],dis:[],lost:[],dead:false,years:0,young:false,goal:false})),
+    log:[],notes:"",out:null,name:"",roll:null,dieV:null};};
+const S=()=>{if(!all[cur])all[cur]=fresh(cur);return all[cur]};
+const save=()=>{all._cur=cur;all._view=view;all._lang=lang;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}};
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const log=m=>{S().log.unshift([now(),m]);if(S().log.length>120)S().log.pop()};
+const tIdx=id=>AD().trackers.findIndex(x=>x.id===id);
+const tdef=id=>AD().trackers[tIdx(id)];
+const tname=id=>AX().trackers[tIdx(id)].n;
+const setT=(id,v)=>{const d=tdef(id);if(!d)return;S().t[id]=Math.max(d.min,Math.min(d.max,v))};
+const idx=n=>DD().findIndex(c=>c.n===n);
+const ACT=()=>AD().acts[S().act];
+const ACTX=()=>AX().acts[S().act];
+const loseAt=id=>{const a=ACT();return a.limit&&a.limit[id]!==undefined?a.limit[id]:tdef(id).lose};
+
+function fxText(f){
+  const [w,k,v]=f,t=L();
+  if(w==="mod")return ["m",t.sdPre+modT(k)];
+  if(w==="trk")return ["",tname(k)+" "+(v>0?"+":"")+v];
+  if(w==="holder")return ["",k+" "+t.carries];
+  const who=w==="all"?t.all:w;
+  if(k==="+gear")return ["g",who+" "+t.gets+" "+nm(v)];
+  if(k==="-gear")return ["g",who+" "+t.loses+" "+nm(v)];
+  if(k==="+fa")return ["g",who+": Fighting Art "+v];
+  if(k==="+ab")return ["g",who+": "+nm(v)];
+  if(k==="+dis")return ["d",who+": Disorder "+v];
+  const lab={surv:t.surv,ins:t.ins,cou:t.cou,und:t.und,years:t.years}[k]||k;
+  return ["",who+" "+(v>0?"+":"")+v+" "+lab];
+}
+function applyFx(list,sign,src){
+  const s=S();
+  for(const f of list){const [w,k,v]=f;
+    if(w==="mod"){if(sign>0)s.mods.push([k,src]);else{const i=s.mods.findIndex(m=>m[0]===k);if(i>=0)s.mods.splice(i,1)}continue}
+    if(w==="trk"){setT(k,s.t[k]+v*sign);continue}
+    if(w==="holder"){s.holder=sign>0?idx(k):idx("Brann");continue}
+    const targets=w==="all"?s.sv.map((_,i)=>i):[idx(w)];
+    for(const i of targets){const x=s.sv[i];if(!x)continue;
+      const arr={"+gear":"gear","+fa":"fa","+ab":"ab","+dis":"dis"}[k];
+      if(arr){if(sign>0)x[arr].push(v);else{const j=x[arr].lastIndexOf(v);if(j>=0)x[arr].splice(j,1)}}
+      else if(k==="-gear"){if(sign>0){const j=x.gear.indexOf(v);if(j>=0)x.gear.splice(j,1);x.lost.push(v)}else{x.gear.push(v);const j=x.lost.indexOf(v);if(j>=0)x.lost.splice(j,1)}}
+      else if(x.stats[k]!==undefined)x.stats[k]+=v*sign;
+      else if(k in x){if(w==="all"&&x.dead&&sign>0)continue;x[k]=Math.max(0,x[k]+v*sign)}
+    }}
+}
+const srcText=src=>{if(!Array.isArray(src))return src;const[ai,ci,oi]=src;return L().act+" "+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l};
+
+function tabs(){const t=L();
+  $("tabs").innerHTML=Object.keys(A.de).map(k=>`<button class="tab" data-sc="${k}" aria-pressed="${k===cur}">${esc(A[lang][k].name)}</button>`).join("");
+  $("tabs").setAttribute("aria-label",t.choose);
+  $("vGm").textContent=t.gm;$("vCh").textContent=t.ch;
+  $("vGm").setAttribute("aria-pressed",view==="gm");$("vCh").setAttribute("aria-pressed",view==="ch");
+  $("lDe").setAttribute("aria-pressed",lang==="de");$("lEn").setAttribute("aria-pressed",lang==="en");
+  $("foot").textContent=t.foot;document.documentElement.lang=lang;}
+function trail(){const s=S(),acts=AD().acts,t=L();
+  $("stations").innerHTML=acts.map((a,i)=>`<button class="st ${a.show?"sd":""} ${i<s.act?"done":""} ${i===s.act?"on":""}" data-act="${i}" aria-current="${i===s.act?"step":"false"}"><span class="lamp">${ROM[i]}</span><span class="nm">${esc(AX().acts[i].t)}</span><span class="ty">${a.show?(a.final?t.finalSd:t.sd):t.dec}</span></button>`).join("");
+  drawTrail();}
+const svg=$("trailSvg");
+function drawTrail(){const W=svg.clientWidth;if(!W)return;
+  const n=AD().acts.length,a=S().act,y=49;const xs=[...Array(n)].map((_,i)=>W*(i+.5)/n);
+  const seg=(m)=>{let p=`M${xs[0]},${y}`;for(let i=1;i<=m;i++){const mx=(xs[i-1]+xs[i])/2;p+=` Q${mx},${y-14} ${xs[i]},${y}`}return p};
+  svg.innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#f2c46d" stop-opacity=".22"/><stop offset="1" stop-color="#f2c46d" stop-opacity="0"/></radialGradient></defs><path d="${seg(n-1)}" fill="none" stroke="#3d372d" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`+(a>0?`<path d="${seg(a)}" fill="none" stroke="#f2c46d" stroke-width="3" stroke-linecap="round" opacity=".8"/>`:"")+`<circle cx="${xs[a]}" cy="${y}" r="70" fill="url(#gl)"/>`;}
+const trailObs=new ResizeObserver(drawTrail);trailObs.observe(svg);
+
+const readBlock=l=>`<div class="read">${l.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+function gmxBlock(){const g=AX().gmx[S().act],t=L();if(!g)return "";
+  let h=`<details class="gmx" open><summary>${t.gmx}</summary><div class="gmx-b">`;
+  if(g.wenn.length)h+=`<h4>${t.wenn}</h4><dl>${g.wenn.map(w=>`<dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd>`).join("")}</dl>`;
+  if(g.dial.leichter.length||g.dial.haerter.length)h+=`<h4>${t.dials}</h4><div class="dials"><div><b>${t.easier}</b><ul>${g.dial.leichter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><b>${t.harder}</b><ul>${g.dial.haerter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
+  if(g.desc.length)h+=`<h4>${t.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  return h+`</div></details>`;}
+function choicesBlock(){const s=S(),a=ACT(),ax=ACTX();let h="";
+  (a.choices||[]).forEach((c,ci)=>{const key=s.act+"-"+ci,sel=s.ch[key],cx=ax.choices[ci];
+    h+=`<div class="choice"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}"><b>${esc(cx.opts[oi].l)}</b><span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}</div></div>`});
+  return h;}
+function act(){
+  const s=S(),a=ACT(),ax=ACTX(),t=L();
+  let h=`<h2>${t.act} ${ROM[s.act]}: ${esc(ax.t)}</h2><p class="kick">${a.show?(a.final?t.finalSd:t.sd+" "+["","I","II"][s.act]):t.storyAct((a.choices||[]).length)}</p>`;
+  h+=`<span class="lbl">${t.read}</span>`+readBlock(ax.read);
+  h+=`<span class="lbl">${t.forGm}</span><ul class="gm">${ax.gm.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`;
+  h+=gmxBlock();
+  if(a.choices&&a.show)h+=`<div class="sdhead"><h3>${t.beforeSd}</h3></div>`;
+  if(a.carry)h+=`<div class="choice"><h3>${t.carryH}</h3><p class="kick">${t.carryP}</p><button class="btn red" id="carry">${t.carryB}</button></div>`;
+  h+=choicesBlock();
+  if(a.roll){const r=s.roll&&s.roll[0]===s.act?s.roll[1]:null;
+    h+=`<div class="choice"><h3>${esc(ax.roll.n)}</h3><table class="tbl">${ax.roll.rows.map(rw=>{const[lo,hi]=rw[0].split("–").map(Number);return `<tr class="${r&&r>=lo&&r<=hi?"hit":""}"><td>${rw[0]}</td><td>${esc(rw[1])}</td></tr>`}).join("")}</table><div class="roll"><button class="btn" id="wroll">${t.roll}</button>${r?`<span>${t.result}: <b>${r}</b></span>`:""}</div></div>`;}
+  if(a.final){
+    h+=`<div class="sdhead"><h3>${t.outcome}</h3></div><div class="outc"><button class="btn ${s.out==="win"?"pri":""}" data-out="win">${t.win}</button><button class="btn ${s.out==="lose"?"pri":""}" data-out="lose">${t.lose}</button></div>`;
+    if(s.out){h+=`<span class="lbl">${t.read}</span>`+readBlock(s.out==="win"?ax.win:ax.lose);
+      if(s.out==="win"){const big=bigWin();h+=`<div class="banner ${big?"ok":""}">${big?t.bigYes:t.bigNo} ${esc(ax.big)}</div>`}
+      const goals=DD().filter((c,i)=>s.sv[i].goal).map(c=>c.n);
+      h+=`<ul class="gm"><li>${esc(ax.camp[s.out==="win"?0:1])}</li><li>${t.goalsDone}: ${goals.length?esc(goals.join(", ")):t.none}.</li></ul>`;
+      h+=`<div class="choice"><h3>${esc(ax.name)}</h3><input type="text" id="endname" value="${esc(s.name)}" placeholder="${t.groupDecides}"></div>`;}
+  }
+  h+=`<div class="navrow"><button class="btn" id="prev" ${s.act===0?"disabled":""}>${t.back}</button><button class="btn pri" id="next" ${s.act===AD().acts.length-1?"disabled":""}>${t.next}</button></div>`;
+  $("act").innerHTML=h;
+}
+function bigWin(){const s=S();if(s.sv.some(x=>x.dead))return false;
+  if(cur==="lion")return s.t.glut>=1;if(cur==="phoenix")return s.t.spirale===0&&!s.sv.some(x=>x.young);
+  const bc=AD().bigc;if(bc)return bc.every(([id,op,v])=>op===">="?s.t[id]>=v:s.t[id]<=v);return true}
+function ageEff(y){const t=L();if(y>=6)return `<div class="eff">${t.dust}</div>`;const e=[];if(y>=2)e.push(t.ageMov);if(y>=4)e.push(t.ageStr);return e.length?`<div class="eff">${t.years}: ${e.join(" · ")}</div>`:""}
+function chgLine(x,i){const p=[],c=DD()[i],t=L();
+  const add=x.gear.filter(g=>!c.gear.includes(g));
+  if(add.length)p.push("+ "+add.map(g=>tipSpan(g)).join(", "));if(x.lost.length)p.push("− "+x.lost.map(g=>tipSpan(g)).join(", "));
+  const newFa=x.fa.filter(f=>!c.fa.includes(f));if(newFa.length)p.push(t.fa+": "+newFa.map(f=>tipSpan(f)).join(", "));
+  if(x.ab.length)p.push(x.ab.map(a=>tipSpan(a)).join(", "));if(x.dis.length)p.push(t.dis+": "+x.dis.map(d=>tipSpan(d)).join(", "));
+  return p.length?`<div class="chg"><em>${t.changed}:</em> ${p.join(" · ")}</div>`:"";}
+function sheet(){
+  const s=S(),d=AD(),a=ACT(),t=L();let h=`<div class="sheet">`;
+  if(a.show)h+=`<section class="panel sec"><h3>${t.round}</h3><div class="round"><span class="rnum">${s.round}</span><span class="phase">${esc(t.phase(s.phase))}</span><button class="btn" id="phase">${t.switchPhase}</button><button class="btn pri" id="endm">${t.endM}</button></div></section>`;
+  h+=`<section class="panel sec"><h3>${a.show?t.trackers:t.trackersPre}</h3>${d.trackers.map((tr,ti)=>{const v=s.t[tr.id],lim=tr.lose!==undefined?loseAt(tr.id):null,tx=AX().trackers[ti];return `<div class="trk ${tr.red?"red":""}"><span class="n">${esc(tx.n)}${lim!==null?` <small style="color:var(--mute);font-weight:400">· ${t.lostAt(lim)}</small>`:""}</span><span class="step"><button data-t="${tr.id}" data-d="-1" aria-label="${esc(tx.n)} ${t.lower}">−</button><output>${v}</output><button data-t="${tr.id}" data-d="1" aria-label="${esc(tx.n)} ${t.raise}">+</button></span><div class="pips">${[...Array(tr.max)].map((_,i)=>`<span class="pip ${i<v?"f":""} ${lim!==null&&i===lim-1?"lim":""}"></span>`).join("")}</div><span class="h">${esc(tx.h)}</span></div>`}).join("")}`;
+  if(d.witches&&a.wset)h+=`<div class="trk"><span class="n">${t.witchesOn}</span><span>${esc(a.wset.join(", "))}</span></div>`;
+  if(cur==="lion"&&a.show)h+=`<div class="trk"><span class="n">${t.lantern}</span><button class="chip" id="lantern" aria-pressed="${!!s.lantern}">${s.lantern?t.lanternYes:t.lanternNo}</button></div>`;
+  if(cur==="phoenix"&&a.show)h+=`<div class="trk"><span class="n">${t.tough}</span><output style="font-family:Cinzel,serif;font-size:22px;font-weight:800">+${s.t.spirale}</output><button class="btn" id="faden" style="grid-column:1/-1">${t.thread}</button></div>`;
+  h+=warn()+`</section>`;
+  h+=`<section class="panel sec"><h3>${t.mods}</h3>${s.mods.length?`<ul class="mods">${s.mods.map(m=>`<li>${esc(modT(m[0]))} <span class="src">(${esc(srcText(m[1]))})</span></li>`).join("")}</ul>`:`<p class="kick" style="margin:0">${t.modsNone}</p>`}</section>`;
+  h+=`<section class="panel sec"><h3>${t.survivors}</h3>${DD().map((c,i)=>{const x=s.sv[i],cx=DX()[i];
+    const st=(k,lab)=>`<span class="mini">${lab} <button data-s="${i}" data-k="${k}" data-d="-1" aria-label="${lab} ${t.lower}">−</button><output>${x[k]}</output><button data-s="${i}" data-k="${k}" data-d="1" aria-label="${lab} ${t.raise}">+</button></span>`;
+    let row=st("surv",t.surv)+st("ins",t.ins);if(d.years)row+=st("years",t.years);
+    let chips=`<button class="chip" data-dead="${i}" aria-pressed="${x.dead}">${t.dead}</button>`;
+    if(d.holder)chips=`<button class="chip" data-hold="${i}" aria-pressed="${s.holder===i}">${t.holds}</button>`+chips;
+    if(d.years&&a.show)chips=`<button class="chip" data-young="${i}" aria-pressed="${x.young}">${t.young}</button><button class="chip" data-rew="${i}">${t.rewind}</button>`+chips;
+    return `<div class="sv ${x.dead?"dead":""}"><div class="sv-top"><b>${esc(c.n)}</b><small>${esc(cx.role)}</small></div><div class="sv-row">${row}</div><div class="sv-row">${chips}</div>${chgLine(x,i)}${d.years?ageEff(x.years):""}</div>`}).join("")}</section>`;
+  if(a.events)h+=`<section class="panel sec"><h3>${t.events}</h3>${ACTX().events.map((e,i)=>{const k=s.act+"-"+i,on=!!s.ev[k];return `<div class="ev ${on?"on":""}"><button class="evb" data-ev="${k}" aria-pressed="${on}"><span class="box"></span><span><span class="en">${esc(e.n)}</span><br><span class="tr">${esc(e.tr)}</span></span></button>${on?`<div class="body"><i>${esc(e.r)}</i>${esc(e.x)}</div>`:""}</div>`}).join("")}</section>`;
+  const dv=s.dieV;
+  h+=`<section class="panel sec"><h3>${t.dice}</h3><div class="dice"><span class="die">${dv?dv[1]:"–"}</span><button class="btn" data-die="10">${t.die}10</button><button class="btn" data-die="6">${t.die}6</button>${cur==="lion"&&a.show?`<button class="btn" data-die="w">${t.scent}</button>`:""}<span class="dres">${dv?esc(dv[2]):t.notRolled}</span></div></section>`;
+  h+=`<section class="panel sec"><h3>${t.log}</h3><ul class="log">${s.log.length?s.log.map(l=>`<li><time>${esc(l[0])}</time>${esc(l[1])}</li>`).join(""):`<li>${t.noLog}</li>`}</ul><h3 style="margin-top:16px">${t.notes}</h3><textarea id="notes" placeholder="${t.notesPh}">${esc(s.notes)}</textarea><div class="navrow"><button class="btn red" id="reset">${resetArm?t.resetSure:t.reset}</button></div></section>`;
+  $("sheet").innerHTML=h+`</div>`;
+}
+function warn(){const s=S(),d=AD(),t=L();const w=[];
+  d.trackers.forEach(tr=>{const l=tr.lose!==undefined?loseAt(tr.id):undefined;if(l!==undefined&&s.t[tr.id]>=l&&ACT().show)w.push(t.lostW(tname(tr.id),l))});
+  if(cur==="lion"&&ACT().show&&s.t.glut===0)w.push(t.dark);
+  if(cur==="lion"&&s.holder!==null&&s.holder>=0&&s.sv[s.holder].dead)w.push(t.carrierDead);
+  if(s.sv.every((x,i)=>x.dead||(cur==="witch"&&DD()[i].n==="Sela")))w.push(t.allDead);
+  return w.map(x=>`<div class="banner">${esc(x)}</div>`).join("");}
+
+function chview(){
+  const s=S(),it=AX().items,t=L();
+  let h=`<p class="kick">${t.chIntro}</p><div class="chgrid">`;
+  h+=DD().map((c,i)=>{const x=s.sv[i],cx=DX()[i];
+    const st=Object.keys(c.stats).map(k=>{const v=x.stats[k],dv=v-c.stats[k];const sh=k==="Movement"?v:(v>=0?"+":"")+v;return `<div class="cs ${dv>0?"up":dv<0?"dn":""}"><b>${sh}</b><span>${STATN[k]}</span></div>`}).join("");
+    const note=k=>{const tp=tipOf(k);return tp?`<span class="note">${esc(tp)}</span>`:""};
+    const gear=[...x.gear.map(g=>`<li class="${c.gear.includes(g)?"":"new"}">${it[g]?esc(nm(g))+note(g):tipSpan(g)}</li>`),...x.lost.map(g=>`<li class="gone">${esc(nm(g))}</li>`)].join("");
+    const fa=x.fa.map(f=>`<li class="${c.fa.includes(f)?"":"new"}">${esc(f)}${note(f)}</li>`).join("")||`<li>${t.keine}</li>`;
+    const ab=x.ab.map(a=>`<li class="new">${esc(nm(a))}${note(a)}</li>`).join("");
+    const dis=x.dis.map(a=>`<li class="dis">${esc(a)}${note(a)}</li>`).join("");
+    return `<article class="card ${x.dead?"dead":""}"><h2>${esc(c.n)}${x.dead?" †":""}</h2><div class="role">${esc(cx.role)}</div><div class="cstats">${st}</div>
+    <div class="ctr"><span><b>${t.surv}</b> ${x.surv}</span><span><b>${t.ins}</b> ${x.ins}</span><span><b>${t.cou}</b> ${x.cou}</span><span><b>${t.und}</b> ${x.und}</span>${AD().years?`<span><b>${t.years}</b> ${x.years}</span>`:""}</div>
+    <p><b>${t.wp}:</b> ${esc(cx.wp)}</p>
+    <h4>${t.gear}</h4><ul>${gear}</ul><h4>${t.fas}</h4><ul>${fa}</ul>${ab?`<h4>${t.abs}</h4><ul>${ab}</ul>`:""}${dis?`<h4>${t.diss}</h4><ul>${dis}</ul>`:""}
+    <h4>${t.special}</h4><ul>${cx.special.map(z=>`<li>${tipWords(z)}</li>`).join("")}</ul>
+    <h4>${t.bg}</h4><p>${esc(cx.bg)}</p><p><i>${esc(cx.voice)}</i></p>
+    <div class="goal"><b>${t.goal}</b><p>${esc(cx.goal)}</p><button data-goal="${i}" aria-pressed="${x.goal}">${x.goal?t.goalDone:t.goalMark}</button></div></article>`}).join("");
+  h+=`</div><section class="panel gloss"><h3>${t.gloss}</h3><dl>${Object.entries(it).map(([k,v])=>`<dt>${esc(nm(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>`;
+  $("chView").innerHTML=h;
+}
+
+function render(){tabs();trail();$("title").textContent=AX().name;$("sub").textContent=AX().sub;document.title=lang==="en"?"KDM Vignette Game Master":"KDM Vignetten-Spielleitung";
+  $("gmView").hidden=view!=="gm";$("chView").hidden=view!=="ch";
+  if(view==="gm"){act();sheet()}else chview();save();}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const s=S(),d=AD(),t=L();
+  if(b.id!=="reset"&&resetArm){resetArm=false}
+  if(b.id==="lDe"){lang="de";render();return}
+  if(b.id==="lEn"){lang="en";render();return}
+  if(b.id==="vGm"){view="gm";render();return}
+  if(b.id==="vCh"){view="ch";render();return}
+  if(b.dataset.sc){cur=b.dataset.sc;render();return}
+  if(b.dataset.act!==undefined){s.act=+b.dataset.act;render();return}
+  if(b.id==="prev"){s.act--;render();window.scrollTo({top:0});return}
+  if(b.id==="next"){s.act++;log(t.lNext+ROM[s.act]+": "+AX().acts[s.act].t);if(d.acts[s.act].show){s.round=1;s.phase=d.acts[s.act].first||"Monster"}render();window.scrollTo({top:0});return}
+  if(b.dataset.ch){const key=b.dataset.ch,oi=+b.dataset.o,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];
+    if(old===oi)return;if(old!==undefined)applyFx(c.opts[old].fx,-1);applyFx(c.opts[oi].fx,1,[ai,ci,oi]);s.ch[key]=oi;log(t.lDec+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l);render();return}
+  if(b.id==="wroll"){const r=1+Math.floor(Math.random()*10);s.roll=[s.act,r];log(t.lRoad+r);render();return}
+  if(b.id==="carry"){s.sv.forEach(x=>{if(!x.dead)x.surv=2});AD().trackers.forEach(x=>s.t[x.id]=x.start);log(t.lCarry);render();return}
+  if(b.dataset.out){s.out=b.dataset.out;log(t.lOut+(s.out==="win"?t.win:t.lose));render();return}
+  if(b.dataset.t){setT(b.dataset.t,s.t[b.dataset.t]+(+b.dataset.d));render();return}
+  if(b.id==="phase"){const f=ACT().first||"Monster";s.phase=s.phase==="Monster"?"Survivor":"Monster";if(s.phase===f)s.round++;render();return}
+  if(b.id==="endm"){
+    if(cur==="lion"){const n=s.lantern?2:1;setT("glut",s.t.glut-n);log(t.lEndL(n))}
+    else if(cur==="witch"){const n=(ACT().wset||[]).length;setT("blut",s.t.blut+n);log(t.lEndW(n))}
+    else{const tk=AD().trackers.filter(x=>x.tick);if(tk.length){tk.forEach(x=>setT(x.id,s.t[x.id]+x.tick));log(t.lEnd+" · "+tk.map(x=>tname(x.id)+" "+(x.tick>0?"+":"")+x.tick).join(", "))}else log(t.lEnd)}
+    s.phase="Survivor";if((ACT().first||"Monster")==="Survivor")s.round++;render();return}
+  if(b.id==="lantern"){s.lantern=!s.lantern;log(s.lantern?t.lLanOn:t.lLanOff);render();return}
+  if(b.id==="faden"){setT("spirale",s.t.spirale-1);log(t.lThread);render();return}
+  if(b.dataset.s){const i=+b.dataset.s,k=b.dataset.k,x=s.sv[i];x[k]=Math.max(0,x[k]+(+b.dataset.d));
+    if(k==="years"&&x.years>=6&&!x.dead){x.dead=true;log(t.lDust(DD()[i].n))}render();return}
+  if(b.dataset.dead){const i=+b.dataset.dead;s.sv[i].dead=!s.sv[i].dead;if(s.sv[i].dead)log(t.lDead(DD()[i].n));render();return}
+  if(b.dataset.hold){s.holder=+b.dataset.hold;log(t.lHold(DD()[s.holder].n));render();return}
+  if(b.dataset.young){const i=+b.dataset.young,x=s.sv[i];if(!x.young){x.young=true;x.years=0;x.fa.length=0;
+      const free=x.ab.includes("Das Versprechen");if(!free)setT("spirale",s.t.spirale+1);log(t.lYoung(DD()[i].n,free))}else x.young=false;render();return}
+  if(b.dataset.rew){const i=+b.dataset.rew,x=s.sv[i];if(x.years>=6)return;x.dead=false;x.surv=1;x.years=Math.max(0,x.years-2);setT("spirale",s.t.spirale+1);log(t.lRew(DD()[i].n));render();return}
+  if(b.dataset.ev){const k=b.dataset.ev,[ai,ei]=k.split("-").map(Number),ev=d.acts[ai].events[ei];s.ev[k]=!s.ev[k];
+    if(s.ev[k]){log(t.lEv+AX().acts[ai].events[ei].n);if(ev.half)setT("blut",Math.floor(s.t.blut/2))}render();return}
+  if(b.dataset.goal){const i=+b.dataset.goal;s.sv[i].goal=!s.sv[i].goal;if(s.sv[i].goal)log(t.lGoal+DD()[i].n);render();return}
+  if(b.dataset.die){const ty=b.dataset.die;let r,txt;
+    if(ty==="w"){r=1+Math.floor(Math.random()*10);const ei=ACT().events.findIndex(x=>x.n==="Das Kind schreit");const cry=!!s.ev[s.act+"-"+ei];const lim=cry?7:4;txt=r<=lim?t.scentYes(lim):t.scentNo(lim)}
+    else{r=1+Math.floor(Math.random()*(+ty));txt=t.rolled(ty)}
+    s.dieV=[ty,r,txt];log((ty==="w"?t.scent:t.die+ty)+": "+r);render();return}
+  if(b.id==="reset"){if(!resetArm){resetArm=true;sheet();return}resetArm=false;all[cur]=fresh(cur);render();return}
+});
+document.addEventListener("input",e=>{const s=S();if(e.target.id==="notes"){s.notes=e.target.value;save()}if(e.target.id==="endname"){s.name=e.target.value;save()}});
+render();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daggerheart GM Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby tool, warm and encouraging for a first-time GM
+   IDEA a GM screen built around the two Duality Dice: gold Hope, violet Fear
+   PICTURE the act road with four waypoints, plus the large Fear bowl and the live dice result
+   COLOUR night slate ground #14161c, parchment ink #ece6d8, Hope gold #e8b54a, Fear violet #8f6bd6, danger red #d0564b
+   TYPE Fraunces display + Inter text
+   LAYOUT title, tabs and view switches; act road full width; two columns (scene | table tools); stacked on phone */
+:root{color-scheme:dark;--bg:#14161c;--card:#1d2029;--card2:#262a35;--line:#363b48;--ink:#ece6d8;--mute:#a7a293;--hope:#e8b54a;--fear:#8f6bd6;--red:#d0564b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.tip:focus-visible{outline:2px solid var(--hope);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1320px;margin:0 auto;padding:20px max(4vw,16px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px}
+.head h1{font-size:clamp(28px,4vw,44px);font-weight:800}
+.head p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content;max-width:100%;flex-wrap:wrap}
+.seg button{min-height:44px;padding:8px 16px;border:0;background:var(--card);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--hope);color:#22190a}
+.vrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.road{position:relative;margin:18px 0 4px;padding:26px 0 6px}
+.road svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stop{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0 4px 6px;text-align:center}
+.pin{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:2px solid var(--line);font-family:Fraunces,serif;font-weight:800;color:var(--mute)}
+.stop.fin .pin{border-color:var(--fear)}
+.stop.done .pin{border-color:var(--mute);color:var(--ink)}
+.stop.on .pin{background:var(--hope);border-color:var(--hope);color:#22190a;box-shadow:0 0 0 6px rgba(232,181,74,.15),0 0 30px rgba(232,181,74,.35)}
+.stop .nm{font-family:Fraunces,serif;font-size:14px;line-height:1.2;color:var(--mute)}
+.stop.on .nm{color:var(--ink)}
+.stop .ty{font-size:12px;color:var(--mute)}
+.stop.fin .ty{color:#b9a2ee}
+@media(max-width:600px){.stop .nm{font-size:12px}.stop .ty{display:none}.pin{width:38px;height:38px}}
+.sctabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.sctabs button{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.sctabs button[aria-pressed=true]{background:var(--hope);border-color:var(--hope);color:#1b1407}
+</style>
+<header class="top">
+  <div class="head">
+    <div><h1 id="title"></h1><p id="sub"></p></div>
+    <div class="seg" role="group" aria-label="Language / Sprache"><button id="lEn">EN</button><button id="lDe">DE</button></div>
+  </div>
+  <nav class="sctabs" id="sctabs" aria-label="Scenario"></nav>
+  <div class="vrow"><div class="seg" role="group" aria-label="View"><button id="vGm"></button><button id="vCh"></button><button id="vRu"></button></div></div>
+  <div class="road" id="road"><svg id="roadSvg" aria-hidden="true"></svg><div class="stops" id="stops"></div></div>
+</header>
+
+<style>
+.main{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:920px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,24px)}
+.panel h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+.kick{color:var(--mute);font-size:14px;margin:0 0 12px}
+.lbl{display:block;font-family:Fraunces,serif;font-weight:600;font-size:15px;color:var(--hope);margin:16px 0 6px}
+.read{font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.6;border-left:3px solid var(--hope);padding:2px 0 2px 16px;margin:6px 0}
+.read p{margin:0 0 10px}
+ol.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--card2);border:1px solid var(--hope);color:var(--hope);display:grid;place-items:center;font-weight:600;font-size:14px}
+.npc{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 14px;margin:0}
+.npc dt{font-weight:600}
+.npc dd{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:600px){.npc{grid-template-columns:minmax(0,1fr)}.npc dd{margin-bottom:8px}}
+details.gmx{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+details.gmx summary{cursor:pointer;padding:12px 14px;min-height:44px;font-family:Fraunces,serif;font-weight:600}
+.gb{padding:0 14px 14px}
+.gb h4{font-size:15px;color:var(--hope);margin:14px 0 6px}
+.gb dt{font-weight:600;margin-top:8px}
+.gb dd{margin:2px 0 0;padding-left:12px;border-left:2px solid var(--line);font-size:15px}
+.dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.dials div{background:var(--card);border-radius:8px;padding:10px 12px;font-size:15px}
+.dials ul,.descs{margin:4px 0 0;padding-left:18px}
+.descs li{font-family:Fraunces,serif;font-style:italic;margin-bottom:4px}
+.choice{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.choice h3{font-size:18px;margin-bottom:10px}
+.cn{color:var(--hope)}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:44px}
+.opt b{display:block;font-family:Fraunces,serif;font-size:16px}
+.opt .fl{display:block;color:var(--mute);font-size:15px}
+.opt[aria-pressed=true]{border-color:var(--hope);background:#332b1c}
+.opt[aria-pressed=true] .fl{color:var(--ink)}
+.fxs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fx{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.fx.g{border-color:#7d6a3e}.fx.f{border-color:var(--fear);color:#d6c7f7}.fx.m{border-style:dashed}.fx.r{border-color:var(--red);color:#f3c2bc}
+.enc{margin-top:20px;padding:14px;border-radius:10px;background:var(--bg);border:1px solid var(--fear)}
+.enc h3{font-size:18px;color:#c9b6f3;margin-bottom:6px}
+.enc ul{margin:6px 0;padding-left:18px}
+.bp{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.navrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card2)}
+.btn.pri{background:var(--hope);color:#22190a;border-color:var(--hope);font-weight:600}
+.btn.fear{border-color:var(--fear);color:#d6c7f7}
+.btn.red{border-color:var(--red);color:#f3c2bc}
+.btn:disabled{opacity:.4;cursor:default}
+.outc{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.banner{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:#3a1d1a;border:1px solid var(--red);color:#ffd9d4;font-weight:600}
+input[type=text],input[type=number],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;font-size:16px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.tip{border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(320px,80vw);background:#0b0c10;color:var(--ink);border:1px solid var(--hope);border-radius:8px;padding:8px 10px;font:400 14px/1.45 Inter,sans-serif;font-style:normal;white-space:normal;box-shadow:0 8px 20px rgba(0,0,0,.5);pointer-events:none}
+.fx.tip{border-bottom-style:solid}
+</style>
+<main class="main" id="gmView">
+  <section class="panel" id="scene" aria-live="polite"></section>
+  <aside id="tools"></aside>
+</main>
+
+<style>
+.tools{display:grid;gap:16px}
+.sec h3{font-size:18px;margin-bottom:10px}
+.fearrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fearnum{font-family:Fraunces,serif;font-size:44px;font-weight:800;color:#c9b6f3;line-height:1;min-width:1.4em;text-align:center}
+.pips{display:flex;gap:4px;flex-wrap:wrap}
+.pip{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);background:var(--card2);padding:0}
+.pip.on{background:var(--fear);border-color:var(--fear)}
+.pip.h.on{background:var(--hope);border-color:var(--hope)}
+.step{display:flex;gap:6px}
+.step button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card2);font-size:20px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card2);font-size:14px}
+.chip[aria-pressed=true]{background:var(--hope);color:#22190a;border-color:var(--hope);font-weight:600}
+.chip.c[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.dice{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.d12{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-family:Fraunces,serif;font-size:26px;font-weight:800}
+.d12.h{background:var(--hope);color:#22190a}.d12.f{background:var(--fear);color:#fff}
+.res{flex:1 1 14em}
+.res b{display:block;font-family:Fraunces,serif;font-size:22px}
+.res span{color:var(--mute);font-size:15px}
+.res.hope b{color:var(--hope)}.res.fear b{color:#c9b6f3}.res.crit b{color:#fff}
+.next{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg);font-size:15px}
+.pc{border-top:1px solid var(--line);padding:12px 0}
+.pc:first-of-type{border-top:0}
+.pc-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.pc-top b{font-family:Fraunces,serif;font-size:18px}
+.pc-top small{color:var(--mute);font-size:13px}
+.trow{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;font-size:14px}
+.trow>span:first-child{width:4.6em;color:var(--mute)}
+.bx{width:22px;height:22px;border-radius:4px;border:1.5px solid var(--line);background:var(--card2);padding:0}
+.bx.on{background:var(--red);border-color:var(--red)}
+.bx.s.on{background:#c98a3a;border-color:#c98a3a}
+.bx.a.on{background:#6c7891;border-color:#6c7891}
+.inv{font-size:13px;color:var(--mute);margin-top:6px}
+.inv button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:1px 8px;font-size:13px;margin:2px 2px 0 0;min-height:28px}
+.cd{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.cd:first-of-type{border-top:0}
+.cd .h{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.cd output{font-family:Fraunces,serif;font-size:26px;font-weight:800;min-width:1.5em;text-align:center}
+.cd.zero output{color:var(--red)}
+.foe{border-top:1px solid var(--line);padding:10px 0}
+.foe:first-of-type{border-top:0}
+.foe-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.foe-top b{font-family:Fraunces,serif}
+.foe.def{opacity:.45}
+.stat{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.foe details{margin-top:6px;font-size:14px}
+.foe details ul{margin:4px 0;padding-left:18px}
+.dmgrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.dmgrow input{width:5.5em}
+.ev{border-top:1px solid var(--line);padding:10px 0}
+.ev:first-of-type{border-top:0}
+.evb{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:0;min-height:44px}
+.box{flex:none;width:22px;height:22px;border:2px solid var(--mute);border-radius:4px;margin-top:2px}
+.ev.on .box{background:var(--fear);border-color:var(--fear)}
+.ev .en{font-family:Fraunces,serif;font-weight:600}
+.ev .tr{font-size:14px;color:var(--mute)}
+.ev .body{margin:8px 0 0 32px;font-size:15px}
+.ev .body i{display:block;font-family:Fraunces,serif;margin-bottom:4px}
+.mods{margin:0;padding-left:20px}
+.mods li{margin-bottom:6px}
+.mods small{color:var(--mute)}
+.log{max-height:220px;overflow:auto;list-style:none;margin:0;padding:0;font-size:14px}
+.log li{border-top:1px solid var(--line);padding:4px 0}
+.log time{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+</style>
+
+<style>
+.wide{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px) 40px}
+.wide[hidden],.main[hidden]{display:none}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,32em),1fr));gap:20px}
+.sheet{background:#f1ebdd;color:#1f1c17;border-radius:12px;padding:clamp(16px,2.4vw,24px)}
+.sheet h2{font-size:30px;font-weight:800}
+.sheet .role{color:#5b5446;margin:2px 0 12px;font-family:Fraunces,serif;font-style:italic}
+.traits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tr6{border:1.5px solid #1f1c17;border-radius:8px;text-align:center;padding:6px 0 4px}
+.tr6 b{display:block;font-family:Fraunces,serif;font-size:22px;line-height:1}
+.tr6 span{font-size:11px;color:#5b5446}
+@media(max-width:480px){.traits{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vit{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0;font-size:15px}
+.vit b{font-family:Fraunces,serif}
+.sheet h4{font-size:15px;margin:14px 0 4px;border-bottom:1px solid #c6bba3;padding-bottom:2px}
+.sheet ul{margin:0;padding-left:18px;font-size:15px}
+.sheet li{margin-bottom:4px}
+.sheet .note{display:block;font-size:13px;color:#5b5446}
+.sheet p{margin:0 0 6px;font-size:15px}
+.sheet .tip:hover::after,.sheet .tip:focus::after{background:#1f1c17;color:#f1ebdd}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:16px}
+.guide ul{margin:6px 0 0;padding-left:18px}
+.guide li{margin-bottom:6px}
+.gl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 16px;margin:10px 0 0}
+.gl dt{font-weight:600;color:var(--hope)}
+.gl dd{margin:0}
+@media(max-width:600px){.gl{grid-template-columns:minmax(0,1fr)}.gl dd{margin-bottom:8px}}
+.outtbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.outtbl td{border-top:1px solid var(--line);padding:8px;vertical-align:top}
+.outtbl td:first-child{white-space:nowrap;font-weight:600}
+.foot{font-size:13px;color:var(--mute);text-align:center;padding:0 16px 32px;max-width:900px;margin:0 auto}
+</style>
+<section class="wide" id="chView" hidden></section>
+<section class="wide" id="ruView" hidden></section>
+<p class="foot" id="foot"></p>
+
+<script>
+{
+/*DATA*/
+const T={
+en:{gm:"Game master",ch:"Characters",ru:"Rules in 5 minutes",act:"Act",story:"Story",fin:"Final fight",read:"Read aloud",steps:"Step by step",npcs:"People here",gmx:"If things go off-script",wenn:"If the players …",dials:"Adjusting during play",easier:"Too hard? Try",harder:"Too easy? Try",desc:"Descriptions to improvise with",
+ choose:"Choose",enc:"Encounter",bp:(a,b)=>`Battle points: ${a} of ${b}`,back:"Back",next:"Next act",outcome:"Outcome and epilogue",oWin:"The bell rings",oCrack:"Bell saved, but cracked",oLose:"Defeat",after:"To close the session",
+ fear:"Fear (GM)",fearH:"You gain 1 Fear on every roll with Fear. Spend it to interrupt, to spotlight extra enemies or for Fear features. Max 12. You start with 4 (one per player).",
+ roller:"Dice helper: a player rolls",who:"Who rolls?",trait:"Trait",diff:"Difficulty",adv:"Advantage",none:"none",advA:"advantage (+d6)",advD:"disadvantage (−d6)",cdTick:"Counts for countdown",cdNone:"none",exp:"Experiences (1 Hope each, +2)",roll:"Roll the dice",manual:"or enter rolled dice:",hopeD:"Hope die",fearD:"Fear die",use:"Use these",
+ rCrit:"Critical success!",rSH:"Success with Hope",rSF:"Success with Fear",rFH:"Failure with Hope",rFF:"Failure with Fear",
+ nCrit:"Automatic success with a bonus. They gain a Hope and clear a Stress. On an attack: add the maximum of the damage dice. Let them describe how awesome it is.",
+ nSH:"'Yes, and…' Let them describe the success, then show how the world reacts. They gained a Hope.",
+ nSF:"'Yes, but…' They succeed, you gained a Fear. Add a small cost: they mark a Stress, an enemy acts, or a new problem appears.",
+ nFH:"'No, but…' It doesn't work, but they gained a Hope. Take the spotlight and make a soft move: show a threat, offer a hard choice.",
+ nFF:"'No, and…' It goes wrong and you gained a Fear. Take the spotlight and make a hard move: an enemy attacks, danger, separation.",
+ noHope:"Not enough Hope for that Experience.",
+ atk:"Dice helper: an enemy attacks",attacker:"Attacker",target:"Target",atkRoll:"Roll attack",hit:"Hit!",miss:"Miss.",crit:"Natural 20: critical!",dmg:"Damage",markHP:n=>`Mark ${n} HP`,useArmor:n=>`Use 1 Armor Slot → ${n} HP`,
+ vs:"vs Evasion",pcs:"Characters",hope:"Hope",hp:"HP",stress:"Stress",armorS:"Armor",ev:"Evasion",thr:"Thresholds",conds:["Vulnerable","Restrained","Hidden"],potion:"drink",
+ cds:"Countdowns",reset:"reset",foes:"Enemies in this scene",foesNone:"No enemies in this scene.",dmgIn:"Damage dealt",apply:"apply",addFoe:"+ add",defeated:"defeated",
+ mins:n=>`Minion: any damage defeats it. Every ${n} damage defeats one more nearby.`,
+ events:"Story events",mods:"Showdown modifiers",modsNone:"None yet. Decisions add rules here.",log:"Log",noLog:"No entries yet.",notes:"Notes",notesPh:"Names, ideas, things to remember",resetAll:"Reset adventure",resetSure:"Really reset everything?",
+ all:"All",gets:"gets",loses:"loses",markS:"marks",fearFx:n=>`GM +${n} Fear`,cdFx:(n,v)=>`${n} ${v>0?"+":""}${v}`,foeAdd:"Final fight: + ",foeRem:"Final fight: − ",sd:"Showdown: ",hopeFx:"Hope",stressFx:"Stress",hpFx:"HP",
+ lDec:"Decision",lRoll:(p,t,o)=>`${p} rolled ${t}: ${o}`,lAtk:(a,p,r)=>`${a} attacks ${p}: ${r}`,lNext:"On to act ",
+ sheetIntro:"The current state of each character, including everything the decisions changed. For the table, print the PDF sheets.",
+ trait6:{"Agility":"Agility","Strength":"Strength","Finesse":"Finesse","Instinct":"Instinct","Presence":"Presence","Knowledge":"Knowledge"},
+ weapons:"Weapons",armorL:"Armor",expL:"Experiences",feats:"Class, subclass, ancestry and community",cards:"Domain cards",items:"Inventory",bg:"Background",play:"How to play",goal:"Personal goal",conn:"Connection question",sayings:"Three sayings (Dedicated)",spell:"Spellcast trait",prof:"Proficiency",
+ outT:"The five results",
+ attr:"This product includes materials from the Daggerheart System Reference Document 1.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.darringtonpress.com/license. There are no previous modifications by others. Unofficial fan adventure. Progress is saved in this browser."},
+de:{gm:"Spielleitung",ch:"Charaktere",ru:"Regeln in 5 Minuten",act:"Akt",story:"Erzählung",fin:"Finaler Kampf",read:"Vorlesen",steps:"Schritt für Schritt",npcs:"Personen hier",gmx:"Wenn es anders läuft als geplant",wenn:"Wenn die Spieler …",dials:"Anpassen während des Spiels",easier:"Zu schwer? Versuch",harder:"Zu leicht? Versuch",desc:"Beschreibungen zum Improvisieren",
+ choose:"Wählen",enc:"Begegnung",bp:(a,b)=>`Battle Points: ${a} von ${b}`,back:"Zurück",next:"Nächster Akt",outcome:"Ausgang und Epilog",oWin:"Die Glocke läutet",oCrack:"Glocke gerettet, aber mit Sprung",oLose:"Niederlage",after:"Zum Abschluss der Sitzung",
+ fear:"Fear (SL)",fearH:"Du bekommst 1 Fear bei jedem Wurf mit Fear. Ausgeben, um zu unterbrechen, weitere Gegner ins Spotlight zu holen oder für Fear-Fähigkeiten. Max. 12. Start: 4 (eine pro Spieler).",
+ roller:"Würfelhilfe: ein Spieler würfelt",who:"Wer würfelt?",trait:"Trait",diff:"Difficulty",adv:"Advantage",none:"keiner",advA:"Advantage (+W6)",advD:"Disadvantage (−W6)",cdTick:"Zählt für Countdown",cdNone:"keinen",exp:"Experiences (je 1 Hope, +2)",roll:"Würfeln",manual:"oder gewürfelte Werte eingeben:",hopeD:"Hope-Würfel",fearD:"Fear-Würfel",use:"Übernehmen",
+ rCrit:"Kritischer Erfolg!",rSH:"Erfolg mit Hope",rSF:"Erfolg mit Fear",rFH:"Fehlschlag mit Hope",rFF:"Fehlschlag mit Fear",
+ nCrit:"Automatisch geschafft, mit Bonus. 1 Hope und 1 Stress geheilt. Beim Angriff: Maximalwert der Schadenswürfel dazu. Lass beschreiben, wie großartig es ist.",
+ nSH:"„Ja, und …“ Lass den Erfolg beschreiben, dann zeig, wie die Welt reagiert. 1 Hope wurde gutgeschrieben.",
+ nSF:"„Ja, aber …“ Es klappt, du hast 1 Fear bekommen. Füg einen kleinen Preis hinzu: 1 Stress markieren, ein Gegner handelt oder ein neues Problem taucht auf.",
+ nFH:"„Nein, aber …“ Es klappt nicht, aber 1 Hope wurde gutgeschrieben. Übernimm das Spotlight für einen weichen Move: Bedrohung zeigen, schwere Wahl anbieten.",
+ nFF:"„Nein, und …“ Es geht schief, du hast 1 Fear bekommen. Übernimm das Spotlight für einen harten Move: Angriff, Gefahr, Trennung.",
+ noHope:"Nicht genug Hope für diese Experience.",
+ atk:"Würfelhilfe: ein Gegner greift an",attacker:"Angreifer",target:"Ziel",atkRoll:"Angriff würfeln",hit:"Treffer!",miss:"Daneben.",crit:"Natürliche 20: kritisch!",dmg:"Schaden",markHP:n=>`${n} HP markieren`,useArmor:n=>`1 Armor Slot nutzen → ${n} HP`,
+ vs:"gegen Evasion",pcs:"Charaktere",hope:"Hope",hp:"HP",stress:"Stress",armorS:"Armor",ev:"Evasion",thr:"Schwellen",conds:["Vulnerable","Restrained","Hidden"],potion:"trinken",
+ cds:"Countdowns",reset:"zurücksetzen",foes:"Gegner in dieser Szene",foesNone:"Keine Gegner in dieser Szene.",dmgIn:"Verursachter Schaden",apply:"anwenden",addFoe:"+ hinzufügen",defeated:"besiegt",
+ mins:n=>`Minion: jeder Schaden besiegt ihn. Je ${n} Schaden fällt ein weiterer in der Nähe.`,
+ events:"Story-Ereignisse",mods:"Showdown-Modifikatoren",modsNone:"Noch keine. Entscheidungen fügen hier Regeln hinzu.",log:"Protokoll",noLog:"Noch keine Einträge.",notes:"Notizen",notesPh:"Namen, Ideen, Dinge zum Merken",resetAll:"Abenteuer zurücksetzen",resetSure:"Wirklich alles zurücksetzen?",
+ all:"Alle",gets:"bekommt",loses:"verliert",markS:"markiert",fearFx:n=>`SL +${n} Fear`,cdFx:(n,v)=>`${n} ${v>0?"+":""}${v}`,foeAdd:"Finaler Kampf: + ",foeRem:"Finaler Kampf: − ",sd:"Showdown: ",hopeFx:"Hope",stressFx:"Stress",hpFx:"HP",
+ lDec:"Entscheidung",lRoll:(p,t,o)=>`${p} würfelt ${t}: ${o}`,lAtk:(a,p,r)=>`${a} greift ${p} an: ${r}`,lNext:"Weiter zu Akt ",
+ sheetIntro:"Der aktuelle Stand jedes Charakters, mit allem, was die Entscheidungen verändert haben. Für den Tisch die PDF-Bögen ausdrucken.",
+ trait6:{"Agility":"Agility","Strength":"Strength","Finesse":"Finesse","Instinct":"Instinct","Presence":"Presence","Knowledge":"Knowledge"},
+ weapons:"Waffen",armorL:"Rüstung",expL:"Experiences",feats:"Klasse, Unterklasse, Abstammung und Gemeinschaft",cards:"Domain-Karten",items:"Inventar",bg:"Hintergrund",play:"So spielst du",goal:"Persönliches Ziel",conn:"Verbindungsfrage",sayings:"Drei Leitsätze (Dedicated)",spell:"Spellcast-Trait",prof:"Proficiency",
+ outT:"Die fünf Ergebnisse",
+ attr:"Dieses Produkt enthält Material aus dem Daggerheart System Reference Document 1.0, © Critical Role, LLC., unter den Bedingungen der Darrington Press Community Gaming (DPCGL) License. Mehr unter https://www.darringtonpress.com/license. Keine früheren Änderungen durch Dritte. Inoffizielles Fan-Abenteuer. Der Spielstand bleibt in diesem Browser gespeichert."}};
+
+const KEY="dh-"+SID+"-v1";
+let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){all={}}
+let lang=all.lang==="de"?"de":"en",view=["gm","ch","ru"].includes(all.view)?all.view:"gm",resetArm=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=()=>T[lang],X=()=>L[lang],EN=L.en;
+const ROM=["I","II","III","IV"];
+const PCS=C.pcs.map(p=>p.n);
+const sgn=v=>(v>=0?"+":"")+v;
+const nm=x=>(X().names||{})[x]||x;
+const modT=x=>lang==="de"?(MODSDE[x]||x):x;
+function fresh(){const s={act:0,fear:4,ch:{},mods:[],cdAdj:{},cd:{},foeMod:[],inst:{},ev:{},out:null,name:"",log:[],notes:"",roll:null,atk:null,
+  pcs:C.pcs.map(p=>({hope:2,hp:0,stress:0,armor:0,items:[...p.items],conds:[]}))};return s}
+let S=all.s||fresh();
+const save=()=>{all.s=S;all.lang=lang;all.view=view;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}};
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const log=m=>{S.log.unshift([now(),m]);if(S.log.length>150)S.log.pop()};
+const pIdx=n=>PCS.indexOf(n);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* glossary links */
+const GL=()=>X().gloss;
+const ALIAS={"Armor Slot":"Armor Slots","Armor Slots":"Armor Slots","death moves":"Death move","death move":"Death move","Death Moves":"Death move","Death Move":"Death move","short rest":"Rest","Short Rest":"Rest","group action roll":"Group action","Gruppenwurf":"Group action","Spellcast Roll":"Spellcast Roll","Spellcast-Wurf":"Spellcast Roll","progress countdown":"Countdown","Fortschritts-Countdown":"Countdown","countdown":"Countdown","Countdown":"Countdown","countdowns":"Countdown","Countdowns":"Countdown","Tag Team":"Tag Team","reaction roll":"Reaction roll","Reaktionswurf":"Reaction roll","Hope":"Hope","Fear":"Fear","Evasion":"Evasion","Stress":"Stress","Vulnerable":"Vulnerable","Restrained":"Restrained","Hidden":"Hidden","Spotlight":"Spotlight","spotlight":"Spotlight","Experience":"Experience","Experiences":"Experience","Advantage":"Advantage","advantage":"Advantage","Disadvantage":"Advantage","disadvantage":"Advantage","Difficulty":"Difficulty","Minion":"Minion","minions":"Minion","Minions":"Minion","Horde":"Horde","thresholds":"Thresholds","Thresholds":"Thresholds","Schwellen":"Thresholds","Proficiency":"Proficiency","Duality Dice":"Duality Dice"};
+const AKEYS=Object.keys(ALIAS).sort((a,b)=>b.length-a.length);
+const ARE=new RegExp("(?<![\\w-])("+AKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![\\w-])","g");
+const linkT=txt=>esc(txt).replace(ARE,m=>{const k=ALIAS[m],d=GL()[k];return d?`<span class="tip" tabindex="0" data-tip="${esc(d)}">${m}</span>`:m});
+const tipOf=x=>X().feat[x]||X().cards[x]||X().items[x]||"";
+const tipSpan=(x,label)=>{const d=tipOf(x),l=esc(label===undefined?nm(x):label);return d?`<span class="tip" tabindex="0" data-tip="${esc(d)}">${l}</span>`:l};
+
+/* acts & effects */
+const ACT=()=>EN.acts[S.act],AX=()=>X().acts[S.act];
+const CDS=Object.keys(EN.cds);
+const cdStart=k=>EN.cds[k].start+(S.cdAdj[k]||0);
+const cdCur=k=>S.cd[k]===undefined||S.cd[k]===null?cdStart(k):S.cd[k];
+const actCds=()=>EN.acts[S.act].cds||[];
+const cdName=k=>X().cds[k].n;
+function fxText(f){const [w,k,v]=f,tt=t();
+  if(w==="mod")return["m",tt.sd+modT(k)];
+  if(w==="fear")return["f",tt.fearFx(k)];
+  if(w==="cd")return["",tt.cdFx(cdName(k),v)];
+  if(w==="foe")return["r",(k==="+"?tt.foeAdd:tt.foeRem)+v];
+  const who=w==="all"?tt.all:w;
+  if(k==="+item")return["g",`${who} ${tt.gets} ${nm(v)}`];
+  if(k==="hope")return["",`${who} ${sgn(v)} ${tt.hopeFx}`];
+  if(k==="stress")return[v>0?"r":"",`${who} ${v>0?tt.markS+" "+v:"−"+(-v)} ${tt.stressFx}`];
+  if(k==="hp")return["r",`${who} ${tt.markS} ${v} ${tt.hpFx}`];
+  return["",w+" "+k+" "+v];}
+function applyFx(list,sign,src){
+  for(const f of list){const [w,k,v]=f;
+    if(w==="mod"){if(sign>0)S.mods.push([k,src]);else{const i=S.mods.findIndex(m=>m[0]===k);if(i>=0)S.mods.splice(i,1)}continue}
+    if(w==="fear"){S.fear=clamp(S.fear+k*sign,0,12);continue}
+    if(w==="cd"){S.cdAdj[k]=(S.cdAdj[k]||0)+v*sign;if(S.cd[k]!=null)S.cd[k]=Math.max(0,S.cd[k]+v*sign);continue}
+    if(w==="foe"){const op=sign>0?k:(k==="+"?"-":"+");S.foeMod.push([op,v]);const list3=S.inst[3];if(list3){if(op==="+")list3.push(newInst(v));else{const j=list3.findIndex(x=>x.k===v&&!x.def);if(j>=0)list3.splice(j,1)}}continue}
+    const targets=w==="all"?PCS.map((_,i)=>i):[pIdx(w)];
+    for(const i of targets){const p=S.pcs[i];if(!p)continue;const c=C.pcs[i];
+      if(k==="+item"){if(sign>0)p.items.push(v);else{const j=p.items.lastIndexOf(v);if(j>=0)p.items.splice(j,1)}}
+      else if(k==="hope")p.hope=clamp(p.hope+v*sign,0,6);
+      else if(k==="stress")p.stress=clamp(p.stress+v*sign,0,c.stress);
+      else if(k==="hp")p.hp=clamp(p.hp+v*sign,0,c.hp);}}
+}
+const srcText=src=>{if(!Array.isArray(src))return src;const[ai,ci,oi]=src;return t().act+" "+ROM[ai]+": "+X().acts[ai].choices[ci].opts[oi].l};
+
+/* encounters */
+const FD=k=>C.foes[k],FX=k=>X().foes[k]||EN.foes[k];
+const fName=k=>(FX(k).name)||k;
+const newInst=k=>({k,hp:0,st:0,def:false});
+function insts(){const a=ACT();if(!a.enc||!a.enc.foes.length)return null;
+  if(!S.inst[S.act]){const l=[];a.enc.foes.forEach(([k,n])=>{for(let i=0;i<n;i++)l.push(newInst(k))});
+    if(S.act===3)S.foeMod.forEach(([op,k])=>{if(op==="+")l.push(newInst(k));else{const j=l.findIndex(x=>x.k===k);if(j>=0)l.splice(j,1)}});
+    S.inst[S.act]=l}
+  return S.inst[S.act]}
+function bpOf(list){let m=0,b=0;list.forEach(x=>{const d=FD(x.k);if(d.type==="Minion")m++;else b+=d.bp});return b+Math.ceil(m/4)}
+function planned(){const a=EN.acts[3];const l=[];a.enc.foes.forEach(([k,n])=>{for(let i=0;i<n;i++)l.push({k})});S.foeMod.forEach(([op,k])=>{if(op==="+")l.push({k});else{const j=l.findIndex(x=>x.k===k);if(j>=0)l.splice(j,1)}});return l}
+
+/* rendering */
+function header(){const tt=t();$("title").textContent=X().title;$("sub").textContent=X().sub;
+  $("vGm").textContent=tt.gm;$("vCh").textContent=tt.ch;$("vRu").textContent=tt.ru;
+  [["vGm","gm"],["vCh","ch"],["vRu","ru"]].forEach(([id,v])=>$(id).setAttribute("aria-pressed",view===v));
+  $("lEn").setAttribute("aria-pressed",lang==="en");$("lDe").setAttribute("aria-pressed",lang==="de");
+  $("foot").textContent=tt.attr;document.documentElement.lang=lang;document.title=X().title+(lang==="de"?" · SL-Schirm":" · GM screen");
+  $("stops").innerHTML=EN.acts.map((a,i)=>`<button class="stop ${a.kind==="final"?"fin":""} ${i<S.act?"done":""} ${i===S.act?"on":""}" data-act="${i}" aria-current="${i===S.act?"step":"false"}"><span class="pin">${ROM[i]}</span><span class="nm">${esc(X().acts[i].t)}</span><span class="ty">${a.kind==="final"?tt.fin:tt.story}</span></button>`).join("");
+  drawRoad();}
+const rsvg=$("roadSvg");
+function drawRoad(){const W=rsvg.clientWidth;if(!W)return;const n=4,a=S.act,y=49,xs=[0,1,2,3].map(i=>W*(i+.5)/n);
+  const seg=m=>{let p=`M${xs[0]},${y}`;for(let i=1;i<=m;i++){const mx=(xs[i-1]+xs[i])/2;p+=` Q${mx},${y+(i%2?16:-16)} ${xs[i]},${y}`}return p};
+  rsvg.innerHTML=`<path d="${seg(3)}" fill="none" stroke="#363b48" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`+(a?`<path d="${seg(a)}" fill="none" stroke="#e8b54a" stroke-width="3" stroke-linecap="round"/>`:"");}
+const roadObs=new ResizeObserver(drawRoad);roadObs.observe(rsvg);
+
+function scene(){const a=ACT(),ax=AX(),tt=t();
+  let h=`<h2>${tt.act} ${ROM[S.act]}: ${esc(ax.t)}</h2><p class="kick">${a.kind==="final"?tt.fin:tt.story}</p>`;
+  h+=`<span class="lbl">${tt.read}</span><div class="read">${ax.read.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+  h+=`<span class="lbl">${tt.steps}</span><ol class="steps">${ax.steps.map(s=>`<li>${linkT(s)}</li>`).join("")}</ol>`;
+  if(ax.npcs&&ax.npcs.length)h+=`<span class="lbl">${tt.npcs}</span><dl class="npc">${ax.npcs.map(n=>`<dt>${esc(n[0])}</dt><dd>${linkT(n[1])}</dd>`).join("")}</dl>`;
+  const g=X().gmx[S.act];
+  if(g)h+=`<details class="gmx"><summary>${tt.gmx}</summary><div class="gb"><h4>${tt.wenn}</h4><dl>${g.wenn.map(w=>`<dt>${esc(w[0])}</dt><dd>${linkT(w[1])}</dd>`).join("")}</dl><h4>${tt.dials}</h4><div class="dials"><div><b>${tt.easier}</b><ul>${(g.dial.easier||[]).map(x=>`<li>${linkT(x)}</li>`).join("")}</ul></div><div><b>${tt.harder}</b><ul>${(g.dial.harder||[]).map(x=>`<li>${linkT(x)}</li>`).join("")}</ul></div></div><h4>${tt.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>`;
+  (a.choices||[]).forEach((c,ci)=>{const key=S.act+"-"+ci,sel=S.ch[key],cx=ax.choices[ci];
+    h+=`<div class="choice"><h3><span class="cn">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}"><b>${esc(cx.opts[oi].l)}</b><span class="fl">${esc(cx.opts[oi].e)}</span><span class="fxs">${o.fx.map(f=>{const[cl,tx]=fxText(f);const d=f[1]==="+item"?tipOf(f[2]):"";return `<span class="fx ${cl} ${d?"tip":""}" ${d?`data-tip="${esc(d)}"`:""}>${esc(tx)}</span>`}).join("")}</span></button>`).join("")}</div></div>`});
+  if(a.enc){const ex=ax.enc||{};
+    const list=S.act===3?planned():a.enc.foes.flatMap(([k,n])=>Array(n).fill({k}));
+    const counts={};list.forEach(x=>counts[x.k]=(counts[x.k]||0)+1);
+    h+=`<div class="enc"><h3>${esc(ex.name||a.enc.name)}</h3>${list.length?`<ul>${Object.entries(counts).map(([k,n])=>`<li>${n} × ${esc(fName(k))} <span class="bp">(${FD(k).type})</span></li>`).join("")}</ul><p class="bp">${tt.bp(bpOf(list),14)}</p>`:""}<p style="margin:6px 0 0;font-size:15px">${linkT(ex.note||a.enc.note)}</p></div>`;}
+  if(a.kind==="final"){h+=`<div class="choice"><h3>${tt.outcome}</h3><div class="outc">${[["win",(ax.outs||{}).win||tt.oWin],["cracked",(ax.outs||{}).cracked||tt.oCrack],["lose",(ax.outs||{}).lose||tt.oLose]].map(([k,l])=>`<button class="btn ${S.out===k?"pri":""}" data-out="${k}">${l}</button>`).join("")}</div>`;
+    if(S.out)h+=`<span class="lbl">${tt.read}</span><div class="read">${ax[S.out].map(p=>`<p>${esc(p)}</p>`).join("")}</div><span class="lbl">${tt.after}</span><p>${esc(ax.after)}</p>`;
+    h+=`</div>`}
+  h+=`<div class="navrow"><button class="btn" id="prev" ${S.act===0?"disabled":""}>${tt.back}</button><button class="btn pri" id="next" ${S.act===3?"disabled":""}>${tt.next}</button></div>`;
+  $("scene").innerHTML=h;}
+
+function tools(){const tt=t(),a=ACT();let h=`<div class="tools">`;
+  h+=`<section class="panel sec"><h3>${tt.fear}</h3><div class="fearrow"><span class="fearnum">${S.fear}</span><div class="step"><button data-fear="-1" aria-label="Fear −1">−</button><button data-fear="1" aria-label="Fear +1">+</button></div><div class="pips">${[...Array(12)].map((_,i)=>`<button class="pip ${i<S.fear?"on":""}" data-fearset="${i+1}" aria-label="Fear ${i+1}"></button>`).join("")}</div></div><p class="kick" style="margin:8px 0 0">${linkT(tt.fearH)}</p></section>`;
+  h+=rollerHtml();
+  const il=insts();
+  if(il)h+=atkHtml(il);
+  h+=`<section class="panel sec"><h3>${tt.pcs}</h3>${C.pcs.map((c,i)=>pcRow(c,i)).join("")}</section>`;
+  const cds=actCds();
+  if(cds.length)h+=`<section class="panel sec"><h3>${tt.cds}</h3>${cds.map(k=>{const v=cdCur(k),cx=X().cds[k];return `<div class="cd ${v===0?"zero":""}"><b>${esc(cx.n)}</b><span class="step"><button data-cd="${k}" data-d="-1" aria-label="${esc(cx.n)} −1">−</button><output>${v}</output><button data-cd="${k}" data-d="1" aria-label="${esc(cx.n)} +1">+</button><button class="btn" data-cdr="${k}" style="min-width:auto">${tt.reset}</button></span><span class="h">${linkT(cx.h)} (Start ${cdStart(k)})</span></div>`}).join("")}</section>`;
+  h+=`<section class="panel sec"><h3>${tt.foes}</h3>${il?il.map((x,j)=>foeRow(x,j)).join("")+`<div class="dmgrow" style="margin-top:10px">${[...new Set([...il.map(x=>x.k),...(EN.acts[S.act].addFoes||[])])].map(k=>`<button class="chip" data-addfoe="${esc(k)}">${tt.addFoe} ${esc(fName(k).split(" (")[0])}</button>`).join("")}</div>`:`<p class="kick" style="margin:0">${tt.foesNone}</p>`}</section>`;
+  if(a.events)h+=`<section class="panel sec"><h3>${tt.events}</h3>${AX().events.map((e,i)=>{const k=S.act+"-"+i,on=!!S.ev[k];return `<div class="ev ${on?"on":""}"><button class="evb" data-ev="${k}" aria-pressed="${on}"><span class="box"></span><span><span class="en">${esc(e.n)}</span><br><span class="tr">${esc(e.tr)}</span></span></button>${on?`<div class="body"><i>${esc(e.r)}</i>${linkT(e.x)}</div>`:""}</div>`}).join("")}</section>`;
+  h+=`<section class="panel sec"><h3>${tt.mods}</h3>${S.mods.length?`<ul class="mods">${S.mods.map(m=>`<li>${linkT(modT(m[0]))} <small>(${esc(srcText(m[1]))})</small></li>`).join("")}</ul>`:`<p class="kick" style="margin:0">${tt.modsNone}</p>`}</section>`;
+  h+=`<section class="panel sec"><h3>${tt.log}</h3><ul class="log">${S.log.length?S.log.map(l=>`<li><time>${esc(l[0])}</time>${esc(l[1])}</li>`).join(""):`<li>${tt.noLog}</li>`}</ul><h3 style="margin-top:16px">${tt.notes}</h3><textarea id="notes" placeholder="${tt.notesPh}">${esc(S.notes)}</textarea><div class="navrow"><button class="btn red" id="reset">${resetArm?tt.resetSure:tt.resetAll}</button></div></section>`;
+  $("tools").innerHTML=h+`</div>`;}
+
+let R={pc:0,trait:"Agility",diff:12,adv:0,exps:[],cd:""};
+function rollerHtml(){const tt=t(),c=C.pcs[R.pc],cds=actCds().filter(k=>EN.cds[k].kind==="progress");
+  if(!cds.includes(R.cd))R.cd="";
+  let h=`<section class="panel sec"><h3>${tt.roller}</h3><div class="form">
+  <label>${tt.who}<select id="rPc">${C.pcs.map((p,i)=>`<option value="${i}" ${i===R.pc?"selected":""}>${p.n} (${S.pcs[i].hope} Hope)</option>`).join("")}</select></label>
+  <label>${tt.trait}<select id="rTrait">${Object.keys(c.traits).map(k=>`<option value="${k}" ${k===R.trait?"selected":""}>${tt.trait6[k]} ${sgn(c.traits[k])}${c.spell===k?" ✦":""}</option>`).join("")}</select></label>
+  <label>${tt.diff}<input id="rDiff" type="number" min="1" max="30" value="${R.diff}"></label>
+  <label>${linkT(tt.adv)}<select id="rAdv"><option value="0" ${R.adv===0?"selected":""}>${tt.none}</option><option value="1" ${R.adv===1?"selected":""}>${tt.advA}</option><option value="-1" ${R.adv===-1?"selected":""}>${tt.advD}</option></select></label>
+  ${cds.length?`<label>${tt.cdTick}<select id="rCd"><option value="">${tt.cdNone}</option>${cds.map(k=>`<option value="${k}" ${R.cd===k?"selected":""}>${esc(cdName(k))}</option>`).join("")}</select></label>`:""}
+  </div><div class="chk"><span class="kick" style="margin:0;align-self:center">${linkT(tt.exp)}:</span>${c.exp.map(([n,v],j)=>`<button class="chip" data-exp="${j}" aria-pressed="${R.exps.includes(j)}">${esc(n)} +${v}</button>`).join("")}</div>
+  <div class="navrow" style="margin-top:12px;justify-content:flex-start;align-items:center"><button class="btn pri" id="rRoll">${tt.roll}</button><span class="kick" style="margin:0">${tt.manual}</span><input id="rH" type="number" min="1" max="12" placeholder="${tt.hopeD}" style="width:7.5em"><input id="rF" type="number" min="1" max="12" placeholder="${tt.fearD}" style="width:7.5em"><button class="btn" id="rUse">${tt.use}</button></div>`;
+  if(S.roll){const r=S.roll;const cls=r.o==="crit"?"crit":(r.o==="sh"||r.o==="fh")?"hope":"fear";
+    h+=`<div class="dice"><span class="d12 h" title="${tt.hopeD}">${r.h}</span><span class="d12 f" title="${tt.fearD}">${r.f}</span><div class="res ${cls}"><b>${r.total} · ${esc({crit:tt.rCrit,sh:tt.rSH,sf:tt.rSF,fh:tt.rFH,ff:tt.rFF}[r.o])}</b><span>${esc(r.who)} · ${esc(r.calc)}</span></div></div><div class="next">${linkT({crit:tt.nCrit,sh:tt.nSH,sf:tt.nSF,fh:tt.nFH,ff:tt.nFF}[r.o])}${r.warn?`<div class="banner">${esc(r.warn)}</div>`:""}</div>`}
+  return h+`</section>`;}
+function doRoll(hd,fd){const tt=t(),c=C.pcs[R.pc],p=S.pcs[R.pc];
+  let warn="";const cost=R.exps.length;let expB=0;
+  if(cost>p.hope){warn=tt.noHope}else{p.hope-=cost;expB=R.exps.reduce((s,j)=>s+c.exp[j][1],0)}
+  const mod=c.traits[R.trait];let ad=0;if(R.adv)ad=(1+Math.floor(Math.random()*6))*R.adv;
+  const total=hd+fd+mod+expB+ad;
+  let o;if(hd===fd)o="crit";else{const ok=total>=R.diff;o=ok?(hd>fd?"sh":"sf"):(hd>fd?"fh":"ff")}
+  if(o==="crit"){p.hope=clamp(p.hope+1,0,6);p.stress=Math.max(0,p.stress-1)}
+  else if(o==="sh"||o==="fh")p.hope=clamp(p.hope+1,0,6);
+  else S.fear=clamp(S.fear+1,0,12);
+  actCds().filter(k=>EN.cds[k].auto).forEach(k=>{S.cd[k]=Math.max(0,cdCur(k)-1)});
+  if(R.cd){const step={crit:3,sh:2,sf:1,fh:0,ff:0}[o];S.cd[R.cd]=Math.max(0,cdCur(R.cd)-step)}
+  const calc=`${hd}+${fd} ${sgn(mod)} ${tt.trait6[R.trait]}${expB?` +${expB} Exp`:""}${ad?` ${sgn(ad)} ${ad>0?"adv":"dis"}`:""} vs ${R.diff}`;
+  S.roll={h:hd,f:fd,total,o,who:c.n,calc,warn};R.exps=[];
+  log(tt.lRoll(c.n,total,{crit:tt.rCrit,sh:tt.rSH,sf:tt.rSF,fh:tt.rFH,ff:tt.rFF}[o]));render();}
+
+let A2={i:0,pc:0};
+function atkHtml(il){const tt=t();const alive=il.map((x,j)=>[x,j]).filter(([x])=>!x.def);if(!alive.length)return "";
+  if(!alive.some(([,j])=>j===A2.i))A2.i=alive[0][1];
+  let h=`<section class="panel sec"><h3>${tt.atk}</h3><div class="form"><label>${tt.attacker}<select id="aFoe">${alive.map(([x,j])=>`<option value="${j}" ${j===A2.i?"selected":""}>${esc(fName(x.k).split(" (")[0])} #${j+1}</option>`).join("")}</select></label><label>${tt.target}<select id="aPc">${C.pcs.map((p,i)=>`<option value="${i}" ${i===A2.pc?"selected":""}>${p.n} (${linkless(tt.ev)} ${p.evasion})</option>`).join("")}</select></label></div><div class="navrow" style="justify-content:flex-start;margin-top:10px"><button class="btn fear" id="aRoll">${tt.atkRoll}</button></div>`;
+  if(S.atk){const r=S.atk,c=C.pcs[r.pc];h+=`<div class="next"><b>${r.d20} ${sgn(r.atk)} = ${r.tot} ${tt.vs} ${c.evasion}: ${r.hit?(r.nat20?tt.crit:tt.hit):tt.miss}</b>`;
+    if(r.hit){h+=`<div>${tt.dmg}: <b>${r.dmg}</b> (${esc(r.expr)}) → ${tt.thr} ${c.thr[0]}/${c.thr[1]}</div><div class="navrow" style="justify-content:flex-start;margin-top:8px"><button class="btn red" data-takehp="${r.hpN}" data-pc="${r.pc}">${tt.markHP(r.hpN)}</button>${r.hpN>0&&S.pcs[r.pc].armor<c.armor?`<button class="btn" data-takehp="${Math.max(0,r.hpN-1)}" data-pc="${r.pc}" data-arm="1">${tt.useArmor(Math.max(0,r.hpN-1))}</button>`:""}</div>`}
+    h+=`</div>`}
+  return h+`</section>`;}
+const linkless=s=>s;
+function rollExpr(expr,crit){const m=expr.match(/(\d*)d(\d+)\s*([+-]\s*\d+)?/);if(!m){const n=parseInt(expr)||0;return n}
+  const n=parseInt(m[1]||"1"),d=parseInt(m[2]),b=m[3]?parseInt(m[3].replace(/\s/g,"")):0;let s=0;for(let i=0;i<n;i++)s+=1+Math.floor(Math.random()*d);if(crit)s+=n*d;return s+b}
+function hpFrom(dmg,thr){if(dmg<=0)return 0;if(dmg>=thr[1])return 3;if(dmg>=thr[0])return 2;return 1}
+
+function pcRow(c,i){const p=S.pcs[i],tt=t();
+  const boxes=(k,max,cls)=>[...Array(max)].map((_,j)=>`<button class="bx ${cls} ${j<p[k]?"on":""}" data-box="${i}" data-k="${k}" data-v="${j+1}" aria-label="${k} ${j+1}"></button>`).join("");
+  const pots=p.items.map((it,j)=>`<button data-item="${i}" data-j="${j}">${tipSpan(it)}${/Potion/.test(it)?` · ${tt.potion}`:""}</button>`).join("");
+  return `<div class="pc"><div class="pc-top"><b>${c.n}</b><small>${c.cls} · ${linkT(tt.ev)} ${c.evasion} · ${linkT(tt.thr)} ${c.thr[0]}/${c.thr[1]}</small></div>
+  <div class="trow"><span>${linkT("Hope")}</span><span class="pips">${[...Array(6)].map((_,j)=>`<button class="pip h ${j<p.hope?"on":""}" data-box="${i}" data-k="hope" data-v="${j+1}" aria-label="Hope ${j+1}"></button>`).join("")}</span></div>
+  <div class="trow"><span>${tt.hp}</span>${boxes("hp",c.hp,"")}</div>
+  <div class="trow"><span>${linkT("Stress")}</span>${boxes("stress",c.stress,"s")}</div>
+  <div class="trow"><span>${tt.armorS}</span>${boxes("armor",c.armor,"a")}</div>
+  <div class="chk">${tt.conds.map(cd=>`<button class="chip c" data-cond="${i}" data-c="${cd}" aria-pressed="${p.conds.includes(cd)}">${linkT(cd)}</button>`).join("")}</div>
+  <div class="inv">${pots}</div></div>`;}
+function foeRow(x,j){const d=FD(x.k),fx=FX(x.k),tt=t();const mn=d.type==="Minion";const mx=mn?(+(((EN.foes[x.k]||{}).f||[]).join(" ").match(/Minion \((\d+)\)/)||[0,3])[1]):0;
+  return `<div class="foe ${x.def?"def":""}"><div class="foe-top"><b>${esc(fName(x.k))} #${j+1}</b><span class="stat">${linkT(d.type)} · ${linkT("Difficulty")} ${d.diff} · ${linkT("Thresholds")} ${d.thr} · ATK ${sgn(d.atk)}</span></div>
+  <div class="stat">${esc(d.att)}${d.exp?` · ${esc(d.exp)}`:""}</div>
+  ${mn?`<div class="stat">${linkT(tt.mins(mx))}</div>`:`<div class="trow"><span>HP</span>${[...Array(d.hp)].map((_,q)=>`<button class="bx ${q<x.hp?"on":""}" data-fbox="${j}" data-k="hp" data-v="${q+1}" aria-label="HP ${q+1}"></button>`).join("")}</div><div class="trow"><span>${linkT("Stress")}</span>${[...Array(d.stress)].map((_,q)=>`<button class="bx s ${q<x.st?"on":""}" data-fbox="${j}" data-k="st" data-v="${q+1}" aria-label="Stress ${q+1}"></button>`).join("")}</div>`}
+  <div class="dmgrow">${mn?"":`<input type="number" min="0" placeholder="${tt.dmgIn}" id="fd${j}" aria-label="${tt.dmgIn}"><button class="btn" data-fdmg="${j}">${tt.apply}</button>`}<button class="chip" data-fdef="${j}" aria-pressed="${x.def}">${tt.defeated}</button></div>
+  <details><summary>${esc(fx.desc)}</summary><div class="stat">${esc(fx.mot)}</div><ul>${fx.f.map(z=>`<li>${linkT(z)}</li>`).join("")}</ul></details></div>`;}
+
+function chview(){const tt=t();let h=`<p class="kick">${tt.sheetIntro}</p><div class="sheets">`;
+  h+=C.pcs.map((c,i)=>{const p=S.pcs[i],x=X().pcs[c.n];
+    return `<article class="sheet"><h2>${c.n}</h2><div class="role">${esc(x.role)} · ${esc(x.pron)} · ${c.anc} · ${c.com} · ${c.cls} (${c.sub})</div>
+    <div class="traits">${Object.entries(c.traits).map(([k,v])=>`<div class="tr6"><b>${sgn(v)}</b><span>${k}${c.spell===k?" ✦":""}</span></div>`).join("")}</div>
+    <div class="vit"><span><b>${linkT("Evasion")}</b> ${c.evasion}</span><span><b>HP</b> ${c.hp-p.hp}/${c.hp}</span><span><b>${linkT("Stress")}</b> ${p.stress}/${c.stress}</span><span><b>${tt.armorS}</b> ${c.armor-p.armor}/${c.armor}</span><span><b>${linkT("Thresholds")}</b> ${c.thr[0]}/${c.thr[1]}</span><span><b>${linkT("Hope")}</b> ${p.hope}</span><span><b>${linkT("Proficiency")}</b> ${c.prof}</span>${c.spell?`<span><b>${tt.spell}</b> ${c.spell}</span>`:""}</div>
+    <p>${esc(x.look)}</p>
+    <h4>${tt.weapons}</h4><ul>${c.weapons.map(w=>`<li><b>${w.n}</b> · ${w.t} · ${w.r} · ${w.d} · ${w.b}${w.f?` · <i>${w.f}</i>`:""}</li>`).join("")}</ul>
+    <h4>${tt.armorL}</h4><p>${c.armorN} (${c.armorF})</p>
+    <h4>${linkT(tt.expL)}</h4><ul>${c.exp.map(([n,v])=>`<li>${esc(n)} +${v}</li>`).join("")}</ul>
+    <h4>${tt.feats}</h4><ul>${c.features.map(f=>`<li><b>${f}</b><span class="note">${linkT(X().feat[f])}</span></li>`).join("")}</ul>
+    <h4>${tt.cards}</h4><ul>${c.cards.map(f=>`<li><b>${f}</b><span class="note">${linkT(X().cards[f])}</span></li>`).join("")}</ul>
+    <h4>${tt.items}</h4><ul>${p.items.map(it=>`<li>${esc(nm(it))}${X().items[it]&&!/Start|Starting/.test(X().items[it])?`<span class="note">${esc(X().items[it])}</span>`:""}</li>`).join("")}</ul>
+    ${x.sayings?`<h4>${tt.sayings}</h4><ul>${x.sayings.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
+    <h4>${tt.bg}</h4><p>${esc(x.bg)}</p><h4>${tt.play}</h4><p>${esc(x.play)}</p><h4>${tt.goal}</h4><p>${esc(x.goal)}</p><h4>${tt.conn}</h4><p>${esc(x.conn)}</p></article>`}).join("");
+  $("chView").innerHTML=h+`</div>`;}
+function ruview(){const tt=t(),G=X().guide;
+  let h=`<div class="guide">${G.map(s=>`<section class="panel"><h3>${esc(s.h)}</h3><ul>${s.li.map(x=>`<li>${linkT(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+  h+=`<section class="panel" style="margin-top:16px"><h3>Glossary · Glossar</h3><dl class="gl">${Object.entries(GL()).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>`;
+  $("ruView").innerHTML=h;}
+
+function renderSc(){const el=$("sctabs");if(!el)return;if(typeof CAMP!=="undefined"&&CAMP){el.hidden=true;return}
+  el.innerHTML=SIDS.map(k=>`<button data-sc="${k}" aria-pressed="${k===SID}">${esc(SC[k].L[lang].title)}</button>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(!b||b.dataset.sc===SID)return;try{localStorage.setItem("dh-sid",b.dataset.sc)}catch(_){}
+  const u=new URL(location.href);u.searchParams.set("s",b.dataset.sc);location.href=u.toString()});
+function render(){renderSc();header();$("gmView").hidden=view!=="gm";$("chView").hidden=view!=="ch";$("ruView").hidden=view!=="ru";
+  if(view==="gm"){scene();tools()}else if(view==="ch")chview();else ruview();save();}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const tt=t();
+  if(b.id!=="reset")resetArm=false;
+  if(b.id==="lEn"){lang="en";render();return}if(b.id==="lDe"){lang="de";render();return}
+  if(b.id==="vGm"){view="gm";render();return}if(b.id==="vCh"){view="ch";render();return}if(b.id==="vRu"){view="ru";render();return}
+  if(b.dataset.act!==undefined){S.act=+b.dataset.act;render();return}
+  if(b.id==="prev"){S.act--;render();scrollTo({top:0});return}
+  if(b.id==="next"){S.act++;log(tt.lNext+ROM[S.act]);render();scrollTo({top:0});return}
+  if(b.dataset.ch){const key=b.dataset.ch,oi=+b.dataset.o,[ai,ci]=key.split("-").map(Number),c=EN.acts[ai].choices[ci],old=S.ch[key];if(old===oi)return;
+    if(old!==undefined)applyFx(c.opts[old].fx,-1);applyFx(c.opts[oi].fx,1,[ai,ci,oi]);S.ch[key]=oi;log(tt.lDec+" "+ROM[ai]+": "+X().acts[ai].choices[ci].opts[oi].l);render();return}
+  if(b.dataset.out){S.out=b.dataset.out;render();return}
+  if(b.dataset.fear){S.fear=clamp(S.fear+(+b.dataset.fear),0,12);render();return}
+  if(b.dataset.fearset){const v=+b.dataset.fearset;S.fear=S.fear===v?v-1:v;render();return}
+  if(b.dataset.exp!==undefined){const j=+b.dataset.exp;R.exps=R.exps.includes(j)?R.exps.filter(x=>x!==j):[...R.exps,j];tools();return}
+  if(b.id==="rRoll"){doRoll(1+Math.floor(Math.random()*12),1+Math.floor(Math.random()*12));return}
+  if(b.id==="rUse"){const h=+$("rH").value,f=+$("rF").value;if(h>=1&&h<=12&&f>=1&&f<=12)doRoll(h,f);return}
+  if(b.id==="aRoll"){const il=insts(),x=il[A2.i],d=FD(x.k),c=C.pcs[A2.pc];const d20=1+Math.floor(Math.random()*20),tot=d20+d.atk,nat20=d20===20,hit=nat20||tot>=c.evasion;
+    let dmg=0,expr=d.att.split("·").pop().trim().replace(/ (phy|mag)$/,"");if(hit)dmg=rollExpr(expr,nat20);
+    S.atk={pc:A2.pc,d20,atk:d.atk,tot,hit,nat20,dmg,expr,hpN:hpFrom(dmg,c.thr)};log(tt.lAtk(fName(x.k).split(" (")[0],c.n,hit?`${dmg} ${tt.dmg}`:tt.miss));render();return}
+  if(b.dataset.takehp!==undefined){const i=+b.dataset.pc,c=C.pcs[i],p=S.pcs[i];if(b.dataset.arm)p.armor=Math.min(c.armor,p.armor+1);p.hp=Math.min(c.hp,p.hp+(+b.dataset.takehp));S.atk=null;render();return}
+  if(b.dataset.box!==undefined){const i=+b.dataset.box,k=b.dataset.k,v=+b.dataset.v,p=S.pcs[i];p[k]=p[k]===v?v-1:v;render();return}
+  if(b.dataset.cond!==undefined){const p=S.pcs[+b.dataset.cond],c=b.dataset.c;p.conds=p.conds.includes(c)?p.conds.filter(x=>x!==c):[...p.conds,c];render();return}
+  if(b.dataset.item!==undefined){const i=+b.dataset.item,j=+b.dataset.j,p=S.pcs[i],it=p.items[j];if(!/Potion/.test(it))return;const r=1+Math.floor(Math.random()*4);
+    if(/Health/.test(it))p.hp=Math.max(0,p.hp-r);else p.stress=Math.max(0,p.stress-r);p.items.splice(j,1);log(`${C.pcs[i].n}: ${nm(it)} → ${r}`);render();return}
+  if(b.dataset.cd){const k=b.dataset.cd;S.cd[k]=Math.max(0,cdCur(k)+(+b.dataset.d));render();return}
+  if(b.dataset.cdr){S.cd[b.dataset.cdr]=null;render();return}
+  if(b.dataset.fbox!==undefined){const x=insts()[+b.dataset.fbox],k=b.dataset.k,v=+b.dataset.v;x[k]=x[k]===v?v-1:v;x.def=x.hp>=FD(x.k).hp;render();return}
+  if(b.dataset.fdmg!==undefined){const j=+b.dataset.fdmg,x=insts()[j],d=FD(x.k),dm=+($("fd"+j).value||0),th=d.thr.split("/").map(Number);x.hp=Math.min(d.hp,x.hp+hpFrom(dm,th));x.def=x.hp>=d.hp;render();return}
+  if(b.dataset.fdef!==undefined){const x=insts()[+b.dataset.fdef];x.def=!x.def;render();return}
+  if(b.dataset.addfoe){insts().push(newInst(b.dataset.addfoe));render();return}
+  if(b.dataset.ev){const k=b.dataset.ev;S.ev[k]=!S.ev[k];if(S.ev[k])log("★ "+AX().events[+k.split("-")[1]].n);render();return}
+  if(b.id==="reset"){if(!resetArm){resetArm=true;tools();return}resetArm=false;S=fresh();R={pc:0,trait:"Agility",diff:12,adv:0,exps:[],cd:""};render();return}
+});
+document.addEventListener("change",e=>{const id=e.target.id,v=e.target.value;
+  if(id==="rPc"){R.pc=+v;R.exps=[];tools()}else if(id==="rTrait")R.trait=v;else if(id==="rDiff")R.diff=+v||12;else if(id==="rAdv")R.adv=+v;else if(id==="rCd")R.cd=v;
+  else if(id==="aFoe"){A2.i=+v}else if(id==="aPc"){A2.pc=+v}});
+document.addEventListener("input",e=>{if(e.target.id==="notes"){S.notes=e.target.value;save()}});
+render();
+}
+</script>
+</body>
+</html>

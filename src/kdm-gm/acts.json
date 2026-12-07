@@ -1,0 +1,2033 @@
+{
+ "lion": {
+  "name": "Fang im Schnee",
+  "sub": "White Lion · Level 1 · finaler Showdown in Akt IV",
+  "trackers": [
+   {
+    "id": "glut",
+    "n": "Laternenglut",
+    "min": 0,
+    "max": 6,
+    "start": 6,
+    "h": "Sinkt am Ende jeder Monster Phase um 1 (um 2, wenn Ilse die Laterne trägt). Glut schüren: Activation neben der Laterne, +2."
+   }
+  ],
+  "holder": 1,
+  "items": {
+   "Mutters Halskette": "Item. +1 Luck. Einmal pro Showdown darf der Träger einen Treffer ignorieren, solange er das Bündel trägt.",
+   "Ölkrug": "Item. Einmal pro Showdown: Activation neben der Laterne ausgeben, Laternenglut +3 (höchstens 6).",
+   "Antilopenfell": "Armor. +1 Armor an Body und Waist.",
+   "Knochenpfeife": "Item. Einmal pro Showdown: Die nächste Witterung zielt auf den Pfeifer statt auf den Bündelträger.",
+   "Steinsplitter-Speer": "Waffe, Spear. Speed 2, Accuracy 7+, Strength 2. Bricht nach dem Showdown.",
+   "Vaterschwur": "Ability. Solange dieser Survivor das Bündel trägt, hat er +1 Strength.",
+   "Feuerwache": "Ability. Glut schüren bringt +3 statt +2.",
+   "Hebammenhände": "Ability. Activation ausgeben: Ein benachbarter Survivor bekommt +1 Survival oder verliert 1 Bleeding Token.",
+   "Spurenleser": "Ability. In Runde 1 darf dieser Survivor 3 Felder vor der Gruppe starten und den Löwen vor dem ersten Monster-Zug einmal angreifen."
+  },
+  "acts": [
+   {
+    "t": "Die Senke",
+    "read": [
+     "Das Kind kam in einer Senke zwischen den Steingesichtern zur Welt, weit draußen, wo die Steine noch warm vom letzten Licht waren. Seine Mutter hat die Nacht nicht überlebt.",
+     "Jetzt liegt es in Fell gewickelt, und alle schauen auf Ilse."
+    ],
+    "gm": [
+     "Jeder Spieler wählt einen Survivor und bekommt seinen Charakterbogen. Lass jeden Hintergrund und persönliches Ziel still lesen.",
+     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Löwe kommt.",
+     "Drei Entscheidungen. Lass in Rolle diskutieren, entscheiden muss aber Ilse (oder wer sie spielt)."
+    ],
+    "choices": [
+     {
+      "q": "Was geschieht mit der Mutter?",
+      "opts": [
+       {
+        "l": "Sie begraben",
+        "e": "Kostet Zeit und Öl. Brann nimmt ihre Halskette.",
+        "fx": [
+         [
+          "all",
+          "surv",
+          1
+         ],
+         [
+          "trk",
+          "glut",
+          -1
+         ],
+         [
+          "Brann",
+          "+gear",
+          "Mutters Halskette"
+         ]
+        ]
+       },
+       {
+        "l": "Sie zurücklassen",
+        "e": "Keine Zeit für Trauer. Hedda hat sie nicht retten können.",
+        "fx": [
+         [
+          "all",
+          "ins",
+          1
+         ],
+         [
+          "Hedda",
+          "+dis",
+          "Hemophobia"
+         ]
+        ]
+       },
+       {
+        "l": "Ihre Sachen nehmen",
+        "e": "Ilse findet einen halbvollen Ölkrug. Brann verzeiht es ihr nicht.",
+        "fx": [
+         [
+          "Ilse",
+          "+gear",
+          "Ölkrug"
+         ],
+         [
+          "Brann",
+          "+dis",
+          "Rageholic"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Wer trägt das Kind?",
+      "opts": [
+       {
+        "l": "Brann",
+        "e": "Er lässt es niemand anderem.",
+        "fx": [
+         [
+          "holder",
+          "Brann"
+         ],
+         [
+          "Brann",
+          "+ab",
+          "Vaterschwur"
+         ]
+        ]
+       },
+       {
+        "l": "Oskar",
+        "e": "Der Jüngste will sich beweisen. Brann ist dagegen und kann an nichts anderes denken.",
+        "fx": [
+         [
+          "holder",
+          "Oskar"
+         ],
+         [
+          "Oskar",
+          "+ab",
+          "Vaterschwur"
+         ],
+         [
+          "Brann",
+          "+dis",
+          "Anxiety"
+         ]
+        ]
+       },
+       {
+        "l": "Hedda",
+        "e": "Die Hebamme trägt das Kind. Ihre Darts bekommt Oskar.",
+        "fx": [
+         [
+          "holder",
+          "Hedda"
+         ],
+         [
+          "Hedda",
+          "-gear",
+          "Bone Darts"
+         ],
+         [
+          "Oskar",
+          "+gear",
+          "Bone Darts"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Das Kind atmet schwach. Was tun sie?",
+      "opts": [
+       {
+        "l": "Am Laternenfeuer wärmen",
+        "e": "Kostet Öl, aber das Kind wird ruhig.",
+        "fx": [
+         [
+          "trk",
+          "glut",
+          -1
+         ],
+         [
+          "mod",
+          "Das Kind schreit tritt nie ein."
+         ]
+        ]
+       },
+       {
+        "l": "Ilses Tuch dazuwickeln",
+        "e": "Ilse friert, das Kind nicht.",
+        "fx": [
+         [
+          "Ilse",
+          "-gear",
+          "Cloth"
+         ],
+         [
+          "Ilse",
+          "ins",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Nichts, sie müssen los",
+        "e": "Das Kind wird unruhig.",
+        "fx": [
+         [
+          "mod",
+          "Das Kind schreit bei W10 = 1 oder 2."
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Spuren im Gras",
+    "read": [
+     "Vier Lichtlängen bis zur Siedlung. Die Laterne flackert, das Öl reicht nicht mehr lange.",
+     "Hinter ihnen im hohen Gras bewegt sich etwas Weißes, lautlos, immer gleich weit entfernt."
+    ],
+    "gm": [
+     "Ab jetzt wissen die Spieler, dass sie verfolgt werden. Mach es spürbar, zeig den Löwen aber nie ganz.",
+     "Drei Entscheidungen, danach einmal auf das Wegereignis würfeln."
+    ],
+    "choices": [
+     {
+      "q": "Welchen Weg nehmen sie?",
+      "opts": [
+       {
+        "l": "Mitten durchs hohe Gras",
+        "e": "Schnell, aber blind.",
+        "fx": [
+         [
+          "mod",
+          "Der Löwe startet nur 4 Felder entfernt. Seine erste Attacke bekommt +1 Accuracy."
+         ]
+        ]
+       },
+       {
+        "l": "Um die Steingesichter",
+        "e": "Langsam, aber übersichtlich.",
+        "fx": [
+         [
+          "trk",
+          "glut",
+          -1
+         ],
+         [
+          "mod",
+          "Die Survivors sind in Runde 1 zuerst dran und stellen sich frei auf."
+         ]
+        ]
+       },
+       {
+        "l": "Durchs ausgetrocknete Flussbett",
+        "e": "Kalt und eng, aber das Gras ist weg.",
+        "fx": [
+         [
+          "all",
+          "ins",
+          1
+         ],
+         [
+          "mod",
+          "Terrain: kein Tall Grass. Der Löwe startet an der kurzen Kante."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Ein totes Antilopenkalb liegt im Gras.",
+      "opts": [
+       {
+        "l": "Häuten",
+        "e": "Oskar macht sich ein Fell daraus. Das dauert.",
+        "fx": [
+         [
+          "Oskar",
+          "+gear",
+          "Antilopenfell"
+         ],
+         [
+          "trk",
+          "glut",
+          -1
+         ]
+        ]
+       },
+       {
+        "l": "Als Köder liegen lassen",
+        "e": "Vielleicht frisst er zuerst.",
+        "fx": [
+         [
+          "mod",
+          "Der Löwe verliert seine erste Activation (er frisst)."
+         ]
+        ]
+       },
+       {
+        "l": "Einen Knochen mitnehmen",
+        "e": "Hedda schnitzt eine Pfeife daraus.",
+        "fx": [
+         [
+          "Hedda",
+          "+gear",
+          "Knochenpfeife"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Oskar will vorauslaufen und Spuren lesen.",
+      "opts": [
+       {
+        "l": "Ihn lassen",
+        "e": "Er kommt mit leuchtenden Augen zurück.",
+        "fx": [
+         [
+          "Oskar",
+          "+ab",
+          "Spurenleser"
+         ],
+         [
+          "Oskar",
+          "+fa",
+          "Thrill Seeker"
+         ]
+        ]
+       },
+       {
+        "l": "Ihn zurückhalten",
+        "e": "Er fügt sich und schmollt.",
+        "fx": [
+         [
+          "Oskar",
+          "ins",
+          1
+         ],
+         [
+          "Ilse",
+          "cou",
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "roll": {
+     "n": "Wegereignis (W10)",
+     "rows": [
+      [
+       "1–3",
+       "Knochenfeld: Ein Survivor nach Wahl der Gruppe bekommt +1 Insanity."
+      ],
+      [
+       "4–7",
+       "Stille. Nur das Gras und das Atmen des Kindes."
+      ],
+      [
+       "8–10",
+       "Ein umgestürzter Ölkrug: Laternenglut +1 (höchstens 6)."
+      ]
+     ]
+    }
+   },
+   {
+    "t": "Die letzte Lichtlänge",
+    "read": [
+     "Sie können die Siedlung schon sehen, ein winziger Lichtpunkt am Horizont. Zwischen ihnen und dem Licht liegt eine offene Ebene.",
+     "Der Löwe weiß das auch. Hier wird er kommen."
+    ],
+    "gm": [
+     "Das ist die letzte Rast vor dem Showdown. Jede Entscheidung verändert den Kampf direkt.",
+     "Lass Ilse eine Rede halten, wenn der Spieler mag. Lies danach die Wahl vor."
+    ],
+    "choices": [
+     {
+      "q": "Wie bereiten sie sich vor?",
+      "opts": [
+       {
+        "l": "Eine Falle stellen",
+        "e": "Hedda opfert ihren Dolch als Pflock.",
+        "fx": [
+         [
+          "Hedda",
+          "-gear",
+          "Bone Dagger"
+         ],
+         [
+          "mod",
+          "Vor Runde 1 würfelt Hedda W10: Bei 7+ startet der Löwe knocked down."
+         ]
+        ]
+       },
+       {
+        "l": "Einen Speer aus Stein schlagen",
+        "e": "Brann bekommt eine richtige Waffe.",
+        "fx": [
+         [
+          "Brann",
+          "+gear",
+          "Steinsplitter-Speer"
+         ]
+        ]
+       },
+       {
+        "l": "Schlafen",
+        "e": "Alle ruhen, die Laterne brennt weiter.",
+        "fx": [
+         [
+          "all",
+          "surv",
+          1
+         ],
+         [
+          "trk",
+          "glut",
+          -1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Ilse spricht zur Gruppe.",
+      "opts": [
+       {
+        "l": "Mut machen",
+        "e": "„Wir bringen es nach Hause. Alle.“",
+        "fx": [
+         [
+          "all",
+          "cou",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Die Wahrheit sagen",
+        "e": "„Nicht alle von uns kommen an.“ Oskar zittert.",
+        "fx": [
+         [
+          "all",
+          "und",
+          1
+         ],
+         [
+          "Oskar",
+          "+dis",
+          "Monster Panic"
+         ]
+        ]
+       },
+       {
+        "l": "Schweigen und die Laterne hüten",
+        "e": "Ilse lässt das Feuer nicht aus den Augen.",
+        "fx": [
+         [
+          "Ilse",
+          "+ab",
+          "Feuerwache"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Hedda nutzt die Rast.",
+      "opts": [
+       {
+        "l": "Sie zeigt Oskar, wie man fällt",
+        "e": "Er lernt schnell.",
+        "fx": [
+         [
+          "Oskar",
+          "+fa",
+          "Tumble"
+         ],
+         [
+          "Hedda",
+          "ins",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Sie versorgt alle",
+        "e": "Ihre Hände wissen, was zu tun ist.",
+        "fx": [
+         [
+          "Hedda",
+          "+ab",
+          "Hebammenhände"
+         ]
+        ]
+       },
+       {
+        "l": "Sie hält Wache",
+        "e": "Sie sieht den Löwen als Erste.",
+        "fx": [
+         [
+          "mod",
+          "Der Löwe kann in Runde 1 keine Survivors angreifen, die neben Hedda stehen."
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Der Löwe",
+    "show": true,
+    "final": true,
+    "read": [
+     "Dann bleibt es stehen. Das Gras teilt sich. Der Löwe hat lange genug gewartet.",
+     "Ilse stellt die Laterne auf den Boden und hebt die Axt. „Hinter mich. Alle.“"
+    ],
+    "gm": [
+     "Board laut Dokument aufbauen: Laterne in die Mitte, Survivors daneben, Löwe ins Tall Grass. Danach alle Showdown-Modifikatoren aus Akt I–III anwenden (Liste rechts).",
+     "Gear, Fighting Arts und Disorders aus den Entscheidungen gelten. Sie stehen auf der Charaktere-Ansicht und sollten auf den Bögen eingetragen sein.",
+     "Witterung: Ist der Bündelträger in Reichweite, W10 würfeln; bei 1–4 (1–7 wenn das Kind schreit) wird er zum Ziel.",
+     "Verloren, wenn der Löwe auf dem liegenden Bündel endet oder der Träger mit dem Bündel stirbt."
+    ],
+    "events": [
+     {
+      "tr": "Glut fällt zum ersten Mal auf 0",
+      "n": "Augen im Dunkeln",
+      "r": "Das Licht erlischt. Nur noch zwei bernsteinfarbene Punkte, die näher kommen.",
+      "x": "Jeder Survivor +1 Insanity. Wer danach 3 oder mehr hat, bewegt sich sofort 1 Feld zur Laterne."
+     },
+     {
+      "tr": "3. Wunde am Löwen",
+      "n": "Rückzug ins Gras",
+      "r": "Der Löwe brüllt, dreht ab und verschwindet im hohen Gras.",
+      "x": "Der Löwe bewegt sich mit voller Movement zum nächsten Tall Grass (ohne Tall Grass: zur Board-Kante). Nächste Attacke +1 Accuracy."
+     },
+     {
+      "tr": "Start der Survivor Phase: W10 = 1",
+      "n": "Das Kind schreit",
+      "r": "Ein dünner Schrei durchschneidet die Stille.",
+      "x": "Bis Ende der nächsten Monster Phase gilt Witterung bei 1–7."
+     },
+     {
+      "tr": "Ein Survivor stirbt",
+      "n": "Ein Name weniger",
+      "r": "Niemand hat Zeit zu trauern.",
+      "x": "Alle übrigen Survivors +1 Survival und +1 Insanity."
+     },
+     {
+      "tr": "Höchstens 2 Karten im AI-Deck",
+      "n": "Letztes Aufbäumen",
+      "r": "Blut im Schnee, und der Löwe wird nur wilder.",
+      "x": "Der Löwe bekommt +1 Speed bis Showdown-Ende."
+     }
+    ],
+    "win": [
+     "Der weiße Körper sackt in sich zusammen. Brann öffnet das Fell, und zum ersten Mal öffnet das Kind die Augen.",
+     "Es schaut nicht die Survivors an, sondern das, was von der Laterne übrig ist. Sie tragen es nach Hause, und dazu so viel Fell, wie sie schleppen können."
+    ],
+    "lose": [
+     "Der Löwe nimmt sich, wofür er gekommen ist, und verschwindet ohne Eile im Gras.",
+     "Die Laterne brennt noch eine Weile weiter, für niemanden."
+    ],
+    "big": "Großer Sieg: Laternenglut mindestens 1 und kein Survivor tot.",
+    "camp": [
+     "Sieg: Neue Siedlung mit den Überlebenden, ihrem Gear aus der Vignette und den White-Lion-Resources (Level 1). Das Kind ist ein neuer Survivor mit +1 Survival, bei großem Sieg zusätzlich +1 Courage. Erfüllte persönliche Ziele zählen.",
+     "Niederlage: Siedlung mit den Überlebenden, jeder bekommt einen zufälligen Disorder."
+    ],
+    "name": "Wie heißt das Kind?"
+   }
+  ],
+  "gmx": [
+   {
+    "wenn": [
+     [
+      "Die Spieler wollen das Kind zurücklassen",
+      "Lass es zu, aber nicht billig: Das Bündel liegt im Showdown an einer Board-Kante, und Witterung zielt immer darauf. Wer es zurückholt, bekommt +1 Courage."
+     ],
+     [
+      "Jemand will die Mutter mitnehmen",
+      "Ihr Körper liegt im Showdown als Terrain neben der Laterne. Alle +1 Insanity, Brann +1 Survival."
+     ],
+     [
+      "Die Gruppe streitet lange",
+      "Lass die Laterne flackern: Laternenglut −1. Das beendet jede Diskussion."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Die Mutter flüstert vor dem Tod einen Namen: Wer ihn erfährt, bekommt +1 Survival."
+     ],
+     "haerter": [
+      "Im Gras knackt es schon. Die Option Begraben gibt es nicht."
+     ]
+    },
+    "desc": [
+     "Warmes Blut, kalter Stein, nasses Fell.",
+     "Das Kind macht keinen Laut. Brann hält das Ohr an seine Brust.",
+     "Die Steingesichter schauen alle in dieselbe Richtung, zur Siedlung."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Die Spieler wollen den Löwen jetzt schon angreifen",
+      "Er ist nie da, wo sie hinschlagen. Wer es versucht, bekommt +1 Insanity, und die Gruppe verliert Glut (−1)."
+     ],
+     [
+      "Jemand will zurück zur Senke",
+      "Erzähl, dass die Senke leer ist. Kein Körper mehr. Alle +1 Insanity."
+     ],
+     [
+      "Oskar läuft gegen den Willen der Gruppe allein los",
+      "Er bekommt Spurenleser, aber startet im Showdown knocked down."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Das Wegereignis zweimal würfeln, die Gruppe wählt."
+     ],
+     "haerter": [
+      "Alle würfeln W10: Bei einer 1 verliert der Survivor 1 Survival."
+     ]
+    },
+    "desc": [
+     "Das Gras ist mannshoch, die Spitzen weiß vor Frost.",
+     "Ein Atemzug, der nicht von ihnen stammt.",
+     "Hedda hebt zwei Finger: zwei Abdrücke, groß wie Teller."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Die Spieler wollen bis zur Siedlung rennen",
+      "Sie schaffen die Hälfte. Der Showdown beginnt trotzdem, aber alle starten mit −1 Survival und der Löwe ist zuerst dran."
+     ],
+     [
+      "Jemand will dem Löwen das Kind anbieten, um die anderen zu retten",
+      "Das ist eine echte Wahl. Wenn die Gruppe zustimmt, endet die Vignette ohne Showdown: Alle überleben, jeder bekommt Traumatized, und das Kind ist fort."
+     ],
+     [
+      "Ein Spieler spielt seine Figur besonders gut",
+      "Gib ihm sein persönliches Ziel schon jetzt als erfüllt, wenn es zur Szene passt."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Jede Gruppe darf hier zwei Vorbereitungen wählen statt einer."
+     ],
+     "haerter": [
+      "Schlafen kostet −2 Glut statt −1."
+     ]
+    },
+    "desc": [
+     "Der Lichtpunkt der Siedlung flackert genauso wie ihre Laterne.",
+     "Niemand isst. Brann wiegt das Kind."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Der Kampf wird zu leicht",
+      "Lös Letztes Aufbäumen schon bei 4 Karten im AI-Deck aus."
+     ],
+     [
+      "Die Gruppe liegt am Boden",
+      "Lass das Kind schreien, aber umgekehrt: Der Löwe zögert, verliert seine nächste Activation, und die Glut steigt um 1."
+     ],
+     [
+      "Jemand wirft die Laterne als Waffe",
+      "Erlaubt: 1 automatischer Treffer mit Strength 3. Danach ist die Glut 0 und lässt sich nicht mehr schüren."
+     ],
+     [
+      "Nach dem Sieg ist jemand tot",
+      "Lass die Spieler den Toten benennen. Der Name des Kindes darf daran erinnern."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Glut schüren bringt +3.",
+      "Witterung nur bei 1–3."
+     ],
+     "haerter": [
+      "Nach Rückzug ins Gras bekommt der Löwe Ambush.",
+      "Finsternis gibt dem Löwen zusätzlich +1 Speed."
+     ]
+    },
+    "desc": [
+     "Wenn der Löwe trifft: kein Brüllen, nur Fell auf Haut.",
+     "Wenn die Glut sinkt, zeigen alle Schatten zum Löwen.",
+     "Kritischer Treffer: Der Löwe schreit wie ein Kind, und Brann zuckt zusammen."
+    ]
+   }
+  ]
+ },
+ "phoenix": {
+  "name": "Asche der Zeit",
+  "sub": "Phoenix · Level 1 · finaler Showdown in Akt IV",
+  "trackers": [
+   {
+    "id": "spirale",
+    "n": "Zeitspirale",
+    "min": 0,
+    "max": 4,
+    "start": 0,
+    "red": true,
+    "lose": 4,
+    "h": "Jede Stufe gibt dem Phoenix +1 Toughness. Bei 4 ist die Vignette verloren. Critical Wound: −1."
+   }
+  ],
+  "years": true,
+  "items": {
+   "Gretas Sanduhr": "Item. Einmal pro Showdown: Wenn die Zeitspirale steigen würde, steigt sie nicht.",
+   "Glutfeder": "Item. Einmal pro Showdown: Ein Survivor im Abstand von 2 verliert 1 Lebensjahr.",
+   "Asche-Salbe": "Item. Zu Beginn des Showdowns +1 Survival für den Träger und einen benachbarten Survivor.",
+   "Eierschalen-Helm": "Armor. +2 Armor am Kopf. Der Phoenix bekommt +1 Accuracy gegen den Träger.",
+   "Phoenix-Ei": "Item. Der Phoenix zielt bevorzugt auf den Träger (bei Gleichstand). Bei Sieg: +1 zusätzliche Phoenix-Resource.",
+   "Junges Herz": "Ability. Solange dieser Survivor 0 Lebensjahre hat, +1 Speed.",
+   "Alte Wunden": "Ability. Ab 3 Lebensjahren +1 Strength.",
+   "Zweites Gesicht": "Ability. Zu Beginn jeder Runde darf dieser Survivor die oberste AI-Karte des Phoenix ansehen.",
+   "Das Versprechen": "Ability. Einmal darf dieser Survivor die Jugend annehmen, ohne dass die Zeitspirale steigt."
+  },
+  "acts": [
+   {
+    "t": "Die Letzten",
+    "read": [
+     "Aldo zählt die Narben an seinen Händen und kommt jedes Mal auf eine andere Zahl. Mira sagt, das sei das Alter. Tobin sagt, es sei der Vogel.",
+     "Sie sind die letzten aus der ersten Generation, und die Jungen erzählen sich, der Phoenix gebe verlorene Jahre zurück."
+    ],
+    "gm": [
+     "Jeder Spieler wählt einen Veteranen und liest Bogen und Ziel. Bitte jeden, eine Narbe zu beschreiben.",
+     "Greta ist die Stimme der Vernunft, Tobin will dem Gerücht glauben. Lass sie streiten."
+    ],
+    "choices": [
+     {
+      "q": "Legen sie Gretas Schwur ab: Niemand nimmt das Angebot des Vogels an?",
+      "opts": [
+       {
+        "l": "Sie schwören",
+        "e": "Ein Schwur unter Alten.",
+        "fx": [
+         [
+          "all",
+          "surv",
+          1
+         ],
+         [
+          "mod",
+          "Nimmt trotzdem jemand die Jugend an, bekommen alle anderen +2 Insanity."
+         ]
+        ]
+       },
+       {
+        "l": "Sie schwören nicht",
+        "e": "Tobin hat sich schon entschieden.",
+        "fx": [
+         [
+          "Tobin",
+          "+ab",
+          "Junges Herz"
+         ],
+         [
+          "Greta",
+          "ins",
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Was nehmen sie aus der Siedlung mit?",
+      "opts": [
+       {
+        "l": "Gretas Sanduhr",
+        "e": "Ein altes Ding, das niemand versteht.",
+        "fx": [
+         [
+          "Greta",
+          "+gear",
+          "Gretas Sanduhr"
+         ]
+        ]
+       },
+       {
+        "l": "Eine Feder der letzten Jagd",
+        "e": "Tobin hat sie all die Jahre versteckt.",
+        "fx": [
+         [
+          "Tobin",
+          "+gear",
+          "Glutfeder"
+         ],
+         [
+          "Tobin",
+          "+dis",
+          "Secretive"
+         ]
+        ]
+       },
+       {
+        "l": "Asche-Salbe",
+        "e": "Mira hat sie für ihre Kinder gemacht, damals.",
+        "fx": [
+         [
+          "Mira",
+          "+gear",
+          "Asche-Salbe"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Aldo weiß den Weg nicht mehr. Wer führt?",
+      "opts": [
+       {
+        "l": "Aldo trotzdem",
+        "e": "Er findet ihn, auf Umwegen.",
+        "fx": [
+         [
+          "all",
+          "ins",
+          1
+         ],
+         [
+          "Aldo",
+          "und",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Greta",
+        "e": "Sie liest die Sterne. Aldo schweigt beschämt.",
+        "fx": [
+         [
+          "Greta",
+          "+ab",
+          "Zweites Gesicht"
+         ],
+         [
+          "Aldo",
+          "ins",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Mira",
+        "e": "Sie geht vorneweg, mit schmerzenden Knien.",
+        "fx": [
+         [
+          "Mira",
+          "+ab",
+          "Alte Wunden"
+         ],
+         [
+          "Mira",
+          "years",
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Die brennende Ebene",
+    "read": [
+     "Der Himmel über der Ebene fängt an zu brennen. Federn aus Glut sinken herab.",
+     "Für einen Moment sieht Aldo seine Hände ohne eine einzige Narbe."
+    ],
+    "gm": [
+     "Jeder Spieler beschreibt, welches jüngere Ich sein Survivor in den Federn sieht.",
+     "Drei Entscheidungen, dann Wegereignis würfeln."
+    ],
+    "choices": [
+     {
+      "q": "Was tun sie mit der Vision?",
+      "opts": [
+       {
+        "l": "Hinsehen",
+        "e": "Sie sehen sich jung, und es tut gut.",
+        "fx": [
+         [
+          "all",
+          "years",
+          1
+         ],
+         [
+          "mod",
+          "Erste Attacke jedes Survivors +1 Accuracy."
+         ]
+        ]
+       },
+       {
+        "l": "Wegsehen",
+        "e": "„Nicht hinsehen“, sagt Greta.",
+        "fx": [
+         [
+          "all",
+          "ins",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Tobin geht allein darauf zu",
+        "e": "Die anderen halten ihn nicht auf.",
+        "fx": [
+         [
+          "Tobin",
+          "years",
+          2
+         ],
+         [
+          "Tobin",
+          "+dis",
+          "Hyperactive"
+         ],
+         [
+          "Tobin",
+          "+fa",
+          "Thrill Seeker"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Eine brennende Feder fällt direkt vor Mira.",
+      "opts": [
+       {
+        "l": "Aufheben",
+        "e": "Sie brennt nicht, sie wärmt.",
+        "fx": [
+         [
+          "Mira",
+          "+gear",
+          "Glutfeder"
+         ],
+         [
+          "Mira",
+          "years",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Austreten",
+        "e": "Mira tritt sie aus. Die Ebene wird kurz still.",
+        "fx": [
+         [
+          "Mira",
+          "cou",
+          1
+         ],
+         [
+          "mod",
+          "Der Phoenix hat 1 Lebensjahr-Treffer weniger: Der erste Treffer gibt kein Lebensjahr."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Ein alter Lagerplatz voller Asche. Hier haben andere vor ihnen gejagt.",
+      "opts": [
+       {
+        "l": "Durchsuchen",
+        "e": "Zwischen den Knochen liegt eine Eierschale, groß wie ein Helm.",
+        "fx": [
+         [
+          "Aldo",
+          "+gear",
+          "Eierschalen-Helm"
+         ],
+         [
+          "Aldo",
+          "-gear",
+          "White Lion Helm"
+         ],
+         [
+          "all",
+          "ins",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Die Toten begraben",
+        "e": "Es kostet Kraft, aber es fühlt sich richtig an.",
+        "fx": [
+         [
+          "all",
+          "surv",
+          1
+         ],
+         [
+          "Aldo",
+          "+dis",
+          "Traumatized"
+         ]
+        ]
+       },
+       {
+        "l": "Weitergehen",
+        "e": "Greta sagt nichts dazu.",
+        "fx": []
+       }
+      ]
+     }
+    ],
+    "roll": {
+     "n": "Wegereignis (W10)",
+     "rows": [
+      [
+       "1–3",
+       "Glutregen: Ein zufälliger Survivor bekommt 1 Lebensjahr."
+      ],
+      [
+       "4–7",
+       "Asche, so weit das Auge reicht."
+      ],
+      [
+       "8–10",
+       "Alte Spur: Ein Survivor nach Wahl bekommt +1 Survival."
+      ]
+     ]
+    }
+   },
+   {
+    "t": "Das Nest",
+    "read": [
+     "Auf einem Felsen am Ende der Ebene liegt ein Nest aus geschmolzenem Glas. Darin ein einzelnes Ei, das leise klopft.",
+     "Der Phoenix ist nicht da. Noch nicht."
+    ],
+    "gm": [
+     "Die letzte Szene vor dem Showdown. Jede Entscheidung verändert den Kampf.",
+     "Tobins Bitte ist der emotionale Höhepunkt. Gib dem Spieler Raum."
+    ],
+    "choices": [
+     {
+      "q": "Was machen sie mit dem Ei?",
+      "opts": [
+       {
+        "l": "Zerschlagen",
+        "e": "Ein Schrei, der aus allen Richtungen kommt.",
+        "fx": [
+         [
+          "all",
+          "ins",
+          1
+         ],
+         [
+          "mod",
+          "Der Phoenix startet mit 1 Wunde (eine AI-Karte weniger), bekommt aber +1 Accuracy."
+         ]
+        ]
+       },
+       {
+        "l": "Mitnehmen",
+        "e": "Aldo trägt es wie ein Kind.",
+        "fx": [
+         [
+          "Aldo",
+          "+gear",
+          "Phoenix-Ei"
+         ]
+        ]
+       },
+       {
+        "l": "Liegen lassen",
+        "e": "Sie treten zurück und warten.",
+        "fx": [
+         [
+          "mod",
+          "Die Survivors sind in Runde 1 zuerst dran und stellen sich frei auf."
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Tobin bittet: „Lasst mich mit ihm reden, wenn er kommt.“",
+      "opts": [
+       {
+        "l": "Erlauben",
+        "e": "Greta wendet sich ab.",
+        "fx": [
+         [
+          "Tobin",
+          "+ab",
+          "Das Versprechen"
+         ],
+         [
+          "Greta",
+          "ins",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Verbieten",
+        "e": "Tobin fügt sich, aber er weint.",
+        "fx": [
+         [
+          "Tobin",
+          "ins",
+          2
+         ],
+         [
+          "Greta",
+          "cou",
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Die letzte Nacht vor dem Vogel.",
+      "opts": [
+       {
+        "l": "Geschichten erzählen",
+        "e": "Von den ersten Tagen, als alles dunkel war.",
+        "fx": [
+         [
+          "all",
+          "und",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Wache halten",
+        "e": "Niemand schläft, alle sind bereit.",
+        "fx": [
+         [
+          "all",
+          "surv",
+          1
+         ],
+         [
+          "Aldo",
+          "ins",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Mira kämpft mit Aldo, zur Übung",
+        "e": "Alte Knochen, alte Tricks.",
+        "fx": [
+         [
+          "Mira",
+          "+fa",
+          "Crossarm Block"
+         ],
+         [
+          "Aldo",
+          "years",
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Der Vogel",
+    "show": true,
+    "final": true,
+    "first": "Survivor",
+    "read": [
+     "Der Vogel landet ohne einen Laut. Er sieht sie an, als hätte er sie erwartet, und vielleicht hat er das schon oft getan.",
+     "„Nicht hinsehen“, sagt Greta. „Das will er doch nur.“"
+    ],
+    "gm": [
+     "Setup laut Dokument: Phoenix in der Mitte, Survivors auf den 4 Startfeldern. Danach alle Showdown-Modifikatoren aus Akt I–III anwenden.",
+     "Jeder Treffer des Phoenix gibt 1 Lebensjahr: 2 = −1 Movement, 4 = zusätzlich −1 Strength und −1 Evasion, 6 = Staub.",
+     "Stirbt ein Survivor anders: Zurückspulen. Die Jugend annehmen: Knopf Jugend."
+    ],
+    "events": [
+     {
+      "tr": "Zeitspirale zum ersten Mal auf 1",
+      "n": "Déjà-vu",
+      "r": "„Das haben wir schon gemacht“, sagt Mira. Niemand widerspricht ihr.",
+      "x": "Jeder +1 Insanity. Der zurückgespulte Survivor +1 Survival."
+     },
+     {
+      "tr": "Erste angenommene Jugend",
+      "n": "Junge Hände",
+      "r": "Er steht aufrecht wie seit Jahrzehnten nicht mehr, aber er hält die Waffe wie ein Fremder.",
+      "x": "Alle anderen +1 Insanity. Der junge Survivor +1 Speed auf seine nächste Attacke."
+     },
+     {
+      "tr": "5. Wunde am Phoenix",
+      "n": "Federsturm",
+      "r": "Glühende Federn fallen wie Regen.",
+      "x": "Jeder im Abstand von 3 zum Phoenix bekommt 1 Lebensjahr, außer er gibt 1 Survival für Dodge aus."
+     },
+     {
+      "tr": "Zeitspirale erreicht 3",
+      "n": "Der Traum wird fest",
+      "r": "Die Ebene verschwimmt. Die Stone Columns stehen plötzlich woanders.",
+      "x": "Tausche beide Stone Columns mit zwei Survivors (die mit den meisten Lebensjahren zuerst)."
+     },
+     {
+      "tr": "Höchstens 2 Karten im AI-Deck",
+      "n": "Letztes Feuer",
+      "r": "Der Vogel brennt heller, er verbrennt sich selbst.",
+      "x": "Phoenix +1 Accuracy. Herr der Schleife gilt nicht mehr."
+     }
+    ],
+    "win": [
+     "Der Vogel fällt als Asche, und mit ihm fällt die Zeit zurück an ihren Platz.",
+     "Aldo zählt die Narben an seinen Händen, und diesmal kommt er jedes Mal auf dieselbe Zahl. Auf dem Heimweg ist er so still wie nie."
+    ],
+    "lose": [
+     "Sie jagen den Vogel. Sie jagen ihn wieder. Mira sagt: „Das haben wir schon gemacht.“",
+     "Niemand widerspricht ihr, und niemand erinnert sich, wie oft sie es schon gesagt hat."
+    ],
+    "big": "Großer Sieg: Zeitspirale 0 und niemand hat die Jugend angenommen.",
+    "camp": [
+     "Sieg: Phoenix-Resources (Level 1), Gear aus der Vignette bleibt. Wer die Jugend annahm, hat dauerhaft +1 Movement, aber keine Fighting Arts mehr. Pro verbleibendem Lebensjahr −1 Movement (mindestens 3) oder Ruhestand.",
+     "Niederlage: Die Veteranen gelten als tot, ohne Leiche. Jeder Survivor der Siedlung +1 Insanity."
+    ],
+    "name": "Was schnitzen sie zur Erinnerung in den Siedlungsstein?"
+   }
+  ],
+  "gmx": [
+   {
+    "wenn": [
+     [
+      "Jemand weigert sich zu schwören",
+      "Die Gruppe muss einstimmig schwören, sonst gilt Sie schwören nicht. Greta vergisst es nicht."
+     ],
+     [
+      "Die Spieler fragen, was das Gerücht genau verspricht",
+      "Jeder Spieler erfindet eine Version, die sein Survivor gehört hat. Die düsterste wird wahr: Merk sie dir für den Epilog."
+     ],
+     [
+      "Aldo verwechselt Namen",
+      "Ermutige den Spieler dazu. Jedes Mal, wenn er es am Tisch tut, bekommt die Gruppe +1 Survival für einen Survivor nach Wahl (höchstens zweimal)."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Jeder Veteran +1 Survival, wenn er seine Narbe gut erzählt."
+     ],
+     "haerter": [
+      "Ein zufälliger Veteran beginnt mit 1 Lebensjahr. Er war schon einmal beim Vogel."
+     ]
+    },
+    "desc": [
+     "Junge Survivors schauen ihnen nach, keiner winkt.",
+     "Aldos Speer ist älter als die Hälfte der Siedlung."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Ein Survivor will allein in die Federn laufen",
+      "Er bekommt 2 Lebensjahre, dafür trifft seine erste Attacke im Showdown automatisch kritisch, wenn sie trifft."
+     ],
+     [
+      "Die Gruppe ist bei der Vision uneinig",
+      "Dann gilt die Wahl einzeln. Trag die Lebensjahre bei jedem selbst ein."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Wegsehen kostet nichts."
+     ],
+     "haerter": [
+      "Hinsehen gibt 2 Lebensjahre statt 1."
+     ]
+    },
+    "desc": [
+     "Die Ebene ist glatt wie Glas, darunter liegen Federn, die nie verbrannt sind.",
+     "Jeder sieht sich jung, und das junge Ich schaut traurig zurück."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Die Spieler wollen das Ei ausbrüten",
+      "Erlaubt: Aldo nimmt es mit, und im Showdown schlüpft in Runde 3 ein Küken. Es ist ein Survivor-Verbündeter mit Movement 3 und einer Attacke Strength 1, und der Phoenix greift es nie an."
+     ],
+     [
+      "Tobin will heimlich gehen",
+      "Lass den Spieler entscheiden. Wenn er geht, startet Tobin im Showdown neben dem Phoenix und hat die Jugend schon angenommen."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Zwei Entscheidungen der letzten Nacht dürfen kombiniert werden."
+     ],
+     "haerter": [
+      "Liegen lassen gibt es nicht: Das Ei schlüpft, sobald sie zögern (wie Zerschlagen, aber ohne Wunde)."
+     ]
+    },
+    "desc": [
+     "Das Ei klopft im Takt eines Herzschlags. Es ist Aldos.",
+     "Das Nest riecht nach Haar, das zu nah am Feuer war."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Die Zeitspirale steigt zu schnell",
+      "Lass bei einer Rückspulung eine Erinnerung erzählen. Ist sie gut erzählt, steigt die Spirale nicht."
+     ],
+     [
+      "Niemand nimmt die Jugend an",
+      "Der Phoenix bietet sie lauter an: Jede Runde bekommt der Survivor mit den meisten Lebensjahren +1 Insanity."
+     ],
+     [
+      "Der Phoenix kommt nicht an die Survivors heran",
+      "Er materialisiert direkt neben dem Survivor mit den meisten Lebensjahren."
+     ],
+     [
+      "Die Gruppe verliert",
+      "Frag jeden Spieler, was sein Survivor in der Schleife jeden Tag wieder tut. Das ist der Epilog."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Lebensjahre nur bei Treffern, die Schaden machen.",
+      "Zurückspulen senkt die Lebensjahre um 3."
+     ],
+     "haerter": [
+      "Die Spirale steigt auch, wenn jemand zu Staub zerfällt.",
+      "Jede Spiralstufe gibt zusätzlich +1 Accuracy."
+     ]
+    },
+    "desc": [
+     "Ein Treffer des Phoenix: Der Survivor sieht für einen Moment, wie er in 20 Jahren aussieht.",
+     "Zurückgespult steht er am Start, und seine Fußspuren führen noch zum Phoenix.",
+     "Kritischer Treffer: Asche, die nach Rauch und Kindheit riecht."
+    ]
+   }
+  ]
+ },
+ "witch": {
+  "name": "Der rote Zirkel",
+  "sub": "Red Witches · 3 Showdowns: Braal, Braal + Nico, alle drei",
+  "trackers": [
+   {
+    "id": "blut",
+    "n": "Blutkreise auf dem Board",
+    "min": 0,
+    "max": 8,
+    "start": 0,
+    "red": true,
+    "lose": 6,
+    "h": "Jede Witch legt am Ende der Monster Phase einen Kreis. Verwischen: Activation auf oder neben dem Kreis."
+   },
+   {
+    "id": "fessel",
+    "n": "Selas Fesseln",
+    "min": 0,
+    "max": 3,
+    "start": 0,
+    "red": true,
+    "lose": 3,
+    "h": "Ein Treffer einer Witch auf Sela gibt 1 Fessel statt Schaden. Lösen: Activation neben Sela. Bei 3 ist sie verschleppt."
+   },
+   {
+    "id": "bleed",
+    "n": "Selas Bleeding Tokens",
+    "min": 0,
+    "max": 5,
+    "start": 0,
+    "red": true,
+    "lose": 5,
+    "h": "Gebrochenes Schweigen kostet 1. Bei 5 stirbt Sela."
+   }
+  ],
+  "witches": true,
+  "items": {
+   "Initiaten-Maske": "Armor. +2 Armor am Kopf. Der Träger bekommt auf einem Blutkreis kein Bleeding Token.",
+   "Braals Kette": "Waffe, Whip. Speed 2, Accuracy 6+, Strength 3. +1 Strength gegen Witches.",
+   "Selas Faden": "Item. Einmal pro Showdown: Entferne sofort 1 Fessel von Sela.",
+   "Roter Mantelfetzen": "Armor. +1 Armor an Body. Witches zielen bei Gleichstand bevorzugt auf den Träger.",
+   "Schildwall": "Ability. Benachbarte Survivors haben +1 Evasion gegen Attacken von Witches.",
+   "Laternenzeichen": "Ability. Dieser Survivor kann Blutkreise mit seiner Movement-Aktion statt seiner Activation verwischen.",
+   "Wort der Stille": "Ability (Sela). Drittes Wort für Gebrochenes Schweigen: Eine Witch kann sich in ihrer nächsten Activation nicht bewegen.",
+   "Blutsprecherin": "Ability (Sela). Gebrochenes Schweigen kostet keinen Bleeding Token, sondern 2 Insanity."
+  },
+  "acts": [
+   {
+    "t": "Dunkle Laternen",
+    "read": [
+     "Sela kam vor drei Lichtjahren in die Siedlung, barfuß und mit zugenähten Lippen. Wenn sie spricht, werden die Laternen ein wenig heller.",
+     "Heute Nacht wurden die Laternen dunkler. Am Rand des Lichts steht eine Gestalt in Rot, und um ihre Füße zieht sich ein Kreis aus etwas Nassem.",
+     "„Braal“, flüstert Sela. „Sie kommt nie allein.“"
+    ],
+    "gm": [
+     "Jeder Spieler wählt einen Survivor. Wer Sela spielt, bekommt Gebrochenes Schweigen erklärt.",
+     "Das ist der einzige reine Erzählakt. Danach folgen drei Showdowns, mit Entscheidungen jeweils davor.",
+     "Runa traut Sela nicht. Lass diesen Konflikt am Tisch ausspielen."
+    ],
+    "choices": [
+     {
+      "q": "Wo stellen sie Sela hin?",
+      "opts": [
+       {
+        "l": "In die Mitte, zwischen sich",
+        "e": "Alle schützen sie gemeinsam.",
+        "fx": [
+         [
+          "mod",
+          "Showdown I: Sela startet in der Board-Mitte."
+         ]
+        ]
+       },
+       {
+        "l": "Hinter Kael versteckt",
+        "e": "Kael allein gegen den Rest.",
+        "fx": [
+         [
+          "mod",
+          "Showdown I: Sela startet an der Kante gegenüber Braal, kann in Runde 1 nicht sprechen, hat +1 Evasion."
+         ],
+         [
+          "Kael",
+          "cou",
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Redet jemand mit Braal?",
+      "opts": [
+       {
+        "l": "Kael verhandelt",
+        "e": "W10 vor Showdown I: 8–10 Braal zögert, 1–7 sie ist beleidigt.",
+        "fx": [
+         [
+          "mod",
+          "Showdown I: W10. Bei 8–10 verliert Braal ihre erste Activation, bei 1–7 bekommt ihre erste Attacke +1 Accuracy."
+         ]
+        ]
+       },
+       {
+        "l": "Fenn stellt ihr Fragen",
+        "e": "Braal antwortet sogar. Was sie sagt, macht alles schlimmer.",
+        "fx": [
+         [
+          "all",
+          "und",
+          1
+         ],
+         [
+          "Fenn",
+          "+dis",
+          "Traumatized"
+         ]
+        ]
+       },
+       {
+        "l": "Niemand, Waffen hoch",
+        "e": "Kein Wort an den Feind.",
+        "fx": [
+         [
+          "all",
+          "cou",
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Ein vermummter Initiat schleicht ums Lager.",
+      "opts": [
+       {
+        "l": "Runa fängt ihn",
+        "e": "Sie nimmt ihm die Maske ab. Darunter ist ein Kind.",
+        "fx": [
+         [
+          "Runa",
+          "+gear",
+          "Initiaten-Maske"
+         ],
+         [
+          "Runa",
+          "+dis",
+          "Hemophobia"
+         ]
+        ]
+       },
+       {
+        "l": "Sela erkennt ihn",
+        "e": "Sie lässt ihn laufen. Er war ihr Schüler.",
+        "fx": [
+         [
+          "Sela",
+          "und",
+          1
+         ],
+         [
+          "Sela",
+          "+dis",
+          "Secretive"
+         ],
+         [
+          "mod",
+          "Showdown I: Braal startet 2 Felder näher."
+         ]
+        ]
+       },
+       {
+        "l": "Verjagen",
+        "e": "Er verschwindet in der Dunkelheit, und Braal weiß jetzt, wie viele sie sind.",
+        "fx": [
+         [
+          "mod",
+          "Showdown I: Braal ist zuerst dran und bekommt in Runde 1 +1 Movement."
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Braal",
+    "show": true,
+    "wset": [
+     "Braal"
+    ],
+    "read": [
+     "Braal geht los, ohne Eile, ohne einen Laut. Mit jedem Schritt wird der Kreis um ihre Füße größer."
+    ],
+    "gm": [
+     "Showdown I: Braal allein, Werte und Decks aus dem Regelheft der Erweiterung (Ein-Witch-Showdown). Sela in der Mitte, die anderen höchstens 2 Felder entfernt, Braal an einer langen Kante. Das Monster ist zuerst dran.",
+     "Modifikatoren aus Akt I anwenden (Liste rechts).",
+     "Ist Braal besiegt, zieht sie sich zurück wie im Regelheft vorgesehen. Dann weiter zu Akt III."
+    ],
+    "events": [
+     {
+      "tr": "Sela spricht zum ersten Mal",
+      "n": "Ihre Stimme",
+      "r": "Die Laternen flammen auf. Braal weicht einen Schritt zurück, zum ersten Mal.",
+      "x": "Braal wird 1 Feld von Sela weggestoßen. Jeder Survivor +1 Survival."
+     },
+     {
+      "tr": "Selas 2. Fessel",
+      "n": "Erinnerung",
+      "r": "Sela hört auf, sich zu wehren. Ihre Lippen bewegen sich lautlos.",
+      "x": "Sela kann nächste Runde nicht sprechen. Kael +1 Strength bis Showdown-Ende."
+     },
+     {
+      "tr": "Ein Survivor stirbt",
+      "n": "Blut für den Kreis",
+      "r": "Das Rot unter ihm breitet sich aus.",
+      "x": "Einen Blutkreis auf sein Feld legen. Sela +2 Insanity."
+     },
+     {
+      "tr": "Braal ist besiegt",
+      "n": "Rückzug",
+      "r": "Braal sinkt auf ein Knie, steht wieder auf und geht rückwärts aus dem Licht. „Wir kommen zu zweit wieder.“",
+      "x": "Showdown I gewonnen. Weiter zu Akt III."
+     }
+    ],
+    "limit": {
+     "blut": 6
+    }
+   },
+   {
+    "t": "Nico",
+    "show": true,
+    "wset": [
+     "Braal",
+     "Nico"
+    ],
+    "carry": true,
+    "read": [
+     "Sie haben eine Stunde Ruhe. Dann hören sie das Lachen.",
+     "„Du bist schmutzig geworden, Schwester“, sagt Nico zu Sela. Braal steht schweigend neben ihr, die Wunden notdürftig verbunden."
+    ],
+    "gm": [
+     "Zuerst Übertrag aus dem letzten Showdown drücken, dann die drei Entscheidungen der Rast, dann Showdown II aufbauen.",
+     "Showdown II: Braal und Nico nach dem Zwei-Witches-Showdown des Regelhefts. Beide legen Blutkreise.",
+     "Nico hasst Braal. Nutze das, wenn die Spieler es versuchen."
+    ],
+    "choices": [
+     {
+      "q": "Braal hat ihre Kette zurückgelassen.",
+      "opts": [
+       {
+        "l": "Runa nimmt sie",
+        "e": "Die Kette ist schwer und warm.",
+        "fx": [
+         [
+          "Runa",
+          "+gear",
+          "Braals Kette"
+         ],
+         [
+          "Runa",
+          "+dis",
+          "Rageholic"
+         ]
+        ]
+       },
+       {
+        "l": "Kael nimmt sie",
+        "e": "Er hält sie wie eine Last.",
+        "fx": [
+         [
+          "Kael",
+          "+gear",
+          "Braals Kette"
+         ],
+         [
+          "Kael",
+          "ins",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Sela zerstört sie",
+        "e": "Sie spricht ein Wort, und das Eisen zerfällt.",
+        "fx": [
+         [
+          "Sela",
+          "und",
+          1
+         ],
+         [
+          "Sela",
+          "ins",
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Wie versorgen sie ihre Wunden?",
+      "opts": [
+       {
+        "l": "Verbinden und ruhen",
+        "e": "Langsam, aber verlässlich.",
+        "fx": [
+         [
+          "all",
+          "surv",
+          1
+         ]
+        ]
+       },
+       {
+        "l": "Sela heilt mit einem Blutwort",
+        "e": "Alle fühlen sich besser. Sela sieht schlechter aus.",
+        "fx": [
+         [
+          "all",
+          "surv",
+          2
+         ],
+         [
+          "Sela",
+          "ins",
+          2
+         ],
+         [
+          "Sela",
+          "+ab",
+          "Blutsprecherin"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Was üben sie in der Stunde Ruhe?",
+      "opts": [
+       {
+        "l": "Sela lehrt Fenn die Laternenzeichen",
+        "e": "Er versteht schneller als gedacht.",
+        "fx": [
+         [
+          "Fenn",
+          "+ab",
+          "Laternenzeichen"
+         ]
+        ]
+       },
+       {
+        "l": "Kael drillt den Schildwall",
+        "e": "Alle stehen enger zusammen.",
+        "fx": [
+         [
+          "Kael",
+          "+ab",
+          "Schildwall"
+         ]
+        ]
+       },
+       {
+        "l": "Runa und Sela reden",
+        "e": "Zum ersten Mal ohne Streit. Sela gibt Runa einen Faden aus ihren Lippen.",
+        "fx": [
+         [
+          "Runa",
+          "+gear",
+          "Selas Faden"
+         ],
+         [
+          "Runa",
+          "cou",
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "events": [
+     {
+      "tr": "Nico ist zum ersten Mal verletzt",
+      "n": "Schwesternstreit",
+      "r": "Nico faucht Braal an, sie hätte das beim ersten Mal erledigen sollen.",
+      "x": "Braal und Nico können in dieser Runde nicht dasselbe Ziel angreifen."
+     },
+     {
+      "tr": "Selas 2. Fessel",
+      "n": "Erinnerung",
+      "r": "Sela hört auf, sich zu wehren. Ihre Lippen bewegen sich lautlos.",
+      "x": "Sela kann nächste Runde nicht sprechen. Kael +1 Strength bis Showdown-Ende."
+     },
+     {
+      "tr": "Eine Witch besiegt",
+      "n": "Der Zirkel bricht",
+      "r": "Die Blutkreise zischen und verdampfen.",
+      "x": "Die Hälfte der Kreise entfernen (aufrunden), die übrige Witch +1 Speed.",
+      "half": true
+     },
+     {
+      "tr": "Ein Survivor stirbt",
+      "n": "Blut für den Kreis",
+      "r": "Das Rot unter ihm breitet sich aus.",
+      "x": "Einen Blutkreis auf sein Feld legen. Sela +2 Insanity."
+     },
+     {
+      "tr": "Beide Witches besiegt",
+      "n": "Stille",
+      "r": "Braal und Nico ziehen sich zurück, stützen einander. Hinter ihnen, im Dunkeln, steht eine dritte Gestalt und rührt sich nicht.",
+      "x": "Showdown II gewonnen. Weiter zu Akt IV."
+     }
+    ],
+    "limit": {
+     "blut": 6
+    }
+   },
+   {
+    "t": "Die Seherin",
+    "show": true,
+    "final": true,
+    "first": "Survivor",
+    "wset": [
+     "Braal",
+     "Nico",
+     "Seer"
+    ],
+    "carry": true,
+    "lose": [
+     "Am Morgen ist der Boden um die Laterne rot, und Sela ist fort.",
+     "Niemand hat sie schreien hören. Das ist das Schlimmste daran."
+    ],
+    "read": [
+     "Sie kommt nicht aus der Dunkelheit. Sie ist einfach da, mitten im Licht, als wäre sie es immer schon gewesen. Braal und Nico stehen hinter ihr.",
+     "„Ich habe dieses Gespräch schon oft geführt“, sagt Seer. „Es endet immer gleich.“"
+    ],
+    "gm": [
+     "Zuerst Übertrag drücken, dann die Entscheidungen, dann Showdown III: alle drei Witches nach dem Drei-Witches-Showdown des Regelhefts.",
+     "Das Ritual ist hier erst bei 8 Blutkreisen vollendet, weil drei Witches Kreise legen.",
+     "Vorsehung: Zu Beginn jeder Survivor Phase Seers oberste AI-Karte offen aufdecken. Wer seine Activation in ihrem Zielbereich beendet, bekommt −1 Evasion dagegen."
+    ],
+    "choices": [
+     {
+      "q": "Sela will allein zu Seer gehen.",
+      "opts": [
+       {
+        "l": "Sie gehen lassen",
+        "e": "Was zwischen den beiden gesagt wird, hört niemand.",
+        "fx": [
+         [
+          "Sela",
+          "+ab",
+          "Wort der Stille"
+         ],
+         [
+          "Sela",
+          "+dis",
+          "Traumatized"
+         ],
+         [
+          "mod",
+          "Showdown III: Sela startet neben Seer."
+         ]
+        ]
+       },
+       {
+        "l": "Alle gehen zusammen",
+        "e": "Kael lässt sie nicht allein.",
+        "fx": [
+         [
+          "Kael",
+          "cou",
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "q": "Rasten oder sofort weiter?",
+      "opts": [
+       {
+        "l": "Kurz rasten",
+        "e": "Alle erholen sich, aber der Zirkel wächst.",
+        "fx": [
+         [
+          "all",
+          "surv",
+          1
+         ],
+         [
+          "trk",
+          "blut",
+          2
+         ]
+        ]
+       },
+       {
+        "l": "Sofort weiter",
+        "e": "Sela drängt zur Eile.",
+        "fx": []
+       }
+      ]
+     },
+     {
+      "q": "Jemand zieht sich einen roten Mantelfetzen über.",
+      "opts": [
+       {
+        "l": "Fenn, als Lockvogel",
+        "e": "Er will die Witches von Sela weglocken.",
+        "fx": [
+         [
+          "Fenn",
+          "+gear",
+          "Roter Mantelfetzen"
+         ]
+        ]
+       },
+       {
+        "l": "Niemand",
+        "e": "Das Ding stinkt nach Eisen.",
+        "fx": []
+       }
+      ]
+     }
+    ],
+    "events": [
+     {
+      "tr": "Seers AI-Deck halb leer",
+      "n": "Ein anderes Ende",
+      "r": "Zum ersten Mal öffnet Seer die Augen. Sie sieht verwirrt aus.",
+      "x": "Vorsehung gilt nicht mehr. Seer +1 Accuracy."
+     },
+     {
+      "tr": "Sela spricht zum ersten Mal in Showdown III",
+      "n": "Die Schwester",
+      "r": "„Du hast mir das Sprechen beigebracht“, sagt Sela. Seer zögert.",
+      "x": "Seer verliert ihre nächste Activation."
+     },
+     {
+      "tr": "Eine Witch besiegt",
+      "n": "Der Zirkel bricht",
+      "r": "Die Blutkreise zischen und verdampfen.",
+      "x": "Die Hälfte der Kreise entfernen (aufrunden), die übrigen Witches +1 Speed.",
+      "half": true
+     },
+     {
+      "tr": "Ein Survivor stirbt",
+      "n": "Blut für den Kreis",
+      "r": "Das Rot unter ihm breitet sich aus.",
+      "x": "Einen Blutkreis auf sein Feld legen. Sela +2 Insanity."
+     }
+    ],
+    "win": [
+     "Sela verbrennt die drei roten Mäntel im Laternenfeuer. Dann sagt sie etwas, das keiner versteht, und alle Laternen der Siedlung brennen gleichzeitig hell.",
+     "Niemand wird mehr kommen, sagt sie. Diesmal glauben es ihr alle."
+    ],
+    "big": "Großer Sieg: In keinem der drei Showdowns ist ein Survivor gestorben.",
+    "camp": [
+     "Sieg: Belohnungen laut Red-Witches-Regelheft, Gear aus der Vignette bleibt. Sela bleibt in der Siedlung, bei großem Sieg mit +1 Understanding und +1 Luck.",
+     "Niederlage: Sela gilt als tot. Jeder Überlebende bekommt einen zufälligen Disorder."
+    ],
+    "name": "Welches Wort sagt Sela am Feuer?",
+    "limit": {
+     "blut": 8
+    }
+   }
+  ],
+  "gmx": [
+   {
+    "wenn": [
+     [
+      "Die Spieler wollen Sela ausliefern",
+      "Lass es zu, aber zu einem Preis: Braal nimmt sie und geht. Showdown I entfällt, Showdown II wird ein Rettungsversuch, Sela beginnt mit 2 Fesseln am anderen Ende des Boards."
+     ],
+     [
+      "Runa beschuldigt Sela",
+      "Lass Sela schweigen. Wer Sela verteidigt, bekommt +1 Insanity und +1 Courage."
+     ],
+     [
+      "Die Spieler wollen fliehen",
+      "Die Witches finden sie immer. Fliehen kostet jeden 1 Survival und Showdown I beginnt ohne Vorbereitung."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Sela darf in Showdown I in Runde 1 kostenlos sprechen."
+     ],
+     "haerter": [
+      "Zu Beginn von Showdown I liegt schon ein Blutkreis auf Selas Feld."
+     ]
+    },
+    "desc": [
+     "Braals Mantel ist so schwer und nass, dass er beim Gehen schleift.",
+     "Der Kreis um ihre Füße wird nicht trocken, egal wie kalt die Nacht ist."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Die Blutkreise wachsen zu schnell",
+      "Lass eine Laterne der Siedlung fallen und einen Kreis löschen. Einmal pro Showdown."
+     ],
+     [
+      "Sela wird verschleppt",
+      "Eine letzte Chance: Eine Runde lang kann man sie an der Board-Kante zurückholen. Wer neben ihr steht, entfernt 2 Fesseln statt 1."
+     ],
+     [
+      "Braal ist zu stark",
+      "Lass sie früher abziehen: Ab der Hälfte ihres AI-Decks zieht sie sich zurück, Showdown I gilt als gewonnen."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Kreis verwischen geht auch mit der Movement-Aktion."
+     ],
+     "haerter": [
+      "Blutkreise geben 2 Bleeding Tokens statt 1."
+     ]
+    },
+    "desc": [
+     "Braal kämpft ohne Hass. Sie macht nur ihre Arbeit.",
+     "Wenn Sela spricht: Alle Lichter werden heller, und die Kreise zischen."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Die Spieler wollen Braal und Nico gegeneinander ausspielen",
+      "Ein Survivor stachelt in Rolle einen Streit an: W10 8+, Nico greift in ihrer nächsten Activation Braal an."
+     ],
+     [
+      "Ein Survivor ist aus Showdown I tot",
+      "Lass die Gruppe ihn während der Rast verabschieden. Jeder bekommt +1 Courage."
+     ],
+     [
+      "Die Gruppe ist sehr angeschlagen",
+      "Gib bei der Wundversorgung beide Optionen frei."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Nico legt keine Blutkreise."
+     ],
+     "haerter": [
+      "Nico bekommt +1 Speed, solange Braal steht."
+     ]
+    },
+    "desc": [
+     "Nico lacht bei jedem Treffer, auch bei denen, die sie einsteckt.",
+     "Braals Verband ist rot, aber nicht von ihrem eigenen Blut."
+    ]
+   },
+   {
+    "wenn": [
+     [
+      "Die Spieler versuchen, Seer zu überreden",
+      "Seer antwortet, bevor sie fertig sind. Sagt ein Spieler etwas wirklich Unerwartetes, verliert Seer ihre nächste Activation."
+     ],
+     [
+      "Vorsehung wird zu stark",
+      "Deck die Karte erst auf, nachdem sich jeder Survivor bewegt hat."
+     ],
+     [
+      "Sela hat überlebt",
+      "Frag Sela, was sie am Feuer sagt. Lass es den Spieler formulieren."
+     ],
+     [
+      "Sela ist verloren",
+      "Frag jeden Spieler, was sein Survivor in der Nacht danach träumt."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Übertrag: Survival auf 3.",
+      "Braal und Nico starten mit je einer Wunde."
+     ],
+     "haerter": [
+      "Seer beginnt mit Blutkreisen in Höhe der toten Survivors plus 1."
+     ]
+    },
+    "desc": [
+     "Seer bewegt sich, bevor man sie sich bewegen sieht.",
+     "Ihre geschlossenen Augen folgen jedem Survivor."
+    ]
+   }
+  ]
+ }
+}

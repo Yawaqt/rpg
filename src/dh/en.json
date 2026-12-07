@@ -1,0 +1,1036 @@
+{
+ "title": "The Silent Bell of Hollowmere",
+ "sub": "Daggerheart one-shot · 4 level-1 characters · about 3–4 hours",
+ "pcs": {
+  "Hilde": {
+   "role": "Guardian · the shield of the party",
+   "pron": "she/her",
+   "look": "Broad-shouldered dwarf with a braided grey beard-ribbon and a dented militia helmet.",
+   "bg": "Hilde stood watch at Hollowmere's palisade for twenty years. The night the bell was stolen, she was asleep at her post. She has not slept well since.",
+   "play": "Speak slowly and plainly. Stand in front of others. When someone is hurt, it's personal.",
+   "goal": "Be the one who carries the bell home.",
+   "conn": "Ask Finch: why do you always sit next to me at the tavern, even though I never talk?"
+  },
+  "Wick": {
+   "role": "Rogue · sneaky, quick, deadly from the shadows",
+   "pron": "he/him",
+   "look": "Lean katari with one torn ear, a patched coat full of pockets and very soft boots.",
+   "bg": "Wick ran with the Jagged Knife gang until a year ago. He knows how they think, and Vessa Krell, their lieutenant, still wants him back. Nobody in Hollowmere knows this except Odile.",
+   "play": "Joke when it's tense. Always know where the exits are. Lie easily, but never to your friends.",
+   "goal": "Make sure Vessa never comes for Hollowmere again, without the others learning your past the hard way.",
+   "conn": "Ask Odile: why did you keep my secret when you found out?"
+  },
+  "Odile": {
+   "role": "Seraph · holy warrior and healer",
+   "pron": "she/her",
+   "look": "Tall human in a chainmail shirt under a faded blue tabard, a bell-shaped sigil on a cord around her neck.",
+   "bg": "Odile serves the Quiet Lady, goddess of thresholds and bells. Hollowmere's bell was blessed in her temple. To Odile, the theft is a wound in the world.",
+   "play": "Calm, warm, a little stern. Quote your three sayings. Heal first, ask questions later.",
+   "goal": "Hear the bell ring once more at dusk.",
+   "conn": "Ask Hilde: what did I promise you the night the bell was stolen?",
+   "sayings": [
+    "Shield the small.",
+    "Every bell has a voice.",
+    "A debt is paid in full."
+   ]
+  },
+  "Finch": {
+   "role": "Bard · music, words and support",
+   "pron": "they/them",
+   "look": "Slender elf in a patchwork cloak with a lute on their back and ink stains on their fingers.",
+   "bg": "Finch came to Hollowmere to write down the old song of the bell, the one the village sings at dusk. Without the bell, nobody remembers the last verse.",
+   "play": "Narrate everything as if it were already a ballad. Cheer people on. Hate silence.",
+   "goal": "Find out the last verse of the bell song before the night ends.",
+   "conn": "Ask Wick: what did you steal from me when we first met, and did you ever give it back?"
+  }
+ },
+ "feat": {
+  "Unstoppable": "Class feature (once per long rest). Become Unstoppable with a d4 Unstoppable Die starting at 1. Each time your damage roll makes a target mark HP, raise the die by 1; when it would go above 4, or the scene ends, it ends. While Unstoppable: physical damage you take is reduced by one threshold, you add the die's value to damage, and you can't be Restrained or Vulnerable.",
+  "Frontline Tank": "Hope feature. Spend 3 Hope to clear 2 Armor Slots.",
+  "Unwavering": "Stalwart foundation. +1 to both damage thresholds (already included on the sheet).",
+  "Iron Will": "Stalwart foundation. When you take physical damage, you can mark one additional Armor Slot to reduce the severity further.",
+  "Thick Skin": "Dwarf. When you take Minor damage, you can mark 2 Stress instead of 1 HP.",
+  "Increased Fortitude": "Dwarf. Spend 3 Hope to halve incoming physical damage.",
+  "Steady": "Ridgeborne. Advantage on rolls to cross dangerous cliffs and ledges, navigate harsh environments and use survival knowledge.",
+  "Cloaked": "Class feature. Whenever you would be Hidden, you are Cloaked instead: like Hidden, but you stay unseen if you don't move when an enemy comes to where it could see you. It ends when you attack or end a move in an enemy's line of sight.",
+  "Sneak Attack": "Class feature. When you hit while Cloaked, or while an ally is in Melee range of your target, add 1d6 to the damage (1 die per tier).",
+  "Rogue's Dodge": "Hope feature. Spend 3 Hope for +2 Evasion until an attack hits you (or until your next rest).",
+  "Shadow Stepper": "Nightwalker foundation. When you move into darkness or a shadow, you can mark a Stress to vanish and reappear in another shadow within Far range. You reappear Cloaked.",
+  "Feline Instincts": "Katari. When you make an Agility Roll, you can spend 2 Hope to reroll your Hope Die.",
+  "Retracting Claws": "Katari. Make an Agility Roll to scratch a target in Melee range. On a success, it becomes temporarily Vulnerable.",
+  "Scoundrel": "Slyborne. Advantage on rolls to negotiate with criminals, detect lies or find a safe place to hide.",
+  "Prayer Dice": "Class feature. At the start of the session roll 2d4 (equal to your Spellcast trait, Strength +2) and keep them. Spend a die on yourself or an ally within Far range: reduce incoming damage by its value, add it to a roll after rolling, or gain that much Hope. Unspent dice vanish at the end of the session.",
+  "Life Support": "Hope feature. Spend 3 Hope to clear 1 HP on an ally within Close range.",
+  "Spirit Weapon": "Divine Wielder foundation. Your Melee weapon can fly to hit an enemy within Close range and come back. Mark a Stress to hit one more target with the same roll.",
+  "Sparing Touch": "Divine Wielder foundation. Once per long rest, touch a creature to clear 2 HP or 2 Stress.",
+  "High Stamina": "Human. One extra Stress slot (already included: 7).",
+  "Adaptability": "Human. When you fail a roll that used an Experience, you can mark a Stress to reroll.",
+  "Dedicated": "Orderborne. Once per rest, when you act on one of your three sayings, you may roll a d20 as your Hope Die.",
+  "Rally": "Class feature (once per session). Rally the party: you and each ally get a d6 Rally Die. Anyone can spend theirs to add it to an action, reaction or damage roll, or to clear that much Stress.",
+  "Make a Scene": "Hope feature. Spend 3 Hope to temporarily Distract a target within Close range: its Difficulty drops by 2.",
+  "Gifted Performer": "Troubadour foundation. Three songs, each once per long rest. Relaxing Song: you and allies within Close range clear 1 HP. Epic Song: one target within Close range becomes temporarily Vulnerable. Heartbreaking Song: you and allies within Close range gain a Hope.",
+  "Quick Reactions": "Elf. Mark a Stress to gain advantage on a reaction roll.",
+  "Celestial Trance": "Elf. During a rest you can trance to pick one additional downtime move.",
+  "Well-Read": "Loreborne. Advantage on rolls about the history, culture or politics of a prominent person or place."
+ },
+ "cards": {
+  "I Am Your Shield": "Valor ability, level 1. When an ally within Very Close range would take damage, mark a Stress to take the hit yourself. You can mark any number of Armor Slots against it.",
+  "Forceful Push": "Valor ability, level 1. Attack a target in Melee with your primary weapon. On a hit, deal damage and knock it back to Close range; on a success with Hope add 1d6 damage. You can also spend a Hope to make it temporarily Vulnerable.",
+  "Pick and Pull": "Midnight ability, level 1. Advantage on rolls to pick non-magical locks, disarm non-magical traps or steal items.",
+  "Rain of Blades": "Midnight spell, level 1. Spend a Hope and make a Spellcast Roll (Finesse) against every target within Very Close range. Hits take 1d8+2 magic damage (+1d8 against Vulnerable targets).",
+  "Bolt Beacon": "Splendor spell, level 1. Spellcast Roll (Strength) against a target within Far range. On a hit, spend a Hope to deal 1d8+2 magic damage; the target glows and is temporarily Vulnerable.",
+  "Mending Touch": "Splendor spell, level 1. Take a few minutes with someone and spend 2 Hope to clear 1 HP or 1 Stress. Once per long rest, if you share something personal during it, clear 2 instead.",
+  "Inspirational Words": "Grace ability, level 1. After a long rest put 2 tokens here (your Presence). When you talk to an ally, spend a token: they clear a Stress, clear an HP or gain a Hope.",
+  "Enrapture": "Grace spell, level 1. Spellcast Roll (Presence) against a target within Close range. On a success, it is temporarily Enraptured: it can only focus on you. Once per rest you can mark a Stress to make it mark a Stress too."
+ },
+ "items": {
+  "Minor Health Potion": "Drink it to clear 1d4 HP.",
+  "Minor Stamina Potion": "Drink it to clear 1d4 Stress.",
+  "Mentor's totem": "Class item. A carved bear from the old militia captain.",
+  "Grappling hook": "Class item. Climb, swing or pull with it.",
+  "Sigil of her god": "Class item. A small bronze bell that never rings.",
+  "A letter never opened": "Class item. Finch has carried it for years.",
+  "Torch": "Starting gear.",
+  "50 ft of rope": "Starting gear.",
+  "Basic supplies": "Starting gear.",
+  "Handful of gold": "Starting gear.",
+  "Bell-Ringer's Horn": "Vignette item. Once in the final fight, blow it (no roll needed): the Ring the Bell countdown ticks down 1.",
+  "Smith's Tongs": "Vignette item. Advantage on one roll to handle the hot bell or the forge.",
+  "Pip's Chalk Map": "Vignette item. A child's map of the shortcut through the Briarwood. Lets the party skip the river.",
+  "Bell Clapper": "Vignette item. The bell's iron tongue. Without it the bell can't ring properly.",
+  "Bramble Sap": "Vignette item. Smeared on skin, it makes brambles shy away: Tangle Brambles roll with disadvantage against the wearer.",
+  "Vessa's Old Coin": "Vignette item. Wick's old gang token. Advantage on one Presence roll against Vessa Krell.",
+  "Hexer's Chalk": "Vignette item. Once, ignore the Hexer's Curse.",
+  "Village Goodwill": "Boon. The village is behind you. Once, any PC can gain a Hope when they speak of Hollowmere."
+ },
+ "gloss": {
+  "Duality Dice": "Two d12s in different colors: one is Hope, one is Fear. Roll both, add them together with your modifiers and compare to the Difficulty.",
+  "Hope": "Player currency (max 6, start with 2). You gain one when your Hope die is higher. Spend it to add an Experience (+2), to Help an Ally (roll an advantage d6), or on features.",
+  "Fear": "GM currency (max 12). The GM gains one when a player's Fear die is higher. Spend it to interrupt and act, to spotlight more enemies, or on Fear features.",
+  "Difficulty": "The number a roll must meet or beat. Enemies have a fixed Difficulty; for everything else, the GM sets it: 10 easy, 12–13 normal, 15 hard, 20 very hard.",
+  "Evasion": "How hard you are to hit. An enemy's attack (d20 + attack bonus) must meet or beat it.",
+  "Thresholds": "Two numbers (Major/Severe). Damage below Major = mark 1 HP. At least Major = 2 HP. At least Severe = 3 HP.",
+  "Armor Slots": "When you take damage, mark 1 Armor Slot to lower it by one step (Severe→Major→Minor→nothing). Recovered by resting.",
+  "Stress": "Mental and physical strain. Some features cost Stress; the GM can make you mark it. If you mark your last one, you're Vulnerable.",
+  "HP": "Hit Points. Mark your last one and you must choose a death move.",
+  "Experience": "A short phrase like 'Hold the Line +2'. Spend a Hope to add it to a fitting roll. Declare it before rolling.",
+  "Advantage": "Roll an extra d6 and add it. Disadvantage: roll a d6 and subtract it. They cancel each other out.",
+  "Spotlight": "Whoever the story is focused on. There's no initiative: the spotlight moves to whoever makes sense or hasn't acted in a while. A failed roll or roll with Fear gives it to the GM.",
+  "Reaction roll": "A roll to avoid something (trap, spell). It gives no Hope or Fear and nobody can help.",
+  "Group action": "One PC leads and rolls. Everyone else makes a reaction roll: each success gives the leader +1, each failure −1.",
+  "Tag Team": "Once per session per player: spend 3 Hope. Two PCs both roll, then choose one of the two results for both actions. On a hit, both damage rolls are added together.",
+  "Vulnerable": "All rolls against this target have advantage.",
+  "Restrained": "Can't move, but can still act from where it stands.",
+  "Hidden": "Out of sight. Rolls against you have disadvantage until you are seen or attack.",
+  "Proficiency": "How many damage dice you roll for weapons. At level 1 it's 1.",
+  "Spellcast Roll": "A trait roll with your class's spellcasting trait (e.g. Presence for Finch).",
+  "Countdown": "A die or row of boxes that ticks down. When it reaches 0, something happens. Standard: ticks on every action roll. Progress or consequence: ticks by the roll's outcome.",
+  "Minion": "Dies to any damage. For every X damage, one more nearby minion goes down too (X is in the stat block).",
+  "Horde": "A swarm acting as one. When it's at half HP or below, it deals less damage.",
+  "Leader": "Commands other enemies and can call in more.",
+  "Death move": "When a PC marks their last HP, the player picks one: Blaze of Glory (one last critical action, then death), Avoid Death (fall unconscious; roll your Hope die, if it's 1 you gain a scar), or Risk It All (roll Duality Dice: Hope higher = get up and heal, Fear higher = death, doubles = full heal).",
+  "Rest": "Short rest (1 hour): each PC picks 2 downtime moves: clear 1d4+1 HP, clear 1d4+1 Stress, repair 1d4+1 Armor, or Prepare (+1 Hope, or +2 each if done together). The GM gains 1d4 Fear."
+ },
+ "acts": [
+  {
+   "t": "Hollowmere at Dusk",
+   "kind": "story",
+   "read": [
+    "Hollowmere sits where the road ends and the Briarwood begins. For two hundred years, the silver bell in its tower rang every evening, and the thorny wood kept its distance.",
+    "Three nights ago, the bell was stolen. Now, every dusk, the brambles creep closer. Last night they took the Fennick goat shed. Tonight they will reach the houses.",
+    "Elder Maud Fennick stands in the empty tower, holding the cut rope. 'You four,' she says. 'You're all we have.'"
+   ],
+   "steps": [
+    "Before you start: give every player a character sheet. Let them read it for five minutes. Explain only three things: the two d12s, Hope, and their Experiences.",
+    "Have each player introduce their character in two sentences: name, look, one thing from their background. Then let each player ask the connection question on their sheet.",
+    "Read the text on the left aloud. Then ask: 'What do you do?' and wait. Silence is fine.",
+    "When a player tries something risky, ask for a roll: name the trait, set the Difficulty (use 12 if unsure), say what happens on a failure, then let them roll. The dice helper on the right tells you what the result means.",
+    "Let the group make the three decisions below in character. They don't need rolls to decide, but they can roll to find things out."
+   ],
+   "npcs": [
+    [
+     "Elder Maud Fennick",
+     "Old, tired, sharp. Wants the bell back before the brambles take the village. Offers the village's last treasures."
+    ],
+    [
+     "Oren the smith",
+     "Gruff. Saw a cart with a big covered shape leave at night: four riders, one in a fine leather coat, one with a staff that glowed green. Difficulty 12 to get details without bribing him."
+    ],
+    [
+     "Pip",
+     "Ten years old, too brave. Followed the cart to the edge of the wood and drew a chalk map. Will only tell someone who treats them like a grown-up."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "How do they find the thieves' trail?",
+     "opts": [
+      {
+       "l": "Question Oren the smith",
+       "e": "He describes the riders. One wore a coat with jagged knives stitched on it.",
+       "fx": [
+        [
+         "mod",
+         "The party knows Vessa Krell is coming: no Surprise! at the start of the final fight."
+        ],
+        [
+         "Hilde",
+         "+item",
+         "Smith's Tongs"
+        ]
+       ]
+      },
+      {
+       "l": "Search the empty belfry",
+       "e": "Green chalk symbols on the floor: someone hexed the bell before cutting it down.",
+       "fx": [
+        [
+         "Odile",
+         "+item",
+         "Hexer's Chalk"
+        ],
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Win Pip's trust",
+       "e": "Pip shows a chalk map of a shortcut through the wood.",
+       "fx": [
+        [
+         "Finch",
+         "+item",
+         "Pip's Chalk Map"
+        ],
+        [
+         "mod",
+         "Act II: the party may skip the river crossing."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Maud offers what the village has left. What do they take?",
+     "opts": [
+      {
+       "l": "The last healing draughts",
+       "e": "Four small clay bottles.",
+       "fx": [
+        [
+         "all",
+         "+item",
+         "Minor Health Potion"
+        ]
+       ]
+      },
+      {
+       "l": "The old bell-ringer's horn",
+       "e": "It was blown to call the village before there was a bell.",
+       "fx": [
+        [
+         "Odile",
+         "+item",
+         "Bell-Ringer's Horn"
+        ]
+       ]
+      },
+      {
+       "l": "Nothing: the village needs it more",
+       "e": "Maud's eyes fill with tears.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ],
+        [
+         "Finch",
+         "+item",
+         "Village Goodwill"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Dusk falls and the brambles reach the fence. Do they stay and fight?",
+     "opts": [
+      {
+       "l": "Stand at the fence (tutorial fight)",
+       "e": "Run the short Bramble Night fight below. Good for learning combat.",
+       "fx": [
+        [
+         "mod",
+         "Run 'Bramble Night' now. Afterwards each PC who fought may take Bramble Sap."
+        ],
+        [
+         "all",
+         "+item",
+         "Bramble Sap"
+        ],
+        [
+         "fear",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Leave at once",
+       "e": "They hear the fence crack behind them as they enter the wood.",
+       "fx": [
+        [
+         "all",
+         "stress",
+         1
+        ],
+        [
+         "foe",
+         "+",
+         "Tangle Bramble Swarm"
+        ],
+        [
+         "mod",
+         "Final fight: a Tangle Bramble Swarm is already in the quarry."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "enc": {
+    "name": "Bramble Night (optional tutorial)",
+    "foes": [
+     [
+      "Tangle Bramble",
+      4
+     ]
+    ],
+    "note": "4 Tangle Brambles crawl over the fence. They are minions: any hit kills one, and every 4 damage kills one more nearby. Use it to teach: attack roll vs. Difficulty 11, damage, and how the GM's d20 attack works against Evasion. Spend 1 Fear on Group Attack once so the players see it."
+   }
+  },
+  {
+   "t": "Into the Briarwood",
+   "kind": "story",
+   "read": [
+    "The Briarwood swallows the road within an hour. Thorns hang over the path like fingers. Somewhere ahead, a river roars.",
+    "The cart tracks are deep. Whatever the thieves carry, it's heavy. And they are not hurrying: they think nobody is following."
+   ],
+   "steps": [
+    "This act teaches countdowns. If the party crosses the river, start a progress countdown at 4 (use the tracker on the right). Each roll ticks it down: success with Hope 2, success with Fear 1, crit 3, failures 0.",
+    "On any failure with Fear at the river, you may spend a Fear to use Undertow: the PC makes an Agility reaction roll or is swept away (1d6+1 damage, Vulnerable until out of the water).",
+    "Halfway through, they find the wounded bandit. Let Wick's player decide whether Wick recognizes him.",
+    "If they want to rest, explain the short rest: each player picks two downtime moves. You gain 1d4 Fear."
+   ],
+   "npcs": [
+    [
+     "Tobb",
+     "A young Jagged Knife lackey with a broken leg, left behind by the gang. Scared, chatty, knows the camp."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "How do they get past the river?",
+     "opts": [
+      {
+       "l": "Ford the river",
+       "e": "Teaches the progress countdown (4). Dangerous but fast.",
+       "fx": [
+        [
+         "mod",
+         "Run Raging River: progress countdown 4, Undertow on failures with Fear."
+        ]
+       ]
+      },
+      {
+       "l": "Take Pip's shortcut (only with the map)",
+       "e": "Through an old druid grove. Quiet, eerie, safe.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ],
+        [
+         "mod",
+         "Through the Abandoned Grove: an Instinct roll (11) reveals that the brambles grew from an old battle, and that the bell's sound hurts them."
+        ]
+       ]
+      },
+      {
+       "l": "Follow the road around",
+       "e": "Safe, but slow. The gang gets more time.",
+       "fx": [
+        [
+         "cd",
+         "forge",
+         -2
+        ],
+        [
+         "fear",
+         2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Tobb, a wounded bandit, begs for help.",
+     "opts": [
+      {
+       "l": "Heal him and listen",
+       "e": "He draws the camp: a sniper on the quarry wall, the forge in the middle.",
+       "fx": [
+        [
+         "foe",
+         "-",
+         "Jagged Knife Sniper"
+        ],
+        [
+         "mod",
+         "Tobb warned you: the sniper is spotted and runs off before the fight."
+        ],
+        [
+         "all",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Threaten him",
+       "e": "He spills Vessa's weakness: she won't fight if she thinks she's losing her prize.",
+       "fx": [
+        [
+         "Wick",
+         "stress",
+         1
+        ],
+        [
+         "mod",
+         "When Vessa marks half her HP, she offers a deal (see events)."
+        ]
+       ]
+      },
+      {
+       "l": "Wick talks to him alone",
+       "e": "Tobb recognizes Wick and gives him his old gang coin.",
+       "fx": [
+        [
+         "Wick",
+         "+item",
+         "Vessa's Old Coin"
+        ],
+        [
+         "Wick",
+         "hope",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Night falls. Do they rest?",
+     "opts": [
+      {
+       "l": "Short rest",
+       "e": "Each PC picks two downtime moves. You gain 1d4 Fear (roll it).",
+       "fx": [
+        [
+         "mod",
+         "Rested: each PC took 2 downtime moves. GM rolled 1d4 Fear."
+        ],
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Push on through the night",
+       "e": "No rest, but they arrive before the bell is melted.",
+       "fx": [
+        [
+         "cd",
+         "forge",
+         2
+        ],
+        [
+         "all",
+         "stress",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "enc": {
+    "name": "Raging River (if they ford it)",
+    "foes": [],
+    "note": "Environment, Difficulty 10. Progress countdown 4. Undertow (spend a Fear): Agility reaction roll, on a failure 1d6+1 physical damage and swept a Close distance, Vulnerable until out of the river; on a success mark a Stress."
+   }
+  },
+  {
+   "t": "The Quarry Camp",
+   "kind": "story",
+   "read": [
+    "At dawn they reach an old stone quarry. Smoke rises from its center: a makeshift forge, glowing. Next to it, on a cart, lies the silver bell, half covered by a tarp.",
+    "Bandits in cloaks with jagged-knife badges laze around it. On a crate in the middle sits a woman in a fine leather coat, cleaning her nails with a javelin. Vessa Krell."
+   ],
+   "steps": [
+    "This is the planning scene. Let the players scout, talk, and plan. Don't rush it, it's the fun part.",
+    "Use a group action roll if they sneak in together: one leads and rolls, the others make reaction rolls (each success +1, each failure −1 for the leader).",
+    "Every decision below changes the final fight. Read the effects out loud so they feel their plan matter.",
+    "When the plan is set, move to Act IV and set up the fight."
+   ],
+   "npcs": [
+    [
+     "Vessa Krell",
+     "Lieutenant of the Jagged Knives. Charming, greedy, practical. Wants silver, not blood. Knows Wick."
+    ],
+    [
+     "Grell the Hexer",
+     "Old, mumbling, green-glowing staff. Believes the bell 'sings wrong'."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "How do they approach?",
+     "opts": [
+      {
+       "l": "Sneak in (group action roll)",
+       "e": "Wick leads. If it works, they strike first.",
+       "fx": [
+        [
+         "mod",
+         "Final fight: the PCs start Hidden and take the first spotlight."
+        ]
+       ]
+      },
+      {
+       "l": "Walk up and parley",
+       "e": "Finch talks. Vessa is curious and comes over.",
+       "fx": [
+        [
+         "mod",
+         "Final fight: Vessa starts in Close range for talk; the lackeys are out of position (they act only after the first PC action)."
+        ],
+        [
+         "Finch",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Set the supply tent on fire",
+       "e": "Chaos! Half the bandits run to fight the fire.",
+       "fx": [
+        [
+         "foe",
+         "-",
+         "Jagged Knife Bandit"
+        ],
+        [
+         "cd",
+         "tide",
+         -2
+        ],
+        [
+         "mod",
+         "The fire draws the brambles: the Bramble Tide countdown starts 2 lower."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "What do they sabotage first?",
+     "opts": [
+      {
+       "l": "Douse the forge",
+       "e": "Buckets from the rain barrel. The fire hisses low.",
+       "fx": [
+        [
+         "cd",
+         "forge",
+         3
+        ]
+       ]
+      },
+      {
+       "l": "Steal the bell's clapper",
+       "e": "Wick pockets the iron clapper from the cart.",
+       "fx": [
+        [
+         "Wick",
+         "+item",
+         "Bell Clapper"
+        ],
+        [
+         "cd",
+         "bell",
+         -2
+        ]
+       ]
+      },
+      {
+       "l": "Cut the cart horses loose",
+       "e": "Now nobody can drive off with the bell.",
+       "fx": [
+        [
+         "mod",
+         "Vessa can't flee with the bell: if she's losing, she fights to the end or surrenders."
+        ],
+        [
+         "fear",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "One last moment before it begins.",
+     "opts": [
+      {
+       "l": "Odile prays",
+       "e": "Everyone feels the Quiet Lady's hand on their shoulder.",
+       "fx": [
+        [
+         "all",
+         "stress",
+         -1
+        ]
+       ]
+      },
+      {
+       "l": "Finch hums the bell song",
+       "e": "Everyone gains courage, and Finch remembers half of the last verse.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Hilde makes an oath",
+       "e": "'Nobody falls today.' Hilde means it.",
+       "fx": [
+        [
+         "Hilde",
+         "hope",
+         2
+        ],
+        [
+         "mod",
+         "Hilde may use I Am Your Shield once in the final fight without marking Stress."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The Bell Rings Again",
+   "kind": "final",
+   "read": [
+    "Vessa stands up and twirls her javelin. 'Wick,' she says, smiling, 'you brought friends.' Around the forge, knives come out.",
+    "At the quarry's edge, the first brambles crawl over the stones. The bell is right there on the cart. One good pull on the rope, and it would ring."
+   ],
+   "steps": [
+    "Set up: put the cart with the bell in the middle, the forge next to it, Vessa near the cart, bandits around. Apply every showdown modifier on the right.",
+    "Start three countdowns: Ring the Bell (progress), The Forge (ticks down 1 on every action roll a PC makes), Bramble Tide (loop: every time it hits 0, 4 Tangle Brambles enter at Far range, then it resets).",
+    "Ringing the bell: a PC next to the cart rolls Strength or Presence (Difficulty 13) to haul and ring. That roll ticks Ring the Bell like a progress countdown. When it hits 0, the bell rings: the brambles flee and the bandits lose heart.",
+    "Your turn: when a PC fails or rolls with Fear, take the spotlight. Spotlight one enemy (attack or use a feature). Spend a Fear to spotlight one more. Then hand it back: 'What do you do?'",
+    "Spend Fear! This is the climax. 6 to 12 Fear in this fight is normal. Use Vessa's More Where That Came From once, and Coup de Grace if someone is Vulnerable.",
+    "If a PC marks their last HP, read them the three death moves from the glossary and let them choose."
+   ],
+   "npcs": [
+    [
+     "Vessa Krell",
+     "Jagged Knife Lieutenant. Uses Tactician to send in two allies. Happy to make a deal when losing."
+    ]
+   ],
+   "enc": {
+    "name": "Final fight at the quarry",
+    "foes": [
+     [
+      "Jagged Knife Lieutenant",
+      1
+     ],
+     [
+      "Jagged Knife Bandit",
+      2
+     ],
+     [
+      "Jagged Knife Hexer",
+      1
+     ],
+     [
+      "Jagged Knife Sniper",
+      1
+     ],
+     [
+      "Jagged Knife Lackey",
+      4
+     ]
+    ],
+    "note": "Battle points for 4 PCs: (3 × 4) + 2 = 14. The base group costs 11; the Bramble Tide adds more over time. Decisions in Acts I–III added or removed enemies."
+   },
+   "events": [
+    {
+     "tr": "Start of the fight, unless the party knew Vessa was coming",
+     "n": "Surprise!",
+     "r": "From the quarry wall, knives and arrows rain down.",
+     "x": "You gain 2 Fear and the spotlight goes straight to an enemy."
+    },
+    {
+     "tr": "Vessa marks her first HP",
+     "n": "More Where That Came From",
+     "r": "Vessa whistles through her fingers. From the tents, three more lackeys come running.",
+     "x": "Spend her action: 3 Jagged Knife Lackeys appear at Far range."
+    },
+    {
+     "tr": "Ring the Bell reaches half",
+     "n": "The First Note",
+     "r": "The bell shivers and hums. Every bramble in the quarry stops.",
+     "x": "Tangle Brambles have disadvantage until the end of the next GM turn. Finch remembers the last verse of the bell song."
+    },
+    {
+     "tr": "Vessa marks half her HP (if Tobb told you)",
+     "n": "A Deal",
+     "r": "'Fine! Fine. Take your bell. I'll take the cart and my people, and we're gone.'",
+     "x": "If the PCs agree, the bandits leave and the fight ends. If Wick is there, she adds: 'Last chance to come home, Wick.'"
+    },
+    {
+     "tr": "The Forge reaches 0",
+     "n": "The Bell Cracks",
+     "r": "A terrible sound, like a scream in metal. A crack runs through the silver.",
+     "x": "The bell can still be taken home, but it can't ring properly. Ring the Bell can't finish anymore; the brambles keep coming."
+    },
+    {
+     "tr": "Ring the Bell reaches 0",
+     "n": "The Bell Rings Again",
+     "r": "The sound rolls across the quarry, down into the wood, all the way to Hollowmere. The brambles shrivel and flee.",
+     "x": "All brambles are removed. Remaining bandits flee or surrender. The fight is won."
+    }
+   ],
+   "win": [
+    "They bring the bell home on Vessa's own cart. Hollowmere is waiting at the palisade, lanterns in hand.",
+    "At dusk, the bell rings again. Finch sings the last verse, and for the first time in three days the whole village sings along. At the edge of the wood, the thorns pull back."
+   ],
+   "cracked": [
+    "They bring the bell home, cracked but whole. It doesn't ring anymore, but when the wind blows through the crack, it hums.",
+    "Maud lays a hand on the silver. 'We'll find a smith who can mend it,' she says. 'Until then, we'll sing.'"
+   ],
+   "lose": [
+    "The heroes wake up in the dirt of the quarry. The cart is gone. The forge is cold and empty.",
+    "They walk home in silence. At dusk, Hollowmere's last lanterns go out one by one at the edge of the wood."
+   ],
+   "after": "Ask each player: what does your character do the morning after? Then ask Finch for the last verse of the bell song, and let the player make it up."
+  }
+ ],
+ "gmx": [
+  {
+   "wenn": [
+    [
+     "The players want to skip the village and run straight into the wood",
+     "Let them. Maud shouts after them, and they get none of her gifts. The brambles still hit the fence behind them (as if they'd chosen Leave at once)."
+    ],
+    [
+     "Someone wants to steal from the village",
+     "Let them roll Finesse. On a success they get a Minor Health Potion, and on any roll with Fear, Maud sees it. Lose Village Goodwill."
+    ],
+    [
+     "The players are shy and nobody talks",
+     "Ask each player a direct question: 'Hilde, you were asleep at your post. What did you dream?' Characters come alive when you ask about them."
+    ]
+   ],
+   "dial": {
+    "easier": [
+     "Give everyone 3 Hope instead of 2 to start.",
+     "Bramble Night: only 3 brambles."
+    ],
+    "harder": [
+     "Bramble Night: add a fifth bramble and spend Fear freely."
+    ]
+   },
+   "desc": [
+    "The bell rope swings in the empty tower, cut clean.",
+    "At dusk the whole village goes quiet, out of habit, waiting for a bell that doesn't come.",
+    "The brambles make a sound like someone breathing in through their teeth."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Someone falls into the river and the player panics",
+     "Remind them: they can spend Hope on an Experience, or ask a friend to Help (roll an advantage d6). Nobody drowns in one roll."
+    ],
+    [
+     "The players kill Tobb",
+     "That's their choice. Wick should mark a Stress. Later Vessa mentions it: 'You killed a boy with a broken leg.'"
+    ],
+    [
+     "They want to follow the tracks instead of rolling",
+     "Fine. Ask Hilde's player for an Instinct roll (12) with advantage from Steady. On a success, they learn how many riders there are (four plus helpers)."
+    ]
+   ],
+   "dial": {
+    "easier": [
+     "River countdown 3 instead of 4.",
+     "No Undertow."
+    ],
+    "harder": [
+     "Spend a Fear to bring 3 Tangle Brambles out of the bushes at the river bank."
+    ]
+   },
+   "desc": [
+    "The trees here grow in spirals, as if something twisted them long ago.",
+    "The river is the color of strong tea and full of stones that look like teeth.",
+    "Tobb's leg is bent the wrong way. He keeps apologizing."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "The players come up with a plan that isn't listed",
+     "Make it work. Choose the closest option for the effect, or invent a modifier yourself and write it in the notes."
+    ],
+    [
+     "They want to negotiate the bell back without a fight",
+     "Possible! Vessa wants silver. If they offer something worth more (Finch's lute? a debt? Wick coming back?), let them roll Presence (13). On a success, the act ends without a fight. Be fair about the price."
+    ],
+    [
+     "Someone wants to scout alone",
+     "Wick's Cloaked and Shadow Stepper are made for this. Let them roll Finesse; on a failure with Fear, they're spotted and the fight starts now."
+    ]
+   ],
+   "dial": {
+    "easier": [
+     "Allow two sabotage choices."
+    ],
+    "harder": [
+     "Add one Jagged Knife Bandit to the final fight."
+    ]
+   },
+   "desc": [
+    "The forge smells of hot iron and burnt leather.",
+    "Vessa hums while she waits. It's the bell song, slightly wrong.",
+    "The bell lies on its side, and the morning light makes it shine like a little moon."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "The fight goes too easy",
+     "Spend Fear: use Coup de Grace on a Vulnerable PC, or tick the Bramble Tide down to bring brambles now."
+    ],
+    [
+     "The fight goes badly and a PC is about to die",
+     "Remind them of Prayer Dice, Rally, and potions. If needed, let Vessa offer the deal even without Tobb's hint."
+    ],
+    [
+     "Someone wants to ring the bell immediately",
+     "Let them try! It's the best plan. But every action at the cart means nobody is fighting, and you get to make them pay for it."
+    ],
+    [
+     "The players ask what Vessa does",
+     "She's practical: she goes after whoever is ringing the bell, sends lackeys at the healer, and runs if the bell rings."
+    ]
+   ],
+   "dial": {
+    "easier": [
+     "Ring the Bell starts at 4.",
+     "The Hexer doesn't use Curse."
+    ],
+    "harder": [
+     "Bramble Tide loop 3 instead of 5.",
+     "Add +2 to all enemy damage rolls."
+    ]
+   },
+   "desc": [
+    "Vessa's javelin whistles past an ear and thuds into the cart.",
+    "The forge spits sparks every time someone gets knocked against it.",
+    "Brambles pour over the quarry edge like a green tide, thorns clicking."
+   ]
+  }
+ ],
+ "foes": {
+  "Jagged Knife Lieutenant": {
+   "desc": "A seasoned bandit in fine leathers with a strong voice and cunning eyes.",
+   "mot": "Bully, command, profit, reinforce.",
+   "f": [
+    "Tactician (action): mark a Stress to also spotlight two allies within Close range.",
+    "More Where That Came From (action): summon 3 Jagged Knife Lackeys at Far range.",
+    "Coup de Grace (action): spend a Fear to attack a Vulnerable target within Close range: 2d6+12 physical damage and it marks a Stress.",
+    "Momentum (reaction): when she hits a PC, you gain a Fear."
+   ],
+   "name": "Vessa Krell (Jagged Knife Lieutenant)"
+  },
+  "Jagged Knife Bandit": {
+   "desc": "A cunning criminal in a cloak with one of the gang's jagged knives.",
+   "mot": "Escape, profit, steal, throw smoke.",
+   "f": [
+    "Climber (passive): climbs as easily as it runs.",
+    "From Above (passive): a standard attack from above deals 1d10+1 instead."
+   ]
+  },
+  "Jagged Knife Hexer": {
+   "desc": "A bandit with a staff and magical trinkets, cursing foes.",
+   "mot": "Command, hex, profit.",
+   "f": [
+    "Curse (action): curse a target within Far range. While Cursed, mark a Stress when it rolls with Hope to turn it into Fear.",
+    "Chaotic Flux (action): attack up to 3 targets within Very Close range; mark a Stress to deal 2d6+3 magic damage to those hit."
+   ],
+   "name": "Grell (Jagged Knife Hexer)"
+  },
+  "Jagged Knife Sniper": {
+   "desc": "A lanky bandit shooting from cover with a shortbow.",
+   "mot": "Ambush, hide, profit, reposition.",
+   "f": [
+    "Unseen Strike (passive): if Hidden when it hits, it deals 1d10+4 instead."
+   ]
+  },
+  "Jagged Knife Lackey": {
+   "desc": "A thief in simple clothes with small daggers, eager to prove themselves.",
+   "mot": "Escape, profit, throw smoke.",
+   "f": [
+    "Minion (3): any damage defeats it; every 3 damage defeats one more within range.",
+    "Group Attack (action): spend a Fear, all Lackeys within Close range of a target attack together; 2 damage each, added up."
+   ]
+  },
+  "Tangle Bramble": {
+   "desc": "A living, blood-drinking tumbleweed.",
+   "mot": "Combine, drain, entangle.",
+   "f": [
+    "Minion (4): any damage defeats it; every 4 damage defeats one more within range.",
+    "Group Attack (action): spend a Fear, all Brambles within Close range of a target attack together; 2 damage each, added up.",
+    "Drain and Multiply (reaction): when it makes a target mark HP and 3+ Brambles are within Close range, combine them into a Tangle Bramble Swarm (HP = number combined)."
+   ]
+  },
+  "Tangle Bramble Swarm": {
+   "desc": "A cluster of blood-drinking tumbleweeds, each the size of a gourd.",
+   "mot": "Digest, entangle, immobilize.",
+   "f": [
+    "Horde: at half HP or less, its attack deals 1d4+2 instead.",
+    "Encumber (reaction): on a hit, the target gets a bramble token and is Restrained; at 3+ tokens also Vulnerable. Remove tokens with a Finesse roll (12 + tokens) or by dealing Major damage to the Swarm.",
+    "Crush (action): mark a Stress to deal 2d6+8 direct physical damage to a target with 3+ bramble tokens."
+   ]
+  }
+ },
+ "cds": {
+  "bell": {
+   "n": "Ring the Bell",
+   "kind": "progress",
+   "start": 6,
+   "h": "Progress countdown. A PC at the cart rolls Strength or Presence (13). Success with Hope −2, success with Fear −1, crit −3, failure 0. At 0 the bell rings."
+  },
+  "forge": {
+   "n": "The Forge",
+   "kind": "standard",
+   "start": 8,
+   "h": "Standard countdown: −1 every time a PC makes an action roll. At 0 the bell cracks."
+  },
+  "tide": {
+   "n": "Bramble Tide",
+   "kind": "loop",
+   "start": 5,
+   "h": "Loop countdown: −1 on every action roll. At 0, 4 Tangle Brambles enter at Far range and it resets. Stops when the bell rings."
+  },
+  "river": {
+   "n": "River crossing",
+   "kind": "progress",
+   "start": 4,
+   "h": "Progress countdown for Act II. Success with Hope −2, success with Fear −1, crit −3."
+  }
+ },
+ "guide": [
+  {
+   "h": "Before the session (15 minutes)",
+   "li": [
+    "Print the four character sheets (PDFs in the chat). One per player.",
+    "Dice: each player needs two d12 in different colors (Hope and Fear). You need one d20. Also useful: d4, d6, d8, d10.",
+    "Tokens: a handful of coins or beads for Hope (players) and a bowl for your Fear.",
+    "Safety: agree on one simple tool, e.g. 'anyone can say stop or skip at any time, no explanation needed'. Ask if there's anything players don't want in the game (spiders, harm to children…).",
+    "Read Act I once. You don't need to memorize anything; this page holds your hand through each scene."
+   ]
+  },
+  {
+   "h": "The core loop",
+   "li": [
+    "1. Describe the scene: where are they, what do they see, hear, smell?",
+    "2. Ask questions and answer theirs. Tell them what their characters would obviously know.",
+    "3. They say what they do. If it's easy or failure would be boring, it just works. If it's risky, ask for a roll.",
+    "4. Show how the world changes, then go back to 1."
+   ]
+  },
+  {
+   "h": "Calling for a roll",
+   "li": [
+    "Pick the trait (Agility, Strength, Finesse, Instinct, Presence, Knowledge).",
+    "Set the Difficulty: 10 easy, 12 normal, 15 hard, 20 very hard. Against an enemy, use its Difficulty.",
+    "Say what's at stake: 'If you fail, the guard notices you.'",
+    "The player may spend Hope to add an Experience (+2) and others may Help (spend a Hope, roll a d6 and add it).",
+    "They roll both d12, add them up plus modifiers, and say e.g. '14 with Fear'."
+   ]
+  },
+  {
+   "h": "Reading the result",
+   "li": [
+    "Success with Hope: 'Yes, and…' They succeed and gain a Hope. Let them describe it, then show how the world reacts.",
+    "Success with Fear: 'Yes, but…' They succeed, you gain a Fear, and add a small cost: they mark a Stress, an enemy acts, a new problem appears.",
+    "Failure with Hope: 'No, but…' It doesn't work, but they gain a Hope. You take the spotlight for a soft move.",
+    "Failure with Fear: 'No, and…' It goes wrong, you gain a Fear and make a hard move: danger, separation, a lost chance.",
+    "Doubles (both dice equal): critical success! Automatic success with a bonus, gain a Hope, clear a Stress. On an attack: maximum dice damage on top."
+   ]
+  },
+  {
+   "h": "Your turn as GM (GM moves)",
+   "li": [
+    "You act when someone fails, rolls with Fear, does something with obvious consequences, or looks at you for what happens next.",
+    "Soft moves (after Hope): show a threat coming, reveal an unwelcome truth, offer a hard choice, ask a question.",
+    "Hard moves (after Fear): an enemy attacks, someone marks Stress, the group gets separated, something important is lost.",
+    "In a fight: spotlight one enemy (move within Close range and attack or use a feature). Spend 1 Fear for each additional enemy. Then: 'What do you do?'",
+    "Spend Fear generously: 2–4 in a normal scene, 6–12 in the final fight. Players always make more."
+   ]
+  },
+  {
+   "h": "Enemy attacks and damage",
+   "li": [
+    "Roll d20 + the enemy's attack bonus. If it meets or beats the PC's Evasion, it hits. Natural 20 = critical (add the highest die value to the damage).",
+    "Roll the damage. Compare it to the PC's thresholds: below Major = 1 HP, Major = 2 HP, Severe = 3 HP.",
+    "The PC may mark 1 Armor Slot to lower that by one step. Some features allow more.",
+    "When PCs hit enemies: the same thresholds apply to the enemy's numbers. Minions die to any damage."
+   ]
+  },
+  {
+   "h": "When things go badly",
+   "li": [
+    "A PC who marks their last Stress is Vulnerable. If they'd have to mark more Stress, they mark HP instead.",
+    "A PC who marks their last HP chooses a death move: Blaze of Glory, Avoid Death or Risk It All (see glossary). In a first one-shot, Avoid Death is the friendly default.",
+    "Resting: short rest = 2 downtime moves each (heal 1d4+1 HP or Stress or Armor, or Prepare for Hope); you gain 1d4 Fear."
+   ]
+  },
+  {
+   "h": "First-time GM tips",
+   "li": [
+    "You don't have to know every rule. When in doubt, decide what makes sense in the story and keep playing.",
+    "Ask players about their characters. 'Wick, how do you know this place?' makes the game theirs.",
+    "Make every roll matter. If nothing interesting would happen on a failure, don't roll.",
+    "Hand the spotlight around. If someone hasn't acted in a while, ask them: 'And what are you doing meanwhile?'",
+    "It's okay to pause and look things up. Players like a GM who takes a moment to get it right."
+   ]
+  }
+ ]
+}
