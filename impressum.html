@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum · Monolith RPG</title>
+<meta name="robots" content="noindex">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a09;--card:#12100e;--line:#2f2a24;--line2:#4a4136;--ink:#d9d0bd;--mute:#a59b87;--brass:#a88a52;--brass2:#c9a96a;--blood:#8c1d15}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.65 "EB Garamond",Georgia,serif}
+a{color:var(--brass2)}a:focus-visible,button:focus-visible{outline:1px solid var(--brass2);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line)}.bar-in{max-width:860px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px;justify-content:space-between}
+.brand{font:900 15px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line2)}.seg button{min-height:38px;padding:6px 12px;border:0;background:transparent;color:var(--mute);font:700 12px Cinzel,serif;letter-spacing:.12em;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:clamp(32px,6vw,64px) max(4vw,16px) 64px}
+h1{font:700 clamp(28px,4vw,40px)/1.15 Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h2{font:700 17px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--brass2);margin:36px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+p,li{max-width:70ch}ul{padding-left:1.2em}.mute{color:var(--mute)}
+[data-l]{display:none}html[lang=de] div[data-l=de],html[lang=en] div[data-l=en]{display:block}html[lang=de] span[data-l=de],html[lang=en] span[data-l=en]{display:inline!important}span[data-l]{display:none!important}
+.foot{border-top:1px solid var(--line);max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 48px;font-size:15px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="./">Monolith RPG</a><div class="seg" role="group" aria-label="Sprache / Language"><button data-set="de">DE</button><button data-set="en">EN</button></div></div></header>
+<main>
+<h1>Impressum</h1>
+<div data-l="de">
+<p class="mute">Offenlegung gemäß § 25 Mediengesetz</p>
+<h2>Medieninhaber</h2>
+<p>Mikio Nairz<br>Wien, Österreich</p>
+<h2>Kontakt</h2>
+<p><a href="mailto:monolith40k@gmail.com">monolith40k@gmail.com</a></p>
+<h2>Grundlegende Richtung</h2>
+<p>Private, nicht kommerzielle Website mit selbst geschriebenem Spielmaterial und Spielleiter-Werkzeugen für die Tabletop-Spiele Kingdom Death: Monster und Daggerheart, für Freunde und Mitspieler von Team Monolith.</p>
+<h2>Fan-Inhalte und Lizenzen</h2>
+<p>Inoffizielle Fan-Inhalte. Kingdom Death: Monster ist ein Produkt von Kingdom Death; diese Seite ist nicht mit Kingdom Death verbunden und nutzt keine offiziellen Grafiken.</p>
+<p>This product includes materials from the Daggerheart System Reference Document 1.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at <a href="https://www.darringtonpress.com/license">darringtonpress.com/license</a>. There are no previous modifications by others.</p>
+<p>Schriften: Cinzel, EB Garamond, Spectral, Inter und Fraunces unter der SIL Open Font License, lokal gehostet.</p>
+<h2>Haftung für Links</h2>
+<p>Für Inhalte externer Seiten, auf die verlinkt wird, sind ausschließlich deren Betreiber verantwortlich.</p>
+</div>
+<div data-l="en">
+<p class="mute">Disclosure pursuant to § 25 of the Austrian Media Act (Mediengesetz)</p>
+<h2>Owner</h2>
+<p>Mikio Nairz<br>Vienna, Austria</p>
+<h2>Contact</h2>
+<p><a href="mailto:monolith40k@gmail.com">monolith40k@gmail.com</a></p>
+<h2>Purpose</h2>
+<p>A private, non-commercial website with self-written play material and game master tools for the tabletop games Kingdom Death: Monster and Daggerheart, for friends and fellow players of Team Monolith.</p>
+<h2>Fan content and licences</h2>
+<p>Unofficial fan content. Kingdom Death: Monster is a product of Kingdom Death; this site is not affiliated with Kingdom Death and uses no official artwork.</p>
+<p>This product includes materials from the Daggerheart System Reference Document 1.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at <a href="https://www.darringtonpress.com/license">darringtonpress.com/license</a>. There are no previous modifications by others.</p>
+<p>Fonts: Cinzel, EB Garamond, Spectral, Inter and Fraunces under the SIL Open Font License, hosted locally.</p>
+<h2>Links</h2>
+<p>The operators of linked external sites are solely responsible for their content.</p>
+</div>
+</main>
+<footer class="foot"><a href="./">Monolith RPG</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz / Privacy</a></footer>
+<script>
+{let l="de";try{l=localStorage.getItem("rpg-lang")||((navigator.language||"de").startsWith("de")?"de":"en")}catch(e){}
+const set=x=>{l=x;document.documentElement.lang=x;document.querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.set===x));try{localStorage.setItem("rpg-lang",x)}catch(e){}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-set]");if(b)set(b.dataset.set)});set(l);}
+</script>
+</body>
+</html>

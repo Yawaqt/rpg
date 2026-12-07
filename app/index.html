@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monolith RPG Mitglieder</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="../assets/fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE friendly member area for a gaming group
    IDEA a campaign folder: each campaign a tabbed folder, each character a sheet inside
@@ -48,7 +47,7 @@ textarea{min-height:90px;resize:vertical;width:100%}
 .empty{color:var(--mute)}
 .loading{color:var(--mute);padding:40px 0;text-align:center}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../assets/vendor/supabase.min.js"></script>
 <script src="../assets/sb.js"></script>
 </head>
 <body>
@@ -320,5 +319,6 @@ document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target
 boot();
 }
 </script>
+<footer style="max-width:1100px;margin:24px auto 0;padding:20px max(4vw,16px) 40px;font:14px Inter,system-ui,sans-serif;color:#a59b87;border-top:1px solid #2f2a24"><a href="../" style="color:inherit">Monolith RPG</a> · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz / Privacy</a></footer>
 </body>
 </html>
