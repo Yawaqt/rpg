@@ -32,6 +32,7 @@
     "Jetzt liegt es in Fell gewickelt, und alle schauen auf Ilse. ¦ Now it lies wrapped in fur, and everyone is looking at Ilse."
    ],
    "gm": [
+    "Geheimnis, nur für dich: Das Kind ist Branns. Er weiß es nicht, und die Spieler sollen es erst im Siegtext erfahren. Lies die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein, ohne sie zu erklären. ¦ Secret, for you only: the child is Brann's. He doesn't know, and the players should only learn it in the victory text. Slip in the hints from the atmosphere lines casually, without explaining them.",
     "Jeder Spieler wählt einen Survivor und bekommt seinen Charakterbogen. Lass jeden Hintergrund und persönliches Ziel still lesen. ¦ Each player picks a survivor and gets their character sheet. Let everyone read background and personal goal quietly.",
     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Löwe kommt. ¦ Don't set up the board yet. The players should not know when the lion will come.",
     "Drei Entscheidungen, die vierte nur, wenn sie das Kind zurücklassen. Lass die Gruppe in Rolle diskutieren; bei Gleichstand entscheidet Ilse als Anführerin. ¦ Three decisions, a fourth only if they leave the child behind. Let the group argue in character; on a tie Ilse decides as the leader."
@@ -340,7 +341,8 @@
     "desc": [
      "Warmes Blut, kalter Stein, nasses Fell. ¦ Warm blood, cold stone, wet fur.",
      "Das Kind macht keinen Laut. Brann hält das Ohr an seine Brust. ¦ The child makes no sound. Brann holds his ear to its chest.",
-     "Die Steingesichter schauen alle in dieselbe Richtung, zur Siedlung. ¦ The stone faces all look in the same direction, toward the settlement."
+     "Die Steingesichter schauen alle in dieselbe Richtung, zur Siedlung. ¦ The stone faces all look in the same direction, toward the settlement.",
+     "Hedda sieht Brann lange an, als er das Kind anschaut. Sie sagt nichts. ¦ Hedda looks at Brann for a long time as he looks at the child. She says nothing."
     ]
    }
   },
@@ -654,7 +656,8 @@
     "desc": [
      "Das Gras ist mannshoch, die Spitzen weiß vor Frost. ¦ The grass is as tall as a man, the tips white with frost.",
      "Ein Atemzug, der nicht von ihnen stammt. ¦ A breath that isn't theirs.",
-     "Hedda hebt zwei Finger: zwei Abdrücke, groß wie Teller. ¦ Hedda raises two fingers: two prints, as big as plates."
+     "Hedda hebt zwei Finger: zwei Abdrücke, groß wie Teller. ¦ Hedda raises two fingers: two prints, as big as plates.",
+     "Das Kind weint. Erst als Brann in der Nähe ist, wird es still. ¦ The child cries. Only when Brann comes near does it go quiet."
     ]
    }
   },
@@ -965,7 +968,8 @@
     },
     "desc": [
      "Der Lichtpunkt der Siedlung flackert genauso wie ihre Laterne. ¦ The settlement's point of light flickers just like their lantern.",
-     "Niemand isst. Wer das Kind trägt, wiegt es leise. ¦ Nobody eats. Whoever carries the child rocks it quietly."
+     "Niemand isst. Wer das Kind trägt, wiegt es leise. ¦ Nobody eats. Whoever carries the child rocks it quietly.",
+     "Im Licht der Laterne sieht man einen dunklen Fleck im linken Auge des Kindes. Niemand denkt sich etwas dabei. ¦ In the lantern light there is a dark fleck in the child's left eye. Nobody thinks anything of it."
     ]
    }
   },
@@ -1018,15 +1022,19 @@
    ],
    "win": [
     "Der weiße Körper sackt in sich zusammen. Jemand öffnet das Fell, und zum ersten Mal öffnet das Kind die Augen. ¦ The white body slumps. Someone opens the fur, and for the first time the child opens its eyes.",
-    "Es schaut nicht die Survivors an, sondern das, was von der Laterne übrig ist. Sie tragen es nach Hause, und dazu so viel Fell, wie sie schleppen können. ¦ It doesn't look at the survivors, but at what is left of the lantern. They carry it home, along with as much fur as they can drag."
+    "Grau, mit einem dunklen Fleck im linken Auge. Alle kennen diesen Fleck. Sie haben ihn jeden Tag gesehen, in Branns Gesicht. ¦ Grey, with a dark fleck in the left eye. They all know that fleck. They have seen it every day, in Brann's face.",
+    "Lebt Brann, nimmt er sein Kind und sagt kein Wort. Er muss nichts sagen. Ist Brann gefallen, trägt das Kind von heute an seinen Namen. ¦ If Brann lives, he takes his child and says nothing. He doesn't have to. If Brann has fallen, the child carries his name from this day on.",
+    "Sie tragen es nach Hause, und dazu so viel Fell, wie sie schleppen können. ¦ They carry it home, and as much fur as they can haul."
    ],
    "lose": [
     "Der Löwe nimmt sich, wofür er gekommen ist, und verschwindet ohne Eile im Gras. ¦ The lion takes what it came for and disappears into the grass without hurry.",
-    "Die Laterne brennt noch eine Weile weiter, für niemanden. ¦ The lantern keeps burning a while longer, for no one."
+    "Die Laterne brennt noch eine Weile weiter, für niemanden. ¦ The lantern keeps burning a while longer, for no one.",
+    "Erst Tage später sagt Hedda, was sie seit der Geburt wusste: Es war Branns Kind. ¦ Only days later does Hedda say what she has known since the birth: it was Brann's child."
    ],
    "big": "Großer Sieg: Laternenglut mindestens 1 und kein Survivor tot. ¦ Great victory: lantern glow at least 1 and no survivor dead.",
    "camp": [
-    "Sieg: Neue Siedlung mit den Überlebenden, ihrem Gear aus der Vignette und den White-Lion-Resources (Level 1). Das Kind ist ein neuer Survivor mit +1 Survival, bei großem Sieg zusätzlich +1 Courage. Erfüllte persönliche Ziele zählen. ¦ Victory: new settlement with the survivors, their gear from the vignette and the White Lion resources (level 1). The child is a new survivor with +1 survival, on a great victory also +1 courage. Fulfilled personal goals count.",
+    "Sieg: Neue Siedlung mit den Überlebenden, ihrem Gear aus der Vignette und den White-Lion-Resources (Level 1). Das Kind ist ein neuer Survivor (Branns Kind) mit +1 Survival, bei großem Sieg zusätzlich +1 Courage. Erfüllte persönliche Ziele zählen. ¦ Victory: new settlement with the survivors, their gear from the vignette and the White Lion resources (level 1). The child is a new survivor (Brann's child) with +1 survival, on a great victory also +1 courage. Fulfilled personal goals count.",
+    "Lebt Brann, bekommt er +1 Understanding und verliert den Disorder Anxiety, falls er ihn hat. ¦ If Brann lives, he gains +1 understanding and loses the Anxiety disorder if he has it.",
     "Niederlage: Siedlung mit den Überlebenden, jeder bekommt einen zufälligen Disorder. ¦ Defeat: settlement with the survivors, each gains a random disorder."
    ],
    "name": "Wie heißt das Kind? ¦ What is the child's name?",
@@ -1062,7 +1070,7 @@
     "desc": [
      "Wenn der Löwe trifft: kein Brüllen, nur Fell auf Haut. ¦ When the lion hits: no roar, only fur on skin.",
      "Wenn die Glut sinkt, zeigen alle Schatten zum Löwen. ¦ As the glow sinks, all shadows point toward the lion.",
-     "Kritischer Treffer: Der Löwe schreit wie ein Kind, und Brann zuckt zusammen. ¦ Critical hit: the lion screams like a child, and Brann flinches."
+     "Kritischer Treffer: Der Löwe schreit wie ein Kind, und Brann zuckt zusammen, als hätte man ihn gerufen. ¦ Critical hit: the lion screams like a child, and Brann flinches as if someone had called him."
     ]
    }
   }
