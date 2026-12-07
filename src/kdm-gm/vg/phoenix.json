@@ -1,0 +1,797 @@
+{
+ "id": "phoenix",
+ "name": "Asche der Zeit ¦ Ashes of Time",
+ "sub": "Phoenix · Level 1 · finaler Showdown in Akt IV ¦ Phoenix · Level 1 · final showdown in Act IV",
+ "trackers": [
+  {
+   "id": "spirale",
+   "n": "Zeitspirale ¦ Time spiral",
+   "min": 0,
+   "max": 4,
+   "start": 0,
+   "red": true,
+   "lose": 4,
+   "h": "Jede Stufe gibt dem Phoenix +1 Toughness. Bei 4 ist die Vignette verloren. Critical Wound: −1. ¦ Each step gives the Phoenix +1 toughness. At 4 the vignette is lost. Critical wound: −1."
+  }
+ ],
+ "items": {
+  "Gretas Sanduhr ¦ Greta's Hourglass": "Item. Einmal pro Showdown: Wenn die Zeitspirale steigen würde, steigt sie nicht. ¦ Item. Once per showdown: when the time spiral would rise, it doesn't.",
+  "Glutfeder ¦ Ember Feather": "Item. Einmal pro Showdown: Ein Survivor im Abstand von 2 verliert 1 Lebensjahr. ¦ Item. Once per showdown: a survivor within 2 spaces loses 1 year.",
+  "Asche-Salbe ¦ Ash Salve": "Item. Zu Beginn des Showdowns +1 Survival für den Träger und einen benachbarten Survivor. ¦ Item. At the start of the showdown +1 survival for the wearer and one adjacent survivor.",
+  "Eierschalen-Helm ¦ Eggshell Helm": "Armor. +2 Armor am Kopf. Der Phoenix bekommt +1 Accuracy gegen den Träger. ¦ Armor. +2 armor at the head. The Phoenix gains +1 accuracy against the wearer.",
+  "Phoenix-Ei ¦ Phoenix Egg": "Item. Der Phoenix zielt bevorzugt auf den Träger (bei Gleichstand). Bei Sieg: +1 zusätzliche Phoenix-Resource. ¦ Item. The Phoenix prefers to target the carrier (on ties). On victory: +1 additional Phoenix resource.",
+  "Junges Herz ¦ Young Heart": "Ability. Solange dieser Survivor 0 Lebensjahre hat, +1 Speed. ¦ Ability. While this survivor has 0 years, +1 speed.",
+  "Alte Wunden ¦ Old Wounds": "Ability. Ab 3 Lebensjahren +1 Strength. ¦ Ability. From 3 years on, +1 strength.",
+  "Zweites Gesicht ¦ Second Sight": "Ability. Zu Beginn jeder Runde darf dieser Survivor die oberste AI-Karte des Phoenix ansehen. ¦ Ability. At the start of each round, this survivor may look at the Phoenix's top AI card.",
+  "Das Versprechen ¦ The Promise": "Ability. Einmal darf dieser Survivor die Jugend annehmen, ohne dass die Zeitspirale steigt. ¦ Ability. Once, this survivor may accept youth without the time spiral rising."
+ },
+ "acts": [
+  {
+   "t": "Die Letzten ¦ The Last Ones",
+   "read": [
+    "Aldo zählt die Narben an seinen Händen und kommt jedes Mal auf eine andere Zahl. Mira sagt, das sei das Alter. Tobin sagt, es sei der Vogel. ¦ Aldo counts the scars on his hands and gets a different number every time. Mira says that's age. Tobin says it's the bird.",
+    "Sie sind die letzten aus der ersten Generation, und die Jungen erzählen sich, der Phoenix gebe verlorene Jahre zurück. ¦ They are the last of the first generation, and the young ones whisper that the Phoenix gives back lost years."
+   ],
+   "gm": [
+    "Jeder Spieler wählt einen Veteranen und liest Bogen und Ziel. Bitte jeden, eine Narbe zu beschreiben. ¦ Each player picks a veteran and reads sheet and goal. Ask each to describe one scar.",
+    "Greta ist die Stimme der Vernunft, Tobin will dem Gerücht glauben. Lass sie streiten. ¦ Greta is the voice of reason, Tobin wants to believe the rumor. Let them argue."
+   ],
+   "choices": [
+    {
+     "q": "Legen sie Gretas Schwur ab: Niemand nimmt das Angebot des Vogels an? ¦ Do they swear Greta's oath: no one accepts the bird's offer?",
+     "opts": [
+      {
+       "l": "Sie schwören ¦ They swear",
+       "e": "Ein Schwur unter Alten. ¦ An oath among the old.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ],
+        [
+         "mod",
+         "Nimmt trotzdem jemand die Jugend an, bekommen alle anderen +2 Insanity. ¦ If anyone accepts youth anyway, all others gain +2 insanity."
+        ]
+       ]
+      },
+      {
+       "l": "Sie schwören nicht ¦ They don't swear",
+       "e": "Tobin hat sich schon entschieden. ¦ Tobin has already decided.",
+       "fx": [
+        [
+         "Tobin",
+         "+ab",
+         "Junges Herz"
+        ],
+        [
+         "Greta",
+         "ins",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Was nehmen sie aus der Siedlung mit? ¦ What do they take from the settlement?",
+     "opts": [
+      {
+       "l": "Gretas Sanduhr ¦ Greta's hourglass",
+       "e": "Ein altes Ding, das niemand versteht. ¦ An old thing nobody understands.",
+       "fx": [
+        [
+         "Greta",
+         "+gear",
+         "Gretas Sanduhr"
+        ]
+       ]
+      },
+      {
+       "l": "Eine Feder der letzten Jagd ¦ A feather from the last hunt",
+       "e": "Tobin hat sie all die Jahre versteckt. ¦ Tobin has hidden it all these years.",
+       "fx": [
+        [
+         "Tobin",
+         "+gear",
+         "Glutfeder"
+        ],
+        [
+         "Tobin",
+         "+dis",
+         "Secretive"
+        ]
+       ]
+      },
+      {
+       "l": "Asche-Salbe ¦ Ash salve",
+       "e": "Mira hat sie für ihre Kinder gemacht, damals. ¦ Mira made it for her children, back then.",
+       "fx": [
+        [
+         "Mira",
+         "+gear",
+         "Asche-Salbe"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Aldo weiß den Weg nicht mehr. Wer führt? ¦ Aldo doesn't remember the way. Who leads?",
+     "opts": [
+      {
+       "l": "Aldo trotzdem ¦ Aldo anyway",
+       "e": "Er findet ihn, auf Umwegen. ¦ He finds it, the long way round.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "Aldo",
+         "und",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Greta",
+       "e": "Sie liest die Sterne. Aldo schweigt beschämt. ¦ She reads the stars. Aldo stays silent, ashamed.",
+       "fx": [
+        [
+         "Greta",
+         "+ab",
+         "Zweites Gesicht"
+        ],
+        [
+         "Aldo",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Mira",
+       "e": "Sie geht vorneweg, mit schmerzenden Knien. ¦ She walks ahead on aching knees.",
+       "fx": [
+        [
+         "Mira",
+         "+ab",
+         "Alte Wunden"
+        ],
+        [
+         "Mira",
+         "years",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Jemand weigert sich zu schwören ¦ Someone refuses to swear",
+      "Die Gruppe muss einstimmig schwören, sonst gilt Sie schwören nicht. Greta vergisst es nicht. ¦ The group must swear unanimously, otherwise They don't swear applies. Greta won't forget."
+     ],
+     [
+      "Die Spieler fragen, was das Gerücht genau verspricht ¦ The players ask what exactly the rumor promises",
+      "Jeder Spieler erfindet eine Version, die sein Survivor gehört hat. Die düsterste wird wahr: Merk sie dir für den Epilog. ¦ Each player invents a version their survivor heard. The darkest becomes true: remember it for the epilogue."
+     ],
+     [
+      "Aldo verwechselt Namen ¦ Aldo mixes up names",
+      "Ermutige den Spieler dazu. Jedes Mal, wenn er es am Tisch tut, bekommt die Gruppe +1 Survival für einen Survivor nach Wahl (höchstens zweimal). ¦ Encourage the player. Each time he does it at the table, the group gets +1 survival for a survivor of choice (max twice)."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Jeder Veteran +1 Survival, wenn er seine Narbe gut erzählt. ¦ Each veteran +1 survival if they tell their scar well."
+     ],
+     "haerter": [
+      "Ein zufälliger Veteran beginnt mit 1 Lebensjahr. Er war schon einmal beim Vogel. ¦ A random veteran starts with 1 year. He has been to the bird before."
+     ]
+    },
+    "desc": [
+     "Junge Survivors schauen ihnen nach, keiner winkt. ¦ Young survivors watch them leave, nobody waves.",
+     "Aldos Speer ist älter als die Hälfte der Siedlung. ¦ Aldo's spear is older than half the settlement."
+    ]
+   }
+  },
+  {
+   "t": "Die brennende Ebene ¦ The Burning Plain",
+   "read": [
+    "Der Himmel über der Ebene fängt an zu brennen. Federn aus Glut sinken herab. ¦ The sky over the plain begins to burn. Feathers of ember drift down.",
+    "Für einen Moment sieht Aldo seine Hände ohne eine einzige Narbe. ¦ For a moment Aldo sees his hands without a single scar."
+   ],
+   "gm": [
+    "Jeder Spieler beschreibt, welches jüngere Ich sein Survivor in den Federn sieht. ¦ Each player describes which younger self their survivor sees in the feathers.",
+    "Drei Entscheidungen, dann Wegereignis würfeln. ¦ Three decisions, then roll the road event."
+   ],
+   "roll": {
+    "n": "Wegereignis (W10) ¦ Road event (d10)",
+    "rows": [
+     [
+      "1–3",
+      "Glutregen: Ein zufälliger Survivor bekommt 1 Lebensjahr. ¦ Ember rain: a random survivor gains 1 year."
+     ],
+     [
+      "4–7",
+      "Asche, so weit das Auge reicht. ¦ Ash as far as the eye can see."
+     ],
+     [
+      "8–10",
+      "Alte Spur: Ein Survivor nach Wahl bekommt +1 Survival. ¦ Old trail: one survivor of choice gains +1 survival."
+     ]
+    ]
+   },
+   "choices": [
+    {
+     "q": "Was tun sie mit der Vision? ¦ What do they do with the vision?",
+     "opts": [
+      {
+       "l": "Hinsehen ¦ Look",
+       "e": "Sie sehen sich jung, und es tut gut. ¦ They see themselves young, and it feels good.",
+       "fx": [
+        [
+         "all",
+         "years",
+         1
+        ],
+        [
+         "mod",
+         "Erste Attacke jedes Survivors +1 Accuracy. ¦ Each survivor's first attack +1 accuracy."
+        ]
+       ]
+      },
+      {
+       "l": "Wegsehen ¦ Look away",
+       "e": "„Nicht hinsehen“, sagt Greta. ¦ \"Don't look,\" says Greta.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Tobin geht allein darauf zu ¦ Tobin walks toward it alone",
+       "e": "Die anderen halten ihn nicht auf. ¦ The others don't stop him.",
+       "fx": [
+        [
+         "Tobin",
+         "years",
+         2
+        ],
+        [
+         "Tobin",
+         "+dis",
+         "Hyperactive"
+        ],
+        [
+         "Tobin",
+         "+fa",
+         "Thrill Seeker"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Eine brennende Feder fällt direkt vor Mira. ¦ A burning feather falls right in front of Mira.",
+     "opts": [
+      {
+       "l": "Aufheben ¦ Pick it up",
+       "e": "Sie brennt nicht, sie wärmt. ¦ It doesn't burn, it warms.",
+       "fx": [
+        [
+         "Mira",
+         "+gear",
+         "Glutfeder"
+        ],
+        [
+         "Mira",
+         "years",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Austreten ¦ Stamp it out",
+       "e": "Mira tritt sie aus. Die Ebene wird kurz still. ¦ Mira stamps it out. The plain goes quiet for a moment.",
+       "fx": [
+        [
+         "Mira",
+         "cou",
+         1
+        ],
+        [
+         "mod",
+         "Der Phoenix hat 1 Lebensjahr-Treffer weniger: Der erste Treffer gibt kein Lebensjahr. ¦ The Phoenix's first hit gives no year."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Ein alter Lagerplatz voller Asche. Hier haben andere vor ihnen gejagt. ¦ An old campsite full of ash. Others hunted here before them.",
+     "opts": [
+      {
+       "l": "Durchsuchen ¦ Search it",
+       "e": "Zwischen den Knochen liegt eine Eierschale, groß wie ein Helm. ¦ Among the bones lies an eggshell, as big as a helmet.",
+       "fx": [
+        [
+         "Aldo",
+         "+gear",
+         "Eierschalen-Helm"
+        ],
+        [
+         "Aldo",
+         "-gear",
+         "White Lion Helm"
+        ],
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Die Toten begraben ¦ Bury the dead",
+       "e": "Es kostet Kraft, aber es fühlt sich richtig an. ¦ It takes strength, but it feels right.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ],
+        [
+         "Aldo",
+         "+dis",
+         "Traumatized"
+        ]
+       ]
+      },
+      {
+       "l": "Weitergehen ¦ Move on",
+       "e": "Greta sagt nichts dazu. ¦ Greta says nothing.",
+       "fx": []
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Ein Survivor will allein in die Federn laufen ¦ A survivor wants to run into the feathers alone",
+      "Er bekommt 2 Lebensjahre, dafür trifft seine erste Attacke im Showdown automatisch kritisch, wenn sie trifft. ¦ He gains 2 years, but his first attack in the showdown is automatically critical if it hits."
+     ],
+     [
+      "Die Gruppe ist bei der Vision uneinig ¦ The group disagrees on the vision",
+      "Dann gilt die Wahl einzeln. Trag die Lebensjahre bei jedem selbst ein. ¦ Then the choice applies individually. Enter the years for each survivor yourself."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Wegsehen kostet nichts. ¦ Looking away costs nothing."
+     ],
+     "haerter": [
+      "Hinsehen gibt 2 Lebensjahre statt 1. ¦ Looking gives 2 years instead of 1."
+     ]
+    },
+    "desc": [
+     "Die Ebene ist glatt wie Glas, darunter liegen Federn, die nie verbrannt sind. ¦ The plain is smooth as glass, beneath it lie feathers that never burned.",
+     "Jeder sieht sich jung, und das junge Ich schaut traurig zurück. ¦ Each sees themselves young, and the young self looks back sadly."
+    ]
+   }
+  },
+  {
+   "t": "Das Nest ¦ The Nest",
+   "read": [
+    "Auf einem Felsen am Ende der Ebene liegt ein Nest aus geschmolzenem Glas. Darin ein einzelnes Ei, das leise klopft. ¦ On a rock at the end of the plain lies a nest of molten glass. Inside, a single egg that knocks softly.",
+    "Der Phoenix ist nicht da. Noch nicht. ¦ The Phoenix isn't here. Not yet."
+   ],
+   "gm": [
+    "Die letzte Szene vor dem Showdown. Jede Entscheidung verändert den Kampf. ¦ The last scene before the showdown. Every decision changes the fight.",
+    "Tobins Bitte ist der emotionale Höhepunkt. Gib dem Spieler Raum. ¦ Tobin's request is the emotional peak. Give the player room."
+   ],
+   "choices": [
+    {
+     "q": "Was machen sie mit dem Ei? ¦ What do they do with the egg?",
+     "opts": [
+      {
+       "l": "Zerschlagen ¦ Smash it",
+       "e": "Ein Schrei, der aus allen Richtungen kommt. ¦ A scream that comes from every direction.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "mod",
+         "Der Phoenix startet mit 1 Wunde (eine AI-Karte weniger), bekommt aber +1 Accuracy. ¦ The Phoenix starts with 1 wound (one AI card fewer) but gains +1 accuracy."
+        ]
+       ]
+      },
+      {
+       "l": "Mitnehmen ¦ Take it",
+       "e": "Aldo trägt es wie ein Kind. ¦ Aldo carries it like a child.",
+       "fx": [
+        [
+         "Aldo",
+         "+gear",
+         "Phoenix-Ei"
+        ]
+       ]
+      },
+      {
+       "l": "Liegen lassen ¦ Leave it",
+       "e": "Sie treten zurück und warten. ¦ They step back and wait.",
+       "fx": [
+        [
+         "mod",
+         "Die Survivors sind in Runde 1 zuerst dran und stellen sich frei auf. ¦ The survivors go first in round 1 and deploy freely."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Tobin bittet: „Lasst mich mit ihm reden, wenn er kommt.“ ¦ Tobin asks: \"Let me talk to him when he comes.\"",
+     "opts": [
+      {
+       "l": "Erlauben ¦ Allow it",
+       "e": "Greta wendet sich ab. ¦ Greta turns away.",
+       "fx": [
+        [
+         "Tobin",
+         "+ab",
+         "Das Versprechen"
+        ],
+        [
+         "Greta",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Verbieten ¦ Forbid it",
+       "e": "Tobin fügt sich, aber er weint. ¦ Tobin obeys, but he weeps.",
+       "fx": [
+        [
+         "Tobin",
+         "ins",
+         2
+        ],
+        [
+         "Greta",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Die letzte Nacht vor dem Vogel. ¦ The last night before the bird.",
+     "opts": [
+      {
+       "l": "Geschichten erzählen ¦ Tell stories",
+       "e": "Von den ersten Tagen, als alles dunkel war. ¦ Of the first days, when everything was dark.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Wache halten ¦ Keep watch",
+       "e": "Niemand schläft, alle sind bereit. ¦ No one sleeps, everyone is ready.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ],
+        [
+         "Aldo",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Mira kämpft mit Aldo, zur Übung ¦ Mira spars with Aldo",
+       "e": "Alte Knochen, alte Tricks. ¦ Old bones, old tricks.",
+       "fx": [
+        [
+         "Mira",
+         "+fa",
+         "Crossarm Block"
+        ],
+        [
+         "Aldo",
+         "years",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen das Ei ausbrüten ¦ The players want to hatch the egg",
+      "Erlaubt: Aldo nimmt es mit, und im Showdown schlüpft in Runde 3 ein Küken. Es ist ein Survivor-Verbündeter mit Movement 3 und einer Attacke Strength 1, und der Phoenix greift es nie an. ¦ Allowed: Aldo carries it, and in round 3 of the showdown a chick hatches. It is a survivor ally with movement 3 and one attack at strength 1, and the Phoenix never attacks it."
+     ],
+     [
+      "Tobin will heimlich gehen ¦ Tobin wants to leave secretly",
+      "Lass den Spieler entscheiden. Wenn er geht, startet Tobin im Showdown neben dem Phoenix und hat die Jugend schon angenommen. ¦ Let the player decide. If he goes, Tobin starts the showdown next to the Phoenix and has already accepted youth."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Zwei Entscheidungen der letzten Nacht dürfen kombiniert werden. ¦ Two of the last-night options may be combined."
+     ],
+     "haerter": [
+      "Liegen lassen gibt es nicht: Das Ei schlüpft, sobald sie zögern (wie Zerschlagen, aber ohne Wunde). ¦ Leave it is not available: the egg hatches as soon as they hesitate (like Smash it, but without the wound)."
+     ]
+    },
+    "desc": [
+     "Das Ei klopft im Takt eines Herzschlags. Es ist Aldos. ¦ The egg knocks to the beat of a heart. It is Aldo's.",
+     "Das Nest riecht nach Haar, das zu nah am Feuer war. ¦ The nest smells of hair that got too close to the fire."
+    ]
+   }
+  },
+  {
+   "t": "Der Vogel ¦ The Bird",
+   "show": true,
+   "final": true,
+   "first": "Survivor",
+   "read": [
+    "Der Vogel landet ohne einen Laut. Er sieht sie an, als hätte er sie erwartet, und vielleicht hat er das schon oft getan. ¦ The bird lands without a sound. It looks at them as if it expected them, and perhaps it has done this many times.",
+    "„Nicht hinsehen“, sagt Greta. „Das will er doch nur.“ ¦ \"Don't look,\" says Greta. \"That's what it wants.\""
+   ],
+   "gm": [
+    "Setup laut Dokument: Phoenix in der Mitte, Survivors auf den 4 Startfeldern. Danach alle Showdown-Modifikatoren aus Akt I–III anwenden. ¦ Setup as in the document: Phoenix in the middle, survivors on the 4 starting spaces. Then apply all showdown modifiers from Acts I–III.",
+    "Jeder Treffer des Phoenix gibt 1 Lebensjahr: 2 = −1 Movement, 4 = zusätzlich −1 Strength und −1 Evasion, 6 = Staub. ¦ Every Phoenix hit gives 1 year: 2 = −1 movement, 4 = also −1 strength and −1 evasion, 6 = dust.",
+    "Stirbt ein Survivor anders: Zurückspulen. Die Jugend annehmen: Knopf Jugend. ¦ If a survivor dies another way: Rewind. Accepting youth: Youth button."
+   ],
+   "events": [
+    {
+     "tr": "Zeitspirale zum ersten Mal auf 1 ¦ Time spiral reaches 1 for the first time",
+     "n": "Déjà-vu ¦ Déjà vu",
+     "r": "„Das haben wir schon gemacht“, sagt Mira. Niemand widerspricht ihr. ¦ \"We've done this before,\" says Mira. No one contradicts her.",
+     "x": "Jeder +1 Insanity. Der zurückgespulte Survivor +1 Survival. ¦ Everyone +1 insanity. The rewound survivor +1 survival."
+    },
+    {
+     "tr": "Erste angenommene Jugend ¦ First accepted youth",
+     "n": "Junge Hände ¦ Young Hands",
+     "r": "Er steht aufrecht wie seit Jahrzehnten nicht mehr, aber er hält die Waffe wie ein Fremder. ¦ He stands upright as he hasn't in decades, but he holds his weapon like a stranger.",
+     "x": "Alle anderen +1 Insanity. Der junge Survivor +1 Speed auf seine nächste Attacke. ¦ All others +1 insanity. The young survivor +1 speed on his next attack."
+    },
+    {
+     "tr": "5. Wunde am Phoenix ¦ 5th wound on the Phoenix",
+     "n": "Federsturm ¦ Feather Storm",
+     "r": "Glühende Federn fallen wie Regen. ¦ Glowing feathers fall like rain.",
+     "x": "Jeder im Abstand von 3 zum Phoenix bekommt 1 Lebensjahr, außer er gibt 1 Survival für Dodge aus. ¦ Everyone within 3 spaces of the Phoenix gains 1 year, unless they spend 1 survival to dodge."
+    },
+    {
+     "tr": "Zeitspirale erreicht 3 ¦ Time spiral reaches 3",
+     "n": "Der Traum wird fest ¦ The Dream Sets",
+     "r": "Die Ebene verschwimmt. Die Stone Columns stehen plötzlich woanders. ¦ The plain blurs. The stone columns are suddenly somewhere else.",
+     "x": "Tausche beide Stone Columns mit zwei Survivors (die mit den meisten Lebensjahren zuerst). ¦ Swap both stone columns with two survivors (those with the most years first)."
+    },
+    {
+     "tr": "Höchstens 2 Karten im AI-Deck ¦ 2 or fewer cards in the AI deck",
+     "n": "Letztes Feuer ¦ Last Fire",
+     "r": "Der Vogel brennt heller, er verbrennt sich selbst. ¦ The bird burns brighter, it burns itself up.",
+     "x": "Phoenix +1 Accuracy. Herr der Schleife gilt nicht mehr. ¦ Phoenix +1 accuracy. Lord of the Loop no longer applies."
+    }
+   ],
+   "win": [
+    "Der Vogel fällt als Asche, und mit ihm fällt die Zeit zurück an ihren Platz. ¦ The bird falls as ash, and with it time falls back into place.",
+    "Aldo zählt die Narben an seinen Händen, und diesmal kommt er jedes Mal auf dieselbe Zahl. Auf dem Heimweg ist er so still wie nie. ¦ Aldo counts the scars on his hands, and this time he gets the same number every time. On the way home he is quieter than ever."
+   ],
+   "lose": [
+    "Sie jagen den Vogel. Sie jagen ihn wieder. Mira sagt: „Das haben wir schon gemacht.“ ¦ They hunt the bird. They hunt it again. Mira says: \"We've done this before.\"",
+    "Niemand widerspricht ihr, und niemand erinnert sich, wie oft sie es schon gesagt hat. ¦ No one contradicts her, and no one remembers how often she has said it."
+   ],
+   "big": "Großer Sieg: Zeitspirale 0 und niemand hat die Jugend angenommen. ¦ Great victory: time spiral 0 and no one accepted youth.",
+   "camp": [
+    "Sieg: Phoenix-Resources (Level 1), Gear aus der Vignette bleibt. Wer die Jugend annahm, hat dauerhaft +1 Movement, aber keine Fighting Arts mehr. Pro verbleibendem Lebensjahr −1 Movement (mindestens 3) oder Ruhestand. ¦ Victory: Phoenix resources (level 1), gear from the vignette stays. Whoever accepted youth has +1 movement permanently but no fighting arts. −1 movement per remaining year (minimum 3) or retirement.",
+    "Niederlage: Die Veteranen gelten als tot, ohne Leiche. Jeder Survivor der Siedlung +1 Insanity. ¦ Defeat: the veterans count as dead, without bodies. Every survivor in the settlement +1 insanity."
+   ],
+   "name": "Was schnitzen sie zur Erinnerung in den Siedlungsstein? ¦ What do they carve into the settlement stone in remembrance?",
+   "gmx": {
+    "wenn": [
+     [
+      "Die Zeitspirale steigt zu schnell ¦ The time spiral rises too fast",
+      "Lass bei einer Rückspulung eine Erinnerung erzählen. Ist sie gut erzählt, steigt die Spirale nicht. ¦ On a rewind, let the player tell a memory. If it's told well, the spiral doesn't rise."
+     ],
+     [
+      "Niemand nimmt die Jugend an ¦ No one accepts youth",
+      "Der Phoenix bietet sie lauter an: Jede Runde bekommt der Survivor mit den meisten Lebensjahren +1 Insanity. ¦ The Phoenix offers it louder: each round the survivor with the most years gains +1 insanity."
+     ],
+     [
+      "Der Phoenix kommt nicht an die Survivors heran ¦ The Phoenix can't reach the survivors",
+      "Er materialisiert direkt neben dem Survivor mit den meisten Lebensjahren. ¦ It materializes right next to the survivor with the most years."
+     ],
+     [
+      "Die Gruppe verliert ¦ The group loses",
+      "Frag jeden Spieler, was sein Survivor in der Schleife jeden Tag wieder tut. Das ist der Epilog. ¦ Ask each player what their survivor does again every day in the loop. That is the epilogue."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Lebensjahre nur bei Treffern, die Schaden machen. ¦ Years only on hits that deal damage.",
+      "Zurückspulen senkt die Lebensjahre um 3. ¦ Rewind lowers years by 3."
+     ],
+     "haerter": [
+      "Die Spirale steigt auch, wenn jemand zu Staub zerfällt. ¦ The spiral also rises when someone turns to dust.",
+      "Jede Spiralstufe gibt zusätzlich +1 Accuracy. ¦ Each spiral step also gives +1 accuracy."
+     ]
+    },
+    "desc": [
+     "Ein Treffer des Phoenix: Der Survivor sieht für einen Moment, wie er in 20 Jahren aussieht. ¦ A Phoenix hit: for a moment the survivor sees what he will look like in 20 years.",
+     "Zurückgespult steht er am Start, und seine Fußspuren führen noch zum Phoenix. ¦ Rewound, he stands at the start, and his footprints still lead to the Phoenix.",
+     "Kritischer Treffer: Asche, die nach Rauch und Kindheit riecht. ¦ Critical hit: ash that smells of smoke and childhood."
+    ]
+   }
+  }
+ ],
+ "years": true,
+ "chars": [
+  {
+   "n": "Aldo",
+   "role": "Speerträger, der Älteste ¦ Spearman, the eldest",
+   "bg": "Aldo hat die Siedlung mit gegründet und alle begraben, mit denen er damals aufgewacht ist. Er zählt seine Narben, um sich zu erinnern, und vergisst trotzdem. ¦ Aldo helped found the settlement and has buried everyone he woke up with. He counts his scars to remember, and forgets anyway.",
+   "voice": "Langsam, würdevoll, oft mitten im Satz verloren. Nennt die anderen manchmal bei falschen Namen. ¦ Slow, dignified, often lost mid-sentence. Sometimes calls the others by the wrong names.",
+   "goal": "Erinnere dich. Wird Aldo nie zurückgespult und nimmt nie die Jugend an, bekommt er bei Sieg +1 Understanding. ¦ Remember. If Aldo is never rewound and never accepts youth, he gains +1 understanding on victory.",
+   "stats": {
+    "Movement": 4,
+    "Accuracy": 1,
+    "Strength": 2,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 4,
+   "ins": 3,
+   "cou": 3,
+   "und": 3,
+   "wp": "Spear, Stufe 3 (Specialist) ¦ Spear, level 3 (Specialist)",
+   "gear": [
+    "King Spear",
+    "White Lion Helm",
+    "White Lion Coat",
+    "White Lion Gauntlets",
+    "White Lion Skirt",
+    "White Lion Boots"
+   ],
+   "fa": [
+    "Leader",
+    "Crossarm Block"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ],
+   "track": "Lebensjahre"
+  },
+  {
+   "n": "Mira",
+   "role": "Axtkämpferin ¦ Axe fighter",
+   "bg": "Mira hat drei Kinder großgezogen, die alle vor ihr gestorben sind. Sie kämpft, weil sie nicht weiß, was sie sonst tun soll. ¦ Mira raised three children, all of whom died before her. She fights because she doesn't know what else to do.",
+   "voice": "Trocken, bitter, mit schwarzem Humor. Sagt Dinge zweimal, ohne es zu merken. ¦ Dry, bitter, with black humor. Says things twice without noticing.",
+   "goal": "Halte die Linie. Steht Mira bei Showdown-Ende neben einem anderen lebenden Survivor, bekommt sie +1 Survival. ¦ Hold the line. If Mira stands next to another living survivor at the end of the showdown, she gains +1 survival.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 2,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 4,
+   "ins": 3,
+   "cou": 3,
+   "und": 3,
+   "wp": "Axe, Stufe 3 (Specialist) ¦ Axe, level 3 (Specialist)",
+   "gear": [
+    "Counterweighted Axe",
+    "Leather Mask",
+    "Leather Cuirass",
+    "Leather Bracers",
+    "Leather Skirt",
+    "Leather Boots"
+   ],
+   "fa": [
+    "Tough",
+    "Clutch Fighter"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ],
+   "track": "Lebensjahre"
+  },
+  {
+   "n": "Tobin",
+   "role": "Messerkämpfer, glaubt an den Vogel ¦ Knife fighter, believes in the bird",
+   "bg": "Tobin war der schnellste Jäger seiner Generation. Seine Knie sind kaputt, und er hält es nicht aus, langsam zu sein. Er ist nur wegen des Gerüchts mitgekommen. ¦ Tobin was the fastest hunter of his generation. His knees are ruined and he can't bear being slow. He only came because of the rumor.",
+   "voice": "Unruhig, voller Hoffnung, redet vom Früher. Er streitet mit Greta, mag sie aber. ¦ Restless, full of hope, talks about the old days. He argues with Greta but likes her.",
+   "goal": "Werde wieder jung. Tobin darf die Jugend annehmen, ohne dass die Zeitspirale steigt, aber nur einmal und nur, wenn er schon 2 oder mehr Lebensjahre hat. ¦ Be young again. Tobin may accept youth without the time spiral rising, but only once and only with 2 or more years.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 0,
+    "Evasion": 1,
+    "Luck": 0,
+    "Speed": 1
+   },
+   "surv": 4,
+   "ins": 3,
+   "cou": 3,
+   "und": 3,
+   "wp": "Dagger, Stufe 3 (Specialist) ¦ Dagger, level 3 (Specialist)",
+   "gear": [
+    "Cat Fang Knife",
+    "Bone Dagger",
+    "Cat Eye Circlet",
+    "Rawhide Vest",
+    "Rawhide Boots"
+   ],
+   "fa": [
+    "Tumble",
+    "Double Dash"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ],
+   "track": "Lebensjahre"
+  },
+  {
+   "n": "Greta",
+   "role": "Fernkämpferin, Skeptikerin ¦ Ranged fighter, skeptic",
+   "bg": "Greta glaubt an nichts, was sie nicht anfassen kann. Sie ist mitgekommen, um Tobin vor sich selbst zu schützen, auch wenn sie das nie zugeben würde. ¦ Greta believes in nothing she can't touch. She came to protect Tobin from himself, though she would never admit it.",
+   "voice": "Spöttisch, präzise, warnt immer einen Moment zu früh. Nennt den Phoenix nur „den Vogel“. ¦ Mocking, precise, always warns a moment too early. Only calls the Phoenix \"the bird\".",
+   "goal": "Niemand nimmt das Angebot an. Hat bei Sieg niemand die Jugend angenommen, bekommt Greta +1 Luck. ¦ No one accepts the offer. If no one accepted youth on victory, Greta gains +1 luck.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 2,
+    "Strength": 0,
+    "Evasion": 0,
+    "Luck": 1,
+    "Speed": 0
+   },
+   "surv": 4,
+   "ins": 3,
+   "cou": 3,
+   "und": 3,
+   "wp": "Bone Darts, Stufe 3 (Specialist) ¦ Bone Darts, level 3 (Specialist)",
+   "gear": [
+    "Bone Darts",
+    "Bone Dagger",
+    "Leather Cuirass",
+    "Leather Bracers",
+    "Monster Grease"
+   ],
+   "fa": [
+    "Strategist",
+    "Extra Sense"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ],
+   "track": "Lebensjahre"
+  }
+ ],
+ "tips": {}
+}

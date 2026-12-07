@@ -1,0 +1,827 @@
+{
+ "id": "witch",
+ "name": "Der rote Zirkel ¦ The Red Circle",
+ "sub": "Red Witches · 3 Showdowns: Braal, Braal + Nico, alle drei ¦ Red Witches · 3 showdowns: Braal, Braal + Nico, all three",
+ "trackers": [
+  {
+   "id": "blut",
+   "n": "Blutkreise auf dem Board ¦ Blood circles on the board",
+   "min": 0,
+   "max": 8,
+   "start": 0,
+   "red": true,
+   "lose": 6,
+   "h": "Jede Witch legt am Ende der Monster Phase einen Kreis. Verwischen: Activation auf oder neben dem Kreis. ¦ Each witch places a circle at the end of the Monster Phase. Wipe: spend an activation on or next to the circle."
+  },
+  {
+   "id": "fessel",
+   "n": "Selas Fesseln ¦ Sela's shackles",
+   "min": 0,
+   "max": 3,
+   "start": 0,
+   "red": true,
+   "lose": 3,
+   "h": "Ein Treffer einer Witch auf Sela gibt 1 Fessel statt Schaden. Lösen: Activation neben Sela. Bei 3 ist sie verschleppt. ¦ A witch hit on Sela gives 1 shackle instead of damage. Release: spend an activation next to Sela. At 3 she is dragged away."
+  },
+  {
+   "id": "bleed",
+   "n": "Selas Bleeding Tokens ¦ Sela's bleeding tokens",
+   "min": 0,
+   "max": 5,
+   "start": 0,
+   "red": true,
+   "lose": 5,
+   "h": "Gebrochenes Schweigen kostet 1. Bei 5 stirbt Sela. ¦ Broken Silence costs 1. At 5 Sela dies."
+  }
+ ],
+ "items": {
+  "Initiaten-Maske ¦ Initiate's Mask": "Armor. +2 Armor am Kopf. Der Träger bekommt auf einem Blutkreis kein Bleeding Token. ¦ Armor. +2 armor at the head. The wearer gains no bleeding token on a blood circle.",
+  "Braals Kette ¦ Braal's Chain": "Waffe, Whip. Speed 2, Accuracy 6+, Strength 3. +1 Strength gegen Witches. ¦ Weapon, whip. Speed 2, accuracy 6+, strength 3. +1 strength against witches.",
+  "Selas Faden ¦ Sela's Thread": "Item. Einmal pro Showdown: Entferne sofort 1 Fessel von Sela. ¦ Item. Once per showdown: immediately remove 1 shackle from Sela.",
+  "Roter Mantelfetzen ¦ Red Cloak Scrap": "Armor. +1 Armor an Body. Witches zielen bei Gleichstand bevorzugt auf den Träger. ¦ Armor. +1 armor at the body. Witches prefer the wearer as target on ties.",
+  "Schildwall ¦ Shield Wall": "Ability. Benachbarte Survivors haben +1 Evasion gegen Attacken von Witches. ¦ Ability. Adjacent survivors have +1 evasion against witch attacks.",
+  "Laternenzeichen ¦ Lantern Signs": "Ability. Dieser Survivor kann Blutkreise mit seiner Movement-Aktion statt seiner Activation verwischen. ¦ Ability. This survivor can wipe blood circles with their movement action instead of their activation.",
+  "Wort der Stille ¦ Word of Stillness": "Ability (Sela). Drittes Wort für Gebrochenes Schweigen: Eine Witch kann sich in ihrer nächsten Activation nicht bewegen. ¦ Ability (Sela). Third word for Broken Silence: a witch cannot move during her next activation.",
+  "Blutsprecherin ¦ Blood Speaker": "Ability (Sela). Gebrochenes Schweigen kostet keinen Bleeding Token, sondern 2 Insanity. ¦ Ability (Sela). Broken Silence costs 2 insanity instead of a bleeding token."
+ },
+ "acts": [
+  {
+   "t": "Dunkle Laternen ¦ Dark Lanterns",
+   "read": [
+    "Sela kam vor drei Lichtjahren in die Siedlung, barfuß und mit zugenähten Lippen. Wenn sie spricht, werden die Laternen ein wenig heller. ¦ Sela came to the settlement three lantern years ago, barefoot, her lips sewn shut. When she speaks, the lanterns grow a little brighter.",
+    "Heute Nacht wurden die Laternen dunkler. Am Rand des Lichts steht eine Gestalt in Rot, und um ihre Füße zieht sich ein Kreis aus etwas Nassem. ¦ Tonight the lanterns grew darker. At the edge of the light stands a figure in red, and around her feet runs a circle of something wet.",
+    "„Braal“, flüstert Sela. „Sie kommt nie allein.“ ¦ \"Braal,\" Sela whispers. \"She never comes alone.\""
+   ],
+   "gm": [
+    "Jeder Spieler wählt einen Survivor. Wer Sela spielt, bekommt Gebrochenes Schweigen erklärt. ¦ Each player picks a survivor. Whoever plays Sela gets Broken Silence explained.",
+    "Das ist der einzige reine Erzählakt. Danach folgen drei Showdowns, mit Entscheidungen jeweils davor. ¦ This is the only pure story act. Three showdowns follow, each with decisions beforehand.",
+    "Runa traut Sela nicht. Lass diesen Konflikt am Tisch ausspielen. ¦ Runa doesn't trust Sela. Let that conflict play out at the table."
+   ],
+   "choices": [
+    {
+     "q": "Wo stellen sie Sela hin? ¦ Where do they put Sela?",
+     "opts": [
+      {
+       "l": "In die Mitte, zwischen sich ¦ In the middle, between them",
+       "e": "Alle schützen sie gemeinsam. ¦ Everyone protects her together.",
+       "fx": [
+        [
+         "mod",
+         "Showdown I: Sela startet in der Board-Mitte. ¦ Showdown I: Sela starts in the middle of the board."
+        ]
+       ]
+      },
+      {
+       "l": "Hinter Kael versteckt ¦ Hidden behind Kael",
+       "e": "Kael allein gegen den Rest. ¦ Kael alone against the rest.",
+       "fx": [
+        [
+         "mod",
+         "Showdown I: Sela startet an der Kante gegenüber Braal, kann in Runde 1 nicht sprechen, hat +1 Evasion. ¦ Showdown I: Sela starts at the edge opposite Braal, can't speak in round 1, has +1 evasion."
+        ],
+        [
+         "Kael",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Redet jemand mit Braal? ¦ Does anyone talk to Braal?",
+     "opts": [
+      {
+       "l": "Kael verhandelt ¦ Kael negotiates",
+       "e": "W10 vor Showdown I: 8–10 Braal zögert, 1–7 sie ist beleidigt. ¦ d10 before showdown I: 8–10 Braal hesitates, 1–7 she is insulted.",
+       "fx": [
+        [
+         "mod",
+         "Showdown I: W10. Bei 8–10 verliert Braal ihre erste Activation, bei 1–7 bekommt ihre erste Attacke +1 Accuracy. ¦ Showdown I: d10. On 8–10 Braal loses her first activation, on 1–7 her first attack gains +1 accuracy."
+        ]
+       ]
+      },
+      {
+       "l": "Fenn stellt ihr Fragen ¦ Fenn asks her questions",
+       "e": "Braal antwortet sogar. Was sie sagt, macht alles schlimmer. ¦ Braal even answers. What she says makes everything worse.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "Fenn",
+         "+dis",
+         "Traumatized"
+        ]
+       ]
+      },
+      {
+       "l": "Niemand, Waffen hoch ¦ No one, weapons up",
+       "e": "Kein Wort an den Feind. ¦ Not a word to the enemy.",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Ein vermummter Initiat schleicht ums Lager. ¦ A hooded initiate creeps around the camp.",
+     "opts": [
+      {
+       "l": "Runa fängt ihn ¦ Runa catches him",
+       "e": "Sie nimmt ihm die Maske ab. Darunter ist ein Kind. ¦ She pulls off his mask. Underneath is a child.",
+       "fx": [
+        [
+         "Runa",
+         "+gear",
+         "Initiaten-Maske"
+        ],
+        [
+         "Runa",
+         "+dis",
+         "Hemophobia"
+        ]
+       ]
+      },
+      {
+       "l": "Sela erkennt ihn ¦ Sela recognizes him",
+       "e": "Sie lässt ihn laufen. Er war ihr Schüler. ¦ She lets him go. He was her student.",
+       "fx": [
+        [
+         "Sela",
+         "und",
+         1
+        ],
+        [
+         "Sela",
+         "+dis",
+         "Secretive"
+        ],
+        [
+         "mod",
+         "Showdown I: Braal startet 2 Felder näher. ¦ Showdown I: Braal starts 2 spaces closer."
+        ]
+       ]
+      },
+      {
+       "l": "Verjagen ¦ Chase him off",
+       "e": "Er verschwindet in der Dunkelheit, und Braal weiß jetzt, wie viele sie sind. ¦ He vanishes into the dark, and now Braal knows how many they are.",
+       "fx": [
+        [
+         "mod",
+         "Showdown I: Braal ist zuerst dran und bekommt in Runde 1 +1 Movement. ¦ Showdown I: Braal goes first and gains +1 movement in round 1."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen Sela ausliefern ¦ The players want to hand Sela over",
+      "Lass es zu, aber zu einem Preis: Braal nimmt sie und geht. Showdown I entfällt, Showdown II wird ein Rettungsversuch, Sela beginnt mit 2 Fesseln am anderen Ende des Boards. ¦ Allow it, at a price: Braal takes her and leaves. Showdown I is skipped, showdown II becomes a rescue, Sela starts with 2 shackles at the far end of the board."
+     ],
+     [
+      "Runa beschuldigt Sela ¦ Runa accuses Sela",
+      "Lass Sela schweigen. Wer Sela verteidigt, bekommt +1 Insanity und +1 Courage. ¦ Let Sela stay silent. Whoever defends Sela gains +1 insanity and +1 courage."
+     ],
+     [
+      "Die Spieler wollen fliehen ¦ The players want to flee",
+      "Die Witches finden sie immer. Fliehen kostet jeden 1 Survival und Showdown I beginnt ohne Vorbereitung. ¦ The witches always find them. Fleeing costs everyone 1 survival and showdown I starts without preparation."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Sela darf in Showdown I in Runde 1 kostenlos sprechen. ¦ Sela may speak for free in round 1 of showdown I."
+     ],
+     "haerter": [
+      "Zu Beginn von Showdown I liegt schon ein Blutkreis auf Selas Feld. ¦ At the start of showdown I there is already a blood circle on Sela's space."
+     ]
+    },
+    "desc": [
+     "Braals Mantel ist so schwer und nass, dass er beim Gehen schleift. ¦ Braal's cloak is so heavy and wet it drags as she walks.",
+     "Der Kreis um ihre Füße wird nicht trocken, egal wie kalt die Nacht ist. ¦ The circle around her feet never dries, no matter how cold the night."
+    ]
+   }
+  },
+  {
+   "t": "Braal",
+   "show": true,
+   "wset": [
+    "Braal"
+   ],
+   "read": [
+    "Braal geht los, ohne Eile, ohne einen Laut. Mit jedem Schritt wird der Kreis um ihre Füße größer. ¦ Braal sets off, without hurry, without a sound. With every step the circle around her feet grows larger."
+   ],
+   "gm": [
+    "Showdown I: Braal allein, Werte und Decks aus dem Regelheft der Erweiterung (Ein-Witch-Showdown). Sela in der Mitte, die anderen höchstens 2 Felder entfernt, Braal an einer langen Kante. Das Monster ist zuerst dran. ¦ Showdown I: Braal alone, stats and decks from the expansion rulebook (one-witch showdown). Sela in the middle, the others at most 2 spaces away, Braal at a long edge. The monster goes first.",
+    "Modifikatoren aus Akt I anwenden (Liste rechts). ¦ Apply modifiers from Act I (list on the right).",
+    "Ist Braal besiegt, zieht sie sich zurück wie im Regelheft vorgesehen. Dann weiter zu Akt III. ¦ Once Braal is defeated she retreats as the rulebook describes. Then on to Act III."
+   ],
+   "events": [
+    {
+     "tr": "Sela spricht zum ersten Mal ¦ Sela speaks for the first time",
+     "n": "Ihre Stimme ¦ Her Voice",
+     "r": "Die Laternen flammen auf. Braal weicht einen Schritt zurück, zum ersten Mal. ¦ The lanterns flare. Braal takes a step back, for the first time.",
+     "x": "Braal wird 1 Feld von Sela weggestoßen. Jeder Survivor +1 Survival. ¦ Braal is pushed 1 space away from Sela. Every survivor +1 survival."
+    },
+    {
+     "tr": "Selas 2. Fessel ¦ Sela's 2nd shackle",
+     "n": "Erinnerung ¦ Memory",
+     "r": "Sela hört auf, sich zu wehren. Ihre Lippen bewegen sich lautlos. ¦ Sela stops resisting. Her lips move without a sound.",
+     "x": "Sela kann nächste Runde nicht sprechen. Kael +1 Strength bis Showdown-Ende. ¦ Sela can't speak next round. Kael +1 strength until the end of the showdown."
+    },
+    {
+     "tr": "Ein Survivor stirbt ¦ A survivor dies",
+     "n": "Blut für den Kreis ¦ Blood for the Circle",
+     "r": "Das Rot unter ihm breitet sich aus. ¦ The red beneath him spreads.",
+     "x": "Einen Blutkreis auf sein Feld legen. Sela +2 Insanity. ¦ Place a blood circle on his space. Sela +2 insanity."
+    },
+    {
+     "tr": "Braal ist besiegt ¦ Braal is defeated",
+     "n": "Rückzug ¦ Retreat",
+     "r": "Braal sinkt auf ein Knie, steht wieder auf und geht rückwärts aus dem Licht. „Wir kommen zu zweit wieder.“ ¦ Braal sinks to one knee, rises again and walks backward out of the light. \"We'll be back, two of us.\"",
+     "x": "Showdown I gewonnen. Weiter zu Akt III. ¦ Showdown I won. On to Act III."
+    }
+   ],
+   "limit": {
+    "blut": 6
+   },
+   "gmx": {
+    "wenn": [
+     [
+      "Die Blutkreise wachsen zu schnell ¦ The blood circles grow too fast",
+      "Lass eine Laterne der Siedlung fallen und einen Kreis löschen. Einmal pro Showdown. ¦ Let a settlement lantern fall and extinguish a circle. Once per showdown."
+     ],
+     [
+      "Sela wird verschleppt ¦ Sela is dragged away",
+      "Eine letzte Chance: Eine Runde lang kann man sie an der Board-Kante zurückholen. Wer neben ihr steht, entfernt 2 Fesseln statt 1. ¦ One last chance: for one round she can be pulled back at the board edge. Whoever stands next to her removes 2 shackles instead of 1."
+     ],
+     [
+      "Braal ist zu stark ¦ Braal is too strong",
+      "Lass sie früher abziehen: Ab der Hälfte ihres AI-Decks zieht sie sich zurück, Showdown I gilt als gewonnen. ¦ Let her withdraw earlier: from half her AI deck she retreats, showdown I counts as won."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Kreis verwischen geht auch mit der Movement-Aktion. ¦ Wiping a circle also works with the movement action."
+     ],
+     "haerter": [
+      "Blutkreise geben 2 Bleeding Tokens statt 1. ¦ Blood circles give 2 bleeding tokens instead of 1."
+     ]
+    },
+    "desc": [
+     "Braal kämpft ohne Hass. Sie macht nur ihre Arbeit. ¦ Braal fights without hatred. She is just doing her job.",
+     "Wenn Sela spricht: Alle Lichter werden heller, und die Kreise zischen. ¦ When Sela speaks: all lights grow brighter, and the circles hiss."
+    ]
+   }
+  },
+  {
+   "t": "Nico",
+   "show": true,
+   "wset": [
+    "Braal",
+    "Nico"
+   ],
+   "carry": true,
+   "read": [
+    "Sie haben eine Stunde Ruhe. Dann hören sie das Lachen. ¦ They get an hour of rest. Then they hear the laughter.",
+    "„Du bist schmutzig geworden, Schwester“, sagt Nico zu Sela. Braal steht schweigend neben ihr, die Wunden notdürftig verbunden. ¦ \"You've gotten dirty, sister,\" Nico says to Sela. Braal stands silently beside her, wounds roughly bandaged."
+   ],
+   "gm": [
+    "Zuerst Übertrag aus dem letzten Showdown drücken, dann die drei Entscheidungen der Rast, dann Showdown II aufbauen. ¦ First press carry-over from the last showdown, then the three rest decisions, then set up showdown II.",
+    "Showdown II: Braal und Nico nach dem Zwei-Witches-Showdown des Regelhefts. Beide legen Blutkreise. ¦ Showdown II: Braal and Nico as in the rulebook's two-witch showdown. Both place blood circles.",
+    "Nico hasst Braal. Nutze das, wenn die Spieler es versuchen. ¦ Nico hates Braal. Use it if the players try."
+   ],
+   "events": [
+    {
+     "tr": "Nico ist zum ersten Mal verletzt ¦ Nico is wounded for the first time",
+     "n": "Schwesternstreit ¦ Sisters' Quarrel",
+     "r": "Nico faucht Braal an, sie hätte das beim ersten Mal erledigen sollen. ¦ Nico snaps at Braal that she should have finished this the first time.",
+     "x": "Braal und Nico können in dieser Runde nicht dasselbe Ziel angreifen. ¦ Braal and Nico can't attack the same target this round."
+    },
+    {
+     "tr": "Selas 2. Fessel ¦ Sela's 2nd shackle",
+     "n": "Erinnerung ¦ Memory",
+     "r": "Sela hört auf, sich zu wehren. Ihre Lippen bewegen sich lautlos. ¦ Sela stops resisting. Her lips move without a sound.",
+     "x": "Sela kann nächste Runde nicht sprechen. Kael +1 Strength bis Showdown-Ende. ¦ Sela can't speak next round. Kael +1 strength until the end of the showdown."
+    },
+    {
+     "tr": "Eine Witch besiegt ¦ A witch is defeated",
+     "n": "Der Zirkel bricht ¦ The Circle Breaks",
+     "r": "Die Blutkreise zischen und verdampfen. ¦ The blood circles hiss and evaporate.",
+     "x": "Die Hälfte der Kreise entfernen (aufrunden), die übrige Witch +1 Speed. ¦ Remove half of the circles (round up), the remaining witch +1 speed.",
+     "half": true
+    },
+    {
+     "tr": "Ein Survivor stirbt ¦ A survivor dies",
+     "n": "Blut für den Kreis ¦ Blood for the Circle",
+     "r": "Das Rot unter ihm breitet sich aus. ¦ The red beneath him spreads.",
+     "x": "Einen Blutkreis auf sein Feld legen. Sela +2 Insanity. ¦ Place a blood circle on his space. Sela +2 insanity."
+    },
+    {
+     "tr": "Beide Witches besiegt ¦ Both witches defeated",
+     "n": "Stille ¦ Silence",
+     "r": "Braal und Nico ziehen sich zurück, stützen einander. Hinter ihnen, im Dunkeln, steht eine dritte Gestalt und rührt sich nicht. ¦ Braal and Nico retreat, supporting each other. Behind them, in the dark, a third figure stands motionless.",
+     "x": "Showdown II gewonnen. Weiter zu Akt IV. ¦ Showdown II won. On to Act IV."
+    }
+   ],
+   "limit": {
+    "blut": 6
+   },
+   "choices": [
+    {
+     "q": "Braal hat ihre Kette zurückgelassen. ¦ Braal left her chain behind.",
+     "opts": [
+      {
+       "l": "Runa nimmt sie ¦ Runa takes it",
+       "e": "Die Kette ist schwer und warm. ¦ The chain is heavy and warm.",
+       "fx": [
+        [
+         "Runa",
+         "+gear",
+         "Braals Kette"
+        ],
+        [
+         "Runa",
+         "+dis",
+         "Rageholic"
+        ]
+       ]
+      },
+      {
+       "l": "Kael nimmt sie ¦ Kael takes it",
+       "e": "Er hält sie wie eine Last. ¦ He holds it like a burden.",
+       "fx": [
+        [
+         "Kael",
+         "+gear",
+         "Braals Kette"
+        ],
+        [
+         "Kael",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Sela zerstört sie ¦ Sela destroys it",
+       "e": "Sie spricht ein Wort, und das Eisen zerfällt. ¦ She speaks one word, and the iron crumbles.",
+       "fx": [
+        [
+         "Sela",
+         "und",
+         1
+        ],
+        [
+         "Sela",
+         "ins",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Wie versorgen sie ihre Wunden? ¦ How do they tend their wounds?",
+     "opts": [
+      {
+       "l": "Verbinden und ruhen ¦ Bandage and rest",
+       "e": "Langsam, aber verlässlich. ¦ Slow but reliable.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Sela heilt mit einem Blutwort ¦ Sela heals with a blood word",
+       "e": "Alle fühlen sich besser. Sela sieht schlechter aus. ¦ Everyone feels better. Sela looks worse.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         2
+        ],
+        [
+         "Sela",
+         "ins",
+         2
+        ],
+        [
+         "Sela",
+         "+ab",
+         "Blutsprecherin"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Was üben sie in der Stunde Ruhe? ¦ What do they practice during the hour of rest?",
+     "opts": [
+      {
+       "l": "Sela lehrt Fenn die Laternenzeichen ¦ Sela teaches Fenn the lantern signs",
+       "e": "Er versteht schneller als gedacht. ¦ He understands faster than expected.",
+       "fx": [
+        [
+         "Fenn",
+         "+ab",
+         "Laternenzeichen"
+        ]
+       ]
+      },
+      {
+       "l": "Kael drillt den Schildwall ¦ Kael drills the shield wall",
+       "e": "Alle stehen enger zusammen. ¦ Everyone stands closer together.",
+       "fx": [
+        [
+         "Kael",
+         "+ab",
+         "Schildwall"
+        ]
+       ]
+      },
+      {
+       "l": "Runa und Sela reden ¦ Runa and Sela talk",
+       "e": "Zum ersten Mal ohne Streit. Sela gibt Runa einen Faden aus ihren Lippen. ¦ For the first time without a fight. Sela gives Runa a thread from her lips.",
+       "fx": [
+        [
+         "Runa",
+         "+gear",
+         "Selas Faden"
+        ],
+        [
+         "Runa",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen Braal und Nico gegeneinander ausspielen ¦ The players want to turn Braal and Nico against each other",
+      "Ein Survivor stachelt in Rolle einen Streit an: W10 8+, Nico greift in ihrer nächsten Activation Braal an. ¦ A survivor stirs up a quarrel in character: d10 8+, Nico attacks Braal during her next activation."
+     ],
+     [
+      "Ein Survivor ist aus Showdown I tot ¦ A survivor died in showdown I",
+      "Lass die Gruppe ihn während der Rast verabschieden. Jeder bekommt +1 Courage. ¦ Let the group say goodbye during the rest. Everyone gains +1 courage."
+     ],
+     [
+      "Die Gruppe ist sehr angeschlagen ¦ The group is badly battered",
+      "Gib bei der Wundversorgung beide Optionen frei. ¦ Allow both wound-tending options."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Nico legt keine Blutkreise. ¦ Nico places no blood circles."
+     ],
+     "haerter": [
+      "Nico bekommt +1 Speed, solange Braal steht. ¦ Nico gains +1 speed while Braal stands."
+     ]
+    },
+    "desc": [
+     "Nico lacht bei jedem Treffer, auch bei denen, die sie einsteckt. ¦ Nico laughs at every hit, even the ones she takes.",
+     "Braals Verband ist rot, aber nicht von ihrem eigenen Blut. ¦ Braal's bandage is red, but not with her own blood."
+    ]
+   }
+  },
+  {
+   "t": "Die Seherin ¦ The Seer",
+   "show": true,
+   "final": true,
+   "first": "Survivor",
+   "wset": [
+    "Braal",
+    "Nico",
+    "Seer"
+   ],
+   "carry": true,
+   "lose": [
+    "Am Morgen ist der Boden um die Laterne rot, und Sela ist fort. ¦ In the morning the ground around the lantern is red, and Sela is gone.",
+    "Niemand hat sie schreien hören. Das ist das Schlimmste daran. ¦ No one heard her scream. That is the worst of it."
+   ],
+   "read": [
+    "Sie kommt nicht aus der Dunkelheit. Sie ist einfach da, mitten im Licht, als wäre sie es immer schon gewesen. Braal und Nico stehen hinter ihr. ¦ She doesn't come out of the darkness. She is simply there, in the middle of the light, as if she always had been. Braal and Nico stand behind her.",
+    "„Ich habe dieses Gespräch schon oft geführt“, sagt Seer. „Es endet immer gleich.“ ¦ \"I've had this conversation many times,\" says Seer. \"It always ends the same.\""
+   ],
+   "gm": [
+    "Zuerst Übertrag drücken, dann die Entscheidungen, dann Showdown III: alle drei Witches nach dem Drei-Witches-Showdown des Regelhefts. ¦ First press carry-over, then the decisions, then showdown III: all three witches as in the rulebook's three-witch showdown.",
+    "Das Ritual ist hier erst bei 8 Blutkreisen vollendet, weil drei Witches Kreise legen. ¦ The ritual completes only at 8 blood circles here, because three witches place circles.",
+    "Vorsehung: Zu Beginn jeder Survivor Phase Seers oberste AI-Karte offen aufdecken. Wer seine Activation in ihrem Zielbereich beendet, bekommt −1 Evasion dagegen. ¦ Foresight: at the start of each survivor phase, reveal Seer's top AI card face up. Anyone who ends their activation in its target area gets −1 evasion against it."
+   ],
+   "events": [
+    {
+     "tr": "Seers AI-Deck halb leer ¦ Seer's AI deck half empty",
+     "n": "Ein anderes Ende ¦ A Different Ending",
+     "r": "Zum ersten Mal öffnet Seer die Augen. Sie sieht verwirrt aus. ¦ For the first time Seer opens her eyes. She looks confused.",
+     "x": "Vorsehung gilt nicht mehr. Seer +1 Accuracy. ¦ Foresight no longer applies. Seer +1 accuracy."
+    },
+    {
+     "tr": "Sela spricht zum ersten Mal in Showdown III ¦ Sela speaks for the first time in showdown III",
+     "n": "Die Schwester ¦ The Sister",
+     "r": "„Du hast mir das Sprechen beigebracht“, sagt Sela. Seer zögert. ¦ \"You taught me to speak,\" says Sela. Seer hesitates.",
+     "x": "Seer verliert ihre nächste Activation. ¦ Seer loses her next activation."
+    },
+    {
+     "tr": "Eine Witch besiegt ¦ A witch is defeated",
+     "n": "Der Zirkel bricht ¦ The Circle Breaks",
+     "r": "Die Blutkreise zischen und verdampfen. ¦ The blood circles hiss and evaporate.",
+     "x": "Die Hälfte der Kreise entfernen (aufrunden), die übrigen Witches +1 Speed. ¦ Remove half of the circles (round up), the remaining witches +1 speed.",
+     "half": true
+    },
+    {
+     "tr": "Ein Survivor stirbt ¦ A survivor dies",
+     "n": "Blut für den Kreis ¦ Blood for the Circle",
+     "r": "Das Rot unter ihm breitet sich aus. ¦ The red beneath him spreads.",
+     "x": "Einen Blutkreis auf sein Feld legen. Sela +2 Insanity. ¦ Place a blood circle on his space. Sela +2 insanity."
+    }
+   ],
+   "win": [
+    "Sela verbrennt die drei roten Mäntel im Laternenfeuer. Dann sagt sie etwas, das keiner versteht, und alle Laternen der Siedlung brennen gleichzeitig hell. ¦ Sela burns the three red cloaks in the lantern fire. Then she says something no one understands, and every lantern in the settlement burns bright at once.",
+    "Niemand wird mehr kommen, sagt sie. Diesmal glauben es ihr alle. ¦ No one will come anymore, she says. This time everyone believes her."
+   ],
+   "big": "Großer Sieg: In keinem der drei Showdowns ist ein Survivor gestorben. ¦ Great victory: no survivor died in any of the three showdowns.",
+   "camp": [
+    "Sieg: Belohnungen laut Red-Witches-Regelheft, Gear aus der Vignette bleibt. Sela bleibt in der Siedlung, bei großem Sieg mit +1 Understanding und +1 Luck. ¦ Victory: rewards per the Red Witches rulebook, gear from the vignette stays. Sela stays in the settlement, on a great victory with +1 understanding and +1 luck.",
+    "Niederlage: Sela gilt als tot. Jeder Überlebende bekommt einen zufälligen Disorder. ¦ Defeat: Sela counts as dead. Every survivor gains a random disorder."
+   ],
+   "name": "Welches Wort sagt Sela am Feuer? ¦ What word does Sela say by the fire?",
+   "limit": {
+    "blut": 8
+   },
+   "choices": [
+    {
+     "q": "Sela will allein zu Seer gehen. ¦ Sela wants to go to Seer alone.",
+     "opts": [
+      {
+       "l": "Sie gehen lassen ¦ Let her go",
+       "e": "Was zwischen den beiden gesagt wird, hört niemand. ¦ No one hears what passes between the two.",
+       "fx": [
+        [
+         "Sela",
+         "+ab",
+         "Wort der Stille"
+        ],
+        [
+         "Sela",
+         "+dis",
+         "Traumatized"
+        ],
+        [
+         "mod",
+         "Showdown III: Sela startet neben Seer. ¦ Showdown III: Sela starts next to Seer."
+        ]
+       ]
+      },
+      {
+       "l": "Alle gehen zusammen ¦ Everyone goes together",
+       "e": "Kael lässt sie nicht allein. ¦ Kael won't leave her alone.",
+       "fx": [
+        [
+         "Kael",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Rasten oder sofort weiter? ¦ Rest or move on at once?",
+     "opts": [
+      {
+       "l": "Kurz rasten ¦ Rest briefly",
+       "e": "Alle erholen sich, aber der Zirkel wächst. ¦ Everyone recovers, but the circle grows.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ],
+        [
+         "trk",
+         "blut",
+         2
+        ]
+       ]
+      },
+      {
+       "l": "Sofort weiter ¦ Move on at once",
+       "e": "Sela drängt zur Eile. ¦ Sela urges haste.",
+       "fx": []
+      }
+     ]
+    },
+    {
+     "q": "Jemand zieht sich einen roten Mantelfetzen über. ¦ Someone pulls on a scrap of red cloak.",
+     "opts": [
+      {
+       "l": "Fenn, als Lockvogel ¦ Fenn, as a decoy",
+       "e": "Er will die Witches von Sela weglocken. ¦ He wants to lure the witches away from Sela.",
+       "fx": [
+        [
+         "Fenn",
+         "+gear",
+         "Roter Mantelfetzen"
+        ]
+       ]
+      },
+      {
+       "l": "Niemand ¦ No one",
+       "e": "Das Ding stinkt nach Eisen. ¦ The thing reeks of iron.",
+       "fx": []
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler versuchen, Seer zu überreden ¦ The players try to persuade Seer",
+      "Seer antwortet, bevor sie fertig sind. Sagt ein Spieler etwas wirklich Unerwartetes, verliert Seer ihre nächste Activation. ¦ Seer answers before they finish. If a player says something truly unexpected, Seer loses her next activation."
+     ],
+     [
+      "Vorsehung wird zu stark ¦ Foresight is too strong",
+      "Deck die Karte erst auf, nachdem sich jeder Survivor bewegt hat. ¦ Reveal the card only after every survivor has moved."
+     ],
+     [
+      "Sela hat überlebt ¦ Sela survived",
+      "Frag Sela, was sie am Feuer sagt. Lass es den Spieler formulieren. ¦ Ask Sela what she says by the fire. Let the player phrase it."
+     ],
+     [
+      "Sela ist verloren ¦ Sela is lost",
+      "Frag jeden Spieler, was sein Survivor in der Nacht danach träumt. ¦ Ask each player what their survivor dreams the night after."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Übertrag: Survival auf 3. ¦ Carry-over: survival to 3.",
+      "Braal und Nico starten mit je einer Wunde. ¦ Braal and Nico start with one wound each."
+     ],
+     "haerter": [
+      "Seer beginnt mit Blutkreisen in Höhe der toten Survivors plus 1. ¦ Seer starts with blood circles equal to dead survivors plus 1."
+     ]
+    },
+    "desc": [
+     "Seer bewegt sich, bevor man sie sich bewegen sieht. ¦ Seer moves before you see her move.",
+     "Ihre geschlossenen Augen folgen jedem Survivor. ¦ Her closed eyes follow every survivor."
+    ]
+   }
+  }
+ ],
+ "witches": true,
+ "chars": [
+  {
+   "n": "Kael",
+   "role": "Schildträger, Selas Beschützer ¦ Shield bearer, Sela's protector",
+   "bg": "Kael hat Sela gefunden, halb erfroren am Rand des Lichts, und ihr die Fäden aus den Lippen geschnitten. Seitdem weicht er nicht von ihrer Seite. ¦ Kael found Sela half frozen at the edge of the light and cut the threads from her lips. He hasn't left her side since.",
+   "voice": "Ruhig, fest, beschützend bis zur Sturheit. Er spricht mit den Witches, als wären sie Menschen. ¦ Calm, firm, protective to the point of stubbornness. He talks to the witches as if they were people.",
+   "goal": "Niemand rührt sie an. Hat Sela bei Showdown-Ende keine Fessel, bekommt Kael +1 Courage. ¦ No one touches her. If Sela has no shackle at the end of the showdown, Kael gains +1 courage.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 1,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 4,
+   "ins": 3,
+   "cou": 0,
+   "und": 0,
+   "wp": "Sword, Stufe 3 (Specialist) ¦ Sword, level 3 (Specialist)",
+   "gear": [
+    "Beacon Shield",
+    "Lantern Sword",
+    "Lantern Helm",
+    "Lantern Mail",
+    "Lantern Gauntlets",
+    "Lantern Greaves"
+   ],
+   "fa": [
+    "Leader",
+    "Crossarm Block"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ]
+  },
+  {
+   "n": "Runa",
+   "role": "Schwertkämpferin ¦ Sword fighter",
+   "bg": "Runa traut Sela nicht. Sie glaubt, dass die Entlaufene die Witches erst in die Siedlung gebracht hat, und sie hat vielleicht recht. Sie kämpft trotzdem. ¦ Runa doesn't trust Sela. She believes the runaway brought the witches to the settlement, and she may be right. She fights anyway.",
+   "voice": "Misstrauisch, direkt, provoziert Sela gern. Im Kampf wird sie still und genau. ¦ Suspicious, blunt, likes to provoke Sela. In battle she turns quiet and precise.",
+   "goal": "Bring es zu Ende. Versetzt Runa einer Witch den letzten Treffer, bekommt sie +1 Strength für den Rest der Vignette. ¦ Finish it. If Runa lands the final blow on a witch, she gains +1 strength for the rest of the vignette.",
+   "stats": {
+    "Movement": 6,
+    "Accuracy": 0,
+    "Strength": 2,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 3,
+   "ins": 3,
+   "cou": 0,
+   "und": 0,
+   "wp": "Grand Weapon, Stufe 3 (Specialist) ¦ Grand Weapon, level 3 (Specialist)",
+   "gear": [
+    "Zanbato",
+    "Leather Mask",
+    "Leather Cuirass",
+    "Leather Bracers",
+    "Leather Skirt",
+    "Leather Boots"
+   ],
+   "fa": [
+    "Clutch Fighter"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ]
+  },
+  {
+   "n": "Fenn",
+   "role": "Speerträger ¦ Spearman",
+   "bg": "Fenn hat als Einziger in der Siedlung von Sela das Lesen der Laternenzeichen gelernt. Er ist ein bisschen in sie verliebt, und alle wissen es außer ihm. ¦ Fenn is the only one in the settlement Sela taught to read the lantern signs. He is a little in love with her, and everyone knows except him.",
+   "voice": "Freundlich, neugierig, stellt den Witches Fragen statt zu drohen. Wird wütend, wenn jemand Sela verletzt. ¦ Friendly, curious, asks the witches questions instead of threatening. Gets angry when someone hurts Sela.",
+   "goal": "Verstehe sie. Steht Fenn neben Sela, wenn sie zum ersten Mal spricht, bekommt er +1 Understanding. ¦ Understand her. If Fenn stands next to Sela when she speaks for the first time, he gains +1 understanding.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 1,
+    "Strength": 0,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 1
+   },
+   "surv": 3,
+   "ins": 3,
+   "cou": 0,
+   "und": 0,
+   "wp": "Spear, Stufe 3 (Specialist) ¦ Spear, level 3 (Specialist)",
+   "gear": [
+    "King Spear",
+    "White Lion Helm",
+    "White Lion Coat",
+    "White Lion Gauntlets",
+    "White Lion Boots"
+   ],
+   "fa": [
+    "Tough",
+    "Tumble"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage, Surge, Dash. ¦ Survival actions: Dodge, Encourage, Surge, Dash."
+   ]
+  },
+  {
+   "n": "Sela",
+   "role": "Die Entlaufene (White Speakerin) ¦ The runaway (White Speaker)",
+   "bg": "Sela war Novizin des White-Speaker-Kults, bis sie floh. Was sie dort gesehen hat, erzählt sie nicht. Braal war ihre Lehrerin, Nico ihre Rivalin, Seer etwas wie eine Mutter. ¦ Sela was a novice of the White Speaker cult until she fled. What she saw there she doesn't tell. Braal was her teacher, Nico her rival, Seer something like a mother.",
+   "voice": "Fast stumm. Gesten, Blicke, einzelne Worte. Wenn sie einen ganzen Satz sagt, sollte es am Tisch still werden. ¦ Almost mute. Gestures, glances, single words. When she says a whole sentence, the table should go quiet.",
+   "goal": "Sag ihnen die Wahrheit. Spricht Sela in jedem Akt mindestens einmal, bekommt sie bei Sieg +1 Understanding. ¦ Tell them the truth. If Sela speaks at least once in every act, she gains +1 understanding on victory.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 0,
+    "Evasion": 2,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 3,
+   "ins": 6,
+   "cou": 0,
+   "und": 0,
+   "wp": "–",
+   "gear": [
+    "Lantern Dagger",
+    "Cloth",
+    "Cat Eye Circlet",
+    "Monster Grease"
+   ],
+   "fa": [],
+   "special": [
+    "Gebrochenes Schweigen: Einmal pro Runde Activation ausgeben und 1 Bleeding Token nehmen. Wort des Lichts: alle Blutkreise im Abstand 2 entfernen. Wort des Bannes: nächste AI-Karte einer Witch ablegen und neu ziehen. ¦ Broken Silence: once per round spend an activation and take 1 bleeding token. Word of Light: remove all blood circles within 2 spaces. Word of Binding: discard a witch's next AI card and draw a new one.",
+    "Sie wollen sie lebend: Ein Treffer einer Witch gibt Sela 1 Fessel statt Schaden. Bei 3 Fesseln ist sie verschleppt. ¦ They want her alive: a witch hit gives Sela 1 shackle instead of damage. At 3 shackles she is dragged away.",
+    "Survival-Aktionen: Dodge, Encourage, Dash (kein Surge). ¦ Survival actions: Dodge, Encourage, Dash (no Surge)."
+   ],
+   "track": "Fesseln"
+  }
+ ],
+ "tips": {}
+}

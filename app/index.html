@@ -46,9 +46,23 @@ textarea{min-height:90px;resize:vertical;width:100%}
 .kick{color:var(--mute);font-size:15px;margin:6px 0 0}
 .empty{color:var(--mute)}
 .loading{color:var(--mute);padding:40px 0;text-align:center}
+
+.atable{display:grid;gap:8px}
+.arow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 14px;border:1px solid var(--line,#2f2a24);border-radius:10px;background:var(--card,#16130f)}
+.arow.dim{opacity:.6}
+.acell{min-width:90px;font-size:15px}.acell small{color:var(--mute,#a59b87)}
+.acell.grow{flex:1 1 260px}.acell.acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.pair textarea,.pair input,.pair select{width:100%}
+.tedit details{border-top:1px solid var(--line,#2f2a24);padding:8px 0}
+.tedit summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:36px}
+.tl{margin:10px 0 14px}.tp{font-size:12px;color:var(--mute,#a59b87);margin-bottom:4px}
+.tl textarea,.tl input{width:100%;font:15px/1.45 inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#2f2a24);background:rgba(0,0,0,.25);color:inherit}
 </style>
 <script src="../assets/vendor/supabase.min.js"></script>
 <script src="../assets/sb.js"></script>
+<script src="../assets/vg.js"></script>
 </head>
 <body>
 <header class="bar"><div class="bar-in">
@@ -145,12 +159,18 @@ de:{signin:"Anmelden",signup:"Registrieren",email:"E-Mail",pw:"Passwort",name:"A
  back:"← Meine Kampagnen",invite:"Spieler einladen mit dem Code",copy:"Kopieren",copied:"Kopiert",openTool:"GM-Werkzeug öffnen",members:"Mitglieder",remove:"entfernen",pickH:"Wähle deinen Charakter",taken:"vergeben",free:"frei",party:"Die Gruppe",yourSheet:"Dein Charakterbogen",allSheets:"Alle Charakterbögen (live)",noSheet:"noch kein Spieler",leave:"Kampagne verlassen",del:"Kampagne löschen",delSure:"Wirklich löschen? Klick nochmal.",
  hope:"Hope",hp:"HP",stress:"Stress",armor:"Armor",ev:"Evasion",thr:"Schwellen",items:"Inventar",addItem:"Gegenstand hinzufügen",add:"+",feats:"Fähigkeiten",cards:"Domain-Karten",exp:"Experiences",weapons:"Waffen",notes:"Notizen",saving:"Speichert …",savedAt:"Gespeichert",story:"Hintergrund",goal:"Persönliches Ziel",conds:["Vulnerable","Restrained","Hidden"],
  surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",gear:"Gear",fa:"Fighting Arts",ab:"Abilities",dis:"Disorders",dead:"Tot",goalDone:"Ziel erfüllt",addGear:"Gear hinzufügen",addFa:"Fighting Art hinzufügen",addDis:"Disorder hinzufügen",
+ adminLink:"Admin-Bereich",admin:"Admin-Bereich",aUsers:"Konten",aVig:"Vignetten",uName:"Name",uMail:"E-Mail",uSince:"Seit",uLast:"Zuletzt",uCamps:"Kampagnen",never:"nie",unconf:"unbestätigt",isAdmin:"Admin",makeAdmin:"Zum Admin machen",dropAdmin:"Admin entziehen",delUser:"Konto löschen",delUserSure:"Wirklich löschen? Nochmal klicken.",you:"du",gmOf:n=>`leitet ${n}`,
+ vgOrig:"Original",vgEdited:"Bearbeitet",vgCopy:"Eigene",vgHidden:"Ausgeblendet",vgShow:"Einblenden",vgHide:"Ausblenden",vgEdit:"Bearbeiten",vgDup:"Duplizieren",vgDel:"Löschen",vgDelSure:"Wirklich löschen? Nochmal klicken.",restoreH:"Gelöschte Originale",restore:"Wiederherstellen",up:"Nach oben",down:"Nach unten",
+ metaH:"Karte in der Bibliothek",fTitle:"Titel",fBlurb:"Beschreibung",fTag:"Schlagwort",fMeta:"Eckdaten (durch Komma getrennt)",fCover:"Bild",fSheets:"Bögen (Dateiname ohne -de/-en.pdf)",contentH:"Inhalt",modeText:"Texte",modeJson:"JSON (Struktur)",check:"Prüfen",saveContent:"Inhalt speichern",resetOrig:"Auf Original zurücksetzen",resetSure:"Bearbeitung verwerfen? Nochmal klicken.",openInTool:"Im Werkzeug ansehen",checkOk:"Alles in Ordnung.",checkErr:"Fehler: ",saved:"Gespeichert.",loadingContent:"Inhalt wird geladen …",textHint:"Links Deutsch, rechts Englisch. Für neue Entscheidungen, Werte oder Effekte den JSON-Modus nutzen.",jsonHint:"Jeder Text steht als \"Deutsch ¦ English\". Effekte (fx) verweisen auf Charakternamen und Gegenstände.",
  errGeneric:"Das hat nicht geklappt: ",notAllowed:"Nur Admins dürfen Kampagnen erstellen.",codeNF:"Diesen Code gibt es nicht.",takenErr:"Dieser Charakter ist schon vergeben."},
 en:{signin:"Sign in",signup:"Register",email:"Email",pw:"Password",name:"Display name",forgot:"Forgot password?",send:"Send link",welcome:"Welcome to the table",authKick:"With your account you join campaigns and keep your character sheet digital.",checkMail:"Almost there: please confirm your email address with the link we sent you.",resetSent:"We sent you a link to reset your password.",newPw:"Set a new password",save:"Save",pwSaved:"Password saved.",
  logout:"Sign out",hi:n=>`Hi, ${n}`,myCamps:"My campaigns",noCamps:"You're not in a campaign yet. Ask your game master for the join code.",join:"Join a campaign",code:"Join code",joinBtn:"Join",create:"New campaign (admin)",cname:"Campaign name",vig:"Vignette",createBtn:"Create",gm:"Game master",player:"Player",profile:"Profile",
  back:"← My campaigns",invite:"Invite players with the code",copy:"Copy",copied:"Copied",openTool:"Open GM tool",members:"Members",remove:"remove",pickH:"Pick your character",taken:"taken",free:"free",party:"The party",yourSheet:"Your character sheet",allSheets:"All character sheets (live)",noSheet:"no player yet",leave:"Leave campaign",del:"Delete campaign",delSure:"Really delete? Click again.",
  hope:"Hope",hp:"HP",stress:"Stress",armor:"Armor",ev:"Evasion",thr:"Thresholds",items:"Inventory",addItem:"Add item",add:"+",feats:"Features",cards:"Domain cards",exp:"Experiences",weapons:"Weapons",notes:"Notes",saving:"Saving…",savedAt:"Saved",story:"Background",goal:"Personal goal",conds:["Vulnerable","Restrained","Hidden"],
  surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",gear:"Gear",fa:"Fighting arts",ab:"Abilities",dis:"Disorders",dead:"Dead",goalDone:"Goal fulfilled",addGear:"Add gear",addFa:"Add fighting art",addDis:"Add disorder",
+ adminLink:"Admin area",admin:"Admin area",aUsers:"Accounts",aVig:"Vignettes",uName:"Name",uMail:"Email",uSince:"Since",uLast:"Last seen",uCamps:"Campaigns",never:"never",unconf:"unconfirmed",isAdmin:"Admin",makeAdmin:"Make admin",dropAdmin:"Remove admin",delUser:"Delete account",delUserSure:"Really delete? Click again.",you:"you",gmOf:n=>`runs ${n}`,
+ vgOrig:"Original",vgEdited:"Edited",vgCopy:"Custom",vgHidden:"Hidden",vgShow:"Show",vgHide:"Hide",vgEdit:"Edit",vgDup:"Duplicate",vgDel:"Delete",vgDelSure:"Really delete? Click again.",restoreH:"Deleted originals",restore:"Restore",up:"Move up",down:"Move down",
+ metaH:"Card in the library",fTitle:"Title",fBlurb:"Description",fTag:"Tag",fMeta:"Key facts (comma separated)",fCover:"Picture",fSheets:"Sheets (file name without -de/-en.pdf)",contentH:"Content",modeText:"Texts",modeJson:"JSON (structure)",check:"Check",saveContent:"Save content",resetOrig:"Reset to original",resetSure:"Discard edits? Click again.",openInTool:"View in tool",checkOk:"All good.",checkErr:"Error: ",saved:"Saved.",loadingContent:"Loading content…",textHint:"German on the left, English on the right. Use JSON mode for new choices, values or effects.",jsonHint:"Every text is written as \"Deutsch ¦ English\". Effects (fx) refer to character names and items.",
  errGeneric:"That didn't work: ",notAllowed:"Only admins can create campaigns.",codeNF:"That code doesn't exist.",takenErr:"That character is already taken."}};
 let lang="de";try{lang=localStorage.getItem("rpg-lang")||((navigator.language||"de").startsWith("de")?"de":"en")}catch(e){}
 const t=()=>T[lang];
@@ -162,10 +182,24 @@ const vig=id=>VIG.find(v=>v.id===id);
 const errText=e=>{const m=(e&&e.message)||String(e);if(/not allowed/.test(m))return t().notAllowed;if(/code not found/.test(m))return t().codeNF;if(/character taken/.test(m))return t().takenErr;return t().errGeneric+m};
 
 async function boot(){
-  try{const [v,d,k]=await Promise.all([fetch("../vignettes.json").then(r=>r.json()),fetch("../data/daggerheart.json").then(r=>r.json()),fetch("../data/kdm.json").then(r=>r.json())]);VIG=v;DH=d;KD=k}catch(e){$("view").innerHTML=`<p class="msg err">${esc(errText(e))}</p>`;return}
-  const {data:{session}}=await sb.auth.getSession();await setUser(session);
+  try{const [d,k]=await Promise.all([fetch("../data/daggerheart.json").then(r=>r.json()),fetch("../data/kdm.json").then(r=>r.json())]);DH=d;KD=k}catch(e){$("view").innerHTML=`<p class="msg err">${esc(errText(e))}</p>`;return}
+  const {data:{session}}=await sb.auth.getSession();await setUser(session);await loadVig();
   sb.auth.onAuthStateChange(async(ev,s)=>{if(ev==="PASSWORD_RECOVERY"){ME=s&&s.user;route("#reset");return}if((s&&s.user&&s.user.id)!==(ME&&ME.id)){await setUser(s);route()}});
   window.addEventListener("hashchange",()=>route());route();}
+async function loadVig(){
+  const {data,error}=await sb.from("vignettes").select("id,system,position,hidden,meta,has_content,updated_at").order("position");
+  if(error||!data||!data.length){try{VIG=await fetch("../vignettes.json").then(r=>r.json())}catch(_){VIG=[]}return}
+  VIG=data.map(r=>({id:r.id,system:r.system,hidden:r.hidden,has_content:r.has_content,updated_at:r.updated_at,position:r.position,...r.meta}));
+  await Promise.all(VIG.filter(v=>v.has_content).map(v=>ensureData(v.id).catch(()=>{})));}
+// character data for vignettes whose content lives in the database (edited or custom)
+async function ensureData(id){const v=vig(id);if(!v||!v.has_content||!window.RPGVG)return;
+  const {data}=await sb.from("vignettes").select("content").eq("id",id).maybeSingle();if(!data||!data.content)return;applyContent(v,data.content)}
+function applyContent(v,content){const id=v.id;
+  if(v.system==="kdm"){const o=RPGVG.kdm(content);KD.chars.de[id]=o.chDe;KD.chars.en[id]=o.chEn;KD.items.de[id]=o.de.items;KD.items.en[id]=o.en.items;KD.names[id]=o.en.names;
+    KD.titles.de[id]=o.de.name;KD.titles.en[id]=o.en.name;KD.years=KD.years||{};if(KD.years[id]===undefined)KD.years[id]=false;Object.assign(KD.tips.de,o.tipsDe);Object.assign(KD.tips.en,o.tipsEn)}
+  else{const be=DH.hollowmere.txt.en,bd=DH.hollowmere.txt.de;const o=RPGVG.dh(content,be,bd);
+    const pick=L=>({pcs:L.pcs,feat:L.feat,cards:L.cards,items:L.items,gloss:L.gloss,names:L.names||{},title:L.title});
+    DH[id]={pcs:o.C.pcs,txt:{en:pick(o.L.en),de:pick(o.L.de)}}}}
 async function setUser(s){ME=s?s.user:null;PROF=null;ADMIN=false;
   if(ME){const {data}=await sb.from("profiles").select("*").eq("id",ME.id).maybeSingle();PROF=data;ADMIN=!!(data&&data.is_admin)}
   header();}
@@ -177,6 +211,7 @@ function route(h){if(h&&location.hash!==h){location.hash=h;return}
   if(hash==="#reset"&&ME){viewReset();return}
   if(!ME){viewAuth();return}
   const m=hash.match(/^#c=([0-9a-f-]{36})$/);if(m){viewCampaign(m[1]);return}
+  if(hash.startsWith("#admin")){if(!ADMIN){location.hash="";return}const ve=hash.match(/^#admin\/vg=([a-z0-9-]+)$/);if(ve){viewVigEdit(ve[1]);return}viewAdmin(hash==="#admin/vg"?"vg":"users");return}
   viewHome();}
 
 /* auth */
@@ -202,12 +237,12 @@ async function viewHome(){const tt=t();$("view").innerHTML=`<p class="loading">�
   const {data,error}=await sb.from("campaign_members").select("role,pc,campaign:campaigns(id,name,vignette,system)").eq("user_id",ME.id).order("joined_at",{ascending:false});
   if(error){$("view").innerHTML=`<p class="msg err">${esc(errText(error))}</p>`;return}
   const list=(data||[]).filter(r=>r.campaign);
-  $("view").innerHTML=`<section class="home"><h1>${esc(tt.hi(PROF?PROF.display_name:""))}</h1>
+  $("view").innerHTML=`<section class="home"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>${esc(tt.hi(PROF?PROF.display_name:""))}</h1>${ADMIN?`<a class="btn" href="#admin">${tt.adminLink}</a>`:""}</div>
   <h2 style="margin-top:28px;font-size:24px">${tt.myCamps}</h2>
   <div class="camps">${list.length?list.map(r=>{const v=vig(r.campaign.vignette);return `<a class="camp" href="#c=${r.campaign.id}"><div><h3>${esc(r.campaign.name)}</h3><small>${esc(v?v.title[lang]:r.campaign.vignette)}${r.pc?` · ${esc(r.pc)}`:""}</small></div><span class="role ${r.role}">${r.role==="gm"?tt.gm:tt.player}</span></a>`}).join(""):`<p class="empty">${tt.noCamps}</p>`}</div>
   <div class="grid2">
    <form class="panel form" id="joinForm"><h3>${tt.join}</h3><div class="row"><label>${tt.code}<input type="text" id="jCode" required maxlength="8" autocomplete="off" style="text-transform:uppercase;letter-spacing:.1em"></label><button class="btn gold" type="submit">${tt.joinBtn}</button></div></form>
-   ${ADMIN?`<form class="panel form" id="createForm"><h3>${tt.create}</h3><label>${tt.cname}<input type="text" id="cName" required maxlength="80"></label><label>${tt.vig}<select id="cVig">${VIG.map(v=>`<option value="${esc(v.id)}">${esc(v.title[lang])} (${v.system==="kdm"?"KDM":"Daggerheart"})</option>`).join("")}</select></label><button class="btn gold" type="submit">${tt.createBtn}</button></form>`:""}
+   ${ADMIN?`<form class="panel form" id="createForm"><h3>${tt.create}</h3><label>${tt.cname}<input type="text" id="cName" required maxlength="80"></label><label>${tt.vig}<select id="cVig">${VIG.filter(v=>!v.hidden).map(v=>`<option value="${esc(v.id)}">${esc(v.title[lang])} (${v.system==="kdm"?"KDM":"Daggerheart"})</option>`).join("")}</select></label><button class="btn gold" type="submit">${tt.createBtn}</button></form>`:""}
    <form class="panel form" id="profForm"><h3>${tt.profile}</h3><div class="row"><label>${tt.name}<input type="text" id="pName" value="${esc(PROF?PROF.display_name:"")}" maxlength="40" required></label><button class="btn" type="submit">${tt.save}</button></div></form>
   </div>${flash?`<p class="msg ${flash[0]}">${esc(flash[1])}</p>`:""}</section>`;flash=null;}
 
@@ -316,6 +351,133 @@ document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target
     location.hash="#c="+data;return}
   if(f.id==="profForm"){const name=$("pName").value.trim();const {error}=await sb.from("profiles").update({display_name:name}).eq("id",ME.id);if(!error&&PROF)PROF.display_name=name;flash=error?["err",errText(error)]:["ok",tt.savedAt];header();viewHome();return}
 });
+
+/* admin */
+let AU=[],arm=null;
+const fmtD=d=>d?new Date(d).toLocaleDateString(lang==="de"?"de-AT":"en-GB",{day:"2-digit",month:"2-digit",year:"numeric"}):t().never;
+function adminTabs(which){const tt=t();return `<p><a class="btn sm" href="#">${tt.back}</a></p><h1>${tt.admin}</h1><div class="tabs" role="group" style="margin:18px 0"><a class="btn ${which==="users"?"gold":""}" href="#admin">${tt.aUsers}</a> <a class="btn ${which==="vg"?"gold":""}" href="#admin/vg">${tt.aVig}</a></div>`}
+async function viewAdmin(which){const tt=t();$("view").innerHTML=adminTabs(which)+`<p class="loading">…</p>`;arm=null;
+  if(which==="users"){const {data,error}=await sb.rpc("admin_list_users");if(error){$("view").innerHTML=adminTabs(which)+`<p class="msg err">${esc(errText(error))}</p>`;return}AU=data||[];renderUsers();return}
+  await loadVig();renderVigList();}
+function renderUsers(){const tt=t();
+  $("view").innerHTML=adminTabs("users")+`<div class="atable" role="table">${AU.map(u=>{const me=u.id===ME.id;return `<div class="arow" role="row">
+   <div class="acell grow"><b>${esc(u.display_name||"–")}</b>${me?` <span class="role gm">${tt.you}</span>`:""}${u.is_admin?` <span class="role gm">${tt.isAdmin}</span>`:""}<br><small>${esc(u.email)}${u.confirmed?"":` · ${tt.unconf}`}</small></div>
+   <div class="acell"><small>${tt.uSince}</small><br>${fmtD(u.created_at)}</div>
+   <div class="acell"><small>${tt.uLast}</small><br>${fmtD(u.last_sign_in_at)}</div>
+   <div class="acell"><small>${tt.uCamps}</small><br>${u.campaigns}${u.gm_of?` · ${tt.gmOf(u.gm_of)}`:""}</div>
+   <div class="acell acts">${me?"":`<button class="btn sm" data-adm="${u.id}" data-to="${!u.is_admin}">${u.is_admin?tt.dropAdmin:tt.makeAdmin}</button><button class="btn sm red" data-deluser="${u.id}">${arm==="u"+u.id?tt.delUserSure:tt.delUser}</button>`}</div></div>`}).join("")}</div>${flash?`<p class="msg ${flash[0]}">${esc(flash[1])}</p>`:""}`;flash=null;}
+function vgStatus(v){const tt=t();const builtIn=BUILTIN.includes(v.id);return `${v.hidden?`<span class="role">${tt.vgHidden}</span> `:""}<span class="role ${builtIn&&!v.has_content?"":"gm"}">${!builtIn?tt.vgCopy:v.has_content?tt.vgEdited:tt.vgOrig}</span>`}
+const BUILTIN=["hollowmere","ashgrove","saltmarrow","lion","phoenix","witch","slender","watcher","manhunter","flower","pariah"];
+function renderVigList(){const tt=t();
+  const sys=[["kdm","Kingdom Death: Monster"],["daggerheart","Daggerheart"]];
+  $("view").innerHTML=adminTabs("vg")+sys.map(([k,lab])=>{const list=VIG.filter(v=>v.system===k);return `<h2 style="font-size:22px;margin:22px 0 10px">${lab}</h2><div class="atable">${list.map((v,i)=>`<div class="arow ${v.hidden?"dim":""}">
+   <div class="acell grow"><b>${esc(v.title[lang])}</b><br><small>${esc(v.id)} · ${vgStatus(v)}</small></div>
+   <div class="acell acts"><button class="btn sm" data-mv="${v.id}" data-dir="-1" ${i===0?"disabled":""} aria-label="${tt.up}">↑</button><button class="btn sm" data-mv="${v.id}" data-dir="1" ${i===list.length-1?"disabled":""} aria-label="${tt.down}">↓</button>
+    <button class="btn sm" data-hide="${v.id}">${v.hidden?tt.vgShow:tt.vgHide}</button><a class="btn sm gold" href="#admin/vg=${v.id}">${tt.vgEdit}</a><button class="btn sm" data-dup="${v.id}">${tt.vgDup}</button><button class="btn sm red" data-delvg="${v.id}">${arm==="v"+v.id?tt.vgDelSure:tt.vgDel}</button></div></div>`).join("")}</div>`}).join("")+(()=>{const gone=BUILTIN.filter(id=>!vig(id));return gone.length?`<h2 style="font-size:22px;margin:22px 0 10px">${tt.restoreH}</h2><div class="atable">${gone.map(id=>`<div class="arow dim"><div class="acell grow"><b>${esc(id)}</b></div><div class="acell acts"><button class="btn sm" data-restore="${id}">${tt.restore}</button></div></div>`).join("")}</div>`:""})()+(flash?`<p class="msg ${flash[0]}">${esc(flash[1])}</p>`:"");flash=null;}
+async function vgContent(v){const {data}=await sb.from("vignettes").select("content").eq("id",v.id).maybeSingle();if(data&&data.content)return data.content;
+  const path=v.system==="kdm"?`../src/kdm-gm/vg/${v.id}.json`:`../src/dh/sc/${v.id}.json`;return fetch(path).then(r=>{if(!r.ok)throw new Error("no source");return r.json()})}
+/* content editor */
+let ED=null; // {v, content, mode}
+const LBL={de:{acts:"Akt",read:"Vorlesetext",gm:"Hinweis SL",steps:"Schritt",choices:"Entscheidung",opts:"Option",q:"Frage",l:"Antwort",e:"Folge",events:"Ereignis",tr:"Auslöser",n:"Name",r:"Vorlesen",x:"Effekt",win:"Sieg",lose:"Niederlage",cracked:"Teilerfolg",camp:"Kampagne",big:"Großer Sieg",name:"Abschlussfrage",t:"Titel",gmx:"SL-Hilfe",wenn:"Wenn",dial:"Regler",leichter:"Leichter",haerter:"Härter",desc:"Beschreibung",chars:"Charakter",role:"Rolle",bg:"Hintergrund",voice:"Stimme",goal:"Ziel",wp:"Waffe",special:"Besonderes",trackers:"Tracker",h:"Hilfe",items:"Gegenstand",tips:"Tooltip",roll:"Würfeltabelle",rows:"Zeile",npcs:"NSC",pcs:"Charakter",txt:"Text",look:"Aussehen",play:"Spielweise",conn:"Verbindung",pron:"Pronomen",foes:"Gegner",mot:"Motive",f:"Fähigkeit",feat:"Fähigkeit",cards:"Karte",cds:"Countdown",enc:"Begegnung",note:"Notiz",after:"Danach",outs:"Ausgang",gloss:"Glossar",guide:"Anleitung",title:"Titel",sub:"Untertitel",kick:"Untertitel",names:"Name"},
+ en:{acts:"Act",read:"Read aloud",gm:"GM note",steps:"Step",choices:"Choice",opts:"Option",q:"Question",l:"Answer",e:"Result",events:"Event",tr:"Trigger",n:"Name",r:"Read",x:"Effect",win:"Victory",lose:"Defeat",cracked:"Partial",camp:"Campaign",big:"Great victory",name:"Closing question",t:"Title",gmx:"GM help",wenn:"If",dial:"Dial",leichter:"Easier",haerter:"Harder",desc:"Description",chars:"Character",role:"Role",bg:"Background",voice:"Voice",goal:"Goal",wp:"Weapon",special:"Special",trackers:"Tracker",h:"Help",items:"Item",tips:"Tooltip",roll:"Roll table",rows:"Row",npcs:"NPC",pcs:"Character",txt:"Text",look:"Look",play:"Play",conn:"Connection",pron:"Pronouns",foes:"Adversary",mot:"Motives",f:"Feature",feat:"Feature",cards:"Card",cds:"Countdown",enc:"Encounter",note:"Note",after:"After",outs:"Outcome",gloss:"Glossary",guide:"Guide",title:"Title",sub:"Subtitle",names:"Name"}};
+const SKIP=new Set(["fx","id","system","cover","stats","gear","fa","features","weapons","traits","exp","addFoes","kind","wset","first","track","bigc"]);
+function leaves(o,path,out){ // collect editable text leaves: [path, value]
+  if(typeof o==="string"){out.push([path,o]);return out}
+  if(Array.isArray(o)){o.forEach((x,i)=>leaves(x,[...path,i],out));return out}
+  if(o&&typeof o==="object"){for(const [k,v] of Object.entries(o)){
+    if(SKIP.has(k))continue;
+    if(path.length===2&&(path[0]==="chars"||path[0]==="pcs")&&!["role","bg","voice","goal","wp","special","txt"].includes(k))continue;
+    if(path.length===2&&path[0]==="foes"&&!["desc","mot","f","name"].includes(k))continue;
+    if(k==="cds"&&Array.isArray(v))continue;
+    leaves(v,[...path,k],out)}}
+  return out}
+function plabel(path){const L=LBL[lang];const parts=[];let i=0;
+  while(i<path.length){const p=path[i],nx=path[i+1];
+    if(typeof p==="string"&&typeof nx==="number"&&["acts","choices","opts","events","chars","pcs","steps","read","gm","rows","wenn","desc","special","npcs","f","win","lose","cracked","camp","leichter","haerter","trackers","guide"].includes(p)){
+      parts.push((L[p]||p)+" "+(p==="acts"?["I","II","III","IV","V","VI"][nx]||nx+1:nx+1));i+=2;continue}
+    parts.push(typeof p==="number"?String(p+1):(L[p]||p));i++}
+  return parts.join(" › ")}
+const getAt=(o,p)=>p.reduce((a,k)=>a&&a[k],o);
+const setAt=(o,p,v)=>{const last=p[p.length-1];const par=getAt(o,p.slice(0,-1));par[last]=v};
+async function viewVigEdit(id){const tt=t();await loadVig();const v=vig(id);if(!v){location.hash="#admin/vg";return}
+  $("view").innerHTML=adminTabs("vg")+`<p class="loading">${tt.loadingContent}</p>`;
+  let content=null;try{content=await vgContent(v)}catch(e){content=null}
+  ED={v,content,mode:ED&&ED.v&&ED.v.id===id?ED.mode:"text",msg:null};renderVigEdit()}
+const COVERS=["bell","grave","lighthouse","lion","phoenix","witch","slender","watcher","hat","flower","pariah"];
+function renderVigEdit(){const tt=t(),v=ED.v,m=v;
+  const two=(lab,key,area)=>`<div class="pair"><label>${lab} (DE)${area?`<textarea id="m-${key}-de" rows="3">${esc((m[key]||{}).de||"")}</textarea>`:`<input type="text" id="m-${key}-de" value="${esc((m[key]||{}).de||"")}">`}</label><label>${lab} (EN)${area?`<textarea id="m-${key}-en" rows="3">${esc((m[key]||{}).en||"")}</textarea>`:`<input type="text" id="m-${key}-en" value="${esc((m[key]||{}).en||"")}">`}</label></div>`;
+  const tool=v.system==="kdm"?`../kdm/#${v.id}`:`../daggerheart/?s=${v.id}`;
+  let h=adminTabs("vg")+`<p><a class="btn sm" href="#admin/vg">← ${tt.aVig}</a></p><div class="chead"><div><h1 style="font-size:28px">${esc(v.title[lang])}</h1><p class="kick">${esc(v.id)} · ${v.system==="kdm"?"Kingdom Death: Monster":"Daggerheart"} · ${vgStatus(v)}</p></div><p><a class="btn" href="${tool}" target="_blank" rel="noopener">${tt.openInTool}</a></p></div>
+  <form class="panel form" id="metaForm" style="margin-top:16px"><h3>${tt.metaH}</h3>${two(tt.fTitle,"title")}${two(tt.fBlurb,"blurb",1)}${two(tt.fTag,"tag")}
+   <div class="pair"><label>${tt.fMeta} (DE)<input type="text" id="m-meta-de" value="${esc(((m.meta||{}).de||[]).join(", "))}"></label><label>${tt.fMeta} (EN)<input type="text" id="m-meta-en" value="${esc(((m.meta||{}).en||[]).join(", "))}"></label></div>
+   <div class="pair"><label>${tt.fCover}<select id="m-cover">${COVERS.map(c=>`<option ${c===m.cover?"selected":""}>${c}</option>`).join("")}</select></label><label>${tt.fSheets}<input type="text" id="m-sheets" value="${esc(m.sheets||"")}"></label></div>
+   <button class="btn gold" type="submit">${tt.save}</button></form>`;
+  h+=`<section class="panel" style="margin-top:18px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">${tt.contentH}</h3><div class="tabs" role="group"><button class="btn sm ${ED.mode==="text"?"gold":""}" data-mode="text">${tt.modeText}</button><button class="btn sm ${ED.mode==="json"?"gold":""}" data-mode="json">${tt.modeJson}</button></div></div>`;
+  if(!ED.content)h+=`<p class="msg err">${tt.checkErr}no content</p>`;
+  else if(ED.mode==="json")h+=`<p class="kick" style="margin:10px 0">${esc(tt.jsonHint)}</p><textarea id="jsonEd" spellcheck="false" style="width:100%;min-height:60vh;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;tab-size:1">${esc(JSON.stringify(ED.content,null,1))}</textarea>`;
+  else{const lv=leaves(ED.content,[],[]);let grp=null;h+=`<p class="kick" style="margin:10px 0">${esc(tt.textHint)}</p><div class="tedit">`;
+    lv.forEach(([p,val],i)=>{const g=typeof p[0]==="string"?(p[0]==="acts"?plabel(p.slice(0,2)):(LBL[lang][p[0]]||p[0])):"";if(g!==grp){if(grp!==null)h+=`</details>`;h+=`<details ${grp===null?"open":""}><summary>${esc(g)}</summary>`;grp=g}
+      const [d,e]=RPGVG.sp(val),long=(d.length+e.length)>90;
+      h+=`<div class="tl"><div class="tp">${esc(plabel(p))}</div><div class="pair">${long?`<textarea data-ti="${i}" data-side="0" rows="3">${esc(d)}</textarea><textarea data-ti="${i}" data-side="1" rows="3">${esc(e)}</textarea>`:`<input type="text" data-ti="${i}" data-side="0" value="${esc(d)}"><input type="text" data-ti="${i}" data-side="1" value="${esc(e)}">`}</div></div>`});
+    if(grp!==null)h+=`</details>`;h+=`</div>`;ED.leaves=lv}
+  h+=`<div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="btn" id="vgCheck">${tt.check}</button><button class="btn gold" id="vgSave">${tt.saveContent}</button>${BUILTIN.includes(v.id)&&v.has_content?`<button class="btn red" id="vgReset">${arm==="r"+v.id?tt.resetSure:tt.resetOrig}</button>`:""}</div>
+  <p class="msg ${ED.msg?ED.msg[0]:""}" id="vgMsg" ${ED.msg?"":"hidden"}>${ED.msg?esc(ED.msg[1]):""}</p></section>`;
+  $("view").innerHTML=h;}
+function collectContent(){ // returns new content object from the editor (throws on error)
+  if(ED.mode==="json")return JSON.parse($("jsonEd").value);
+  const c=JSON.parse(JSON.stringify(ED.content));
+  ED.leaves.forEach(([p],i)=>{const a=document.querySelector(`[data-ti="${i}"][data-side="0"]`),b=document.querySelector(`[data-ti="${i}"][data-side="1"]`);if(!a||!b)return;
+    const d=a.value.trim(),e=b.value.trim();if(d.includes("¦")||e.includes("¦"))throw new Error("¦");setAt(c,p,!e||d===e?d:`${d} ¦ ${e}`)});
+  return c}
+function checkContent(c){const v=ED.v;
+  if(v.system==="kdm"){for(const k of ["name","sub","trackers","items","acts","chars"])if(!(k in c))throw new Error("missing "+k);
+    const o=RPGVG.kdm(c);const names=o.chDe.map(x=>x.n),items=Object.keys(o.de.items),trk=o.de.trackers.map(x=>x.id);
+    o.de.acts.forEach((a,ai)=>(a.choices||[]).forEach(ch=>ch.opts.forEach(op=>(op.fx||[]).forEach(f=>{
+      if(!["all","mod","trk","holder"].includes(f[0])&&!names.includes(f[0]))throw new Error(`Akt ${ai+1}: unknown character ${f[0]}`);
+      if(f[0]==="trk"&&!trk.includes(f[1]))throw new Error(`Akt ${ai+1}: unknown tracker ${f[1]}`)}))));
+    if(!o.de.acts.length)throw new Error("no acts");}
+  else{for(const k of ["title","pcs","acts","gmx","cds","foes"])if(!(k in c))throw new Error("missing "+k);
+    const o=RPGVG.dh(c,DH.hollowmere.txt.en,DH.hollowmere.txt.de);const pcs=o.C.pcs.map(p=>p.n);
+    o.L.en.acts.forEach((a,ai)=>{(a.cds||[]).forEach(k=>{if(!o.L.en.cds[k])throw new Error(`Act ${ai+1}: unknown countdown ${k}`)});
+      (a.choices||[]).forEach(ch=>ch.opts.forEach(op=>(op.fx||[]).forEach(f=>{if(!["mod","fear","cd","foe","all"].includes(f[0])&&!pcs.includes(f[0]))throw new Error(`Act ${ai+1}: unknown character ${f[0]}`);
+        if(f[0]==="foe"&&!o.C.foes[f[2]])throw new Error(`Act ${ai+1}: unknown adversary ${f[2]}`)})));
+      if(a.enc&&a.enc.foes)a.enc.foes.forEach(([k])=>{if(!o.C.foes[k])throw new Error(`Act ${ai+1}: unknown adversary ${k}`)})});
+    o.C.pcs.forEach(p=>p.features.forEach(f=>{if(!o.L.en.feat[f])throw new Error(`${p.n}: missing feature text ${f}`)}))}
+  return true}
+const vgMsg=(kind,txt)=>{ED.msg=[kind,txt];const el=$("vgMsg");if(el){el.hidden=false;el.className="msg "+kind;el.textContent=txt}};
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!ADMIN)return;const tt=t();
+  if(b.dataset.adm){const {error}=await sb.rpc("admin_set_admin",{p_user:b.dataset.adm,p_admin:b.dataset.to==="true"});flash=error?["err",errText(error)]:["ok",tt.saved];viewAdmin("users");return}
+  if(b.dataset.deluser){const id=b.dataset.deluser;if(arm!=="u"+id){arm="u"+id;renderUsers();return}arm=null;const {error}=await sb.rpc("admin_delete_user",{p_user:id});flash=error?["err",errText(error)]:["ok",tt.saved];viewAdmin("users");return}
+  if(b.dataset.mv){const v=vig(b.dataset.mv),list=VIG.filter(x=>x.system===v.system),i=list.indexOf(v),j=i+(+b.dataset.dir),w=list[j];if(!w)return;
+    const ord=list.map(x=>x.id);[ord[i],ord[j]]=[ord[j],ord[i]];const base=Math.min(...list.map(x=>x.position));
+    await Promise.all(ord.map((id,k)=>sb.from("vignettes").update({position:base+k*10}).eq("id",id)));await loadVig();renderVigList();return}
+  if(b.dataset.hide){const v=vig(b.dataset.hide);await sb.from("vignettes").update({hidden:!v.hidden}).eq("id",v.id);await loadVig();renderVigList();return}
+  if(b.dataset.delvg){const id=b.dataset.delvg;if(arm!=="v"+id){arm="v"+id;renderVigList();return}arm=null;const {error}=await sb.from("vignettes").delete().eq("id",id);flash=error?["err",errText(error)]:["ok",tt.saved];await loadVig();renderVigList();return}
+  if(b.dataset.dup){const v=vig(b.dataset.dup);let content;try{content=await vgContent(v)}catch(err){flash=["err",errText(err)];renderVigList();return}
+    let nid=v.id.replace(/-kopie(-\d+)?$/,"")+"-kopie",n=2;while(vig(nid))nid=v.id.replace(/-kopie(-\d+)?$/,"")+"-kopie-"+(n++);
+    const meta={...v};["id","system","hidden","has_content","updated_at","position"].forEach(k=>delete meta[k]);
+    meta.title={de:(v.title.de||"")+" (Kopie)",en:(v.title.en||"")+" (copy)"};meta.href=v.system==="kdm"?`kdm/#${nid}`:`daggerheart/?s=${nid}`;
+    if(v.system==="kdm"&&content.name){const [d,en]=RPGVG.sp(content.name);content.name=`${d} (Kopie) ¦ ${en} (copy)`}
+    if(v.system==="daggerheart"&&content.title){const [d,en]=RPGVG.sp(content.title);content.title=`${d} (Kopie) ¦ ${en} (copy)`}
+    const {error}=await sb.from("vignettes").insert({id:nid,system:v.system,position:v.position+5,hidden:true,meta,content});
+    flash=error?["err",errText(error)]:["ok",tt.saved];await loadVig();renderVigList();return}
+  if(b.dataset.restore){const id=b.dataset.restore;try{const all=await fetch("../vignettes.json").then(r=>r.json());const x=all.find(v=>v.id===id);if(!x)throw new Error(id);
+    const meta={...x};delete meta.id;delete meta.system;const {error}=await sb.from("vignettes").insert({id,system:x.system,position:900,meta});flash=error?["err",errText(error)]:["ok",tt.saved]}catch(err){flash=["err",errText(err)]}
+    await loadVig();renderVigList();return}
+  if(b.dataset.mode&&ED){try{ED.content=collectContent()}catch(err){vgMsg("err",tt.checkErr+err.message);return}ED.mode=b.dataset.mode;ED.msg=null;renderVigEdit();return}
+  if(b.id==="vgCheck"&&ED){try{checkContent(collectContent());vgMsg("ok",tt.checkOk)}catch(err){vgMsg("err",tt.checkErr+err.message)}return}
+  if(b.id==="vgSave"&&ED){let c;try{c=collectContent();checkContent(c)}catch(err){vgMsg("err",tt.checkErr+err.message);return}
+    const {error}=await sb.from("vignettes").update({content:c}).eq("id",ED.v.id);if(error){vgMsg("err",errText(error));return}
+    ED.content=c;await loadVig();ED.v=vig(ED.v.id);ED.msg=["ok",tt.saved];renderVigEdit();return}
+  if(b.id==="vgReset"&&ED){const id=ED.v.id;if(arm!=="r"+id){arm="r"+id;renderVigEdit();return}arm=null;await sb.from("vignettes").update({content:null}).eq("id",id);ED=null;viewVigEdit(id);return}
+});
+document.addEventListener("submit",async e=>{const f=e.target;if(f.id!=="metaForm"||!ADMIN||!ED)return;e.preventDefault();e.stopImmediatePropagation();const tt=t();
+  const g=k=>({de:$(`m-${k}-de`).value.trim(),en:$(`m-${k}-en`).value.trim()});
+  const list=k=>({de:$(`m-${k}-de`).value.split(",").map(x=>x.trim()).filter(Boolean),en:$(`m-${k}-en`).value.split(",").map(x=>x.trim()).filter(Boolean)});
+  const v=ED.v,meta={href:v.href,sheets:$("m-sheets").value.trim(),cover:$("m-cover").value,title:g("title"),blurb:g("blurb"),meta:list("meta"),tag:g("tag")};
+  if(!meta.title.de||!meta.title.en){vgMsg("err",tt.checkErr+tt.fTitle);return}
+  const {error}=await sb.from("vignettes").update({meta}).eq("id",v.id);await loadVig();ED.v=vig(v.id);ED.msg=error?["err",errText(error)]:["ok",tt.saved];renderVigEdit()},true);
+
 boot();
 }
 </script>

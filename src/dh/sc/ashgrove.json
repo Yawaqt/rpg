@@ -1,209 +1,1159 @@
 {
-"title":"Die Gräber von Ashgrove ¦ The Graves of Ashgrove",
-"sub":"Daggerheart-One-Shot · 4 Charaktere auf Stufe 1 · etwa 3–4 Stunden ¦ Daggerheart one-shot · 4 level-1 characters · about 3–4 hours",
-"pcs":[
- {"n":"Bram","cls":"Warrior","sub":"Call of the Brave","anc":"Human","com":"Orderborne","spell":null,
-  "traits":{"Agility":2,"Strength":1,"Finesse":0,"Instinct":1,"Presence":-1,"Knowledge":0},"evasion":10,"hp":6,"stress":7,"armor":4,"thr":[8,16],"prof":1,
-  "weapons":[{"n":"Longsword","t":"Agility","r":"Melee","d":"1d10+3 phy","b":"Two-Handed","f":""}],"armorN":"Chainmail Armor","armorF":"Heavy",
-  "exp":[["Abbey Guard",2],["Never Back Down",2]],
-  "features":["No Mercy","Attack of Opportunity","Combat Training","Courage","Battle Ritual","High Stamina","Adaptability","Dedicated"],
-  "cards":["Whirlwind","Get Back Up"],"items":["Torch","50 ft of rope","Basic supplies","Handful of gold","Minor Health Potion","Sharpening stone"],
-  "txt":{"role":"Warrior · steht vorne, schlägt hart ¦ Warrior · stands in front, hits hard","pron":"er ¦ he/him","look":"Großer Mann mit rasiertem Kopf, die alte Tabardfarbe der Abtei noch auf dem Kettenhemd. ¦ Tall man with a shaved head, the abbey's old tabard colours still on his chainmail.","bg":"Bram war der letzte Wächter der Abtei, bevor sie aufgegeben wurde. Er hat geschworen, die Gräber zu schützen. In der Nacht, als der Stein gestohlen wurde, war er in der Taverne. ¦ Bram was the abbey's last guard before it was abandoned. He swore to protect the graves. On the night the stone was stolen, he was at the tavern.","play":"Kurze Sätze, gerader Rücken. Er hält sich an Regeln, auch wenn es weh tut. ¦ Short sentences, straight back. He keeps to the rules, even when it hurts.","goal":"Leg den Stein mit eigenen Händen zurück. ¦ Put the stone back with your own hands.","conn":"Frag Selis: Warum hast du mir damals in der Bibliothek geholfen, obwohl ich nicht lesen konnte? ¦ Ask Selis: why did you help me in the library back then, even though I couldn't read?"}},
- {"n":"Selis","cls":"Wizard","sub":"School of Knowledge","anc":"Elf","com":"Loreborne","spell":"Knowledge",
-  "traits":{"Agility":-1,"Strength":0,"Finesse":0,"Instinct":1,"Presence":1,"Knowledge":2},"evasion":11,"hp":5,"stress":6,"armor":3,"thr":[7,14],"prof":1,
-  "weapons":[{"n":"Greatstaff","t":"Knowledge","r":"Very Far","d":"1d6 mag","b":"Two-Handed","f":"Powerful"}],"armorN":"Leather Armor","armorF":"",
-  "exp":[["Abbey Archivist",2],["Dead Languages",2]],
-  "features":["Not This Time","Prestidigitation","Strange Patterns","Prepared","Adept","Quick Reactions","Celestial Trance","Well-Read"],
-  "cards":["Book of Illiat","Book of Ava","Rain of Blades"],"items":["Torch","50 ft of rope","Basic supplies","Handful of gold","Minor Stamina Potion","Untranslated book"],
-  "txt":{"role":"Wizard · Wissen, Zauber, Fernkampf ¦ Wizard · knowledge, spells, ranged","pron":"sie ¦ she/her","look":"Hagere Elfe mit Tintenflecken an den Fingern und einer Brille ohne Gläser. ¦ Gaunt elf with ink stains on her fingers and spectacles without lenses.","bg":"Selis hat dreißig Jahre die Chroniken der Abtei übersetzt. Sie weiß, was der Requiemstein ist, und sie weiß, wer unter der Abtei begraben liegt. Sie hat es niemandem erzählt. ¦ Selis spent thirty years translating the abbey's chronicles. She knows what the Requiem Stone is, and she knows who lies buried beneath the abbey. She has told no one.","play":"Leise, genau, korrigiert andere. Wenn sie Angst hat, zitiert sie Bücher. ¦ Quiet, precise, corrects others. When afraid, she quotes books.","goal":"Erfahre, warum der Ritter nie Ruhe fand. ¦ Learn why the knight never found rest.","conn":"Frag Corvin: Was hast du auf dem Friedhof gesucht, als ich dich letzten Winter dort sah? ¦ Ask Corvin: what were you looking for in the graveyard when I saw you there last winter?"}},
- {"n":"Corvin","cls":"Ranger","sub":"Wayfinder","anc":"Fungril","com":"Wildborne","spell":"Agility",
-  "traits":{"Agility":2,"Strength":0,"Finesse":1,"Instinct":1,"Presence":-1,"Knowledge":0},"evasion":12,"hp":6,"stress":6,"armor":3,"thr":[7,14],"prof":1,
-  "weapons":[{"n":"Shortbow","t":"Agility","r":"Far","d":"1d6+3 phy","b":"Two-Handed","f":""}],"armorN":"Leather Armor","armorF":"",
-  "exp":[["Grave Tracker",2],["Woods at Night",2]],
-  "features":["Hold Them Off","Ranger's Focus","Ruthless Predator","Path Forward","Fungril Network","Death Connection","Lightfoot"],
-  "cards":["Gifted Tracker","Vicious Entangle"],"items":["Torch","50 ft of rope","Basic supplies","Handful of gold","Minor Health Potion","Broken compass"],
-  "txt":{"role":"Ranger · Spuren, Fernkampf, ein Ziel nach dem anderen ¦ Ranger · tracks, ranged, one target at a time","pron":"er ¦ he/him","look":"Ein Fungril mit pilzartigem Hut in Moosgrün, der Bogen mit Flechten umwickelt. ¦ A fungril with a mushroom-like cap in moss green, his bow wrapped in lichen.","bg":"Corvin spricht mit den Toten, wenn sie frisch sind, wie alle Fungril. Seit drei Nächten antworten auch die alten. Sie sagen alle dasselbe: Er ist wach. ¦ Corvin speaks with the dead when they are fresh, like all fungril. For three nights the old ones have answered too. They all say the same thing: he is awake.","play":"Ruhig, schaut zuerst, redet dann. Behandelt Tote mit Respekt, Lebende mit Misstrauen. ¦ Calm, looks first, talks later. Treats the dead with respect, the living with suspicion.","goal":"Bring die Toten wieder zum Schweigen, ohne sie zu zerstören, wo es geht. ¦ Make the dead silent again, without destroying them where you can.","conn":"Frag Maren: Warum riechst du immer nach Rauch, auch wenn kein Feuer brennt? ¦ Ask Maren: why do you always smell of smoke, even when no fire is burning?"}},
- {"n":"Maren","cls":"Sorcerer","sub":"Elemental Origin","anc":"Infernis","com":"Highborne","spell":"Instinct",
-  "traits":{"Agility":0,"Strength":-1,"Finesse":1,"Instinct":2,"Presence":1,"Knowledge":0},"evasion":11,"hp":6,"stress":6,"armor":3,"thr":[6,12],"prof":1,
-  "weapons":[{"n":"Dualstaff","t":"Instinct","r":"Far","d":"1d6+3 mag","b":"Two-Handed","f":""}],"armorN":"Gambeson Armor","armorF":"Flexible",
-  "exp":[["Noble Manners",2],["Living Flame",2]],
-  "features":["Volatile Magic","Arcane Sense","Minor Illusion","Channel Raw Power","Elementalist","Fearless","Dread Visage","Privilege"],
-  "cards":["Unleash Chaos","Rune Ward"],"items":["Torch","50 ft of rope","Basic supplies","Handful of gold","Minor Stamina Potion","Family heirloom"],
-  "txt":{"role":"Sorcerer · Feuer, roher Schaden ¦ Sorcerer · fire, raw damage","pron":"sie ¦ she/her","look":"Infernis mit kleinen Hörnern, rotem Samtmantel und Augen, die bei Wut glimmen. ¦ Infernis with small horns, a red velvet coat and eyes that glow when angry.","bg":"Maren ist die Tochter der Gutsherrin von Ashgrove. Ihre Familie hat die Abtei einst gestiftet und dann verfallen lassen. Sie hält das für ihre Schuld, obwohl sie damals noch nicht geboren war. ¦ Maren is the daughter of Ashgrove's lady of the manor. Her family once founded the abbey and then let it decay. She feels it is her fault, though she wasn't born yet.","play":"Elegant, spitz, ungeduldig. Sie lässt Feuer sprechen, wenn Worte nicht reichen. ¦ Elegant, sharp, impatient. She lets fire speak when words aren't enough.","goal":"Mach den Namen deiner Familie wieder gut. ¦ Redeem your family's name.","conn":"Frag Bram: Warum hast du mich nie verraten, als du mich nachts in der Abtei gesehen hast? ¦ Ask Bram: why didn't you give me away when you saw me in the abbey at night?"}}
-],
-"feat":{
- "No Mercy":"Hope-Fähigkeit: 3 Hope ausgeben für +1 auf Angriffswürfe bis zur nächsten Rast. ¦ Hope feature: spend 3 Hope for +1 to attack rolls until your next rest.",
- "Attack of Opportunity":"Klassenfähigkeit. Will ein Gegner in Melee-Reichweite weg, Reaktionswurf gegen seine Difficulty. Erfolg: ein Effekt, Krit: zwei. Er bleibt stehen, nimmt Schaden deiner Hauptwaffe, oder du bewegst dich mit. ¦ Class feature. When an adversary in Melee range tries to leave, make a reaction roll against its Difficulty. Success: one effect, crit: two. It can't move, takes your primary weapon's damage, or you move with it.",
- "Combat Training":"Klassenfähigkeit. Du ignorierst Burden bei Waffen. Bei physischem Schaden +Stufe auf den Schadenswurf (+1). ¦ Class feature. You ignore burden on weapons. On physical damage, add your level to the damage roll (+1).",
- "Courage":"Unterklasse. Wenn du einen Wurf mit Fear verfehlst, bekommst du 1 Hope. ¦ Subclass. When you fail a roll with Fear, you gain a Hope.",
- "Battle Ritual":"Unterklasse (einmal pro Long Rest). Vor etwas sehr Gefährlichem beschreibst du dein Ritual: 2 Stress heilen und 2 Hope bekommen. ¦ Subclass (once per long rest). Before something incredibly dangerous, describe your ritual: clear 2 Stress and gain 2 Hope.",
- "Not This Time":"Hope-Fähigkeit: 3 Hope ausgeben, damit ein Gegner in Far-Reichweite einen Angriffs- oder Schadenswurf wiederholt. ¦ Hope feature: spend 3 Hope to force an adversary within Far range to reroll an attack or damage roll.",
- "Prestidigitation":"Klassenfähigkeit. Harmlose kleine Zaubereffekte nach Belieben: Licht, Geruch, Farbe ändern, Kleinigkeiten reparieren. ¦ Class feature. Harmless small magic effects at will: light, smell, change colour, mend small things.",
- "Strange Patterns":"Klassenfähigkeit. Wähle eine Zahl von 1–12. Zeigt ein Duality-Würfel sie, bekommst du 1 Hope oder heilst 1 Stress. ¦ Class feature. Pick a number 1–12. When a Duality Die shows it, gain a Hope or clear a Stress.",
- "Prepared":"Unterklasse. Eine zusätzliche Domain-Karte deiner Stufe (hier Rain of Blades). ¦ Subclass. One additional domain card of your level (here Rain of Blades).",
- "Adept":"Unterklasse. Beim Einsatz einer Experience darfst du 1 Stress statt 1 Hope markieren und verdoppelst dann den Bonus. ¦ Subclass. When you utilize an Experience you may mark a Stress instead of spending a Hope, and then double the modifier.",
- "Hold Them Off":"Hope-Fähigkeit: Nach einem erfolgreichen Waffenangriff 3 Hope ausgeben, um denselben Wurf gegen zwei weitere Gegner in Reichweite zu nutzen. ¦ Hope feature: after a successful weapon attack, spend 3 Hope to use the same roll against two more adversaries in range.",
- "Ranger's Focus":"Klassenfähigkeit. 1 Hope ausgeben und angreifen. Bei Erfolg wird das Ziel dein Fokus: Du weißt immer, wo es ist; dein Schaden lässt es Stress markieren; bei einem Fehlschlag gegen es darfst du den Fokus beenden und neu würfeln. ¦ Class feature. Spend a Hope and attack. On a success the target becomes your Focus: you always know where it is; your damage makes it mark a Stress; on a failed attack against it you may end the Focus to reroll.",
- "Ruthless Predator":"Unterklasse. Beim Schadenswurf 1 Stress markieren für +1 Proficiency. Schwerer Schaden lässt das Ziel Stress markieren. ¦ Subclass. On a damage roll, mark a Stress for +1 Proficiency. Severe damage makes the target mark a Stress.",
- "Path Forward":"Unterklasse. Zu einem bekannten Ort findest du immer den kürzesten Weg. ¦ Subclass. You always find the shortest path to a place you've been.",
- "Fungril Network":"Abstammung. Instinct-Wurf (12), um über jede Entfernung mit anderen Fungril zu sprechen. ¦ Ancestry. Instinct roll (12) to speak with other fungril across any distance.",
- "Death Connection":"Abstammung. An einer frischen Leiche 1 Stress markieren, um eine Erinnerung zu einem Gefühl deiner Wahl zu erfahren. ¦ Ancestry. Touching a recently dead corpse, mark a Stress to learn one memory tied to an emotion of your choice.",
- "Lightfoot":"Gemeinschaft. Deine Bewegung ist lautlos: Vorteil, um dich ungehört zu bewegen. ¦ Community. Your movement is silent: advantage on rolls to move unheard.",
- "Volatile Magic":"Hope-Fähigkeit: 3 Hope ausgeben, um beliebig viele Schadenswürfel eines magischen Angriffs neu zu würfeln. ¦ Hope feature: spend 3 Hope to reroll any number of damage dice on a magic attack.",
- "Arcane Sense":"Klassenfähigkeit. Du spürst magische Wesen und Gegenstände in Close-Reichweite. ¦ Class feature. You sense magical people and objects within Close range.",
- "Minor Illusion":"Klassenfähigkeit. Spellcast-Wurf (10): eine kleine sichtbare Illusion bis zu deiner Größe in Close-Reichweite. ¦ Class feature. Spellcast roll (10): a small visual illusion up to your size within Close range.",
- "Channel Raw Power":"Klassenfähigkeit (einmal pro Long Rest). Lege eine Domain-Karte in den Vault: Hope gleich ihrer Stufe, oder ein Schadenszauber bekommt +2× Stufe. ¦ Class feature (once per long rest). Place a domain card in your vault: gain Hope equal to its level, or a damage spell gets +2× its level.",
- "Elementalist":"Unterklasse (Feuer). Harmlose Feuereffekte nach Belieben. 1 Hope ausgeben und beschreiben, wie das Feuer hilft: +2 auf den Wurf oder +3 Schaden. ¦ Subclass (fire). Harmless fire effects at will. Spend a Hope and describe how fire helps: +2 to the roll or +3 damage.",
- "Fearless":"Abstammung. Bei einem Wurf mit Fear darfst du 2 Stress markieren, um daraus einen Wurf mit Hope zu machen. ¦ Ancestry. On a roll with Fear you may mark 2 Stress to turn it into a roll with Hope.",
- "Dread Visage":"Abstammung. Vorteil beim Einschüchtern feindlicher Wesen. ¦ Ancestry. Advantage on rolls to intimidate hostile creatures.",
- "Privilege":"Gemeinschaft. Vorteil beim Umgang mit Adel, Preisverhandlungen oder wenn du deinen Ruf einsetzt. ¦ Community. Advantage when consorting with nobles, negotiating prices or leveraging your reputation."
-},
-"cards":{
- "Whirlwind":"Blade-Fähigkeit, Stufe 1. Nach einem erfolgreichen Angriff in Very Close: 1 Hope ausgeben, um alle anderen Ziele in Very Close ebenfalls anzugreifen (halber Schaden). ¦ Blade ability, level 1. After a successful attack within Very Close: spend a Hope to use it against all other targets within Very Close (half damage).",
- "Get Back Up":"Blade-Fähigkeit, Stufe 1. Bei schwerem Schaden 1 Stress markieren, um ihn eine Stufe zu senken. ¦ Blade ability, level 1. When you take Severe damage, mark a Stress to reduce it by one threshold.",
- "Book of Illiat":"Codex-Grimoire, Stufe 1. Slumber: Spellcast gegen ein Ziel in Very Close, es schläft bis zum nächsten Schaden. Arcane Barrage (einmal pro Rast): beliebig viele Hope ausgeben, so viele W6 magischer Schaden in Close. Telepathy: 1 Hope für eine Gedankenverbindung. ¦ Codex grimoire, level 1. Slumber: Spellcast against a target within Very Close, it sleeps until damaged. Arcane Barrage (once per rest): spend any Hope, that many d6 magic damage within Close. Telepathy: spend a Hope for a mental link.",
- "Book of Ava":"Codex-Grimoire, Stufe 1. Power Push: Spellcast gegen Ziel in Melee, zurück auf Far, W10+2 magisch. Tava's Armor: 1 Hope, ein Ziel bekommt +1 Armor bis zur Rast. Ice Spike: Spellcast (12), Eisspeer in Far, W6 physisch. ¦ Codex grimoire, level 1. Power Push: Spellcast against a target in Melee, knocked to Far, d10+2 magic. Tava's Armor: spend a Hope, a target gets +1 armor until rest. Ice Spike: Spellcast (12), ice spike within Far, d6 physical.",
- "Gifted Tracker":"Sage-Fähigkeit, Stufe 1. Beim Verfolgen beliebig viele Hope ausgeben und so viele Fragen stellen (Richtung, wann, was, wie viele). Gegen verfolgte Wesen +1 Evasion. ¦ Sage ability, level 1. While tracking, spend any Hope and ask that many questions (direction, when, what, how many). +1 evasion against creatures you tracked.",
- "Vicious Entangle":"Sage-Zauber, Stufe 1. Spellcast gegen Ziel in Far: Wurzeln, 1W8+1 physisch und Restrained. 1 Hope: ein weiterer Gegner in Very Close wird ebenfalls Restrained. ¦ Sage spell, level 1. Spellcast against a target within Far: roots, 1d8+1 physical and Restrained. Spend a Hope: another adversary within Very Close is also Restrained.",
- "Unleash Chaos":"Arcana-Zauber, Stufe 1. Zu Sitzungsbeginn Marker gleich deinem Spellcast-Trait (2). Spellcast gegen Ziel in Far, beliebig viele Marker ausgeben: so viele W10 magischer Schaden. 1 Stress füllt die Marker wieder auf. ¦ Arcana spell, level 1. At session start, tokens equal to your Spellcast trait (2). Spellcast against a target within Far, spend any tokens: that many d10 magic damage. Mark a Stress to refill.",
- "Rune Ward":"Arcana-Zauber, Stufe 1. Ein persönliches Schmuckstück wird zum Schutz. Der Halter kann 1 Hope ausgeben, um eingehenden Schaden um 1W8 zu senken. Bei einer 8 ist die Kraft bis zur Rast verbraucht. ¦ Arcana spell, level 1. A personal trinket becomes a ward. Its holder can spend a Hope to reduce incoming damage by 1d8. On an 8 its power ends until your next rest."
-},
-"items":{
- "Sharpening stone":"Klassengegenstand. Brams Wetzstein, mit dem Wappen der Abtei. ¦ Class item. Bram's whetstone, bearing the abbey's crest.",
- "Untranslated book":"Klassengegenstand. Die letzte Chronik der Abtei, halb übersetzt. ¦ Class item. The abbey's last chronicle, half translated.",
- "Broken compass":"Klassengegenstand. Zeigt nicht nach Norden, sondern zum nächsten Grab. ¦ Class item. Points not north but to the nearest grave.",
- "Family heirloom":"Klassengegenstand. Ein Siegelring mit dem Stifterwappen der Abtei. ¦ Class item. A signet ring bearing the abbey founder's crest.",
- "Holy Water":"Einmal: auf einen Untoten werfen (Close), er markiert 1 HP und 1 Stress. ¦ Once: throw at an undead (Close), it marks 1 HP and 1 Stress.",
- "Sexton's Lantern":"Solange die Laterne brennt, können Skeleton Dredges in Close-Reichweite nicht Play Dead nutzen; Untote haben Nachteil, dich zu überraschen. ¦ While it burns, undead can't surprise its bearer and the party; the bearer has advantage on rolls to spot hidden undead.",
- "Aldric's Seal":"Das Siegel des Ritters. Wer es Sir Aldric zeigt, darf einmal einen Presence-Wurf (14) machen: Bei Erfolg hält er eine Runde inne. ¦ The knight's seal. Whoever shows it to Sir Aldric may make one Presence roll (14): on a success he pauses for a round.",
- "Grave Dirt":"Einmal: in Close-Reichweite streuen. Alle Minions dort sind sofort besiegt. ¦ Once: scatter within Close range. All minions there are defeated at once."
-},
-"acts":[
- {"t":"Ashgrove nach Mitternacht ¦ Ashgrove after Midnight","kind":"story",
-  "read":["Seit drei Nächten klopft es an die Türen von Ashgrove. Nicht laut, nur höflich. Wer öffnet, sieht niemanden, nur frische Erde auf der Schwelle. ¦ For three nights there has been knocking on the doors of Ashgrove. Not loud, just polite. Whoever opens sees no one, only fresh earth on the threshold.",
-   "Letzte Nacht hat die alte Wirtin aufgemacht. Heute Morgen fand man nur ihren Schal. Und auf dem Hügel über dem Dorf brennt in der verlassenen Abtei ein Licht. ¦ Last night the old innkeeper opened. This morning they found only her shawl. And on the hill above the village, a light burns in the abandoned abbey."],
-  "steps":["Gib jedem Spieler seinen Bogen und lass ihn fünf Minuten lesen. Erklär nur drei Dinge: die zwei W12, Hope und die Experiences. ¦ Give every player their sheet and five minutes to read. Explain only three things: the two d12s, Hope, and Experiences.",
-   "Jeder stellt seinen Charakter in zwei Sätzen vor und stellt dann seine Verbindungsfrage. ¦ Everyone introduces their character in two sentences, then asks their connection question.",
-   "Lies den Text vor und frag: Was tut ihr? Lass Stille zu. ¦ Read the text aloud and ask: what do you do? Allow silence.",
-   "Der Totengräber Hob weiß, dass jemand den Requiemstein aus der Gruft gestohlen hat: einen schwarzen Stein, der die Toten schlafen ließ. Er sagt es nur, wenn man ihm nicht droht. ¦ Hob the gravedigger knows someone stole the Requiem Stone from the crypt: a black stone that kept the dead asleep. He only says so if not threatened.",
-   "Drei Entscheidungen unten. Würfe sind nur nötig, um etwas herauszufinden. ¦ Three decisions below. Rolls are only needed to find things out."],
-  "npcs":[["Hob, der Totengräber ¦ Hob the gravedigger","Alt, abergläubisch, ehrlich. Weiß vom Stein und dass die Grabräuberin Nell Varro ihn gestohlen hat, um ihn in der Stadt zu verkaufen. ¦ Old, superstitious, honest. Knows about the stone and that the grave robber Nell Varro stole it to sell in the city."],["Nell Varro ¦ Nell Varro","Grabräuberin, sitzt im Keller der Taverne und zittert. Sie hat den Stein zurückgebracht und es nicht geschafft: Etwas in der Gruft hat sie gesehen. Hat noch den Stein. ¦ Grave robber, sits in the tavern cellar shaking. She tried to bring the stone back and failed: something in the crypt saw her. Still has the stone."],["Lady Ashgrove ¦ Lady Ashgrove","Marens Mutter. Will den Skandal vertuschen. Bietet Gold, wenn niemand erfährt, dass die Familie die Abtei verfallen ließ. ¦ Maren's mother. Wants to hush up the scandal. Offers gold if no one learns the family let the abbey decay."]],
-  "choices":[
-   {"q":"Wie finden sie den Stein? ¦ How do they find the stone?","opts":[
-     {"l":"Hob ausfragen ¦ Question Hob","e":"Er führt sie zu Nell und gibt Bram Weihwasser mit. ¦ He leads them to Nell and gives Bram holy water.","fx":[["Bram","+item","Holy Water"],["all","hope",1]]},
-     {"l":"Corvin befragt den Schal der Wirtin ¦ Corvin questions the innkeeper's shawl","e":"Death Connection: Angst, Erde, ein Ritter, der sich verbeugt. ¦ Death Connection: fear, earth, a knight who bows.","fx":[["Corvin","stress",1],["mod","The party knows Sir Aldric is a knight bound by honour: they may try to talk to him before the final fight. ¦ Die Gruppe weiß, dass Sir Aldric ein ehrgebundener Ritter ist: Sie dürfen vor dem finalen Kampf versuchen, mit ihm zu reden."]]},
-     {"l":"Lady Ashgrove zur Rede stellen ¦ Confront Lady Ashgrove","e":"Sie gibt Maren das Familiensiegel des Ritters, damit sie schweigt. ¦ She gives Maren the knight's family seal so she'll keep quiet.","fx":[["Maren","+item","Aldric's Seal"],["fear",1]]}]},
-   {"q":"Nell hat den Stein, aber sie will nicht mit. ¦ Nell has the stone, but she won't come.","opts":[
-     {"l":"Sie mitnehmen ¦ Take her along","e":"Sie kennt den Weg durch die Gruft, aber sie zittert. ¦ She knows the way through the crypt, but she shakes.","fx":[["mod","Act II: Nell shows a side passage: the party may skip the Collapsing Stairs. ¦ Akt II: Nell zeigt einen Seitengang: Die Gruppe darf die Einsturztreppe auslassen."],["all","stress",1]]},
-     {"l":"Nur den Stein nehmen ¦ Take only the stone","e":"Sie gibt ihn gern her. Er ist eiskalt. ¦ She gives it up gladly. It is ice cold.","fx":[["cd","seal",1]]},
-     {"l":"Sie den Stein selbst zurücklegen lassen ¦ Make her return it herself","e":"Gerechtigkeit, aber sie ist eine Last. ¦ Justice, but she is a burden.","fx":[["all","hope",1],["foe","+","Shambling Zombie"]]}]},
-   {"q":"Wann brechen sie auf? ¦ When do they set out?","opts":[
-     {"l":"Sofort, im Dunkeln ¦ At once, in the dark","e":"Kein Schlaf, aber der Ritter ist noch nicht ganz wach. ¦ No sleep, but the knight isn't fully awake yet.","fx":[["cd","wake",1],["all","stress",1]]},
-     {"l":"Bei Tagesanbruch ¦ At dawn","e":"Ausgeruht, aber es klopft noch einmal an jede Tür. ¦ Rested, but the knocking comes once more at every door.","fx":[["all","hope",1],["cd","wake",-1]]},
-     {"l":"Erst die Dorfbewohner in die Kirche bringen ¦ First bring the villagers into the chapel","e":"Der Totengräber gibt ihnen seine Laterne zum Dank. ¦ The gravedigger gives them his lantern in thanks.","fx":[["Corvin","+item","Sexton's Lantern"],["fear",1]]}]}],
-  "cds":[]},
- {"t":"Der Weg hinab ¦ The Way Down","kind":"story",
-  "read":["Die Abtei ist eine Ruine aus grauem Stein, halb von Efeu verschluckt. Hinter dem Altar führt eine Treppe nach unten. Von unten kommt kalte Luft und ein Geräusch wie Knochen, die aneinander reiben. ¦ The abbey is a ruin of grey stone, half swallowed by ivy. Behind the altar a staircase leads down. Cold air rises from below, and a sound like bones rubbing together.",
-   "Die Stufen sind alt. Einige fehlen. Und unten, zwischen den Gräbern, bewegt sich etwas. ¦ The steps are old. Some are missing. And below, between the graves, something moves."],
-  "steps":["Dieser Akt bringt Countdowns bei. Steigen sie die Einsturztreppe hinab, starte einen Progress-Countdown bei 4 (Tracker rechts). Erfolg mit Hope −2, mit Fear −1, Krit −3, Fehlschlag 0. ¦ This act teaches countdowns. If they climb down the Collapsing Stairs, start a progress countdown at 4 (tracker on the right). Success with Hope −2, with Fear −1, crit −3, failure 0.",
-   "Bei einem Fehlschlag mit Fear darfst du 1 Fear ausgeben: Stufen brechen, der Charakter fällt (1W6 Schaden) und landet zwischen 3 Skeleton Dredges. ¦ On a failure with Fear you may spend a Fear: steps break, the character falls (1d6 damage) and lands among 3 Skeleton Dredges.",
-   "Unten wartet ein kleiner Kampf: 4 Skeleton Dredges und 1 Skeleton Warrior. Nutze ihn, um Angriff und Schaden zu üben (Ansicht Regeln). ¦ Below waits a small fight: 4 Skeleton Dredges and 1 Skeleton Warrior. Use it to practise attacks and damage (Rules view).",
-   "Wenn sie rasten wollen, erklär die Short Rest: zwei Downtime Moves pro Spieler, du bekommst 1W4 Fear. ¦ If they want to rest, explain the short rest: two downtime moves per player, you gain 1d4 Fear."],
-  "npcs":[["Bruder Tam ¦ Brother Tam","Ein Geist, ein Mönch, der beim Einsturz starb. Freundlich, verwirrt, hält die Gruppe für Novizen. Weiß, wo der Stein hingehört. ¦ A ghost, a monk who died in the collapse. Friendly, confused, takes the party for novices. Knows where the stone belongs."]],
-  "choices":[
-   {"q":"Wie kommen sie hinunter? ¦ How do they get down?","opts":[
-     {"l":"Die Einsturztreppe ¦ The Collapsing Stairs","e":"Bringt den Progress-Countdown bei (4). Gefährlich, aber direkt. ¦ Teaches the progress countdown (4). Dangerous but direct.","fx":[["mod","Run the Collapsing Stairs: progress countdown 4, falls on failures with Fear. ¦ Einsturztreppe spielen: Progress-Countdown 4, Stürze bei Fehlschlägen mit Fear."]]},
-     {"l":"Nells Seitengang (nur mit Nell) ¦ Nell's side passage (only with Nell)","e":"Eng und dunkel, aber sicher. ¦ Narrow and dark, but safe.","fx":[["all","hope",1]]},
-     {"l":"Am Seil durch den Brunnen ¦ Down the well on a rope","e":"Langsam. Der Ritter hat mehr Zeit zu erwachen. ¦ Slow. The knight has more time to wake.","fx":[["cd","wake",-1],["fear",1]]}]},
-   {"q":"Bruder Tam bittet sie, ihn zu begraben. Seine Knochen liegen unter dem Schutt. ¦ Brother Tam asks them to bury him. His bones lie under the rubble.","opts":[
-     {"l":"Ausgraben und segnen ¦ Dig out and bless","e":"Er dankt und verrät ihnen ein altes Lied, das die Toten beruhigt. ¦ He thanks them and teaches them an old song that calms the dead.","fx":[["cd","seal",-1],["all","stress",1]]},
-     {"l":"Versprechen, später wiederzukommen ¦ Promise to come back later","e":"Er glaubt ihnen. Das tut weh. ¦ He believes them. That hurts.","fx":[["Bram","stress",1]]},
-     {"l":"Ihn nach dem Ritter fragen ¦ Ask him about the knight","e":"Sir Aldric starb, als er die Abtei verteidigte. Man begrub ihn ohne sein Schwert. ¦ Sir Aldric died defending the abbey. They buried him without his sword.","fx":[["Selis","hope",2],["foe","-","Skeleton Warrior"]]}]}],
-  "cds":["stairs"]},
- {"t":"Das Beinhaus ¦ The Ossuary","kind":"story",
-  "read":["Die Wände des Beinhauses sind aus Schädeln gebaut, säuberlich gestapelt, jeder mit einem Namen. In der Mitte steht ein leerer Sockel, wo der Stein lag. ¦ The ossuary's walls are built of skulls, neatly stacked, each with a name. In the middle stands an empty pedestal where the stone once lay.",
-   "Dahinter, auf einem steinernen Sarg, sitzt ein Skelett in rostiger Rüstung. Es hebt den Kopf. ¦ Behind it, on a stone coffin, sits a skeleton in rusted armour. It raises its head."],
-  "steps":["Sir Aldric ist ein Skeleton Knight. Er greift erst an, wenn jemand den Sockel erreicht. Gib Zeit zum Reden und Vorbereiten. ¦ Sir Aldric is a Skeleton Knight. He only attacks when someone reaches the pedestal. Give time to talk and prepare.",
-   "Wer mit ihm reden will (nur mit dem Hinweis aus Akt I oder dem Siegel): Presence-Wurf. Er antwortet in einer alten Sprache, Selis versteht ihn. ¦ Whoever wants to talk with him (only with the hint from act I or the seal): Presence roll. He answers in an old tongue that Selis understands.",
-   "Drei Entscheidungen, dann direkt Akt IV. ¦ Three decisions, then straight to act IV."],
-  "npcs":[["Sir Aldric ¦ Sir Aldric","Skeleton Knight. Er will sein Schwert zurück und dass niemand die Abtei je wieder vergisst. Der Stein hielt ihn im Schlaf, aber nicht in Frieden. ¦ Skeleton Knight. He wants his sword back and for no one to forget the abbey again. The stone kept him asleep, but not at peace."]],
-  "choices":[
-   {"q":"Sein Schwert hängt als Trophäe in Lady Ashgroves Halle. Was versprechen sie? ¦ His sword hangs as a trophy in Lady Ashgrove's hall. What do they promise?","opts":[
-     {"l":"Maren schwört, es zurückzubringen ¦ Maren swears to bring it back","e":"Er glaubt einer Ashgrove nicht ganz, aber er zögert. ¦ He doesn't fully believe an Ashgrove, but he hesitates.","fx":[["foe","-","Skeleton Archer"],["Maren","stress",1]]},
-     {"l":"Nichts, sie kämpfen ¦ Nothing, they fight","e":"Er steht auf. ¦ He stands up.","fx":[["fear",2]]},
-     {"l":"Lügen ¦ Lie","e":"Er merkt es. Untote merken so etwas. ¦ He notices. The dead notice such things.","fx":[["mod","Sir Aldric starts the fight with the spotlight and gains +1 to his first attack. ¦ Sir Aldric beginnt den Kampf mit dem Spotlight und bekommt +1 auf seinen ersten Angriff."]]}]},
-   {"q":"Die Schädel an den Wänden flüstern. ¦ The skulls on the walls whisper.","opts":[
-     {"l":"Corvin hört zu ¦ Corvin listens","e":"Sie verraten, wo die Archers stehen. ¦ They reveal where the archers stand.","fx":[["mod","The party knows where the Skeleton Archers stand: no Arrows from the Dark at the start of the fight. ¦ Die Gruppe weiß, wo die Skeleton Archers stehen: kein „Pfeile aus dem Dunkel“ zu Beginn des Kampfes."]]},
-     {"l":"Maren verbrennt sie ¦ Maren burns them","e":"Sie schreien und verstummen. Der Ritter auch, vor Zorn. ¦ They scream and fall silent. So does the knight, in rage.","fx":[["foe","-","Skeleton Dredge"],["foe","-","Skeleton Dredge"],["fear",1]]},
-     {"l":"Grabeserde einsammeln ¦ Collect grave dirt","e":"Bram füllt sich einen Beutel. ¦ Bram fills a pouch.","fx":[["Bram","+item","Grave Dirt"]]}]},
-   {"q":"Wer trägt den Stein zum Sockel? ¦ Who carries the stone to the pedestal?","opts":[
-     {"l":"Bram ¦ Bram","e":"Sein Schwur. ¦ His oath.","fx":[["Bram","hope",1]]},
-     {"l":"Selis ¦ Selis","e":"Sie kennt das Ritual. ¦ She knows the ritual.","fx":[["cd","seal",-1]]},
-     {"l":"Wer gerade nah dran ist ¦ Whoever is closest","e":"Flexibel, aber niemand ist vorbereitet. ¦ Flexible, but no one is prepared.","fx":[]}]}],
-  "cds":[]},
- {"t":"Der Ritter von Ashgrove ¦ The Knight of Ashgrove","kind":"final",
-  "read":["Sir Aldric zieht ein rostiges Großschwert aus dem Sarg. Überall im Beinhaus klappern Knochen und setzen sich zusammen. ¦ Sir Aldric draws a rusted greatsword from the coffin. All through the ossuary bones rattle and assemble.",
-   "Der Sockel ist zehn Schritte entfernt. Zehn Schritte durch die Toten. ¦ The pedestal is ten steps away. Ten steps through the dead."],
-  "steps":["Aufbau: Sockel in die Mitte, Sir Aldric daneben, Skelette und Zombies ringsum. Alle Showdown-Modifikatoren rechts anwenden. ¦ Setup: pedestal in the middle, Sir Aldric beside it, skeletons and zombies around. Apply every showdown modifier on the right.",
-   "Drei Countdowns: Das Siegel erneuern (Progress), Der Ritter erwacht (Standard, −1 bei jedem Aktionswurf eines Charakters), Auferstehende Tote (Loop: bei 0 kommen 4 Rotted Zombies in Far-Reichweite, dann neu). ¦ Three countdowns: Renew the Seal (progress), The Knight Awakens (standard, −1 on every action roll a PC makes), Rising Dead (loop: at 0, 4 Rotted Zombies enter at Far range, then it resets).",
-   "Siegel erneuern: Ein Charakter am Sockel würfelt Knowledge oder Instinct (13). Der Wurf tickt den Progress-Countdown. Bei 0 schläft alles Tote ein. ¦ Renewing the seal: a PC at the pedestal rolls Knowledge or Instinct (13). The roll ticks the progress countdown. At 0 all the dead fall asleep.",
-   "Dein Zug: Wenn ein Charakter verfehlt oder mit Fear würfelt, nimm das Spotlight. Ein Gegner handelt, mit 1 Fear ein weiterer. Dann zurück: Was tut ihr? ¦ Your turn: when a PC fails or rolls with Fear, take the spotlight. One enemy acts, spend a Fear for another. Then hand it back: what do you do?",
-   "Gib Fear aus! 6 bis 12 Fear in diesem Kampf sind normal. Cut to the Bone einmal, Dig Two Graves wenn Aldric fällt. ¦ Spend Fear! 6 to 12 Fear in this fight is normal. Cut to the Bone once, Dig Two Graves when Aldric falls.",
-   "Markiert ein Charakter sein letztes HP, lies ihm die drei Death Moves aus dem Glossar vor. ¦ If a PC marks their last HP, read them the three death moves from the glossary."],
-  "npcs":[["Sir Aldric ¦ Sir Aldric","Skeleton Knight. Kämpft ehrenhaft: greift nie jemanden an, der am Boden liegt, solange andere stehen. Wer ihm sein Siegel zeigt, kann ihn einmal anhalten. ¦ Skeleton Knight. Fights with honour: never attacks someone who is down while others stand. Whoever shows him his seal can stop him once."]],
-  "enc":{"name":"Finaler Kampf im Beinhaus ¦ Final fight in the ossuary","foes":[["Skeleton Knight",1],["Skeleton Archer",2],["Skeleton Warrior",1],["Skeleton Dredge",4],["Shambling Zombie",1]],"note":"Battle Points für 4 Charaktere: (3 × 4) + 2 = 14. Die Grundgruppe kostet 13; Auferstehende Tote bringen über die Zeit mehr. Entscheidungen aus Akt I–III haben Gegner hinzugefügt oder entfernt. ¦ Battle points for 4 PCs: (3 × 4) + 2 = 14. The base group costs 13; Rising Dead adds more over time. Decisions in acts I–III added or removed enemies."},
-  "events":[
-   {"tr":"Kampfbeginn, außer die Gruppe weiß, wo die Archers stehen ¦ Start of the fight, unless the party knows where the archers stand","n":"Pfeile aus dem Dunkel ¦ Arrows from the Dark","r":"Aus den Schädelnischen sirren Pfeile. ¦ Arrows hiss from the skull niches.","x":"Du bekommst 2 Fear, und das Spotlight geht sofort an einen Gegner. ¦ You gain 2 Fear and the spotlight goes straight to an enemy."},
-   {"tr":"Sir Aldric markiert sein erstes HP ¦ Sir Aldric marks his first HP","n":"Steht auf, Brüder ¦ Rise, Brothers","r":"Er schlägt das Schwert auf den Boden. Die Gräber öffnen sich. ¦ He strikes his sword on the floor. The graves open.","x":"Auferstehende Tote sofort −2. ¦ Rising Dead −2 at once."},
-   {"tr":"Das Siegel erneuern erreicht die Hälfte ¦ Renew the Seal reaches half","n":"Das Lied ¦ The Song","r":"Der Stein summt. Alle Toten bleiben einen Herzschlag lang stehen. ¦ The stone hums. All the dead freeze for a heartbeat.","x":"Alle Minions sind sofort besiegt. Sir Aldric markiert 1 Stress. ¦ All minions are defeated at once. Sir Aldric marks a Stress."},
-   {"tr":"Der Ritter erwacht erreicht 0 ¦ The Knight Awakens reaches 0","n":"Ganz wach ¦ Fully Awake","r":"Seine Augenhöhlen leuchten. Jetzt ist er wirklich da. ¦ His eye sockets glow. Now he is truly here.","x":"Sir Aldric bekommt +2 auf Angriffe und kann nicht mehr angehalten werden. Siegel erneuern braucht danach Difficulty 15. ¦ Sir Aldric gains +2 to attacks and can no longer be stopped. Renewing the seal now needs Difficulty 15."},
-   {"tr":"Das Siegel erneuern erreicht 0 ¦ Renew the Seal reaches 0","n":"Ruhe ¦ Rest","r":"Der Stein wird warm. Die Knochen fallen still in sich zusammen. ¦ The stone grows warm. The bones collapse silently.","x":"Alle Untoten sind besiegt. Sir Aldric kniet nieder. Der Kampf ist gewonnen. ¦ All undead are defeated. Sir Aldric kneels. The fight is won."}],
-  "win":["Sir Aldric legt das Schwert auf den Sarg und sich daneben. Diesmal schläft er wirklich. ¦ Sir Aldric lays the sword on the coffin and himself beside it. This time he truly sleeps.","Als sie aus der Abtei treten, geht die Sonne auf. Im Dorf öffnet jemand eine Tür, und niemand klopft. ¦ As they step out of the abbey, the sun rises. In the village someone opens a door, and no one knocks."],
-  "cracked":["Der Stein liegt auf dem Sockel, aber er hat einen Riss. Die Toten schlafen, unruhig. ¦ The stone lies on the pedestal, but it is cracked. The dead sleep, uneasily.","In Ashgrove wird man noch lange die Türen verriegeln, wenn es nachts klopft. ¦ In Ashgrove people will bar their doors for a long time when there is knocking at night."],
-  "lose":["Sir Aldric steigt die Treppe hinauf, gefolgt von allen Toten der Abtei. ¦ Sir Aldric climbs the stairs, followed by all the dead of the abbey.","Am Morgen ist Ashgrove still. Auf jeder Schwelle liegt frische Erde. ¦ In the morning Ashgrove is silent. On every threshold lies fresh earth."],
-  "outs":{"win":"Die Toten schlafen ¦ The dead sleep","cracked":"Stein zurück, aber gesprungen ¦ Stone returned, but cracked","lose":"Niederlage ¦ Defeat"},
-  "after":"Frag jeden Spieler: Was tut dein Charakter am Morgen danach? Dann frag Maren, ob sie das Schwert wirklich zurückbringt. ¦ Ask each player: what does your character do the morning after? Then ask Maren whether she really brings the sword back.",
-  "cds":["seal","wake","rise"]}
-],
-"gmx":[
- {"wenn":[["Die Spieler wollen direkt zur Abtei ¦ The players want to go straight to the abbey","Lass sie. Sie haben Nells Stein nicht: Ohne ihn ist Akt IV nicht zu gewinnen. Hob läuft ihnen nach und bringt ihn. ¦ Let them. They don't have Nell's stone: without it act IV can't be won. Hob runs after them and brings it."],["Jemand will Nell bestrafen ¦ Someone wants to punish Nell","Sie wehrt sich nicht. Lass die Gruppe entscheiden, aber zeig ihre Angst. ¦ She doesn't resist. Let the group decide, but show her fear."],["Die Spieler sind schüchtern ¦ The players are shy","Frag jeden direkt: Bram, was hast du in der Nacht des Diebstahls getrunken? ¦ Ask each one directly: Bram, what were you drinking the night of the theft?"]],
-  "dial":{"leichter":["Hob gibt allen eine Flasche Weihwasser. ¦ Hob gives everyone a flask of holy water."],"haerter":["Beim Aufbruch klopft es an der Tavernentür: 2 Rotted Zombies. ¦ As they leave, there is knocking at the tavern door: 2 Rotted Zombies."]},
-  "desc":["Feuchter Nebel kriecht von der Abtei ins Tal. ¦ Damp fog creeps down from the abbey into the valley.","Die Erde auf den Schwellen ist kalt und riecht nach Weihrauch. ¦ The earth on the thresholds is cold and smells of incense.","In der Taverne stehen alle Stühle mit der Lehne zur Tür. ¦ In the tavern every chair stands with its back to the door."]},
- {"wenn":[["Die Gruppe will den kleinen Kampf überspringen ¦ The group wants to skip the small fight","Gut, wenn sie sich anschleichen (Finesse oder Agility 12). Sonst folgen ihnen die Dredges in den finalen Kampf (+4 Dredges). ¦ Fine if they sneak past (Finesse or Agility 12). Otherwise the dredges follow them into the final fight (+4 dredges)."],["Jemand fällt die Treppe hinunter ¦ Someone falls down the stairs","Mach es dramatisch, nicht tödlich. Unten ist es dunkel, und etwas klappert. ¦ Make it dramatic, not deadly. Below it is dark, and something rattles."]],
-  "dial":{"leichter":["Bruder Tam zeigt einen sicheren Weg: Treppe nur 3. ¦ Brother Tam shows a safe path: stairs only 3."],"haerter":["Im kleinen Kampf 2 Skeleton Warriors statt 1. ¦ In the small fight 2 Skeleton Warriors instead of 1."]},
-  "desc":["Jede Stufe knirscht wie ein Knochen. ¦ Every step creaks like a bone.","Kerzenstümpfe in Nischen, manche noch warm. ¦ Candle stubs in niches, some still warm.","Unten ist die Luft so kalt, dass der Atem gefriert. ¦ Below the air is so cold your breath freezes."]},
- {"wenn":[["Die Spieler wollen Aldric den Stein einfach geben ¦ The players want to simply give Aldric the stone","Er nimmt ihn nicht. Er will nicht schlafen, er will Gerechtigkeit. Erst das Schwert, dann Ruhe. ¦ He won't take it. He doesn't want sleep, he wants justice. First the sword, then rest."],["Jemand berührt einen Schädel ¦ Someone touches a skull","Er flüstert einen Namen aus Ashgrove: einen lebenden. Gänsehaut, sonst nichts. ¦ It whispers a name from Ashgrove: a living one. Goosebumps, nothing else."]],
-  "dial":{"leichter":["Aldric lässt sie einen Wurf lang vorbereiten: Alle bekommen 1 Hope. ¦ Aldric lets them prepare for one roll: everyone gains a Hope."],"haerter":["Der Ritter erwacht startet 1 niedriger. ¦ The Knight Awakens starts 1 lower."]},
-  "desc":["Jeder Schädel hat einen Namen, sauber eingeritzt. ¦ Every skull has a name, neatly carved.","Der leere Sockel ist das Einzige hier ohne Staub. ¦ The empty pedestal is the only thing here without dust.","Aldrics Rüstung ist voller alter Schwerthiebe, alle von vorne. ¦ Aldric's armour is full of old sword cuts, all from the front."]},
- {"wenn":[["Der Kampf ist zu leicht ¦ The fight is too easy","Gib Fear aus: Cut to the Bone gegen eine Gruppe, oder tick Auferstehende Tote herunter. ¦ Spend Fear: Cut to the Bone against a group, or tick Rising Dead down."],["Ein Charakter steht kurz vor dem Tod ¦ A PC is about to die","Erinnere an Tränke und Hope. Aldric greift niemanden an, der am Boden liegt, solange andere stehen. ¦ Remind them of potions and Hope. Aldric doesn't attack anyone who is down while others stand."],["Jemand rennt sofort zum Sockel ¦ Someone runs straight to the pedestal","Bester Plan! Aber jede Aktion am Sockel fehlt im Kampf, und Aldric weiß das. ¦ Best plan! But every action at the pedestal is missing from the fight, and Aldric knows it."],["Die Spieler fragen, was Aldric tut ¦ The players ask what Aldric does","Er geht immer auf den, der am Sockel steht. Ehrenhaft, aber unerbittlich. ¦ He always goes for whoever stands at the pedestal. Honourable, but relentless."]],
-  "dial":{"leichter":["Siegel erneuern startet bei 5. ¦ Renew the Seal starts at 5."],"haerter":["Auferstehende Tote startet bei 3. ¦ Rising Dead starts at 3."]},
-  "desc":["Knochen setzen sich zusammen wie Puzzleteile, die sich erinnern. ¦ Bones assemble like puzzle pieces that remember.","Aldrics Schwert pfeift, wenn es durch die Luft geht. ¦ Aldric's sword whistles as it cuts the air.","Der Stein glüht schwach, wenn ihn jemand berührt. ¦ The stone glows faintly when touched."]}
-],
-"cds":{
- "seal":{"n":"Das Siegel erneuern ¦ Renew the Seal","kind":"progress","start":6,"h":"Progress-Countdown. Ein Charakter am Sockel würfelt Knowledge oder Instinct (13). Erfolg mit Hope −2, mit Fear −1, Krit −3, Fehlschlag 0. Bei 0 schlafen alle Toten. ¦ Progress countdown. A PC at the pedestal rolls Knowledge or Instinct (13). Success with Hope −2, with Fear −1, crit −3, failure 0. At 0 all the dead sleep."},
- "wake":{"n":"Der Ritter erwacht ¦ The Knight Awakens","kind":"standard","start":8,"auto":true,"h":"Standard-Countdown: −1 bei jedem Aktionswurf eines Charakters. Bei 0 ist Aldric ganz wach. ¦ Standard countdown: −1 on every action roll a PC makes. At 0 Aldric is fully awake."},
- "rise":{"n":"Auferstehende Tote ¦ Rising Dead","kind":"loop","start":5,"auto":true,"h":"Loop-Countdown: −1 bei jedem Aktionswurf. Bei 0 kommen 4 Rotted Zombies in Far-Reichweite, dann neu. Endet, wenn das Siegel erneuert ist. ¦ Loop countdown: −1 on every action roll. At 0, 4 Rotted Zombies enter at Far range, then it resets. Stops when the seal is renewed."},
- "stairs":{"n":"Einsturztreppe ¦ Collapsing Stairs","kind":"progress","start":4,"h":"Progress-Countdown für Akt II. Erfolg mit Hope −2, mit Fear −1, Krit −3. ¦ Progress countdown for act II. Success with Hope −2, with Fear −1, crit −3."}
-},
-"foes":{
- "Skeleton Knight":{"type":"Bruiser","bp":4,"diff":13,"thr":"7/13","hp":5,"stress":2,"atk":2,"att":"Rusty Greatsword · Melee · 1d10+2 phy","exp":"",
-  "desc":"Ein großes gerüstetes Skelett mit riesiger Klinge. ¦ A large armored skeleton with a huge blade.","mot":"Die Lebenden niedermähen, Haut stehlen, Chaos säen. ¦ Cut down the living, steal skin, wreak havoc.",
-  "f":["Terrifying (passiv): Trifft der Knight, verlieren alle Charaktere in Close 1 Hope und du bekommst 1 Fear. ¦ Terrifying (passive): when the Knight hits, all PCs within Close lose a Hope and you gain a Fear.","Cut to the Bone (Aktion): 1 Stress markieren, Angriff gegen alle Ziele in Very Close. Getroffene nehmen 1W8+2 physisch und markieren 1 Stress. ¦ Cut to the Bone (action): mark a Stress to attack all targets within Very Close. Those hit take 1d8+2 physical and mark a Stress.","Dig Two Graves (Reaktion): Wird der Knight besiegt, greift er ein Ziel in Very Close an (bevorzugt seinen Bezwinger). Bei Erfolg 1W4+8 physisch und 1W4 Hope Verlust. ¦ Dig Two Graves (reaction): when defeated, the Knight attacks a target within Very Close (prioritising its killer). On a success 1d4+8 physical and the target loses 1d4 Hope."],
-  "name":"Sir Aldric (Skeleton Knight) ¦ Sir Aldric (Skeleton Knight)"},
- "Skeleton Archer":{"type":"Ranged","bp":2,"diff":9,"thr":"4/7","hp":3,"stress":2,"atk":2,"att":"Shortbow · Far · 1d8+1 phy","exp":"",
-  "desc":"Ein zerbrechliches Skelett mit Kurzbogen. ¦ A fragile skeleton with a shortbow and arrows.","mot":"Abgelenkte durchlöchern, sich tot stellen, Haut stehlen. ¦ Perforate distracted targets, play dead, steal skin.",
-  "f":["Opportunist (passiv): Stehen zwei oder mehr Gegner in Very Close eines Wesens, verdoppelt sich der Schaden des Archers gegen es. ¦ Opportunist (passive): when two or more adversaries are within Very Close of a creature, the Archer's damage to it is doubled.","Deadly Shot (Aktion): Angriff gegen ein Vulnerable-Ziel in Far. Bei Erfolg 1 Stress markieren für 3W4+8 physisch. ¦ Deadly Shot (action): attack a Vulnerable target within Far. On a success mark a Stress to deal 3d4+8 physical."]},
- "Skeleton Warrior":{"type":"Standard","bp":2,"diff":10,"thr":"4/8","hp":3,"stress":2,"atk":0,"att":"Sword · Melee · 1d6+2 phy","exp":"",
-  "desc":"Ein erdverkrustetes Skelett mit rostiger Klinge. ¦ A dirt-covered skeleton armed with a rusted blade.","mot":"Sich tot stellen, zu mehreren angreifen, Haut stehlen. ¦ Feign death, gang up, steal skin.",
-  "f":["Only Bones (passiv): resistent gegen physischen Schaden. ¦ Only Bones (passive): resistant to physical damage.","Won't Stay Dead (Reaktion): Wird der Warrior besiegt, W6 würfeln. Bei 6 und wenn noch andere Gegner stehen, setzt er sich ohne markierte HP neu zusammen. ¦ Won't Stay Dead (reaction): when defeated, roll a d6. On a 6, if other adversaries remain, it re-forms with no marked HP."]},
- "Skeleton Dredge":{"type":"Minion","bp":0.25,"diff":8,"thr":"–","hp":1,"stress":1,"atk":-1,"att":"Bone Claws · Melee · 1 phy","exp":"",
-  "desc":"Ein klappernder Knochenhaufen. ¦ A clattering pile of bones.","mot":"Zerfallen, überrennen, sich tot stellen, Haut stehlen. ¦ Fall apart, overwhelm, play dead, steal skin.",
-  "f":["Minion (4) (passiv): Jeder Schaden besiegt ihn. Pro 4 Schaden eines Charakters fällt ein weiterer Minion in Reichweite. ¦ Minion (4) (passive): any damage defeats it. For every 4 damage a PC deals, another minion in range falls.","Group Attack (Aktion): 1 Fear ausgeben, alle Dredges in Close eines Ziels rücken heran und greifen gemeinsam an. Je 1 physischer Schaden, zusammengezählt. ¦ Group Attack (action): spend a Fear, all dredges within Close of a target close in and make one shared attack. 1 physical damage each, combined."]},
- "Shambling Zombie":{"type":"Standard","bp":2,"diff":10,"thr":"4/6","hp":4,"stress":1,"atk":0,"att":"Bite · Melee · 1d6+1 phy","exp":"",
-  "desc":"Ein wankender, belebter Leichnam, nur vom Hunger getrieben. ¦ An animated corpse that moves shakily, driven only by hunger.","mot":"Verschlingen, hungern, umzingeln, Fleisch zerreißen. ¦ Devour, hungry, mob enemy, shred flesh.",
-  "f":["Too Many to Handle (passiv): Steht der Zombie in Melee eines Wesens und ein weiterer Zombie in Close, haben alle Angriffe gegen das Wesen Vorteil. ¦ Too Many to Handle (passive): when the Zombie is in Melee of a creature and another Zombie is within Close, all attacks against that creature have advantage.","Horrifying (passiv): Wer durch seinen Angriff HP markiert, markiert auch 1 Stress. ¦ Horrifying (passive): targets who mark HP from its attacks also mark a Stress."]},
- "Rotted Zombie":{"type":"Minion","bp":0.25,"diff":8,"thr":"–","hp":1,"stress":1,"atk":-3,"att":"Bite · Melee · 2 phy","exp":"",
-  "desc":"Ein verfaulender Leichnam auf dem Weg zu seiner Beute. ¦ A decaying corpse ambling toward their prey.","mot":"Fleisch fressen, hungern, zerfleischen, umzingeln. ¦ Eat flesh, hunger, maul, surround.",
-  "f":["Minion (3) (passiv): Jeder Schaden besiegt ihn. Pro 3 Schaden fällt ein weiterer Minion in Reichweite. ¦ Minion (3) (passive): any damage defeats it. For every 3 damage, another minion in range falls.","Group Attack (Aktion): 1 Fear ausgeben, alle Rotted Zombies in Close eines Ziels greifen gemeinsam an. Je 2 physischer Schaden, zusammengezählt. ¦ Group Attack (action): spend a Fear, all rotted zombies within Close of a target make one shared attack. 2 physical damage each, combined."]}
-}
+ "title": "Die Gräber von Ashgrove ¦ The Graves of Ashgrove",
+ "sub": "Daggerheart-One-Shot · 4 Charaktere auf Stufe 1 · etwa 3–4 Stunden ¦ Daggerheart one-shot · 4 level-1 characters · about 3–4 hours",
+ "pcs": [
+  {
+   "n": "Bram",
+   "cls": "Warrior",
+   "sub": "Call of the Brave",
+   "anc": "Human",
+   "com": "Orderborne",
+   "spell": null,
+   "traits": {
+    "Agility": 2,
+    "Strength": 1,
+    "Finesse": 0,
+    "Instinct": 1,
+    "Presence": -1,
+    "Knowledge": 0
+   },
+   "evasion": 10,
+   "hp": 6,
+   "stress": 7,
+   "armor": 4,
+   "thr": [
+    8,
+    16
+   ],
+   "prof": 1,
+   "weapons": [
+    {
+     "n": "Longsword",
+     "t": "Agility",
+     "r": "Melee",
+     "d": "1d10+3 phy",
+     "b": "Two-Handed",
+     "f": ""
+    }
+   ],
+   "armorN": "Chainmail Armor",
+   "armorF": "Heavy",
+   "exp": [
+    [
+     "Abbey Guard",
+     2
+    ],
+    [
+     "Never Back Down",
+     2
+    ]
+   ],
+   "features": [
+    "No Mercy",
+    "Attack of Opportunity",
+    "Combat Training",
+    "Courage",
+    "Battle Ritual",
+    "High Stamina",
+    "Adaptability",
+    "Dedicated"
+   ],
+   "cards": [
+    "Whirlwind",
+    "Get Back Up"
+   ],
+   "items": [
+    "Torch",
+    "50 ft of rope",
+    "Basic supplies",
+    "Handful of gold",
+    "Minor Health Potion",
+    "Sharpening stone"
+   ],
+   "txt": {
+    "role": "Warrior · steht vorne, schlägt hart ¦ Warrior · stands in front, hits hard",
+    "pron": "er ¦ he/him",
+    "look": "Großer Mann mit rasiertem Kopf, die alte Tabardfarbe der Abtei noch auf dem Kettenhemd. ¦ Tall man with a shaved head, the abbey's old tabard colours still on his chainmail.",
+    "bg": "Bram war der letzte Wächter der Abtei, bevor sie aufgegeben wurde. Er hat geschworen, die Gräber zu schützen. In der Nacht, als der Stein gestohlen wurde, war er in der Taverne. ¦ Bram was the abbey's last guard before it was abandoned. He swore to protect the graves. On the night the stone was stolen, he was at the tavern.",
+    "play": "Kurze Sätze, gerader Rücken. Er hält sich an Regeln, auch wenn es weh tut. ¦ Short sentences, straight back. He keeps to the rules, even when it hurts.",
+    "goal": "Leg den Stein mit eigenen Händen zurück. ¦ Put the stone back with your own hands.",
+    "conn": "Frag Selis: Warum hast du mir damals in der Bibliothek geholfen, obwohl ich nicht lesen konnte? ¦ Ask Selis: why did you help me in the library back then, even though I couldn't read?"
+   }
+  },
+  {
+   "n": "Selis",
+   "cls": "Wizard",
+   "sub": "School of Knowledge",
+   "anc": "Elf",
+   "com": "Loreborne",
+   "spell": "Knowledge",
+   "traits": {
+    "Agility": -1,
+    "Strength": 0,
+    "Finesse": 0,
+    "Instinct": 1,
+    "Presence": 1,
+    "Knowledge": 2
+   },
+   "evasion": 11,
+   "hp": 5,
+   "stress": 6,
+   "armor": 3,
+   "thr": [
+    7,
+    14
+   ],
+   "prof": 1,
+   "weapons": [
+    {
+     "n": "Greatstaff",
+     "t": "Knowledge",
+     "r": "Very Far",
+     "d": "1d6 mag",
+     "b": "Two-Handed",
+     "f": "Powerful"
+    }
+   ],
+   "armorN": "Leather Armor",
+   "armorF": "",
+   "exp": [
+    [
+     "Abbey Archivist",
+     2
+    ],
+    [
+     "Dead Languages",
+     2
+    ]
+   ],
+   "features": [
+    "Not This Time",
+    "Prestidigitation",
+    "Strange Patterns",
+    "Prepared",
+    "Adept",
+    "Quick Reactions",
+    "Celestial Trance",
+    "Well-Read"
+   ],
+   "cards": [
+    "Book of Illiat",
+    "Book of Ava",
+    "Rain of Blades"
+   ],
+   "items": [
+    "Torch",
+    "50 ft of rope",
+    "Basic supplies",
+    "Handful of gold",
+    "Minor Stamina Potion",
+    "Untranslated book"
+   ],
+   "txt": {
+    "role": "Wizard · Wissen, Zauber, Fernkampf ¦ Wizard · knowledge, spells, ranged",
+    "pron": "sie ¦ she/her",
+    "look": "Hagere Elfe mit Tintenflecken an den Fingern und einer Brille ohne Gläser. ¦ Gaunt elf with ink stains on her fingers and spectacles without lenses.",
+    "bg": "Selis hat dreißig Jahre die Chroniken der Abtei übersetzt. Sie weiß, was der Requiemstein ist, und sie weiß, wer unter der Abtei begraben liegt. Sie hat es niemandem erzählt. ¦ Selis spent thirty years translating the abbey's chronicles. She knows what the Requiem Stone is, and she knows who lies buried beneath the abbey. She has told no one.",
+    "play": "Leise, genau, korrigiert andere. Wenn sie Angst hat, zitiert sie Bücher. ¦ Quiet, precise, corrects others. When afraid, she quotes books.",
+    "goal": "Erfahre, warum der Ritter nie Ruhe fand. ¦ Learn why the knight never found rest.",
+    "conn": "Frag Corvin: Was hast du auf dem Friedhof gesucht, als ich dich letzten Winter dort sah? ¦ Ask Corvin: what were you looking for in the graveyard when I saw you there last winter?"
+   }
+  },
+  {
+   "n": "Corvin",
+   "cls": "Ranger",
+   "sub": "Wayfinder",
+   "anc": "Fungril",
+   "com": "Wildborne",
+   "spell": "Agility",
+   "traits": {
+    "Agility": 2,
+    "Strength": 0,
+    "Finesse": 1,
+    "Instinct": 1,
+    "Presence": -1,
+    "Knowledge": 0
+   },
+   "evasion": 12,
+   "hp": 6,
+   "stress": 6,
+   "armor": 3,
+   "thr": [
+    7,
+    14
+   ],
+   "prof": 1,
+   "weapons": [
+    {
+     "n": "Shortbow",
+     "t": "Agility",
+     "r": "Far",
+     "d": "1d6+3 phy",
+     "b": "Two-Handed",
+     "f": ""
+    }
+   ],
+   "armorN": "Leather Armor",
+   "armorF": "",
+   "exp": [
+    [
+     "Grave Tracker",
+     2
+    ],
+    [
+     "Woods at Night",
+     2
+    ]
+   ],
+   "features": [
+    "Hold Them Off",
+    "Ranger's Focus",
+    "Ruthless Predator",
+    "Path Forward",
+    "Fungril Network",
+    "Death Connection",
+    "Lightfoot"
+   ],
+   "cards": [
+    "Gifted Tracker",
+    "Vicious Entangle"
+   ],
+   "items": [
+    "Torch",
+    "50 ft of rope",
+    "Basic supplies",
+    "Handful of gold",
+    "Minor Health Potion",
+    "Broken compass"
+   ],
+   "txt": {
+    "role": "Ranger · Spuren, Fernkampf, ein Ziel nach dem anderen ¦ Ranger · tracks, ranged, one target at a time",
+    "pron": "er ¦ he/him",
+    "look": "Ein Fungril mit pilzartigem Hut in Moosgrün, der Bogen mit Flechten umwickelt. ¦ A fungril with a mushroom-like cap in moss green, his bow wrapped in lichen.",
+    "bg": "Corvin spricht mit den Toten, wenn sie frisch sind, wie alle Fungril. Seit drei Nächten antworten auch die alten. Sie sagen alle dasselbe: Er ist wach. ¦ Corvin speaks with the dead when they are fresh, like all fungril. For three nights the old ones have answered too. They all say the same thing: he is awake.",
+    "play": "Ruhig, schaut zuerst, redet dann. Behandelt Tote mit Respekt, Lebende mit Misstrauen. ¦ Calm, looks first, talks later. Treats the dead with respect, the living with suspicion.",
+    "goal": "Bring die Toten wieder zum Schweigen, ohne sie zu zerstören, wo es geht. ¦ Make the dead silent again, without destroying them where you can.",
+    "conn": "Frag Maren: Warum riechst du immer nach Rauch, auch wenn kein Feuer brennt? ¦ Ask Maren: why do you always smell of smoke, even when no fire is burning?"
+   }
+  },
+  {
+   "n": "Maren",
+   "cls": "Sorcerer",
+   "sub": "Elemental Origin",
+   "anc": "Infernis",
+   "com": "Highborne",
+   "spell": "Instinct",
+   "traits": {
+    "Agility": 0,
+    "Strength": -1,
+    "Finesse": 1,
+    "Instinct": 2,
+    "Presence": 1,
+    "Knowledge": 0
+   },
+   "evasion": 11,
+   "hp": 6,
+   "stress": 6,
+   "armor": 3,
+   "thr": [
+    6,
+    12
+   ],
+   "prof": 1,
+   "weapons": [
+    {
+     "n": "Dualstaff",
+     "t": "Instinct",
+     "r": "Far",
+     "d": "1d6+3 mag",
+     "b": "Two-Handed",
+     "f": ""
+    }
+   ],
+   "armorN": "Gambeson Armor",
+   "armorF": "Flexible",
+   "exp": [
+    [
+     "Noble Manners",
+     2
+    ],
+    [
+     "Living Flame",
+     2
+    ]
+   ],
+   "features": [
+    "Volatile Magic",
+    "Arcane Sense",
+    "Minor Illusion",
+    "Channel Raw Power",
+    "Elementalist",
+    "Fearless",
+    "Dread Visage",
+    "Privilege"
+   ],
+   "cards": [
+    "Unleash Chaos",
+    "Rune Ward"
+   ],
+   "items": [
+    "Torch",
+    "50 ft of rope",
+    "Basic supplies",
+    "Handful of gold",
+    "Minor Stamina Potion",
+    "Family heirloom"
+   ],
+   "txt": {
+    "role": "Sorcerer · Feuer, roher Schaden ¦ Sorcerer · fire, raw damage",
+    "pron": "sie ¦ she/her",
+    "look": "Infernis mit kleinen Hörnern, rotem Samtmantel und Augen, die bei Wut glimmen. ¦ Infernis with small horns, a red velvet coat and eyes that glow when angry.",
+    "bg": "Maren ist die Tochter der Gutsherrin von Ashgrove. Ihre Familie hat die Abtei einst gestiftet und dann verfallen lassen. Sie hält das für ihre Schuld, obwohl sie damals noch nicht geboren war. ¦ Maren is the daughter of Ashgrove's lady of the manor. Her family once founded the abbey and then let it decay. She feels it is her fault, though she wasn't born yet.",
+    "play": "Elegant, spitz, ungeduldig. Sie lässt Feuer sprechen, wenn Worte nicht reichen. ¦ Elegant, sharp, impatient. She lets fire speak when words aren't enough.",
+    "goal": "Mach den Namen deiner Familie wieder gut. ¦ Redeem your family's name.",
+    "conn": "Frag Bram: Warum hast du mich nie verraten, als du mich nachts in der Abtei gesehen hast? ¦ Ask Bram: why didn't you give me away when you saw me in the abbey at night?"
+   }
+  }
+ ],
+ "feat": {
+  "No Mercy": "Hope-Fähigkeit: 3 Hope ausgeben für +1 auf Angriffswürfe bis zur nächsten Rast. ¦ Hope feature: spend 3 Hope for +1 to attack rolls until your next rest.",
+  "Attack of Opportunity": "Klassenfähigkeit. Will ein Gegner in Melee-Reichweite weg, Reaktionswurf gegen seine Difficulty. Erfolg: ein Effekt, Krit: zwei. Er bleibt stehen, nimmt Schaden deiner Hauptwaffe, oder du bewegst dich mit. ¦ Class feature. When an adversary in Melee range tries to leave, make a reaction roll against its Difficulty. Success: one effect, crit: two. It can't move, takes your primary weapon's damage, or you move with it.",
+  "Combat Training": "Klassenfähigkeit. Du ignorierst Burden bei Waffen. Bei physischem Schaden +Stufe auf den Schadenswurf (+1). ¦ Class feature. You ignore burden on weapons. On physical damage, add your level to the damage roll (+1).",
+  "Courage": "Unterklasse. Wenn du einen Wurf mit Fear verfehlst, bekommst du 1 Hope. ¦ Subclass. When you fail a roll with Fear, you gain a Hope.",
+  "Battle Ritual": "Unterklasse (einmal pro Long Rest). Vor etwas sehr Gefährlichem beschreibst du dein Ritual: 2 Stress heilen und 2 Hope bekommen. ¦ Subclass (once per long rest). Before something incredibly dangerous, describe your ritual: clear 2 Stress and gain 2 Hope.",
+  "Not This Time": "Hope-Fähigkeit: 3 Hope ausgeben, damit ein Gegner in Far-Reichweite einen Angriffs- oder Schadenswurf wiederholt. ¦ Hope feature: spend 3 Hope to force an adversary within Far range to reroll an attack or damage roll.",
+  "Prestidigitation": "Klassenfähigkeit. Harmlose kleine Zaubereffekte nach Belieben: Licht, Geruch, Farbe ändern, Kleinigkeiten reparieren. ¦ Class feature. Harmless small magic effects at will: light, smell, change colour, mend small things.",
+  "Strange Patterns": "Klassenfähigkeit. Wähle eine Zahl von 1–12. Zeigt ein Duality-Würfel sie, bekommst du 1 Hope oder heilst 1 Stress. ¦ Class feature. Pick a number 1–12. When a Duality Die shows it, gain a Hope or clear a Stress.",
+  "Prepared": "Unterklasse. Eine zusätzliche Domain-Karte deiner Stufe (hier Rain of Blades). ¦ Subclass. One additional domain card of your level (here Rain of Blades).",
+  "Adept": "Unterklasse. Beim Einsatz einer Experience darfst du 1 Stress statt 1 Hope markieren und verdoppelst dann den Bonus. ¦ Subclass. When you utilize an Experience you may mark a Stress instead of spending a Hope, and then double the modifier.",
+  "Hold Them Off": "Hope-Fähigkeit: Nach einem erfolgreichen Waffenangriff 3 Hope ausgeben, um denselben Wurf gegen zwei weitere Gegner in Reichweite zu nutzen. ¦ Hope feature: after a successful weapon attack, spend 3 Hope to use the same roll against two more adversaries in range.",
+  "Ranger's Focus": "Klassenfähigkeit. 1 Hope ausgeben und angreifen. Bei Erfolg wird das Ziel dein Fokus: Du weißt immer, wo es ist; dein Schaden lässt es Stress markieren; bei einem Fehlschlag gegen es darfst du den Fokus beenden und neu würfeln. ¦ Class feature. Spend a Hope and attack. On a success the target becomes your Focus: you always know where it is; your damage makes it mark a Stress; on a failed attack against it you may end the Focus to reroll.",
+  "Ruthless Predator": "Unterklasse. Beim Schadenswurf 1 Stress markieren für +1 Proficiency. Schwerer Schaden lässt das Ziel Stress markieren. ¦ Subclass. On a damage roll, mark a Stress for +1 Proficiency. Severe damage makes the target mark a Stress.",
+  "Path Forward": "Unterklasse. Zu einem bekannten Ort findest du immer den kürzesten Weg. ¦ Subclass. You always find the shortest path to a place you've been.",
+  "Fungril Network": "Abstammung. Instinct-Wurf (12), um über jede Entfernung mit anderen Fungril zu sprechen. ¦ Ancestry. Instinct roll (12) to speak with other fungril across any distance.",
+  "Death Connection": "Abstammung. An einer frischen Leiche 1 Stress markieren, um eine Erinnerung zu einem Gefühl deiner Wahl zu erfahren. ¦ Ancestry. Touching a recently dead corpse, mark a Stress to learn one memory tied to an emotion of your choice.",
+  "Lightfoot": "Gemeinschaft. Deine Bewegung ist lautlos: Vorteil, um dich ungehört zu bewegen. ¦ Community. Your movement is silent: advantage on rolls to move unheard.",
+  "Volatile Magic": "Hope-Fähigkeit: 3 Hope ausgeben, um beliebig viele Schadenswürfel eines magischen Angriffs neu zu würfeln. ¦ Hope feature: spend 3 Hope to reroll any number of damage dice on a magic attack.",
+  "Arcane Sense": "Klassenfähigkeit. Du spürst magische Wesen und Gegenstände in Close-Reichweite. ¦ Class feature. You sense magical people and objects within Close range.",
+  "Minor Illusion": "Klassenfähigkeit. Spellcast-Wurf (10): eine kleine sichtbare Illusion bis zu deiner Größe in Close-Reichweite. ¦ Class feature. Spellcast roll (10): a small visual illusion up to your size within Close range.",
+  "Channel Raw Power": "Klassenfähigkeit (einmal pro Long Rest). Lege eine Domain-Karte in den Vault: Hope gleich ihrer Stufe, oder ein Schadenszauber bekommt +2× Stufe. ¦ Class feature (once per long rest). Place a domain card in your vault: gain Hope equal to its level, or a damage spell gets +2× its level.",
+  "Elementalist": "Unterklasse (Feuer). Harmlose Feuereffekte nach Belieben. 1 Hope ausgeben und beschreiben, wie das Feuer hilft: +2 auf den Wurf oder +3 Schaden. ¦ Subclass (fire). Harmless fire effects at will. Spend a Hope and describe how fire helps: +2 to the roll or +3 damage.",
+  "Fearless": "Abstammung. Bei einem Wurf mit Fear darfst du 2 Stress markieren, um daraus einen Wurf mit Hope zu machen. ¦ Ancestry. On a roll with Fear you may mark 2 Stress to turn it into a roll with Hope.",
+  "Dread Visage": "Abstammung. Vorteil beim Einschüchtern feindlicher Wesen. ¦ Ancestry. Advantage on rolls to intimidate hostile creatures.",
+  "Privilege": "Gemeinschaft. Vorteil beim Umgang mit Adel, Preisverhandlungen oder wenn du deinen Ruf einsetzt. ¦ Community. Advantage when consorting with nobles, negotiating prices or leveraging your reputation."
+ },
+ "cards": {
+  "Whirlwind": "Blade-Fähigkeit, Stufe 1. Nach einem erfolgreichen Angriff in Very Close: 1 Hope ausgeben, um alle anderen Ziele in Very Close ebenfalls anzugreifen (halber Schaden). ¦ Blade ability, level 1. After a successful attack within Very Close: spend a Hope to use it against all other targets within Very Close (half damage).",
+  "Get Back Up": "Blade-Fähigkeit, Stufe 1. Bei schwerem Schaden 1 Stress markieren, um ihn eine Stufe zu senken. ¦ Blade ability, level 1. When you take Severe damage, mark a Stress to reduce it by one threshold.",
+  "Book of Illiat": "Codex-Grimoire, Stufe 1. Slumber: Spellcast gegen ein Ziel in Very Close, es schläft bis zum nächsten Schaden. Arcane Barrage (einmal pro Rast): beliebig viele Hope ausgeben, so viele W6 magischer Schaden in Close. Telepathy: 1 Hope für eine Gedankenverbindung. ¦ Codex grimoire, level 1. Slumber: Spellcast against a target within Very Close, it sleeps until damaged. Arcane Barrage (once per rest): spend any Hope, that many d6 magic damage within Close. Telepathy: spend a Hope for a mental link.",
+  "Book of Ava": "Codex-Grimoire, Stufe 1. Power Push: Spellcast gegen Ziel in Melee, zurück auf Far, W10+2 magisch. Tava's Armor: 1 Hope, ein Ziel bekommt +1 Armor bis zur Rast. Ice Spike: Spellcast (12), Eisspeer in Far, W6 physisch. ¦ Codex grimoire, level 1. Power Push: Spellcast against a target in Melee, knocked to Far, d10+2 magic. Tava's Armor: spend a Hope, a target gets +1 armor until rest. Ice Spike: Spellcast (12), ice spike within Far, d6 physical.",
+  "Gifted Tracker": "Sage-Fähigkeit, Stufe 1. Beim Verfolgen beliebig viele Hope ausgeben und so viele Fragen stellen (Richtung, wann, was, wie viele). Gegen verfolgte Wesen +1 Evasion. ¦ Sage ability, level 1. While tracking, spend any Hope and ask that many questions (direction, when, what, how many). +1 evasion against creatures you tracked.",
+  "Vicious Entangle": "Sage-Zauber, Stufe 1. Spellcast gegen Ziel in Far: Wurzeln, 1W8+1 physisch und Restrained. 1 Hope: ein weiterer Gegner in Very Close wird ebenfalls Restrained. ¦ Sage spell, level 1. Spellcast against a target within Far: roots, 1d8+1 physical and Restrained. Spend a Hope: another adversary within Very Close is also Restrained.",
+  "Unleash Chaos": "Arcana-Zauber, Stufe 1. Zu Sitzungsbeginn Marker gleich deinem Spellcast-Trait (2). Spellcast gegen Ziel in Far, beliebig viele Marker ausgeben: so viele W10 magischer Schaden. 1 Stress füllt die Marker wieder auf. ¦ Arcana spell, level 1. At session start, tokens equal to your Spellcast trait (2). Spellcast against a target within Far, spend any tokens: that many d10 magic damage. Mark a Stress to refill.",
+  "Rune Ward": "Arcana-Zauber, Stufe 1. Ein persönliches Schmuckstück wird zum Schutz. Der Halter kann 1 Hope ausgeben, um eingehenden Schaden um 1W8 zu senken. Bei einer 8 ist die Kraft bis zur Rast verbraucht. ¦ Arcana spell, level 1. A personal trinket becomes a ward. Its holder can spend a Hope to reduce incoming damage by 1d8. On an 8 its power ends until your next rest."
+ },
+ "items": {
+  "Sharpening stone": "Klassengegenstand. Brams Wetzstein, mit dem Wappen der Abtei. ¦ Class item. Bram's whetstone, bearing the abbey's crest.",
+  "Untranslated book": "Klassengegenstand. Die letzte Chronik der Abtei, halb übersetzt. ¦ Class item. The abbey's last chronicle, half translated.",
+  "Broken compass": "Klassengegenstand. Zeigt nicht nach Norden, sondern zum nächsten Grab. ¦ Class item. Points not north but to the nearest grave.",
+  "Family heirloom": "Klassengegenstand. Ein Siegelring mit dem Stifterwappen der Abtei. ¦ Class item. A signet ring bearing the abbey founder's crest.",
+  "Holy Water": "Einmal: auf einen Untoten werfen (Close), er markiert 1 HP und 1 Stress. ¦ Once: throw at an undead (Close), it marks 1 HP and 1 Stress.",
+  "Sexton's Lantern": "Solange die Laterne brennt, können Skeleton Dredges in Close-Reichweite nicht Play Dead nutzen; Untote haben Nachteil, dich zu überraschen. ¦ While it burns, undead can't surprise its bearer and the party; the bearer has advantage on rolls to spot hidden undead.",
+  "Aldric's Seal": "Das Siegel des Ritters. Wer es Sir Aldric zeigt, darf einmal einen Presence-Wurf (14) machen: Bei Erfolg hält er eine Runde inne. ¦ The knight's seal. Whoever shows it to Sir Aldric may make one Presence roll (14): on a success he pauses for a round.",
+  "Grave Dirt": "Einmal: in Close-Reichweite streuen. Alle Minions dort sind sofort besiegt. ¦ Once: scatter within Close range. All minions there are defeated at once."
+ },
+ "acts": [
+  {
+   "t": "Ashgrove nach Mitternacht ¦ Ashgrove after Midnight",
+   "kind": "story",
+   "read": [
+    "Seit drei Nächten klopft es an die Türen von Ashgrove. Nicht laut, nur höflich. Wer öffnet, sieht niemanden, nur frische Erde auf der Schwelle. ¦ For three nights there has been knocking on the doors of Ashgrove. Not loud, just polite. Whoever opens sees no one, only fresh earth on the threshold.",
+    "Letzte Nacht hat die alte Wirtin aufgemacht. Heute Morgen fand man nur ihren Schal. Und auf dem Hügel über dem Dorf brennt in der verlassenen Abtei ein Licht. ¦ Last night the old innkeeper opened. This morning they found only her shawl. And on the hill above the village, a light burns in the abandoned abbey."
+   ],
+   "steps": [
+    "Gib jedem Spieler seinen Bogen und lass ihn fünf Minuten lesen. Erklär nur drei Dinge: die zwei W12, Hope und die Experiences. ¦ Give every player their sheet and five minutes to read. Explain only three things: the two d12s, Hope, and Experiences.",
+    "Jeder stellt seinen Charakter in zwei Sätzen vor und stellt dann seine Verbindungsfrage. ¦ Everyone introduces their character in two sentences, then asks their connection question.",
+    "Lies den Text vor und frag: Was tut ihr? Lass Stille zu. ¦ Read the text aloud and ask: what do you do? Allow silence.",
+    "Der Totengräber Hob weiß, dass jemand den Requiemstein aus der Gruft gestohlen hat: einen schwarzen Stein, der die Toten schlafen ließ. Er sagt es nur, wenn man ihm nicht droht. ¦ Hob the gravedigger knows someone stole the Requiem Stone from the crypt: a black stone that kept the dead asleep. He only says so if not threatened.",
+    "Drei Entscheidungen unten. Würfe sind nur nötig, um etwas herauszufinden. ¦ Three decisions below. Rolls are only needed to find things out."
+   ],
+   "npcs": [
+    [
+     "Hob, der Totengräber ¦ Hob the gravedigger",
+     "Alt, abergläubisch, ehrlich. Weiß vom Stein und dass die Grabräuberin Nell Varro ihn gestohlen hat, um ihn in der Stadt zu verkaufen. ¦ Old, superstitious, honest. Knows about the stone and that the grave robber Nell Varro stole it to sell in the city."
+    ],
+    [
+     "Nell Varro ¦ Nell Varro",
+     "Grabräuberin, sitzt im Keller der Taverne und zittert. Sie hat den Stein zurückgebracht und es nicht geschafft: Etwas in der Gruft hat sie gesehen. Hat noch den Stein. ¦ Grave robber, sits in the tavern cellar shaking. She tried to bring the stone back and failed: something in the crypt saw her. Still has the stone."
+    ],
+    [
+     "Lady Ashgrove ¦ Lady Ashgrove",
+     "Marens Mutter. Will den Skandal vertuschen. Bietet Gold, wenn niemand erfährt, dass die Familie die Abtei verfallen ließ. ¦ Maren's mother. Wants to hush up the scandal. Offers gold if no one learns the family let the abbey decay."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Wie finden sie den Stein? ¦ How do they find the stone?",
+     "opts": [
+      {
+       "l": "Hob ausfragen ¦ Question Hob",
+       "e": "Er führt sie zu Nell und gibt Bram Weihwasser mit. ¦ He leads them to Nell and gives Bram holy water.",
+       "fx": [
+        [
+         "Bram",
+         "+item",
+         "Holy Water"
+        ],
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Corvin befragt den Schal der Wirtin ¦ Corvin questions the innkeeper's shawl",
+       "e": "Death Connection: Angst, Erde, ein Ritter, der sich verbeugt. ¦ Death Connection: fear, earth, a knight who bows.",
+       "fx": [
+        [
+         "Corvin",
+         "stress",
+         1
+        ],
+        [
+         "mod",
+         "The party knows Sir Aldric is a knight bound by honour: they may try to talk to him before the final fight. ¦ Die Gruppe weiß, dass Sir Aldric ein ehrgebundener Ritter ist: Sie dürfen vor dem finalen Kampf versuchen, mit ihm zu reden."
+        ]
+       ]
+      },
+      {
+       "l": "Lady Ashgrove zur Rede stellen ¦ Confront Lady Ashgrove",
+       "e": "Sie gibt Maren das Familiensiegel des Ritters, damit sie schweigt. ¦ She gives Maren the knight's family seal so she'll keep quiet.",
+       "fx": [
+        [
+         "Maren",
+         "+item",
+         "Aldric's Seal"
+        ],
+        [
+         "fear",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Nell hat den Stein, aber sie will nicht mit. ¦ Nell has the stone, but she won't come.",
+     "opts": [
+      {
+       "l": "Sie mitnehmen ¦ Take her along",
+       "e": "Sie kennt den Weg durch die Gruft, aber sie zittert. ¦ She knows the way through the crypt, but she shakes.",
+       "fx": [
+        [
+         "mod",
+         "Act II: Nell shows a side passage: the party may skip the Collapsing Stairs. ¦ Akt II: Nell zeigt einen Seitengang: Die Gruppe darf die Einsturztreppe auslassen."
+        ],
+        [
+         "all",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Nur den Stein nehmen ¦ Take only the stone",
+       "e": "Sie gibt ihn gern her. Er ist eiskalt. ¦ She gives it up gladly. It is ice cold.",
+       "fx": [
+        [
+         "cd",
+         "seal",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Sie den Stein selbst zurücklegen lassen ¦ Make her return it herself",
+       "e": "Gerechtigkeit, aber sie ist eine Last. ¦ Justice, but she is a burden.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ],
+        [
+         "foe",
+         "+",
+         "Shambling Zombie"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Wann brechen sie auf? ¦ When do they set out?",
+     "opts": [
+      {
+       "l": "Sofort, im Dunkeln ¦ At once, in the dark",
+       "e": "Kein Schlaf, aber der Ritter ist noch nicht ganz wach. ¦ No sleep, but the knight isn't fully awake yet.",
+       "fx": [
+        [
+         "cd",
+         "wake",
+         1
+        ],
+        [
+         "all",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Bei Tagesanbruch ¦ At dawn",
+       "e": "Ausgeruht, aber es klopft noch einmal an jede Tür. ¦ Rested, but the knocking comes once more at every door.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ],
+        [
+         "cd",
+         "wake",
+         -1
+        ]
+       ]
+      },
+      {
+       "l": "Erst die Dorfbewohner in die Kirche bringen ¦ First bring the villagers into the chapel",
+       "e": "Der Totengräber gibt ihnen seine Laterne zum Dank. ¦ The gravedigger gives them his lantern in thanks.",
+       "fx": [
+        [
+         "Corvin",
+         "+item",
+         "Sexton's Lantern"
+        ],
+        [
+         "fear",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "cds": []
+  },
+  {
+   "t": "Der Weg hinab ¦ The Way Down",
+   "kind": "story",
+   "read": [
+    "Die Abtei ist eine Ruine aus grauem Stein, halb von Efeu verschluckt. Hinter dem Altar führt eine Treppe nach unten. Von unten kommt kalte Luft und ein Geräusch wie Knochen, die aneinander reiben. ¦ The abbey is a ruin of grey stone, half swallowed by ivy. Behind the altar a staircase leads down. Cold air rises from below, and a sound like bones rubbing together.",
+    "Die Stufen sind alt. Einige fehlen. Und unten, zwischen den Gräbern, bewegt sich etwas. ¦ The steps are old. Some are missing. And below, between the graves, something moves."
+   ],
+   "steps": [
+    "Dieser Akt bringt Countdowns bei. Steigen sie die Einsturztreppe hinab, starte einen Progress-Countdown bei 4 (Tracker rechts). Erfolg mit Hope −2, mit Fear −1, Krit −3, Fehlschlag 0. ¦ This act teaches countdowns. If they climb down the Collapsing Stairs, start a progress countdown at 4 (tracker on the right). Success with Hope −2, with Fear −1, crit −3, failure 0.",
+    "Bei einem Fehlschlag mit Fear darfst du 1 Fear ausgeben: Stufen brechen, der Charakter fällt (1W6 Schaden) und landet zwischen 3 Skeleton Dredges. ¦ On a failure with Fear you may spend a Fear: steps break, the character falls (1d6 damage) and lands among 3 Skeleton Dredges.",
+    "Unten wartet ein kleiner Kampf: 4 Skeleton Dredges und 1 Skeleton Warrior. Nutze ihn, um Angriff und Schaden zu üben (Ansicht Regeln). ¦ Below waits a small fight: 4 Skeleton Dredges and 1 Skeleton Warrior. Use it to practise attacks and damage (Rules view).",
+    "Wenn sie rasten wollen, erklär die Short Rest: zwei Downtime Moves pro Spieler, du bekommst 1W4 Fear. ¦ If they want to rest, explain the short rest: two downtime moves per player, you gain 1d4 Fear."
+   ],
+   "npcs": [
+    [
+     "Bruder Tam ¦ Brother Tam",
+     "Ein Geist, ein Mönch, der beim Einsturz starb. Freundlich, verwirrt, hält die Gruppe für Novizen. Weiß, wo der Stein hingehört. ¦ A ghost, a monk who died in the collapse. Friendly, confused, takes the party for novices. Knows where the stone belongs."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Wie kommen sie hinunter? ¦ How do they get down?",
+     "opts": [
+      {
+       "l": "Die Einsturztreppe ¦ The Collapsing Stairs",
+       "e": "Bringt den Progress-Countdown bei (4). Gefährlich, aber direkt. ¦ Teaches the progress countdown (4). Dangerous but direct.",
+       "fx": [
+        [
+         "mod",
+         "Run the Collapsing Stairs: progress countdown 4, falls on failures with Fear. ¦ Einsturztreppe spielen: Progress-Countdown 4, Stürze bei Fehlschlägen mit Fear."
+        ]
+       ]
+      },
+      {
+       "l": "Nells Seitengang (nur mit Nell) ¦ Nell's side passage (only with Nell)",
+       "e": "Eng und dunkel, aber sicher. ¦ Narrow and dark, but safe.",
+       "fx": [
+        [
+         "all",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Am Seil durch den Brunnen ¦ Down the well on a rope",
+       "e": "Langsam. Der Ritter hat mehr Zeit zu erwachen. ¦ Slow. The knight has more time to wake.",
+       "fx": [
+        [
+         "cd",
+         "wake",
+         -1
+        ],
+        [
+         "fear",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Bruder Tam bittet sie, ihn zu begraben. Seine Knochen liegen unter dem Schutt. ¦ Brother Tam asks them to bury him. His bones lie under the rubble.",
+     "opts": [
+      {
+       "l": "Ausgraben und segnen ¦ Dig out and bless",
+       "e": "Er dankt und verrät ihnen ein altes Lied, das die Toten beruhigt. ¦ He thanks them and teaches them an old song that calms the dead.",
+       "fx": [
+        [
+         "cd",
+         "seal",
+         -1
+        ],
+        [
+         "all",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Versprechen, später wiederzukommen ¦ Promise to come back later",
+       "e": "Er glaubt ihnen. Das tut weh. ¦ He believes them. That hurts.",
+       "fx": [
+        [
+         "Bram",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Ihn nach dem Ritter fragen ¦ Ask him about the knight",
+       "e": "Sir Aldric starb, als er die Abtei verteidigte. Man begrub ihn ohne sein Schwert. ¦ Sir Aldric died defending the abbey. They buried him without his sword.",
+       "fx": [
+        [
+         "Selis",
+         "hope",
+         2
+        ],
+        [
+         "foe",
+         "-",
+         "Skeleton Warrior"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "cds": [
+    "stairs"
+   ]
+  },
+  {
+   "t": "Das Beinhaus ¦ The Ossuary",
+   "kind": "story",
+   "read": [
+    "Die Wände des Beinhauses sind aus Schädeln gebaut, säuberlich gestapelt, jeder mit einem Namen. In der Mitte steht ein leerer Sockel, wo der Stein lag. ¦ The ossuary's walls are built of skulls, neatly stacked, each with a name. In the middle stands an empty pedestal where the stone once lay.",
+    "Dahinter, auf einem steinernen Sarg, sitzt ein Skelett in rostiger Rüstung. Es hebt den Kopf. ¦ Behind it, on a stone coffin, sits a skeleton in rusted armour. It raises its head."
+   ],
+   "steps": [
+    "Sir Aldric ist ein Skeleton Knight. Er greift erst an, wenn jemand den Sockel erreicht. Gib Zeit zum Reden und Vorbereiten. ¦ Sir Aldric is a Skeleton Knight. He only attacks when someone reaches the pedestal. Give time to talk and prepare.",
+    "Wer mit ihm reden will (nur mit dem Hinweis aus Akt I oder dem Siegel): Presence-Wurf. Er antwortet in einer alten Sprache, Selis versteht ihn. ¦ Whoever wants to talk with him (only with the hint from act I or the seal): Presence roll. He answers in an old tongue that Selis understands.",
+    "Drei Entscheidungen, dann direkt Akt IV. ¦ Three decisions, then straight to act IV."
+   ],
+   "npcs": [
+    [
+     "Sir Aldric ¦ Sir Aldric",
+     "Skeleton Knight. Er will sein Schwert zurück und dass niemand die Abtei je wieder vergisst. Der Stein hielt ihn im Schlaf, aber nicht in Frieden. ¦ Skeleton Knight. He wants his sword back and for no one to forget the abbey again. The stone kept him asleep, but not at peace."
+    ]
+   ],
+   "choices": [
+    {
+     "q": "Sein Schwert hängt als Trophäe in Lady Ashgroves Halle. Was versprechen sie? ¦ His sword hangs as a trophy in Lady Ashgrove's hall. What do they promise?",
+     "opts": [
+      {
+       "l": "Maren schwört, es zurückzubringen ¦ Maren swears to bring it back",
+       "e": "Er glaubt einer Ashgrove nicht ganz, aber er zögert. ¦ He doesn't fully believe an Ashgrove, but he hesitates.",
+       "fx": [
+        [
+         "foe",
+         "-",
+         "Skeleton Archer"
+        ],
+        [
+         "Maren",
+         "stress",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Nichts, sie kämpfen ¦ Nothing, they fight",
+       "e": "Er steht auf. ¦ He stands up.",
+       "fx": [
+        [
+         "fear",
+         2
+        ]
+       ]
+      },
+      {
+       "l": "Lügen ¦ Lie",
+       "e": "Er merkt es. Untote merken so etwas. ¦ He notices. The dead notice such things.",
+       "fx": [
+        [
+         "mod",
+         "Sir Aldric starts the fight with the spotlight and gains +1 to his first attack. ¦ Sir Aldric beginnt den Kampf mit dem Spotlight und bekommt +1 auf seinen ersten Angriff."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Die Schädel an den Wänden flüstern. ¦ The skulls on the walls whisper.",
+     "opts": [
+      {
+       "l": "Corvin hört zu ¦ Corvin listens",
+       "e": "Sie verraten, wo die Archers stehen. ¦ They reveal where the archers stand.",
+       "fx": [
+        [
+         "mod",
+         "The party knows where the Skeleton Archers stand: no Arrows from the Dark at the start of the fight. ¦ Die Gruppe weiß, wo die Skeleton Archers stehen: kein „Pfeile aus dem Dunkel“ zu Beginn des Kampfes."
+        ]
+       ]
+      },
+      {
+       "l": "Maren verbrennt sie ¦ Maren burns them",
+       "e": "Sie schreien und verstummen. Der Ritter auch, vor Zorn. ¦ They scream and fall silent. So does the knight, in rage.",
+       "fx": [
+        [
+         "foe",
+         "-",
+         "Skeleton Dredge"
+        ],
+        [
+         "foe",
+         "-",
+         "Skeleton Dredge"
+        ],
+        [
+         "fear",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Grabeserde einsammeln ¦ Collect grave dirt",
+       "e": "Bram füllt sich einen Beutel. ¦ Bram fills a pouch.",
+       "fx": [
+        [
+         "Bram",
+         "+item",
+         "Grave Dirt"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Wer trägt den Stein zum Sockel? ¦ Who carries the stone to the pedestal?",
+     "opts": [
+      {
+       "l": "Bram ¦ Bram",
+       "e": "Sein Schwur. ¦ His oath.",
+       "fx": [
+        [
+         "Bram",
+         "hope",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Selis ¦ Selis",
+       "e": "Sie kennt das Ritual. ¦ She knows the ritual.",
+       "fx": [
+        [
+         "cd",
+         "seal",
+         -1
+        ]
+       ]
+      },
+      {
+       "l": "Wer gerade nah dran ist ¦ Whoever is closest",
+       "e": "Flexibel, aber niemand ist vorbereitet. ¦ Flexible, but no one is prepared.",
+       "fx": []
+      }
+     ]
+    }
+   ],
+   "cds": []
+  },
+  {
+   "t": "Der Ritter von Ashgrove ¦ The Knight of Ashgrove",
+   "kind": "final",
+   "read": [
+    "Sir Aldric zieht ein rostiges Großschwert aus dem Sarg. Überall im Beinhaus klappern Knochen und setzen sich zusammen. ¦ Sir Aldric draws a rusted greatsword from the coffin. All through the ossuary bones rattle and assemble.",
+    "Der Sockel ist zehn Schritte entfernt. Zehn Schritte durch die Toten. ¦ The pedestal is ten steps away. Ten steps through the dead."
+   ],
+   "steps": [
+    "Aufbau: Sockel in die Mitte, Sir Aldric daneben, Skelette und Zombies ringsum. Alle Showdown-Modifikatoren rechts anwenden. ¦ Setup: pedestal in the middle, Sir Aldric beside it, skeletons and zombies around. Apply every showdown modifier on the right.",
+    "Drei Countdowns: Das Siegel erneuern (Progress), Der Ritter erwacht (Standard, −1 bei jedem Aktionswurf eines Charakters), Auferstehende Tote (Loop: bei 0 kommen 4 Rotted Zombies in Far-Reichweite, dann neu). ¦ Three countdowns: Renew the Seal (progress), The Knight Awakens (standard, −1 on every action roll a PC makes), Rising Dead (loop: at 0, 4 Rotted Zombies enter at Far range, then it resets).",
+    "Siegel erneuern: Ein Charakter am Sockel würfelt Knowledge oder Instinct (13). Der Wurf tickt den Progress-Countdown. Bei 0 schläft alles Tote ein. ¦ Renewing the seal: a PC at the pedestal rolls Knowledge or Instinct (13). The roll ticks the progress countdown. At 0 all the dead fall asleep.",
+    "Dein Zug: Wenn ein Charakter verfehlt oder mit Fear würfelt, nimm das Spotlight. Ein Gegner handelt, mit 1 Fear ein weiterer. Dann zurück: Was tut ihr? ¦ Your turn: when a PC fails or rolls with Fear, take the spotlight. One enemy acts, spend a Fear for another. Then hand it back: what do you do?",
+    "Gib Fear aus! 6 bis 12 Fear in diesem Kampf sind normal. Cut to the Bone einmal, Dig Two Graves wenn Aldric fällt. ¦ Spend Fear! 6 to 12 Fear in this fight is normal. Cut to the Bone once, Dig Two Graves when Aldric falls.",
+    "Markiert ein Charakter sein letztes HP, lies ihm die drei Death Moves aus dem Glossar vor. ¦ If a PC marks their last HP, read them the three death moves from the glossary."
+   ],
+   "npcs": [
+    [
+     "Sir Aldric ¦ Sir Aldric",
+     "Skeleton Knight. Kämpft ehrenhaft: greift nie jemanden an, der am Boden liegt, solange andere stehen. Wer ihm sein Siegel zeigt, kann ihn einmal anhalten. ¦ Skeleton Knight. Fights with honour: never attacks someone who is down while others stand. Whoever shows him his seal can stop him once."
+    ]
+   ],
+   "enc": {
+    "name": "Finaler Kampf im Beinhaus ¦ Final fight in the ossuary",
+    "foes": [
+     [
+      "Skeleton Knight",
+      1
+     ],
+     [
+      "Skeleton Archer",
+      2
+     ],
+     [
+      "Skeleton Warrior",
+      1
+     ],
+     [
+      "Skeleton Dredge",
+      4
+     ],
+     [
+      "Shambling Zombie",
+      1
+     ]
+    ],
+    "note": "Battle Points für 4 Charaktere: (3 × 4) + 2 = 14. Die Grundgruppe kostet 13; Auferstehende Tote bringen über die Zeit mehr. Entscheidungen aus Akt I–III haben Gegner hinzugefügt oder entfernt. ¦ Battle points for 4 PCs: (3 × 4) + 2 = 14. The base group costs 13; Rising Dead adds more over time. Decisions in acts I–III added or removed enemies."
+   },
+   "events": [
+    {
+     "tr": "Kampfbeginn, außer die Gruppe weiß, wo die Archers stehen ¦ Start of the fight, unless the party knows where the archers stand",
+     "n": "Pfeile aus dem Dunkel ¦ Arrows from the Dark",
+     "r": "Aus den Schädelnischen sirren Pfeile. ¦ Arrows hiss from the skull niches.",
+     "x": "Du bekommst 2 Fear, und das Spotlight geht sofort an einen Gegner. ¦ You gain 2 Fear and the spotlight goes straight to an enemy."
+    },
+    {
+     "tr": "Sir Aldric markiert sein erstes HP ¦ Sir Aldric marks his first HP",
+     "n": "Steht auf, Brüder ¦ Rise, Brothers",
+     "r": "Er schlägt das Schwert auf den Boden. Die Gräber öffnen sich. ¦ He strikes his sword on the floor. The graves open.",
+     "x": "Auferstehende Tote sofort −2. ¦ Rising Dead −2 at once."
+    },
+    {
+     "tr": "Das Siegel erneuern erreicht die Hälfte ¦ Renew the Seal reaches half",
+     "n": "Das Lied ¦ The Song",
+     "r": "Der Stein summt. Alle Toten bleiben einen Herzschlag lang stehen. ¦ The stone hums. All the dead freeze for a heartbeat.",
+     "x": "Alle Minions sind sofort besiegt. Sir Aldric markiert 1 Stress. ¦ All minions are defeated at once. Sir Aldric marks a Stress."
+    },
+    {
+     "tr": "Der Ritter erwacht erreicht 0 ¦ The Knight Awakens reaches 0",
+     "n": "Ganz wach ¦ Fully Awake",
+     "r": "Seine Augenhöhlen leuchten. Jetzt ist er wirklich da. ¦ His eye sockets glow. Now he is truly here.",
+     "x": "Sir Aldric bekommt +2 auf Angriffe und kann nicht mehr angehalten werden. Siegel erneuern braucht danach Difficulty 15. ¦ Sir Aldric gains +2 to attacks and can no longer be stopped. Renewing the seal now needs Difficulty 15."
+    },
+    {
+     "tr": "Das Siegel erneuern erreicht 0 ¦ Renew the Seal reaches 0",
+     "n": "Ruhe ¦ Rest",
+     "r": "Der Stein wird warm. Die Knochen fallen still in sich zusammen. ¦ The stone grows warm. The bones collapse silently.",
+     "x": "Alle Untoten sind besiegt. Sir Aldric kniet nieder. Der Kampf ist gewonnen. ¦ All undead are defeated. Sir Aldric kneels. The fight is won."
+    }
+   ],
+   "win": [
+    "Sir Aldric legt das Schwert auf den Sarg und sich daneben. Diesmal schläft er wirklich. ¦ Sir Aldric lays the sword on the coffin and himself beside it. This time he truly sleeps.",
+    "Als sie aus der Abtei treten, geht die Sonne auf. Im Dorf öffnet jemand eine Tür, und niemand klopft. ¦ As they step out of the abbey, the sun rises. In the village someone opens a door, and no one knocks."
+   ],
+   "cracked": [
+    "Der Stein liegt auf dem Sockel, aber er hat einen Riss. Die Toten schlafen, unruhig. ¦ The stone lies on the pedestal, but it is cracked. The dead sleep, uneasily.",
+    "In Ashgrove wird man noch lange die Türen verriegeln, wenn es nachts klopft. ¦ In Ashgrove people will bar their doors for a long time when there is knocking at night."
+   ],
+   "lose": [
+    "Sir Aldric steigt die Treppe hinauf, gefolgt von allen Toten der Abtei. ¦ Sir Aldric climbs the stairs, followed by all the dead of the abbey.",
+    "Am Morgen ist Ashgrove still. Auf jeder Schwelle liegt frische Erde. ¦ In the morning Ashgrove is silent. On every threshold lies fresh earth."
+   ],
+   "outs": {
+    "win": "Die Toten schlafen ¦ The dead sleep",
+    "cracked": "Stein zurück, aber gesprungen ¦ Stone returned, but cracked",
+    "lose": "Niederlage ¦ Defeat"
+   },
+   "after": "Frag jeden Spieler: Was tut dein Charakter am Morgen danach? Dann frag Maren, ob sie das Schwert wirklich zurückbringt. ¦ Ask each player: what does your character do the morning after? Then ask Maren whether she really brings the sword back.",
+   "cds": [
+    "seal",
+    "wake",
+    "rise"
+   ],
+   "addFoes": [
+    "Rotted Zombie",
+    "Skeleton Dredge"
+   ]
+  }
+ ],
+ "gmx": [
+  {
+   "wenn": [
+    [
+     "Die Spieler wollen direkt zur Abtei ¦ The players want to go straight to the abbey",
+     "Lass sie. Sie haben Nells Stein nicht: Ohne ihn ist Akt IV nicht zu gewinnen. Hob läuft ihnen nach und bringt ihn. ¦ Let them. They don't have Nell's stone: without it act IV can't be won. Hob runs after them and brings it."
+    ],
+    [
+     "Jemand will Nell bestrafen ¦ Someone wants to punish Nell",
+     "Sie wehrt sich nicht. Lass die Gruppe entscheiden, aber zeig ihre Angst. ¦ She doesn't resist. Let the group decide, but show her fear."
+    ],
+    [
+     "Die Spieler sind schüchtern ¦ The players are shy",
+     "Frag jeden direkt: Bram, was hast du in der Nacht des Diebstahls getrunken? ¦ Ask each one directly: Bram, what were you drinking the night of the theft?"
+    ]
+   ],
+   "dial": {
+    "leichter": [
+     "Hob gibt allen eine Flasche Weihwasser. ¦ Hob gives everyone a flask of holy water."
+    ],
+    "haerter": [
+     "Beim Aufbruch klopft es an der Tavernentür: 2 Rotted Zombies. ¦ As they leave, there is knocking at the tavern door: 2 Rotted Zombies."
+    ]
+   },
+   "desc": [
+    "Feuchter Nebel kriecht von der Abtei ins Tal. ¦ Damp fog creeps down from the abbey into the valley.",
+    "Die Erde auf den Schwellen ist kalt und riecht nach Weihrauch. ¦ The earth on the thresholds is cold and smells of incense.",
+    "In der Taverne stehen alle Stühle mit der Lehne zur Tür. ¦ In the tavern every chair stands with its back to the door."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Die Gruppe will den kleinen Kampf überspringen ¦ The group wants to skip the small fight",
+     "Gut, wenn sie sich anschleichen (Finesse oder Agility 12). Sonst folgen ihnen die Dredges in den finalen Kampf (+4 Dredges). ¦ Fine if they sneak past (Finesse or Agility 12). Otherwise the dredges follow them into the final fight (+4 dredges)."
+    ],
+    [
+     "Jemand fällt die Treppe hinunter ¦ Someone falls down the stairs",
+     "Mach es dramatisch, nicht tödlich. Unten ist es dunkel, und etwas klappert. ¦ Make it dramatic, not deadly. Below it is dark, and something rattles."
+    ]
+   ],
+   "dial": {
+    "leichter": [
+     "Bruder Tam zeigt einen sicheren Weg: Treppe nur 3. ¦ Brother Tam shows a safe path: stairs only 3."
+    ],
+    "haerter": [
+     "Im kleinen Kampf 2 Skeleton Warriors statt 1. ¦ In the small fight 2 Skeleton Warriors instead of 1."
+    ]
+   },
+   "desc": [
+    "Jede Stufe knirscht wie ein Knochen. ¦ Every step creaks like a bone.",
+    "Kerzenstümpfe in Nischen, manche noch warm. ¦ Candle stubs in niches, some still warm.",
+    "Unten ist die Luft so kalt, dass der Atem gefriert. ¦ Below the air is so cold your breath freezes."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Die Spieler wollen Aldric den Stein einfach geben ¦ The players want to simply give Aldric the stone",
+     "Er nimmt ihn nicht. Er will nicht schlafen, er will Gerechtigkeit. Erst das Schwert, dann Ruhe. ¦ He won't take it. He doesn't want sleep, he wants justice. First the sword, then rest."
+    ],
+    [
+     "Jemand berührt einen Schädel ¦ Someone touches a skull",
+     "Er flüstert einen Namen aus Ashgrove: einen lebenden. Gänsehaut, sonst nichts. ¦ It whispers a name from Ashgrove: a living one. Goosebumps, nothing else."
+    ]
+   ],
+   "dial": {
+    "leichter": [
+     "Aldric lässt sie einen Wurf lang vorbereiten: Alle bekommen 1 Hope. ¦ Aldric lets them prepare for one roll: everyone gains a Hope."
+    ],
+    "haerter": [
+     "Der Ritter erwacht startet 1 niedriger. ¦ The Knight Awakens starts 1 lower."
+    ]
+   },
+   "desc": [
+    "Jeder Schädel hat einen Namen, sauber eingeritzt. ¦ Every skull has a name, neatly carved.",
+    "Der leere Sockel ist das Einzige hier ohne Staub. ¦ The empty pedestal is the only thing here without dust.",
+    "Aldrics Rüstung ist voller alter Schwerthiebe, alle von vorne. ¦ Aldric's armour is full of old sword cuts, all from the front."
+   ]
+  },
+  {
+   "wenn": [
+    [
+     "Der Kampf ist zu leicht ¦ The fight is too easy",
+     "Gib Fear aus: Cut to the Bone gegen eine Gruppe, oder tick Auferstehende Tote herunter. ¦ Spend Fear: Cut to the Bone against a group, or tick Rising Dead down."
+    ],
+    [
+     "Ein Charakter steht kurz vor dem Tod ¦ A PC is about to die",
+     "Erinnere an Tränke und Hope. Aldric greift niemanden an, der am Boden liegt, solange andere stehen. ¦ Remind them of potions and Hope. Aldric doesn't attack anyone who is down while others stand."
+    ],
+    [
+     "Jemand rennt sofort zum Sockel ¦ Someone runs straight to the pedestal",
+     "Bester Plan! Aber jede Aktion am Sockel fehlt im Kampf, und Aldric weiß das. ¦ Best plan! But every action at the pedestal is missing from the fight, and Aldric knows it."
+    ],
+    [
+     "Die Spieler fragen, was Aldric tut ¦ The players ask what Aldric does",
+     "Er geht immer auf den, der am Sockel steht. Ehrenhaft, aber unerbittlich. ¦ He always goes for whoever stands at the pedestal. Honourable, but relentless."
+    ]
+   ],
+   "dial": {
+    "leichter": [
+     "Siegel erneuern startet bei 5. ¦ Renew the Seal starts at 5."
+    ],
+    "haerter": [
+     "Auferstehende Tote startet bei 3. ¦ Rising Dead starts at 3."
+    ]
+   },
+   "desc": [
+    "Knochen setzen sich zusammen wie Puzzleteile, die sich erinnern. ¦ Bones assemble like puzzle pieces that remember.",
+    "Aldrics Schwert pfeift, wenn es durch die Luft geht. ¦ Aldric's sword whistles as it cuts the air.",
+    "Der Stein glüht schwach, wenn ihn jemand berührt. ¦ The stone glows faintly when touched."
+   ]
+  }
+ ],
+ "cds": {
+  "seal": {
+   "n": "Das Siegel erneuern ¦ Renew the Seal",
+   "kind": "progress",
+   "start": 6,
+   "h": "Progress-Countdown. Ein Charakter am Sockel würfelt Knowledge oder Instinct (13). Erfolg mit Hope −2, mit Fear −1, Krit −3, Fehlschlag 0. Bei 0 schlafen alle Toten. ¦ Progress countdown. A PC at the pedestal rolls Knowledge or Instinct (13). Success with Hope −2, with Fear −1, crit −3, failure 0. At 0 all the dead sleep."
+  },
+  "wake": {
+   "n": "Der Ritter erwacht ¦ The Knight Awakens",
+   "kind": "standard",
+   "start": 8,
+   "auto": true,
+   "h": "Standard-Countdown: −1 bei jedem Aktionswurf eines Charakters. Bei 0 ist Aldric ganz wach. ¦ Standard countdown: −1 on every action roll a PC makes. At 0 Aldric is fully awake."
+  },
+  "rise": {
+   "n": "Auferstehende Tote ¦ Rising Dead",
+   "kind": "loop",
+   "start": 5,
+   "auto": true,
+   "h": "Loop-Countdown: −1 bei jedem Aktionswurf. Bei 0 kommen 4 Rotted Zombies in Far-Reichweite, dann neu. Endet, wenn das Siegel erneuert ist. ¦ Loop countdown: −1 on every action roll. At 0, 4 Rotted Zombies enter at Far range, then it resets. Stops when the seal is renewed."
+  },
+  "stairs": {
+   "n": "Einsturztreppe ¦ Collapsing Stairs",
+   "kind": "progress",
+   "start": 4,
+   "h": "Progress-Countdown für Akt II. Erfolg mit Hope −2, mit Fear −1, Krit −3. ¦ Progress countdown for act II. Success with Hope −2, with Fear −1, crit −3."
+  }
+ },
+ "foes": {
+  "Skeleton Knight": {
+   "type": "Bruiser",
+   "bp": 4,
+   "diff": 13,
+   "thr": "7/13",
+   "hp": 5,
+   "stress": 2,
+   "atk": 2,
+   "att": "Rusty Greatsword · Melee · 1d10+2 phy",
+   "exp": "",
+   "desc": "Ein großes gerüstetes Skelett mit riesiger Klinge. ¦ A large armored skeleton with a huge blade.",
+   "mot": "Die Lebenden niedermähen, Haut stehlen, Chaos säen. ¦ Cut down the living, steal skin, wreak havoc.",
+   "f": [
+    "Terrifying (passiv): Trifft der Knight, verlieren alle Charaktere in Close 1 Hope und du bekommst 1 Fear. ¦ Terrifying (passive): when the Knight hits, all PCs within Close lose a Hope and you gain a Fear.",
+    "Cut to the Bone (Aktion): 1 Stress markieren, Angriff gegen alle Ziele in Very Close. Getroffene nehmen 1W8+2 physisch und markieren 1 Stress. ¦ Cut to the Bone (action): mark a Stress to attack all targets within Very Close. Those hit take 1d8+2 physical and mark a Stress.",
+    "Dig Two Graves (Reaktion): Wird der Knight besiegt, greift er ein Ziel in Very Close an (bevorzugt seinen Bezwinger). Bei Erfolg 1W4+8 physisch und 1W4 Hope Verlust. ¦ Dig Two Graves (reaction): when defeated, the Knight attacks a target within Very Close (prioritising its killer). On a success 1d4+8 physical and the target loses 1d4 Hope."
+   ],
+   "name": "Sir Aldric (Skeleton Knight) ¦ Sir Aldric (Skeleton Knight)"
+  },
+  "Skeleton Archer": {
+   "type": "Ranged",
+   "bp": 2,
+   "diff": 9,
+   "thr": "4/7",
+   "hp": 3,
+   "stress": 2,
+   "atk": 2,
+   "att": "Shortbow · Far · 1d8+1 phy",
+   "exp": "",
+   "desc": "Ein zerbrechliches Skelett mit Kurzbogen. ¦ A fragile skeleton with a shortbow and arrows.",
+   "mot": "Abgelenkte durchlöchern, sich tot stellen, Haut stehlen. ¦ Perforate distracted targets, play dead, steal skin.",
+   "f": [
+    "Opportunist (passiv): Stehen zwei oder mehr Gegner in Very Close eines Wesens, verdoppelt sich der Schaden des Archers gegen es. ¦ Opportunist (passive): when two or more adversaries are within Very Close of a creature, the Archer's damage to it is doubled.",
+    "Deadly Shot (Aktion): Angriff gegen ein Vulnerable-Ziel in Far. Bei Erfolg 1 Stress markieren für 3W4+8 physisch. ¦ Deadly Shot (action): attack a Vulnerable target within Far. On a success mark a Stress to deal 3d4+8 physical."
+   ]
+  },
+  "Skeleton Warrior": {
+   "type": "Standard",
+   "bp": 2,
+   "diff": 10,
+   "thr": "4/8",
+   "hp": 3,
+   "stress": 2,
+   "atk": 0,
+   "att": "Sword · Melee · 1d6+2 phy",
+   "exp": "",
+   "desc": "Ein erdverkrustetes Skelett mit rostiger Klinge. ¦ A dirt-covered skeleton armed with a rusted blade.",
+   "mot": "Sich tot stellen, zu mehreren angreifen, Haut stehlen. ¦ Feign death, gang up, steal skin.",
+   "f": [
+    "Only Bones (passiv): resistent gegen physischen Schaden. ¦ Only Bones (passive): resistant to physical damage.",
+    "Won't Stay Dead (Reaktion): Wird der Warrior besiegt, W6 würfeln. Bei 6 und wenn noch andere Gegner stehen, setzt er sich ohne markierte HP neu zusammen. ¦ Won't Stay Dead (reaction): when defeated, roll a d6. On a 6, if other adversaries remain, it re-forms with no marked HP."
+   ]
+  },
+  "Skeleton Dredge": {
+   "type": "Minion",
+   "bp": 0.25,
+   "diff": 8,
+   "thr": "–",
+   "hp": 1,
+   "stress": 1,
+   "atk": -1,
+   "att": "Bone Claws · Melee · 1 phy",
+   "exp": "",
+   "desc": "Ein klappernder Knochenhaufen. ¦ A clattering pile of bones.",
+   "mot": "Zerfallen, überrennen, sich tot stellen, Haut stehlen. ¦ Fall apart, overwhelm, play dead, steal skin.",
+   "f": [
+    "Minion (4) (passiv): Jeder Schaden besiegt ihn. Pro 4 Schaden eines Charakters fällt ein weiterer Minion in Reichweite. ¦ Minion (4) (passive): any damage defeats it. For every 4 damage a PC deals, another minion in range falls.",
+    "Group Attack (Aktion): 1 Fear ausgeben, alle Dredges in Close eines Ziels rücken heran und greifen gemeinsam an. Je 1 physischer Schaden, zusammengezählt. ¦ Group Attack (action): spend a Fear, all dredges within Close of a target close in and make one shared attack. 1 physical damage each, combined."
+   ]
+  },
+  "Shambling Zombie": {
+   "type": "Standard",
+   "bp": 2,
+   "diff": 10,
+   "thr": "4/6",
+   "hp": 4,
+   "stress": 1,
+   "atk": 0,
+   "att": "Bite · Melee · 1d6+1 phy",
+   "exp": "",
+   "desc": "Ein wankender, belebter Leichnam, nur vom Hunger getrieben. ¦ An animated corpse that moves shakily, driven only by hunger.",
+   "mot": "Verschlingen, hungern, umzingeln, Fleisch zerreißen. ¦ Devour, hungry, mob enemy, shred flesh.",
+   "f": [
+    "Too Many to Handle (passiv): Steht der Zombie in Melee eines Wesens und ein weiterer Zombie in Close, haben alle Angriffe gegen das Wesen Vorteil. ¦ Too Many to Handle (passive): when the Zombie is in Melee of a creature and another Zombie is within Close, all attacks against that creature have advantage.",
+    "Horrifying (passiv): Wer durch seinen Angriff HP markiert, markiert auch 1 Stress. ¦ Horrifying (passive): targets who mark HP from its attacks also mark a Stress."
+   ]
+  },
+  "Rotted Zombie": {
+   "type": "Minion",
+   "bp": 0.25,
+   "diff": 8,
+   "thr": "–",
+   "hp": 1,
+   "stress": 1,
+   "atk": -3,
+   "att": "Bite · Melee · 2 phy",
+   "exp": "",
+   "desc": "Ein verfaulender Leichnam auf dem Weg zu seiner Beute. ¦ A decaying corpse ambling toward their prey.",
+   "mot": "Fleisch fressen, hungern, zerfleischen, umzingeln. ¦ Eat flesh, hunger, maul, surround.",
+   "f": [
+    "Minion (3) (passiv): Jeder Schaden besiegt ihn. Pro 3 Schaden fällt ein weiterer Minion in Reichweite. ¦ Minion (3) (passive): any damage defeats it. For every 3 damage, another minion in range falls.",
+    "Group Attack (Aktion): 1 Fear ausgeben, alle Rotted Zombies in Close eines Ziels greifen gemeinsam an. Je 2 physischer Schaden, zusammengezählt. ¦ Group Attack (action): spend a Fear, all rotted zombies within Close of a target make one shared attack. 2 physical damage each, combined."
+   ]
+  }
+ }
 }

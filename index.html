@@ -6,6 +6,8 @@
 <title>Monolith RPG</title>
 <meta name="description" content="Vignetten und Spielleiter-Werkzeuge für Kingdom Death: Monster und Daggerheart.">
 <link href="assets/fonts/fonts.css" rel="stylesheet">
+<script src="assets/sb.js"></script>
+<script src="assets/vg.js"></script>
 <style>
 /* Two worlds, one page.
    KDM: grimdark reliquary — soot, bone, brass, dried blood; Cinzel + EB Garamond; square frames with brass corners.
@@ -290,7 +292,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.dataset.w){world=b.dataset.w;history.replaceState(null,"","#"+world);render()}});
 window.addEventListener("hashchange",()=>{const x=location.hash.slice(1);if((x==="kdm"||x==="daggerheart")&&x!==world){world=x;render()}});
 render();
-fetch("vignettes.json").then(r=>r.json()).then(d=>{V=d;render()}).catch(()=>{document.getElementById("grid").innerHTML=`<p class="empty">${UI[lang].err}</p>`});
+(window.RPGVG?RPGVG.library().then(d=>{if(!d.length)throw 0;return d}):Promise.reject()).catch(()=>fetch("vignettes.json").then(r=>r.json())).then(d=>{V=d;render()}).catch(()=>{document.getElementById("grid").innerHTML=`<p class="empty">${UI[lang].err}</p>`});
 }
 </script>
 </body>

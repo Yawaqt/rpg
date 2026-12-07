@@ -1,7 +1,7 @@
 """Copy the built GM tools into the rpg site and add the site-only parts:
 back link, Supabase scripts and campaign sync (?c=<campaign id>)."""
 import re
-HEAD_JS = '<script src="../assets/vendor/supabase.min.js"></script>\n<script src="../assets/sb.js"></script>\n</head>'
+HEAD_JS = '<script src="../assets/vendor/supabase.min.js"></script>\n<script src="../assets/sb.js"></script>\n<script src="../assets/vg.js"></script>\n</head>'
 BACK = '<div style="display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px max(4vw,16px) 0;font:600 14px Inter,sans-serif"><a href="../" style="color:#a7a293;text-decoration:none;min-height:32px">← Monolith RPG</a><a href="../impressum.html" style="color:#7d776a;text-decoration:none;font-weight:400">Impressum</a><a href="../datenschutz.html" style="color:#7d776a;text-decoration:none;font-weight:400">Datenschutz / Privacy</a></div>\n'
 BANNER = r'''
 const campBar=(m,warn)=>{let b=document.getElementById("campBar");if(!b){b=document.createElement("div");b.id="campBar";document.body.prepend(b)}b.style.cssText="position:sticky;top:0;z-index:60;padding:8px max(4vw,16px);font:600 14px Inter,sans-serif;border-bottom:1px solid "+(warn?"#d0564b;background:#3a1d1a;color:#ffd9d4":"#e8b54a;background:#2b2615;color:#fbecc4");b.innerHTML=m};
@@ -21,6 +21,9 @@ def common(s):
 def dh():
     s = open('/home/claude/dh/index.html').read()
     s = common(s)
+    a = ';\nconst SIDS=Object.keys(SC);'
+    assert a in s
+    s = s.replace(a, ';\nconst __builtIn=Object.keys(SC);if(window.RPGVG)RPGVG.applyDh(SC);\nconst SIDS=Object.keys(SC);', 1)
     a = 'let S=all.s||fresh();'
     assert a in s
     s = s.replace(a, 'let S=CAMP?fresh():(all.s||fresh());', 1)
@@ -52,14 +55,21 @@ if(CAMP){
     a = '\nrender();\n}\n</script>'
     assert s.count(a) == 1
     s = s.replace(a, '\n' + sync + 'render();\n}\n</script>', 1)
+    s = s.replace('\nrender();\n}\n</script>', '\nrender();\nif(window.RPGVG)RPGVG.watch("daggerheart",__builtIn);\n}\n</script>', 1)
     s = s.replace('<a href="../" style="color:#a7a293', '<a href="../#daggerheart" style="color:#a7a293', 1)
     open('/home/claude/rpg/daggerheart/index.html', 'w').write(s)
 
 def kdm():
     s = open('/home/claude/kdm-gm/index.html').read()
     s = common(s)
+    a = '\nconst TIPS='
+    assert a in s
+    i = s.index(a); j = s.index(';\n', i) + 2
+    s = s[:j] + 'const __builtIn=Object.keys(A.de);if(window.RPGVG)RPGVG.applyKdm(A,D,MODS,TIPS);\n' + s[j:]
     a = 'let cur=all._cur&&A.de[all._cur]?all._cur:"lion";'
     assert a in s
+    s = s.replace(a, 'let cur=all._cur&&A.de[all._cur]?all._cur:(A.de.lion?"lion":Object.keys(A.de)[0]);', 1)
+    a = 'let cur=all._cur&&A.de[all._cur]?all._cur:(A.de.lion?"lion":Object.keys(A.de)[0]);'
     s = s.replace(a, a + '\n{const h=(location.hash||"").slice(1);if(A.de[h])cur=h;}\nif(CAMP){const keep={_lang:all._lang,_view:all._view};all=keep;}', 1)
     a = 'const save=()=>{all._cur=cur;'
     assert a in s
@@ -96,7 +106,19 @@ if(CAMP){
     a = '\nrender();\n}\n</script>'
     assert s.count(a) == 1
     s = s.replace(a, '\n' + sync + 'render();\n}\n</script>', 1)
+    s = s.replace('\nrender();\n}\n</script>', '\nrender();\nif(window.RPGVG)RPGVG.watch("kdm",__builtIn);\n}\n</script>', 1)
     s = s.replace('<a href="../" style="color:#a7a293', '<a href="../#kdm" style="color:#a7a293', 1)
     open('/home/claude/rpg/kdm/index.html', 'w').write(s)
 
-dh(); kdm(); print("deployed")
+def sync_src():
+    """Copy the editable sources into the site (the admin editor loads originals from there)."""
+    import shutil, glob, os
+    for src, dst in [('/home/claude/kdm-gm', '/home/claude/rpg/src/kdm-gm'), ('/home/claude/dh', '/home/claude/rpg/src/dh')]:
+        for f in glob.glob(src + '/**/*', recursive=True):
+            rel = os.path.relpath(f, src)
+            if os.path.isdir(f) or rel.startswith('out') or '__pycache__' in rel or rel == 'index.html' or rel.startswith('sheets_'):
+                continue
+            os.makedirs(os.path.dirname(dst + '/' + rel), exist_ok=True); shutil.copy(f, dst + '/' + rel)
+    for f in ['deploy.py', 'export_data.py']: shutil.copy('/home/claude/' + f, '/home/claude/rpg/src/' + f)
+
+dh(); kdm(); sync_src(); print("deployed")

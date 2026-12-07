@@ -27,12 +27,12 @@ def load(sid, base_en, base_de):
     for i in (1,0):
         o={"title":sp(V["title"])[i],"sub":sp(V["sub"])[i],
            "pcs":{p["n"]:L(p["txt"],i) for p in V["pcs"]},
-           "feat":{**(base_en if i else base_de)["feat"],**L(V["feat"],i)},
-           "cards":{**(base_en if i else base_de)["cards"],**L(V["cards"],i)},
-           "items":{**(base_en if i else base_de)["items"],**L(V["items"],i)},
+           "feat":{**((base_en if i else base_de) or {}).get("feat",{}),**L(V["feat"],i)},
+           "cards":{**((base_en if i else base_de) or {}).get("cards",{}),**L(V["cards"],i)},
+           "items":{**((base_en if i else base_de) or {}).get("items",{}),**L(V["items"],i)},
            "names":L(V.get("names",{}),i),
-           "gloss":(base_en if i else base_de)["gloss"],
-           "guide":(base_en if i else base_de)["guide"],
+           "gloss":L(V["gloss"],i) if "gloss" in V else (base_en if i else base_de)["gloss"],
+           "guide":L(V["guide"],i) if "guide" in V else (base_en if i else base_de)["guide"],
            "acts":L(V["acts"],i),"gmx":L(V["gmx"],i),"cds":L(V["cds"],i),
            "foes":{k:{"desc":sp(v["desc"])[i],"mot":sp(v["mot"])[i],"f":[sp(x)[i] for x in v["f"]],**({"name":sp(v["name"])[i]} if "name" in v else {})} for k,v in V["foes"].items()}}
         out.append(o)

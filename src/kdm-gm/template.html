@@ -286,7 +286,7 @@ const fresh=k=>{const t={};A.de[k].trackers.forEach(x=>t[x.id]=x.start);
   return {act:0,round:1,phase:"Monster",t,ch:{},ev:{},holder:hi,lantern:false,mods:[],
     sv:D.de[k].map(c=>({stats:{...c.stats},surv:c.surv,ins:c.ins,cou:c.cou,und:c.und,gear:[...c.gear],fa:[...c.fa],ab:[],dis:[],lost:[],dead:false,years:0,young:false,goal:false})),
     log:[],notes:"",out:null,name:"",roll:null,dieV:null};};
-const S=()=>{if(!all[cur])all[cur]=fresh(cur);return all[cur]};
+const S=()=>{if(!all[cur])all[cur]=fresh(cur);if(all[cur].act>=A.de[cur].acts.length)all[cur].act=0;return all[cur]};
 const save=()=>{all._cur=cur;all._view=view;all._lang=lang;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}};
 const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 const log=m=>{S().log.unshift([now(),m]);if(S().log.length>120)S().log.pop()};

@@ -17,11 +17,14 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - Supabase-Egress der Team-Website behoben (bcp-live), Live-Tracker entfernt
 - Schriften und Supabase-Bibliothek selbst gehostet (keine Anfragen an Google/CDNs), Impressum + Datenschutz (DE/EN), Links in allen Footern
 - Startseite mit Welten-Umschalter: KDM grimdark, Daggerheart arkane Fantasy (#kdm / #daggerheart)
+- Admin-Bereich (app/#admin): Konten (Liste, Admin-Rechte, löschen) über RPCs admin_list_users/admin_set_admin/admin_delete_user;
+  Vignetten in Tabelle public.vignettes (meta + content, content=null heißt Original aus src/): Reihenfolge, aus-/einblenden,
+  duplizieren, löschen/wiederherstellen, Karte bearbeiten, Inhalt im Text- oder JSON-Modus mit Prüfung
+- Alle Vignetten im zweisprachigen Format (auch Lion, Phoenix, Witch, Hollowmere; verlustfrei umgewandelt)
+- assets/vg.js: Bibliothek aus der Datenbank, Werkzeuge übernehmen Änderungen (Cache + Hintergrund-Aktualisierung)
 - RPG-Supabase in eigener Organisation, Admin gesetzt, Test-Konten gelöscht
 
 ## Offen
-1. Admin-Bereich: Konten verwalten (Liste, Admin-Rechte, löschen) über security-definer-RPCs;
-   Vignetten in Supabase-Tabelle verschieben, bearbeiten/ausblenden/löschen; Bibliothek + Tools laden von dort
-2. GM-Tools und Mitgliederbereich im Stil der jeweiligen Welt
-3. Open-Graph-Bild, Favicon/Manifest, helleres Grau für Nebentexte
-4. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)
+1. GM-Tools und Mitgliederbereich im Stil der jeweiligen Welt
+2. Open-Graph-Bild, Favicon/Manifest, helleres Grau für Nebentexte
+3. Später: Karten mit Nebel, Handouts, Rätsel (Stufe 3)

@@ -1,0 +1,819 @@
+{
+ "id": "lion",
+ "name": "Fang im Schnee ¦ Fang in the Snow",
+ "sub": "White Lion · Level 1 · finaler Showdown in Akt IV ¦ White Lion · Level 1 · final showdown in Act IV",
+ "trackers": [
+  {
+   "id": "glut",
+   "n": "Laternenglut ¦ Lantern glow",
+   "min": 0,
+   "max": 6,
+   "start": 6,
+   "h": "Sinkt am Ende jeder Monster Phase um 1 (um 2, wenn Ilse die Laterne trägt). Glut schüren: Activation neben der Laterne, +2. ¦ Drops by 1 at the end of each Monster Phase (by 2 if Ilse carries the lantern). Stoke the glow: spend an activation next to the lantern, +2."
+  }
+ ],
+ "items": {
+  "Mutters Halskette ¦ Mother's Necklace": "Item. +1 Luck. Einmal pro Showdown darf der Träger einen Treffer ignorieren, solange er das Bündel trägt. ¦ Item. +1 Luck. Once per showdown, the wearer may ignore one hit while carrying the bundle.",
+  "Ölkrug ¦ Oil Jug": "Item. Einmal pro Showdown: Activation neben der Laterne ausgeben, Laternenglut +3 (höchstens 6). ¦ Item. Once per showdown: spend an activation next to the lantern, lantern glow +3 (max 6).",
+  "Antilopenfell ¦ Antelope Hide": "Armor. +1 Armor an Body und Waist. ¦ Armor. +1 armor at body and waist.",
+  "Knochenpfeife ¦ Bone Whistle": "Item. Einmal pro Showdown: Die nächste Witterung zielt auf den Pfeifer statt auf den Bündelträger. ¦ Item. Once per showdown: the next Scent targets the whistler instead of the bundle carrier.",
+  "Steinsplitter-Speer ¦ Stone Shard Spear": "Waffe, Spear. Speed 2, Accuracy 7+, Strength 2. Bricht nach dem Showdown. ¦ Weapon, spear. Speed 2, accuracy 7+, strength 2. Breaks after the showdown.",
+  "Vaterschwur ¦ Father's Oath": "Ability. Solange dieser Survivor das Bündel trägt, hat er +1 Strength. ¦ Ability. While this survivor carries the bundle, +1 strength.",
+  "Feuerwache ¦ Fire Keeper": "Ability. Glut schüren bringt +3 statt +2. ¦ Ability. Stoking the glow gives +3 instead of +2.",
+  "Hebammenhände ¦ Midwife's Hands": "Ability. Activation ausgeben: Ein benachbarter Survivor bekommt +1 Survival oder verliert 1 Bleeding Token. ¦ Ability. Spend an activation: an adjacent survivor gains +1 survival or removes 1 bleeding token.",
+  "Spurenleser ¦ Tracker": "Ability. In Runde 1 darf dieser Survivor 3 Felder vor der Gruppe starten und den Löwen vor dem ersten Monster-Zug einmal angreifen. ¦ Ability. In round 1, this survivor may start 3 spaces ahead of the group and attack the lion once before its first turn."
+ },
+ "acts": [
+  {
+   "t": "Die Senke ¦ The Hollow",
+   "read": [
+    "Das Kind kam in einer Senke zwischen den Steingesichtern zur Welt, weit draußen, wo die Steine noch warm vom letzten Licht waren. Seine Mutter hat die Nacht nicht überlebt. ¦ The child was born in a hollow between the stone faces, far out where the stones were still warm from the last light. Its mother did not survive the night.",
+    "Jetzt liegt es in Fell gewickelt, und alle schauen auf Ilse. ¦ Now it lies wrapped in fur, and everyone is looking at Ilse."
+   ],
+   "gm": [
+    "Jeder Spieler wählt einen Survivor und bekommt seinen Charakterbogen. Lass jeden Hintergrund und persönliches Ziel still lesen. ¦ Each player picks a survivor and gets their character sheet. Let everyone read background and personal goal quietly.",
+    "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Löwe kommt. ¦ Don't set up the board yet. The players should not know when the lion will come.",
+    "Drei Entscheidungen. Lass in Rolle diskutieren, entscheiden muss aber Ilse (oder wer sie spielt). ¦ Three decisions. Let them argue in character, but Ilse (or whoever plays her) has the final word."
+   ],
+   "choices": [
+    {
+     "q": "Was geschieht mit der Mutter? ¦ What happens to the mother?",
+     "opts": [
+      {
+       "l": "Sie begraben ¦ Bury her",
+       "e": "Kostet Zeit und Öl. Brann nimmt ihre Halskette. ¦ Costs time and oil. Brann takes her necklace.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ],
+        [
+         "trk",
+         "glut",
+         -1
+        ],
+        [
+         "Brann",
+         "+gear",
+         "Mutters Halskette"
+        ]
+       ]
+      },
+      {
+       "l": "Sie zurücklassen ¦ Leave her",
+       "e": "Keine Zeit für Trauer. Hedda hat sie nicht retten können. ¦ No time to grieve. Hedda could not save her.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "Hedda",
+         "+dis",
+         "Hemophobia"
+        ]
+       ]
+      },
+      {
+       "l": "Ihre Sachen nehmen ¦ Take her belongings",
+       "e": "Ilse findet einen halbvollen Ölkrug. Brann verzeiht es ihr nicht. ¦ Ilse finds a half-full oil jug. Brann never forgives her.",
+       "fx": [
+        [
+         "Ilse",
+         "+gear",
+         "Ölkrug"
+        ],
+        [
+         "Brann",
+         "+dis",
+         "Rageholic"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Wer trägt das Kind? ¦ Who carries the child?",
+     "opts": [
+      {
+       "l": "Brann",
+       "e": "Er lässt es niemand anderem. ¦ He won't let anyone else.",
+       "fx": [
+        [
+         "holder",
+         "Brann"
+        ],
+        [
+         "Brann",
+         "+ab",
+         "Vaterschwur"
+        ]
+       ]
+      },
+      {
+       "l": "Oskar",
+       "e": "Der Jüngste will sich beweisen. Brann ist dagegen und kann an nichts anderes denken. ¦ The youngest wants to prove himself. Brann objects and can think of nothing else.",
+       "fx": [
+        [
+         "holder",
+         "Oskar"
+        ],
+        [
+         "Oskar",
+         "+ab",
+         "Vaterschwur"
+        ],
+        [
+         "Brann",
+         "+dis",
+         "Anxiety"
+        ]
+       ]
+      },
+      {
+       "l": "Hedda",
+       "e": "Die Hebamme trägt das Kind. Ihre Darts bekommt Oskar. ¦ The midwife carries the child. Oskar gets her darts.",
+       "fx": [
+        [
+         "holder",
+         "Hedda"
+        ],
+        [
+         "Hedda",
+         "-gear",
+         "Bone Darts"
+        ],
+        [
+         "Oskar",
+         "+gear",
+         "Bone Darts"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Das Kind atmet schwach. Was tun sie? ¦ The child is breathing weakly. What do they do?",
+     "opts": [
+      {
+       "l": "Am Laternenfeuer wärmen ¦ Warm it at the lantern",
+       "e": "Kostet Öl, aber das Kind wird ruhig. ¦ Costs oil, but the child calms down.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         -1
+        ],
+        [
+         "mod",
+         "Das Kind schreit tritt nie ein. ¦ The Child Cries never happens."
+        ]
+       ]
+      },
+      {
+       "l": "Ilses Tuch dazuwickeln ¦ Wrap it in Ilse's cloth",
+       "e": "Ilse friert, das Kind nicht. ¦ Ilse freezes, the child doesn't.",
+       "fx": [
+        [
+         "Ilse",
+         "-gear",
+         "Cloth"
+        ],
+        [
+         "Ilse",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Nichts, sie müssen los ¦ Nothing, they have to go",
+       "e": "Das Kind wird unruhig. ¦ The child grows restless.",
+       "fx": [
+        [
+         "mod",
+         "Das Kind schreit bei W10 = 1 oder 2. ¦ The Child Cries on d10 = 1 or 2."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen das Kind zurücklassen ¦ The players want to abandon the child",
+      "Lass es zu, aber nicht billig: Das Bündel liegt im Showdown an einer Board-Kante, und Witterung zielt immer darauf. Wer es zurückholt, bekommt +1 Courage. ¦ Allow it, but not cheaply: in the showdown the bundle lies at a board edge and Scent always targets it. Whoever brings it back gains +1 courage."
+     ],
+     [
+      "Jemand will die Mutter mitnehmen ¦ Someone wants to carry the mother along",
+      "Ihr Körper liegt im Showdown als Terrain neben der Laterne. Alle +1 Insanity, Brann +1 Survival. ¦ Her body lies next to the lantern as terrain in the showdown. Everyone +1 insanity, Brann +1 survival."
+     ],
+     [
+      "Die Gruppe streitet lange ¦ The group argues for too long",
+      "Lass die Laterne flackern: Laternenglut −1. Das beendet jede Diskussion. ¦ Make the lantern flicker: lantern glow −1. That ends any discussion."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Die Mutter flüstert vor dem Tod einen Namen: Wer ihn erfährt, bekommt +1 Survival. ¦ The mother whispers a name before she dies: whoever hears it gains +1 survival."
+     ],
+     "haerter": [
+      "Im Gras knackt es schon. Die Option Begraben gibt es nicht. ¦ Something is already cracking in the grass. The option Bury her is not available."
+     ]
+    },
+    "desc": [
+     "Warmes Blut, kalter Stein, nasses Fell. ¦ Warm blood, cold stone, wet fur.",
+     "Das Kind macht keinen Laut. Brann hält das Ohr an seine Brust. ¦ The child makes no sound. Brann holds his ear to its chest.",
+     "Die Steingesichter schauen alle in dieselbe Richtung, zur Siedlung. ¦ The stone faces all look in the same direction, toward the settlement."
+    ]
+   }
+  },
+  {
+   "t": "Spuren im Gras ¦ Tracks in the Grass",
+   "read": [
+    "Vier Lichtlängen bis zur Siedlung. Die Laterne flackert, das Öl reicht nicht mehr lange. ¦ Four lantern-lengths to the settlement. The lantern flickers, the oil won't last much longer.",
+    "Hinter ihnen im hohen Gras bewegt sich etwas Weißes, lautlos, immer gleich weit entfernt. ¦ Behind them in the tall grass something white is moving, silent, always the same distance away."
+   ],
+   "gm": [
+    "Ab jetzt wissen die Spieler, dass sie verfolgt werden. Mach es spürbar, zeig den Löwen aber nie ganz. ¦ From now on the players know they are being followed. Make it felt, but never show the lion fully.",
+    "Drei Entscheidungen, danach einmal auf das Wegereignis würfeln. ¦ Three decisions, then roll once on the road event."
+   ],
+   "roll": {
+    "n": "Wegereignis (W10) ¦ Road event (d10)",
+    "rows": [
+     [
+      "1–3",
+      "Knochenfeld: Ein Survivor nach Wahl der Gruppe bekommt +1 Insanity. ¦ Bone field: one survivor of the group's choice gains +1 insanity."
+     ],
+     [
+      "4–7",
+      "Stille. Nur das Gras und das Atmen des Kindes. ¦ Silence. Only the grass and the child's breathing."
+     ],
+     [
+      "8–10",
+      "Ein umgestürzter Ölkrug: Laternenglut +1 (höchstens 6). ¦ A toppled oil jug: lantern glow +1 (max 6)."
+     ]
+    ]
+   },
+   "choices": [
+    {
+     "q": "Welchen Weg nehmen sie? ¦ Which way do they take?",
+     "opts": [
+      {
+       "l": "Mitten durchs hohe Gras ¦ Straight through the tall grass",
+       "e": "Schnell, aber blind. ¦ Fast, but blind.",
+       "fx": [
+        [
+         "mod",
+         "Der Löwe startet nur 4 Felder entfernt. Seine erste Attacke bekommt +1 Accuracy. ¦ The lion starts only 4 spaces away. Its first attack gains +1 accuracy."
+        ]
+       ]
+      },
+      {
+       "l": "Um die Steingesichter ¦ Around the stone faces",
+       "e": "Langsam, aber übersichtlich. ¦ Slow, but clear.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         -1
+        ],
+        [
+         "mod",
+         "Die Survivors sind in Runde 1 zuerst dran und stellen sich frei auf. ¦ The survivors go first in round 1 and deploy freely."
+        ]
+       ]
+      },
+      {
+       "l": "Durchs ausgetrocknete Flussbett ¦ Through the dry riverbed",
+       "e": "Kalt und eng, aber das Gras ist weg. ¦ Cold and narrow, but no grass.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "mod",
+         "Terrain: kein Tall Grass. Der Löwe startet an der kurzen Kante. ¦ Terrain: no tall grass. The lion starts at the short edge."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Ein totes Antilopenkalb liegt im Gras. ¦ A dead antelope calf lies in the grass.",
+     "opts": [
+      {
+       "l": "Häuten ¦ Skin it",
+       "e": "Oskar macht sich ein Fell daraus. Das dauert. ¦ Oskar makes himself a hide. It takes time.",
+       "fx": [
+        [
+         "Oskar",
+         "+gear",
+         "Antilopenfell"
+        ],
+        [
+         "trk",
+         "glut",
+         -1
+        ]
+       ]
+      },
+      {
+       "l": "Als Köder liegen lassen ¦ Leave it as bait",
+       "e": "Vielleicht frisst er zuerst. ¦ Maybe he eats first.",
+       "fx": [
+        [
+         "mod",
+         "Der Löwe verliert seine erste Activation (er frisst). ¦ The lion loses its first activation (it is feeding)."
+        ]
+       ]
+      },
+      {
+       "l": "Einen Knochen mitnehmen ¦ Take a bone",
+       "e": "Hedda schnitzt eine Pfeife daraus. ¦ Hedda carves a whistle from it.",
+       "fx": [
+        [
+         "Hedda",
+         "+gear",
+         "Knochenpfeife"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Oskar will vorauslaufen und Spuren lesen. ¦ Oskar wants to run ahead and read the tracks.",
+     "opts": [
+      {
+       "l": "Ihn lassen ¦ Let him",
+       "e": "Er kommt mit leuchtenden Augen zurück. ¦ He comes back with shining eyes.",
+       "fx": [
+        [
+         "Oskar",
+         "+ab",
+         "Spurenleser"
+        ],
+        [
+         "Oskar",
+         "+fa",
+         "Thrill Seeker"
+        ]
+       ]
+      },
+      {
+       "l": "Ihn zurückhalten ¦ Hold him back",
+       "e": "Er fügt sich und schmollt. ¦ He obeys and sulks.",
+       "fx": [
+        [
+         "Oskar",
+         "ins",
+         1
+        ],
+        [
+         "Ilse",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen den Löwen jetzt schon angreifen ¦ The players want to attack the lion now",
+      "Er ist nie da, wo sie hinschlagen. Wer es versucht, bekommt +1 Insanity, und die Gruppe verliert Glut (−1). ¦ It is never where they strike. Whoever tries gains +1 insanity, and the group loses glow (−1)."
+     ],
+     [
+      "Jemand will zurück zur Senke ¦ Someone wants to go back to the hollow",
+      "Erzähl, dass die Senke leer ist. Kein Körper mehr. Alle +1 Insanity. ¦ Describe the hollow as empty. No body anymore. Everyone +1 insanity."
+     ],
+     [
+      "Oskar läuft gegen den Willen der Gruppe allein los ¦ Oskar runs off alone against the group's will",
+      "Er bekommt Spurenleser, aber startet im Showdown knocked down. ¦ He gets Tracker, but starts the showdown knocked down."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Das Wegereignis zweimal würfeln, die Gruppe wählt. ¦ Roll the road event twice, the group picks."
+     ],
+     "haerter": [
+      "Alle würfeln W10: Bei einer 1 verliert der Survivor 1 Survival. ¦ Everyone rolls d10: on a 1 that survivor loses 1 survival."
+     ]
+    },
+    "desc": [
+     "Das Gras ist mannshoch, die Spitzen weiß vor Frost. ¦ The grass is as tall as a man, the tips white with frost.",
+     "Ein Atemzug, der nicht von ihnen stammt. ¦ A breath that isn't theirs.",
+     "Hedda hebt zwei Finger: zwei Abdrücke, groß wie Teller. ¦ Hedda raises two fingers: two prints, as big as plates."
+    ]
+   }
+  },
+  {
+   "t": "Die letzte Lichtlänge ¦ The Last Lantern-Length",
+   "read": [
+    "Sie können die Siedlung schon sehen, ein winziger Lichtpunkt am Horizont. Zwischen ihnen und dem Licht liegt eine offene Ebene. ¦ They can already see the settlement, a tiny point of light on the horizon. Between them and the light lies an open plain.",
+    "Der Löwe weiß das auch. Hier wird er kommen. ¦ The lion knows it too. This is where it will come."
+   ],
+   "gm": [
+    "Das ist die letzte Rast vor dem Showdown. Jede Entscheidung verändert den Kampf direkt. ¦ This is the last rest before the showdown. Every decision changes the fight directly.",
+    "Lass Ilse eine Rede halten, wenn der Spieler mag. Lies danach die Wahl vor. ¦ Let Ilse give a speech if the player wants. Then read out the choice."
+   ],
+   "choices": [
+    {
+     "q": "Wie bereiten sie sich vor? ¦ How do they prepare?",
+     "opts": [
+      {
+       "l": "Eine Falle stellen ¦ Set a trap",
+       "e": "Hedda opfert ihren Dolch als Pflock. ¦ Hedda sacrifices her dagger as a stake.",
+       "fx": [
+        [
+         "Hedda",
+         "-gear",
+         "Bone Dagger"
+        ],
+        [
+         "mod",
+         "Vor Runde 1 würfelt Hedda W10: Bei 7+ startet der Löwe knocked down. ¦ Before round 1 Hedda rolls d10: on 7+ the lion starts knocked down."
+        ]
+       ]
+      },
+      {
+       "l": "Einen Speer aus Stein schlagen ¦ Knap a spear from stone",
+       "e": "Brann bekommt eine richtige Waffe. ¦ Brann gets a real weapon.",
+       "fx": [
+        [
+         "Brann",
+         "+gear",
+         "Steinsplitter-Speer"
+        ]
+       ]
+      },
+      {
+       "l": "Schlafen ¦ Sleep",
+       "e": "Alle ruhen, die Laterne brennt weiter. ¦ Everyone rests, the lantern keeps burning.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ],
+        [
+         "trk",
+         "glut",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Ilse spricht zur Gruppe. ¦ Ilse speaks to the group.",
+     "opts": [
+      {
+       "l": "Mut machen ¦ Give them courage",
+       "e": "„Wir bringen es nach Hause. Alle.“ ¦ \"We bring it home. All of us.\"",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Die Wahrheit sagen ¦ Tell the truth",
+       "e": "„Nicht alle von uns kommen an.“ Oskar zittert. ¦ \"Not all of us will make it.\" Oskar trembles.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "Oskar",
+         "+dis",
+         "Monster Panic"
+        ]
+       ]
+      },
+      {
+       "l": "Schweigen und die Laterne hüten ¦ Stay silent and guard the lantern",
+       "e": "Ilse lässt das Feuer nicht aus den Augen. ¦ Ilse doesn't take her eyes off the flame.",
+       "fx": [
+        [
+         "Ilse",
+         "+ab",
+         "Feuerwache"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Hedda nutzt die Rast. ¦ Hedda uses the rest.",
+     "opts": [
+      {
+       "l": "Sie zeigt Oskar, wie man fällt ¦ She shows Oskar how to fall",
+       "e": "Er lernt schnell. ¦ He learns fast.",
+       "fx": [
+        [
+         "Oskar",
+         "+fa",
+         "Tumble"
+        ],
+        [
+         "Hedda",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Sie versorgt alle ¦ She tends to everyone",
+       "e": "Ihre Hände wissen, was zu tun ist. ¦ Her hands know what to do.",
+       "fx": [
+        [
+         "Hedda",
+         "+ab",
+         "Hebammenhände"
+        ]
+       ]
+      },
+      {
+       "l": "Sie hält Wache ¦ She keeps watch",
+       "e": "Sie sieht den Löwen als Erste. ¦ She sees the lion first.",
+       "fx": [
+        [
+         "mod",
+         "Der Löwe kann in Runde 1 keine Survivors angreifen, die neben Hedda stehen. ¦ In round 1 the lion can't attack survivors standing next to Hedda."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen bis zur Siedlung rennen ¦ The players want to run for the settlement",
+      "Sie schaffen die Hälfte. Der Showdown beginnt trotzdem, aber alle starten mit −1 Survival und der Löwe ist zuerst dran. ¦ They make it halfway. The showdown starts anyway, but everyone starts with −1 survival and the lion goes first."
+     ],
+     [
+      "Jemand will dem Löwen das Kind anbieten, um die anderen zu retten ¦ Someone wants to offer the child to the lion to save the others",
+      "Das ist eine echte Wahl. Wenn die Gruppe zustimmt, endet die Vignette ohne Showdown: Alle überleben, jeder bekommt Traumatized, und das Kind ist fort. ¦ That is a real choice. If the group agrees, the vignette ends without a showdown: everyone survives, everyone gains Traumatized, and the child is gone."
+     ],
+     [
+      "Ein Spieler spielt seine Figur besonders gut ¦ A player plays their character especially well",
+      "Gib ihm sein persönliches Ziel schon jetzt als erfüllt, wenn es zur Szene passt. ¦ Grant their personal goal as fulfilled now, if it fits the scene."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Jede Gruppe darf hier zwei Vorbereitungen wählen statt einer. ¦ The group may pick two preparations instead of one."
+     ],
+     "haerter": [
+      "Schlafen kostet −2 Glut statt −1. ¦ Sleep costs −2 glow instead of −1."
+     ]
+    },
+    "desc": [
+     "Der Lichtpunkt der Siedlung flackert genauso wie ihre Laterne. ¦ The settlement's point of light flickers just like their lantern.",
+     "Niemand isst. Brann wiegt das Kind. ¦ No one eats. Brann rocks the child."
+    ]
+   }
+  },
+  {
+   "t": "Der Löwe ¦ The Lion",
+   "show": true,
+   "final": true,
+   "read": [
+    "Dann bleibt es stehen. Das Gras teilt sich. Der Löwe hat lange genug gewartet. ¦ Then it stops. The grass parts. The lion has waited long enough.",
+    "Ilse stellt die Laterne auf den Boden und hebt die Axt. „Hinter mich. Alle.“ ¦ Ilse sets the lantern on the ground and raises the axe. \"Behind me. All of you.\""
+   ],
+   "gm": [
+    "Board laut Dokument aufbauen: Laterne in die Mitte, Survivors daneben, Löwe ins Tall Grass. Danach alle Showdown-Modifikatoren aus Akt I–III anwenden (Liste rechts). ¦ Set up the board as in the document: lantern in the middle, survivors next to it, lion in the tall grass. Then apply all showdown modifiers from Acts I–III (list on the right).",
+    "Gear, Fighting Arts und Disorders aus den Entscheidungen gelten. Sie stehen auf der Charaktere-Ansicht und sollten auf den Bögen eingetragen sein. ¦ Gear, fighting arts and disorders from the decisions apply. They are in the Characters view and should be written on the sheets.",
+    "Witterung: Ist der Bündelträger in Reichweite, W10 würfeln; bei 1–4 (1–7 wenn das Kind schreit) wird er zum Ziel. ¦ Scent: if the bundle carrier is in range, roll d10; on 1–4 (1–7 if the child is crying) he becomes the target.",
+    "Verloren, wenn der Löwe auf dem liegenden Bündel endet oder der Träger mit dem Bündel stirbt. ¦ Lost if the lion ends its move on the dropped bundle or the carrier dies holding the bundle."
+   ],
+   "events": [
+    {
+     "tr": "Glut fällt zum ersten Mal auf 0 ¦ Glow drops to 0 for the first time",
+     "n": "Augen im Dunkeln ¦ Eyes in the Dark",
+     "r": "Das Licht erlischt. Nur noch zwei bernsteinfarbene Punkte, die näher kommen. ¦ The light goes out. Only two amber points, coming closer.",
+     "x": "Jeder Survivor +1 Insanity. Wer danach 3 oder mehr hat, bewegt sich sofort 1 Feld zur Laterne. ¦ Every survivor +1 insanity. Anyone with 3 or more afterwards immediately moves 1 space toward the lantern."
+    },
+    {
+     "tr": "3. Wunde am Löwen ¦ 3rd wound on the lion",
+     "n": "Rückzug ins Gras ¦ Retreat into the Grass",
+     "r": "Der Löwe brüllt, dreht ab und verschwindet im hohen Gras. ¦ The lion roars, turns away and disappears into the tall grass.",
+     "x": "Der Löwe bewegt sich mit voller Movement zum nächsten Tall Grass (ohne Tall Grass: zur Board-Kante). Nächste Attacke +1 Accuracy. ¦ The lion moves its full movement to the nearest tall grass (no tall grass: to the board edge). Next attack +1 accuracy."
+    },
+    {
+     "tr": "Start der Survivor Phase: W10 = 1 ¦ Start of survivor phase: d10 = 1",
+     "n": "Das Kind schreit ¦ The Child Cries",
+     "r": "Ein dünner Schrei durchschneidet die Stille. ¦ A thin cry cuts through the silence.",
+     "x": "Bis Ende der nächsten Monster Phase gilt Witterung bei 1–7. ¦ Until the end of the next Monster Phase, Scent applies on 1–7."
+    },
+    {
+     "tr": "Ein Survivor stirbt ¦ A survivor dies",
+     "n": "Ein Name weniger ¦ One Name Less",
+     "r": "Niemand hat Zeit zu trauern. ¦ No one has time to grieve.",
+     "x": "Alle übrigen Survivors +1 Survival und +1 Insanity. ¦ All remaining survivors +1 survival and +1 insanity."
+    },
+    {
+     "tr": "Höchstens 2 Karten im AI-Deck ¦ 2 or fewer cards in the AI deck",
+     "n": "Letztes Aufbäumen ¦ Last Stand",
+     "r": "Blut im Schnee, und der Löwe wird nur wilder. ¦ Blood in the snow, and the lion only grows wilder.",
+     "x": "Der Löwe bekommt +1 Speed bis Showdown-Ende. ¦ The lion gains +1 speed until the end of the showdown."
+    }
+   ],
+   "win": [
+    "Der weiße Körper sackt in sich zusammen. Brann öffnet das Fell, und zum ersten Mal öffnet das Kind die Augen. ¦ The white body slumps. Brann opens the fur, and for the first time the child opens its eyes.",
+    "Es schaut nicht die Survivors an, sondern das, was von der Laterne übrig ist. Sie tragen es nach Hause, und dazu so viel Fell, wie sie schleppen können. ¦ It doesn't look at the survivors, but at what is left of the lantern. They carry it home, along with as much fur as they can drag."
+   ],
+   "lose": [
+    "Der Löwe nimmt sich, wofür er gekommen ist, und verschwindet ohne Eile im Gras. ¦ The lion takes what it came for and disappears into the grass without hurry.",
+    "Die Laterne brennt noch eine Weile weiter, für niemanden. ¦ The lantern keeps burning a while longer, for no one."
+   ],
+   "big": "Großer Sieg: Laternenglut mindestens 1 und kein Survivor tot. ¦ Great victory: lantern glow at least 1 and no survivor dead.",
+   "camp": [
+    "Sieg: Neue Siedlung mit den Überlebenden, ihrem Gear aus der Vignette und den White-Lion-Resources (Level 1). Das Kind ist ein neuer Survivor mit +1 Survival, bei großem Sieg zusätzlich +1 Courage. Erfüllte persönliche Ziele zählen. ¦ Victory: new settlement with the survivors, their gear from the vignette and the White Lion resources (level 1). The child is a new survivor with +1 survival, on a great victory also +1 courage. Fulfilled personal goals count.",
+    "Niederlage: Siedlung mit den Überlebenden, jeder bekommt einen zufälligen Disorder. ¦ Defeat: settlement with the survivors, each gains a random disorder."
+   ],
+   "name": "Wie heißt das Kind? ¦ What is the child's name?",
+   "gmx": {
+    "wenn": [
+     [
+      "Der Kampf wird zu leicht ¦ The fight is too easy",
+      "Lös Letztes Aufbäumen schon bei 4 Karten im AI-Deck aus. ¦ Trigger Last Stand already at 4 cards in the AI deck."
+     ],
+     [
+      "Die Gruppe liegt am Boden ¦ The group is on the ground",
+      "Lass das Kind schreien, aber umgekehrt: Der Löwe zögert, verliert seine nächste Activation, und die Glut steigt um 1. ¦ Let the child cry, but the other way round: the lion hesitates, loses its next activation, and the glow rises by 1."
+     ],
+     [
+      "Jemand wirft die Laterne als Waffe ¦ Someone throws the lantern as a weapon",
+      "Erlaubt: 1 automatischer Treffer mit Strength 3. Danach ist die Glut 0 und lässt sich nicht mehr schüren. ¦ Allowed: 1 automatic hit with strength 3. Afterwards the glow is 0 and can't be stoked anymore."
+     ],
+     [
+      "Nach dem Sieg ist jemand tot ¦ After the victory someone is dead",
+      "Lass die Spieler den Toten benennen. Der Name des Kindes darf daran erinnern. ¦ Let the players name the dead. The child's name may honor them."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Glut schüren bringt +3. ¦ Stoking gives +3.",
+      "Witterung nur bei 1–3. ¦ Scent only on 1–3."
+     ],
+     "haerter": [
+      "Nach Rückzug ins Gras bekommt der Löwe Ambush. ¦ After Retreat into the Grass the lion gains Ambush.",
+      "Finsternis gibt dem Löwen zusätzlich +1 Speed. ¦ Darkness also gives the lion +1 speed."
+     ]
+    },
+    "desc": [
+     "Wenn der Löwe trifft: kein Brüllen, nur Fell auf Haut. ¦ When the lion hits: no roar, only fur on skin.",
+     "Wenn die Glut sinkt, zeigen alle Schatten zum Löwen. ¦ As the glow sinks, all shadows point toward the lion.",
+     "Kritischer Treffer: Der Löwe schreit wie ein Kind, und Brann zuckt zusammen. ¦ Critical hit: the lion screams like a child, and Brann flinches."
+    ]
+   }
+  }
+ ],
+ "holder": 1,
+ "chars": [
+  {
+   "n": "Ilse",
+   "role": "Anführerin, trägt die Laterne ¦ Leader, carries the lantern",
+   "bg": "Ilse hat die Gruppe hinaus zu den Steingesichtern geführt, weil die Mutter des Kindes darauf bestand. Jetzt fühlt sie sich für jeden Tod verantwortlich, der noch kommt. ¦ Ilse led the group out to the stone faces because the child's mother insisted. Now she feels responsible for every death still to come.",
+   "voice": "Knappe Befehle, nie ein Wort zu viel. Sie schaut ständig zur Laterne. ¦ Short orders, never a word too many. She keeps glancing at the lantern.",
+   "goal": "Bring alle lebend nach Hause. Wenn bei Showdown-Ende kein Survivor tot ist, bekommt Ilse +1 Courage. ¦ Bring everyone home alive. If no survivor is dead at the end of the showdown, Ilse gains +1 courage.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 1,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 3,
+   "ins": 0,
+   "cou": 0,
+   "und": 0,
+   "wp": "–",
+   "gear": [
+    "Bone Axe",
+    "Rawhide Headband",
+    "Rawhide Vest",
+    "Cloth"
+   ],
+   "fa": [
+    "Leader"
+   ],
+   "special": [
+    "Laterne tragen: Nur Ilse darf die Laterne aufheben. Trägt sie sie, sinkt die Glut um 2 pro Runde und sie kann keine Two-handed-Waffe benutzen. ¦ Carry the lantern: only Ilse may pick up the lantern. While she carries it, the glow drops by 2 per round and she can't use two-handed weapons.",
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Brann",
+   "role": "Träger des Bündels ¦ Bundle carrier",
+   "bg": "Brann war der Gefährte der Mutter. Ob das Kind von ihm ist, weiß niemand, und er fragt nicht. Er hat es seit der Geburt nicht ein einziges Mal abgelegt. ¦ Brann was the mother's companion. Whether the child is his, nobody knows, and he doesn't ask. He hasn't put it down once since the birth.",
+   "voice": "Leise, zärtlich zum Kind, gereizt zu allen anderen. Er summt, wenn er Angst hat. ¦ Quiet, tender with the child, irritable with everyone else. He hums when he's afraid.",
+   "goal": "Lass das Bündel nie fallen. Trägt Brann es bei Showdown-Ende noch, bekommt er +1 Understanding. ¦ Never drop the bundle. If Brann still carries it at the end of the showdown, he gains +1 understanding.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 0,
+    "Evasion": 1,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 2,
+   "ins": 2,
+   "cou": 0,
+   "und": 0,
+   "wp": "–",
+   "gear": [
+    "Founding Stone",
+    "Rawhide Pants",
+    "Rawhide Boots",
+    "Monster Grease"
+   ],
+   "fa": [
+    "Tough"
+   ],
+   "special": [
+    "Das Bündel: Der Träger kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben kostet seine Movement-Aktion. ¦ The bundle: the carrier can't use two-handed weapons and gains no speed bonuses. Handing it over costs his movement action.",
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Hedda",
+   "role": "Fernkämpferin ¦ Ranged fighter",
+   "bg": "Hedda war Hebamme der Siedlung, bevor sie jagen lernte. Sie hat das Kind geholt und die Mutter nicht retten können. Ihre Hände zittern nur, wenn sie nicht werfen. ¦ Hedda was the settlement's midwife before she learned to hunt. She delivered the child and couldn't save the mother. Her hands only shake when she isn't throwing.",
+   "voice": "Sachlich, fast kalt. Sie spricht über den Löwen wie über eine Geburt: Atmung, Abstand, Zeitpunkt. ¦ Matter-of-fact, almost cold. She talks about the lion like a birth: breathing, distance, timing.",
+   "goal": "Triff das Auge. Fügt Hedda dem Löwen einen Critical Wound zu, bekommt sie +1 Accuracy für den Rest des Showdowns. ¦ Hit the eye. If Hedda deals the lion a critical wound, she gains +1 accuracy for the rest of the showdown.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 1,
+    "Strength": 0,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 0
+   },
+   "surv": 2,
+   "ins": 0,
+   "cou": 0,
+   "und": 0,
+   "wp": "–",
+   "gear": [
+    "Bone Darts",
+    "Bone Dagger",
+    "Rawhide Gloves"
+   ],
+   "fa": [
+    "Tumble"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  },
+  {
+   "n": "Oskar",
+   "role": "Jäger, erste Jagd ¦ Hunter, first hunt",
+   "bg": "Oskar ist kaum alt genug für die Jagd und durfte nur mit, weil sonst niemand mehr da war. Er hat noch nie ein Monster aus der Nähe gesehen. ¦ Oskar is barely old enough to hunt and only came because no one else was left. He has never seen a monster up close.",
+   "voice": "Redet zu viel, wenn er Angst hat, und gar nicht, wenn es ernst wird. Will Ilse beeindrucken. ¦ Talks too much when he's afraid and not at all when it matters. Wants to impress Ilse.",
+   "goal": "Beweise dich. Trifft Oskar den Löwen in einer Runde, in der er selbst knocked down war, bekommt er +1 Courage. ¦ Prove yourself. If Oskar hits the lion in a round in which he was knocked down, he gains +1 courage.",
+   "stats": {
+    "Movement": 5,
+    "Accuracy": 0,
+    "Strength": 0,
+    "Evasion": 0,
+    "Luck": 0,
+    "Speed": 1
+   },
+   "surv": 2,
+   "ins": 0,
+   "cou": 0,
+   "und": 0,
+   "wp": "–",
+   "gear": [
+    "Founding Stone",
+    "Skull Helm",
+    "Cloth"
+   ],
+   "fa": [
+    "Clutch Fighter"
+   ],
+   "special": [
+    "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
+   ]
+  }
+ ],
+ "tips": {}
+}

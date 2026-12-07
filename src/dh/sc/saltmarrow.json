@@ -906,6 +906,10 @@
     "beacon",
     "ship",
     "raid"
+   ],
+   "addFoes": [
+    "Pirate Raiders",
+    "Jagged Knife Lackey"
    ]
   }
  ],
