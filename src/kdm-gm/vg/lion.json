@@ -32,7 +32,7 @@
     "Jetzt liegt es in Fell gewickelt, und alle schauen auf Ilse. ¦ Now it lies wrapped in fur, and everyone is looking at Ilse."
    ],
    "gm": [
-    "Geheimnis, nur für dich: Das Kind ist Branns. Er weiß es nicht, und die Spieler sollen es erst im Siegtext erfahren. Lies die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein, ohne sie zu erklären. ¦ Secret, for you only: the child is Brann's. He doesn't know, and the players should only learn it in the victory text. Slip in the hints from the atmosphere lines casually, without explaining them.",
+    "Geheimnis, nur für dich: Das Kind ist Branns. Er und die Mutter waren im letzten Winter heimlich zusammen; niemand weiß davon, und Brann ist sich selbst nicht sicher. Die Spieler sollen es erst im Siegtext erfahren. Lies die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein, ohne sie zu erklären. ¦ Secret, for you only: the child is Brann's. He and the mother were secretly together last winter; nobody knows, and Brann isn't sure himself. The players should only learn it in the victory text. Slip in the hints from the atmosphere lines casually, without explaining them.",
     "Jeder Spieler wählt einen Survivor und bekommt seinen Charakterbogen. Lass jeden Hintergrund und persönliches Ziel still lesen. ¦ Each player picks a survivor and gets their character sheet. Let everyone read background and personal goal quietly.",
     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Löwe kommt. ¦ Don't set up the board yet. The players should not know when the lion will come.",
     "Drei Entscheidungen, die vierte nur, wenn sie das Kind zurücklassen. Lass die Gruppe in Rolle diskutieren; bei Gleichstand entscheidet Ilse als Anführerin. ¦ Three decisions, a fourth only if they leave the child behind. Let the group argue in character; on a tie Ilse decides as the leader."
@@ -43,7 +43,7 @@
      "opts": [
       {
        "l": "Sie begraben ¦ Bury her",
-       "e": "Kostet Zeit und Öl. Brann nimmt ihre Halskette. ¦ Costs time and oil. Brann takes her necklace.",
+       "e": "Kostet Zeit und Öl. Jemand nimmt ihre Halskette an sich. ¦ Costs time and oil. Someone takes her necklace.",
        "fx": [
         [
          "all",
@@ -56,7 +56,7 @@
          -1
         ],
         [
-         "Brann",
+         "?",
          "+gear",
          "Mutters Halskette"
         ]
@@ -105,7 +105,7 @@
      "opts": [
       {
        "l": "Brann",
-       "e": "Er hat es seit der Geburt nicht abgelegt und will es auch jetzt nicht hergeben. ¦ He hasn't put it down since the birth and won't give it up now.",
+       "e": "Er nimmt es, bevor jemand anders fragen kann. Niemand versteht, warum ihm das so wichtig ist. ¦ He takes it before anyone else can ask. Nobody understands why it matters so much to him.",
        "fx": [
         [
          "holder",
@@ -121,7 +121,7 @@
       },
       {
        "l": "Oskar",
-       "e": "Der Jüngste will sich beweisen. Brann ist dagegen und kann an nichts anderes mehr denken. ¦ The youngest wants to prove himself. Brann objects and can think of nothing else.",
+       "e": "Der Jüngste will sich beweisen. Brann ist dagegen und kann an nichts anderes mehr denken, ohne zu wissen warum. ¦ The youngest wants to prove himself. Brann objects and can think of nothing else, without knowing why.",
        "fx": [
         [
          "holder",
@@ -323,7 +323,7 @@
      ],
      [
       "Jemand will die Mutter mitnehmen ¦ Someone wants to carry the mother along",
-      "Ihr Körper liegt im Showdown als Terrain neben der Laterne. Alle +1 Insanity, Brann +1 Survival. ¦ Her body lies next to the lantern as terrain in the showdown. Everyone +1 insanity, Brann +1 survival."
+      "Ihr Körper liegt im Showdown als Terrain neben der Laterne. Alle +1 Insanity, Hedda +1 Survival. ¦ Her body lies next to the lantern as terrain in the showdown. Everyone +1 insanity, Brann +1 survival."
      ],
      [
       "Die Gruppe streitet lange ¦ The group argues for too long",
@@ -562,9 +562,9 @@
        ]
       },
       {
-       "id": "brann",
-       "l": "Brann soll entscheiden, er stand ihr am nächsten ¦ Let Brann decide, he was closest to her",
-       "e": "Brann nimmt den Krug an sich und sagt den Rest des Weges kein Wort mehr. ¦ Brann takes the jug and doesn't say another word for the rest of the way.",
+       "id": "ilse",
+       "l": "Ilse entscheidet als Anführerin ¦ Ilse decides as the leader",
+       "e": "Sie nimmt den Krug für die Laterne. Darüber wird nicht mehr gesprochen, aber vergessen ist es nicht. ¦ She takes the jug for the lantern. Nobody speaks of it again, but it isn't forgotten.",
        "fx": [
         [
          "?",
@@ -572,14 +572,14 @@
          "Ölkrug"
         ],
         [
-         "Brann",
+         "Ilse",
          "+gear",
          "Ölkrug"
         ],
         [
-         "Brann",
-         "+dis",
-         "Rageholic"
+         "all",
+         "ins",
+         1
         ]
        ]
       }
@@ -786,8 +786,8 @@
        "when": [
         "mutter:begraben"
        ],
-       "l": "Brann erzählt von der Mutter ¦ Brann talks about the mother",
-       "e": "Er erzählt, wer sie war. Zum ersten Mal hören ihm alle zu. ¦ He tells them who she was. For the first time everyone listens to him.",
+       "l": "Von der Mutter erzählen ¦ Talk about the mother",
+       "e": "Jemand erzählt, wer sie war. Brann hört zu und sagt kein Wort. ¦ Someone tells who she was. Brann listens and says nothing.",
        "fx": [
         [
          "all",
@@ -795,7 +795,7 @@
          1
         ],
         [
-         "Brann",
+         "?",
          "surv",
          1
         ]
@@ -1029,7 +1029,7 @@
    "lose": [
     "Der Löwe nimmt sich, wofür er gekommen ist, und verschwindet ohne Eile im Gras. ¦ The lion takes what it came for and disappears into the grass without hurry.",
     "Die Laterne brennt noch eine Weile weiter, für niemanden. ¦ The lantern keeps burning a while longer, for no one.",
-    "Erst Tage später sagt Hedda, was sie seit der Geburt wusste: Es war Branns Kind. ¦ Only days later does Hedda say what she has known since the birth: it was Brann's child."
+    "Erst Tage später sagt Hedda, was sie seit der Geburt ahnte: Es war Branns Kind. ¦ Only days later does Hedda say what she has suspected since the birth: it was Brann's child."
    ],
    "big": "Großer Sieg: Laternenglut mindestens 1 und kein Survivor tot. ¦ Great victory: lantern glow at least 1 and no survivor dead.",
    "camp": [
@@ -1112,9 +1112,9 @@
   },
   {
    "n": "Brann",
-   "role": "Der Schweigsame ¦ The quiet one",
-   "bg": "Brann hat sich um die Mutter gekümmert, als es sonst niemand tat. Seit der Geburt hat er das Kind nicht ein einziges Mal abgelegt. ¦ Brann looked after the mother when no one else did. Since the birth he hasn't put the child down once.",
-   "voice": "Leise, zärtlich zum Kind, gereizt zu allen anderen. Er summt, wenn er Angst hat. ¦ Quiet, tender with the child, irritable with everyone else. He hums when he's afraid.",
+   "role": "Fallensteller ¦ Trapper",
+   "bg": "Brann stellt seit Jahren Fallen am Rand des Lichts. Er redet wenig und kennt jedes Geräusch im Gras. Warum er dieses Kind nicht hergeben will, kann er selbst nicht sagen. ¦ Brann has been setting traps at the edge of the light for years. He speaks little and knows every sound in the grass. Why he won't give up this child, he can't say himself.",
+   "voice": "Leise, gereizt zu allen anderen. Beim Kind wird er seltsam sanft. Er summt, wenn er Angst hat. ¦ Quiet, irritable with everyone else. With the child he turns strangely gentle. He hums when he's afraid.",
    "goal": "Bring das Kind heim. Endet die Vignette mit einem Sieg und das Bündel lag nie am Boden, bekommt Brann +1 Understanding. ¦ Bring the child home. If the vignette ends in victory and the bundle never lay on the ground, Brann gains +1 understanding.",
    "stats": {
     "Movement": 5,
