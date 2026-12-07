@@ -6,168 +6,217 @@
 <title>Monolith RPG</title>
 <meta name="description" content="Vignetten und Spielleiter-Werkzeuge für Kingdom Death: Monster und Daggerheart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday hobby site with a storyteller's warmth
-   IDEA a lantern-lit game shelf: each vignette is a box cover on the shelf
-   PICTURE hero night scene with a lantern on a table and dice in its light; covers drawn per vignette
-   COLOUR night #111218, ink #efe8d8, lantern gold #f0bf5a, KDM blood #b8352b, Daggerheart violet #8f6bd6
-   TYPE Fraunces display + Inter text
-   LAYOUT sticky bar; full-bleed hero with title bottom-left; filter row and 3-column library; coming-soon band; footer */
-:root{color-scheme:dark;--bg:#111218;--card:#1b1c24;--card2:#24252f;--line:#33343f;--ink:#efe8d8;--mute:#a9a394;--gold:#f0bf5a;--blood:#b8352b;--violet:#8f6bd6}
+/* VOICE grim, sparing, like the foreword of an old rulebook
+   IDEA a reliquary: every vignette is a sealed tome with an engraved sigil
+   PICTURE hero: a cathedral arch in the dark, one lantern, mist and grain; covers are line-engraved sigils
+   COLOUR soot #0b0a09, bone #d9d0bd, tarnished brass #a88a52, dried blood #8c1d15, iron #2a2724
+   TYPE Cinzel (engraved capitals) for display + EB Garamond for text
+   LAYOUT sticky bar; full-bleed hero, centred; ornamental rule; library grid of framed tomes; member band; colophon footer */
+:root{color-scheme:dark;--bg:#0b0a09;--card:#12100e;--card2:#1a1714;--line:#2f2a24;--line2:#4a4136;--ink:#d9d0bd;--mute:#958b78;--brass:#a88a52;--brass2:#c9a96a;--blood:#8c1d15;--blood2:#b0281d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05;letter-spacing:-.015em}
+body{font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;font-weight:700;letter-spacing:.04em}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:1px solid var(--brass2);outline-offset:3px}
+::selection{background:var(--blood);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.caps{font-family:Cinzel,serif;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
 
 <style>
-.bar{position:sticky;top:0;z-index:20;background:rgba(17,18,24,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,10,9,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .bar-in{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-weight:700;font-size:19px;margin-right:auto}
-.nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--mute);font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
-.nav a:hover{color:var(--ink);background:var(--card)}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{min-height:40px;padding:6px 12px;border:0;background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--gold);color:#241a07}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Cinzel,serif;font-weight:900;font-size:17px;letter-spacing:.2em;text-transform:uppercase;margin-right:auto}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:8px 12px;color:var(--mute);font:700 12px Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;min-height:40px;display:flex;align-items:center}
+.nav a:hover{color:var(--brass2)}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{min-height:38px;padding:6px 12px;border:0;background:transparent;color:var(--mute);font:700 12px Cinzel,serif;letter-spacing:.12em;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:640px){.bar-in{gap:8px}.brand{font-size:14px;letter-spacing:.14em}.nav a{padding:8px 6px;letter-spacing:.1em}.nav a.ext{display:none}}
 </style>
 <header class="bar"><div class="bar-in">
-  <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 23 7.5v11L13 24 3 18.5v-11z" fill="#24252f" stroke="#efe8d8" stroke-width="1.6"/><path d="M13 2 23 7.5 13 13 3 7.5z" fill="#efe8d8"/><path d="M13 13v11" stroke="#f0bf5a" stroke-width="2.4"/></svg>Monolith RPG</a>
-  <nav class="nav" aria-label="Hauptmenü"><a href="#library" data-de="Bibliothek" data-en="Library"></a><a href="app/" data-de="Anmelden" data-en="Sign in"></a><a href="https://monolith40k.at">monolith40k.at</a></nav>
+  <a class="brand" href="#top"><svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1 23 7v14l-11 6L1 21V7z" fill="none" stroke="#d9d0bd" stroke-width="1.3"/><path d="M12 1 23 7 12 13 1 7z" fill="#d9d0bd"/><path d="M12 13v14" stroke="#8c1d15" stroke-width="2.4"/></svg>Monolith RPG</a>
+  <nav class="nav" aria-label="Hauptmenü"><a href="#library" data-de="Bibliothek" data-en="Library"></a><a href="app/" data-de="Anmelden" data-en="Sign in"></a><a class="ext" href="https://monolith40k.at">monolith40k.at</a></nav>
   <div class="seg" role="group" aria-label="Sprache / Language"><button data-l="de">DE</button><button data-l="en">EN</button></div>
 </div></header>
 
 <style>
-.hero{position:relative;min-height:min(78svh,640px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero-in{position:relative;max-width:1240px;width:100%;margin:0 auto;padding:clamp(28px,6vw,72px) max(4vw,16px)}
-.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;max-width:12ch;text-wrap:balance}
-.hero p{max-width:44ch;font-size:clamp(16px,1.6vw,19px);color:#d9d1bf;margin:16px 0 24px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--card)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#241a07}
-.flick{animation:flick 3.2s ease-in-out infinite}
-@keyframes flick{0%,100%{opacity:.9}45%{opacity:1}55%{opacity:.78}70%{opacity:.95}}
-@media(max-width:700px){.hero{min-height:560px}.hero svg{opacity:.45}.hero-in{text-shadow:0 2px 12px #111218}}
+.hero{position:relative;min-height:min(86svh,720px);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;max-width:900px;padding:clamp(48px,8vw,96px) max(4vw,16px) clamp(150px,20vh,210px)}
+@media(max-width:640px){.hero .kick::before,.hero .kick::after{display:none}}
+.hero .kick{color:var(--brass2);margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:14px}
+.hero .kick::before,.hero .kick::after{content:"";width:48px;height:1px;background:var(--brass)}
+.hero h1{font-size:clamp(38px,6.6vw,84px);font-weight:900;text-transform:uppercase;letter-spacing:.06em;text-wrap:balance;text-shadow:0 4px 30px #000}
+.hero .kick{font-style:normal;font-size:12px;margin:0 0 22px;color:var(--brass2)}
+.hero p:not(.kick){max-width:46ch;margin:22px auto 34px;font-size:clamp(18px,1.9vw,22px);font-style:italic;color:#c4b9a3}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;text-decoration:none;font:700 12px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line2);background:transparent;color:var(--ink);transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--brass2);color:var(--brass2)}
+.btn.red{background:var(--blood);border-color:var(--blood2);color:#efe6d4}
+.btn.red:hover{background:var(--blood2);color:#fff}
+.mist{animation:mist 18s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+.flick{animation:flick 4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.85}40%{opacity:1}55%{opacity:.7}70%{opacity:.92}}
 </style>
 <section class="hero" id="top">
-  <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="scene" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <radialGradient id="glow" cx="72%" cy="62%" r="45%"><stop offset="0" stop-color="#f0bf5a" stop-opacity=".55"/><stop offset=".35" stop-color="#c3812f" stop-opacity=".18"/><stop offset="1" stop-color="#111218" stop-opacity="0"/></radialGradient>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0d14"/><stop offset="1" stop-color="#1c1820"/></linearGradient>
-      <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1d"/><stop offset="1" stop-color="#1a130d"/></linearGradient>
+      <radialGradient id="lamp" cx="50%" cy="84%" r="34%"><stop offset="0" stop-color="#c98a3a" stop-opacity=".42"/><stop offset=".4" stop-color="#7a3d17" stop-opacity=".14"/><stop offset="1" stop-color="#0b0a09" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+      <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2622" stop-opacity="0"/><stop offset="1" stop-color="#2a2622" stop-opacity=".55"/></linearGradient>
+      <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
     </defs>
-    <rect width="1200" height="640" fill="url(#sky)"/>
-    <g fill="#efe8d8" opacity=".55" id="stars"></g>
-    <path d="M0 420 L140 330 L240 380 L360 290 L470 360 L600 300 L720 370 L840 310 L980 380 L1100 320 L1200 360 V640 H0Z" fill="#171821"/>
-    <path d="M0 470 L180 410 L320 450 L500 400 L660 450 L820 410 L1000 455 L1200 420 V640 H0Z" fill="#1e1d27"/>
-    <rect width="1200" height="640" fill="url(#glow)" class="flick"/>
-    <path d="M0 520 Q600 480 1200 520 V640 H0Z" fill="url(#table)"/>
-    <ellipse cx="864" cy="530" rx="190" ry="26" fill="#000" opacity=".35"/>
-    <g transform="translate(864 410)">
-      <path d="M-20 -78h40l-6 14h-28z" fill="#5b4630"/><rect x="-30" y="-64" width="60" height="92" rx="12" fill="#f6d488" class="flick"/><rect x="-30" y="-64" width="60" height="92" rx="12" fill="none" stroke="#5b4630" stroke-width="6"/><path d="M0 -64v92M-30 -18h60" stroke="#5b4630" stroke-width="4"/><path d="M-38 28h76l-8 16h-60z" fill="#5b4630"/><path d="M-14 -94a14 14 0 0 1 28 0" fill="none" stroke="#5b4630" stroke-width="5"/>
+    <rect width="1200" height="720" fill="#0b0a09"/>
+    <!-- cathedral nave: receding pointed arches -->
+    <g fill="none" stroke="#2a2520">
+      <path d="M200 720V300Q200 90 600 40Q1000 90 1000 300V720" stroke-width="22"/>
+      <path d="M290 720V330Q290 160 600 115Q910 160 910 330V720" stroke-width="14" stroke="#221e1a"/>
+      <path d="M370 720V360Q370 220 600 185Q830 220 830 360V720" stroke-width="9" stroke="#1c1916"/>
+      <path d="M440 720V390Q440 275 600 248Q760 275 760 390V720" stroke-width="6" stroke="#171512"/>
     </g>
-    <g transform="translate(700 500) rotate(-14)"><polygon points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15" fill="#e8b54a"/><polygon points="0,-30 26,-15 0,0 -26,-15" fill="#f4d58a"/><polygon points="0,0 26,-15 26,15 0,30" fill="#b9862d"/></g>
-    <g transform="translate(1010 505) rotate(18)"><polygon points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15" fill="#8f6bd6"/><polygon points="0,-30 26,-15 0,0 -26,-15" fill="#ad8fe6"/><polygon points="0,0 26,-15 26,15 0,30" fill="#6a4bb0"/></g>
-    <g transform="translate(1080 470)"><rect x="-16" y="-16" width="32" height="32" rx="6" fill="#efe8d8"/><circle cx="-7" cy="-7" r="3.2" fill="#b8352b"/><circle cx="7" cy="7" r="3.2" fill="#b8352b"/><circle cx="0" cy="0" r="3.2" fill="#b8352b"/></g>
+    <!-- rose window -->
+    <g transform="translate(600 300)" fill="none" stroke="#3a3128" stroke-width="2" opacity=".8">
+      <circle r="62"/><circle r="40"/><circle r="12"/>
+      <g id="spokes"></g>
+    </g>
+    <!-- side pillars -->
+    <g fill="#100e0c"><rect x="0" y="0" width="150" height="720"/><rect x="1050" y="0" width="150" height="720"/></g>
+    <g stroke="#1f1b17" stroke-width="2"><path d="M150 0V720M1050 0V720M120 0V720M1080 0V720"/></g>
+    <rect width="1200" height="720" fill="url(#lamp)" class="flick"/>
+    <!-- floor and altar -->
+    <path d="M0 610 L1200 610 V720 H0Z" fill="#0e0c0a"/>
+    <path d="M470 640h260l-20-30H490z" fill="#16130f" stroke="#2c2620"/>
+    <!-- lantern -->
+    <g transform="translate(600 592)">
+      <circle r="60" fill="#d79a46" opacity=".09" filter="url(#blur)" class="flick"/>
+      <path d="M-9 -44h18l-3 8h-12z" fill="#3b3128"/>
+      <path d="M-8 -52a8 8 0 0 1 16 0" fill="none" stroke="#3b3128" stroke-width="3"/>
+      <path d="M-15 -36h30l-3 46h-24z" fill="#e3b06a" class="flick"/>
+      <path d="M-15 -36h30l-3 46h-24z" fill="none" stroke="#3b3128" stroke-width="3"/>
+      <path d="M0 -36v46" stroke="#3b3128" stroke-width="2"/>
+      <path d="M-20 10h40l-4 8h-32z" fill="#3b3128"/>
+    </g>
+    <g class="mist"><rect x="-100" y="480" width="1400" height="240" fill="url(#fog)"/></g>
+    <rect width="1200" height="720" fill="url(#vig)"/>
   </svg>
   <div class="hero-in">
-    <h1 data-de="Abenteuer für einen Abend am Spieltisch" data-en="Adventures for one night at the table"></h1>
-    <p data-de="Fertige Vignetten mit Entscheidungen, die den finalen Kampf verändern, und Werkzeuge, die die Spielleitung durch jede Szene führen." data-en="Ready-made vignettes with choices that change the final fight, and tools that guide the game master through every scene."></p>
-    <div class="cta"><a class="btn gold" href="#library" data-de="Zur Bibliothek" data-en="Open the library"></a><a class="btn" href="app/" data-de="Anmelden" data-en="Sign in"></a></div>
+    <p class="kick caps" data-de="Vignetten · Spielleiter-Werkzeuge" data-en="Vignettes · Game master tools"></p>
+    <h1 data-de="Geschichten für eine Nacht" data-en="Tales for a single night"></h1>
+    <p data-de="Fertige Vignetten, in denen jede Entscheidung den letzten Kampf formt, und Werkzeuge, die die Spielleitung durch die Dunkelheit führen." data-en="Ready-made vignettes where every choice shapes the final fight, and tools that lead the game master through the dark."></p>
+    <div class="cta"><a class="btn red" href="#library" data-de="Zur Bibliothek" data-en="Open the library"></a><a class="btn" href="app/" data-de="Anmelden" data-en="Sign in"></a></div>
   </div>
 </section>
 
 <style>
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) max(4vw,16px)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:700}
-.sec-head p{margin:6px 0 0;color:var(--mute);max-width:50ch}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:42px;padding:8px 16px;border-radius:21px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
-.card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:#4a4b58}
-.cover{position:relative;aspect-ratio:16/10}
-.cover svg{position:absolute;inset:0;width:100%;height:100%}
-.badge{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;background:rgba(17,18,24,.82)}
-.badge.kdm{color:#f0a49c;border:1px solid var(--blood)}.badge.daggerheart{color:#cdbdf2;border:1px solid var(--violet)}
-.tag{position:absolute;right:12px;top:12px;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;background:var(--gold);color:#241a07}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.body h3{font-size:24px;font-weight:700}
-.body p{margin:8px 0 12px;color:#cfc8b8;font-size:15px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.meta span{font-size:13px;padding:3px 9px;border-radius:10px;background:var(--card2);color:var(--mute);white-space:nowrap}
-.acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
-.acts .btn{min-height:42px;padding:8px 14px;font-size:14px}
-.acts .open.kdm{background:var(--blood);border-color:var(--blood);color:#fff}
-.acts .open.daggerheart{background:var(--violet);border-color:var(--violet);color:#fff}
-.empty{color:var(--mute)}
-.acts{align-items:center;justify-content:space-between}
-.sh{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
-.sh a{min-width:42px;min-height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink)}
-.sh a:hover{border-color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,96px) max(4vw,16px)}
+.rule{display:flex;align-items:center;gap:16px;color:var(--brass);margin:0 0 18px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line2))}
+.rule::after{background:linear-gradient(270deg,transparent,var(--line2))}
+.sec-head{text-align:center;margin-bottom:34px}
+.sec-head h2{font-size:clamp(28px,3.6vw,42px);text-transform:uppercase;letter-spacing:.12em}
+.sec-head p{margin:12px auto 0;color:var(--mute);max-width:52ch;font-style:italic}
+.filters{display:flex;gap:0;flex-wrap:wrap;justify-content:center;margin:26px auto 0;border:1px solid var(--line2);width:max-content;max-width:100%}
+.chip{min-height:42px;padding:8px 18px;border:0;border-right:1px solid var(--line2);background:transparent;color:var(--mute);font:700 12px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.chip:last-child{border-right:0}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);outline:1px solid #000;outline-offset:-5px;transition:border-color .3s}
+.card::before,.card::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--brass);z-index:2;pointer-events:none}
+.card::before{top:7px;left:7px;border-right:0;border-bottom:0}
+.card::after{bottom:7px;right:7px;border-left:0;border-top:0}
+.card:hover{border-color:var(--line2)}
+.cover{position:relative;aspect-ratio:16/10;border-bottom:1px solid var(--line);overflow:hidden;background:#090807}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s ease}
+.card:hover .cover svg{transform:scale(1.04)}
+.badge{position:absolute;left:18px;bottom:12px;color:var(--mute)}
+.badge.kdm{color:#c46a5f}.badge.daggerheart{color:var(--brass2)}
+.tag{position:absolute;right:18px;top:16px;padding:3px 10px;border:1px solid var(--line2);background:rgba(11,10,9,.8);color:var(--ink)}
+.body{padding:20px 24px 24px;display:flex;flex-direction:column;flex:1}
+.body h3{font-size:22px;text-transform:uppercase;letter-spacing:.08em}
+.body p{margin:10px 0 14px;color:#bfb5a1;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:0 14px;margin-bottom:20px;color:var(--mute);font-size:15px;font-style:italic}
+.meta span+span::before{content:"✠";font-style:normal;color:var(--blood2);margin-right:14px;font-size:11px;vertical-align:1px}
+.acts{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line)}
+.acts .btn{min-height:44px;padding:8px 16px}
+.sh{display:flex;align-items:center;gap:6px;color:var(--mute)}
+.sh a{min-width:42px;min-height:42px;display:grid;place-items:center;border:1px solid var(--line2);text-decoration:none;font:700 12px Cinzel,serif;letter-spacing:.1em;color:var(--ink)}
+.sh a:hover{border-color:var(--brass2);color:var(--brass2)}
+.empty{color:var(--mute);font-style:italic}
 </style>
 <main>
 <section class="wrap" id="library">
   <div class="sec-head">
-    <div><h2 data-de="Bibliothek" data-en="Library"></h2><p data-de="Jede Vignette läuft in vier Akten: erzählen, entscheiden, vorbereiten, kämpfen. Mit Charakterbögen zum Ausdrucken." data-en="Every vignette runs in four acts: story, choices, preparation, fight. With printable character sheets."></p></div>
+    <div class="rule caps" aria-hidden="true">✠</div>
+    <h2 data-de="Die Bibliothek" data-en="The Library"></h2>
+    <p data-de="Jede Vignette verläuft in vier Akten: erzählen, entscheiden, rüsten, kämpfen. Mit Charakterbögen zum Ausdrucken." data-en="Every vignette unfolds in four acts: story, choices, preparation, fight. With printable character sheets."></p>
     <div class="filters" id="filters" role="group" aria-label="System"></div>
   </div>
-  <div class="grid" id="grid"><p class="empty" data-de="Bibliothek wird geladen …" data-en="Loading library…"></p></div>
+  <div class="grid" id="grid"><p class="empty" data-de="Die Bibliothek wird geöffnet …" data-en="Opening the library…"></p></div>
 </section>
 
 <style>
-.members{background:#16171f;border-block:1px solid var(--line)}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.f svg{display:block;margin-bottom:12px}
-.f h3{font-size:20px;margin-bottom:6px}
-.f p{margin:0;color:#cfc8b8;font-size:15px}
-.soon{display:inline-block;margin-left:8px;font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:10px;border:1px solid var(--gold);color:var(--gold);vertical-align:middle}
-.foot{max-width:1240px;margin:0 auto;padding:32px max(4vw,16px) 48px;font-size:13px;color:var(--mute)}
-.foot p{margin:0 0 8px;max-width:90ch}
+.members{background:#0e0c0b;border-block:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0;border:1px solid var(--line)}
+.f{padding:30px 28px;border-right:1px solid var(--line);text-align:center}
+.f:last-child{border-right:0}
+@media(max-width:860px){.f{border-right:0;border-bottom:1px solid var(--line)}.f:last-child{border-bottom:0}}
+.f svg{display:block;margin:0 auto 16px}
+.f h3{font-size:16px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.f p{margin:0;color:#bfb5a1;font-size:17px}
+.soon{display:inline-block;margin-left:12px;padding:2px 9px;border:1px solid var(--blood2);color:#d0786d;vertical-align:middle;font-size:10px}
+.mcta{text-align:center;margin-top:30px}
+.foot{max-width:1240px;margin:0 auto;padding:40px max(4vw,16px) 56px;font-size:15px;color:var(--mute);text-align:center}
+.foot p{margin:0 auto 10px;max-width:90ch}
+.foot .sig{margin-top:22px;color:var(--brass)}
 </style>
 <section class="members" id="members"><div class="wrap">
-  <div class="sec-head"><div><h2><span data-de="Mitgliederbereich" data-en="Member area"></span><span class="soon" data-de="neu" data-en="new"></span></h2><p data-de="Tritt Kampagnen bei, als Spielleitung oder Spieler, und führe deinen Charakterbogen digital. Karten mit Nebel, Bilder und Rätsel folgen." data-en="Join campaigns as game master or player and keep your character sheet digital. Maps with fog of war, handouts and puzzles are coming next."></p></div></div>
-  <div class="feat">
-    <div class="f"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="15" cy="16" r="7" fill="#f0bf5a"/><circle cx="30" cy="18" r="6" fill="#8f6bd6"/><path d="M3 38c2-9 22-9 24 0" fill="#f0bf5a"/><path d="M20 38c2-8 20-8 22 0" fill="#8f6bd6"/></svg><h3 data-de="Kampagnen beitreten" data-en="Join campaigns"></h3><p data-de="Die Spielleitung startet eine Kampagne und lädt per Code ein. Spieler wählen ihren Charakter." data-en="The game master starts a campaign and invites with a code. Players pick their character."></p></div>
-    <div class="f"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="5" width="38" height="34" rx="5" fill="#24252f" stroke="#efe8d8" stroke-width="1.5"/><g fill="#f0bf5a"><rect x="7" y="9" width="9" height="8" rx="1.5"/><rect x="17.5" y="9" width="9" height="8" rx="1.5"/><rect x="7" y="18.5" width="9" height="8" rx="1.5"/></g><g fill="#3a3b47"><rect x="28" y="9" width="9" height="8" rx="1.5"/><rect x="17.5" y="18.5" width="9" height="8" rx="1.5"/><rect x="28" y="18.5" width="9" height="8" rx="1.5"/><rect x="7" y="28" width="9" height="8" rx="1.5"/><rect x="17.5" y="28" width="9" height="8" rx="1.5"/><rect x="28" y="28" width="9" height="8" rx="1.5"/></g></svg><h3 data-de="Karten mit Nebel" data-en="Maps with fog of war"></h3><p data-de="Die Spielleitung deckt Feld für Feld auf. Spieler sehen nur, wo sie schon waren, dazu Bilder und Rätsel." data-en="The game master reveals square by square. Players only see where they've been, plus handouts and puzzles."></p></div>
-    <div class="f"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="3" width="28" height="38" rx="4" fill="#efe8d8"/><path d="M13 12h18M13 18h18M13 24h11" stroke="#24252f" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="32" r="5" fill="#b8352b"/></svg><h3 data-de="Digitale Charakterbögen" data-en="Digital character sheets"></h3><p data-de="Hope, Stress, HP und Inventar direkt am Handy ändern. Die Spielleitung sieht alle Bögen live." data-en="Change Hope, Stress, HP and inventory right on your phone. The game master sees every sheet live."></p></div>
+  <div class="sec-head">
+    <div class="rule caps" aria-hidden="true">✠</div>
+    <h2><span data-de="Der innere Kreis" data-en="The inner circle"></span><span class="soon caps" data-de="neu" data-en="new"></span></h2>
+    <p data-de="Tritt Kampagnen bei, als Spielleitung oder Spieler, und führe deinen Charakterbogen digital. Karten im Nebel, Bilder und Rätsel folgen." data-en="Join campaigns as game master or player and keep your character sheet digital. Fog-covered maps, handouts and puzzles are coming next."></p>
   </div>
-  <p style="margin-top:22px"><a class="btn gold" href="app/" data-de="Zum Mitgliederbereich" data-en="Go to the member area"></a></p>
+  <div class="feat">
+    <div class="f"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#a88a52" stroke-width="1.4" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 38c1-8 7-11 12-11s11 3 12 11"/><circle cx="26" cy="19" r="6"/><path d="M8 34c1-5 4-7 7-7M44 34c-1-5-4-7-7-7"/><circle cx="14" cy="22" r="4"/><circle cx="38" cy="22" r="4"/></svg><h3 data-de="Kampagnen beitreten" data-en="Join campaigns"></h3><p data-de="Die Spielleitung eröffnet eine Kampagne und lädt per Code ein. Spieler wählen ihren Charakter." data-en="The game master opens a campaign and invites with a code. Players pick their character."></p></div>
+    <div class="f"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#a88a52" stroke-width="1.4" aria-hidden="true"><path d="M6 10l13-5 14 5 13-5v37l-13 5-14-5-13 5z"/><path d="M19 5v37M33 10v37"/><path d="M10 30l5-5 5 5 5-6" stroke="#8c1d15"/><g fill="#a88a52" stroke="none" opacity=".35"><rect x="33.5" y="11" width="12" height="35"/></g></svg><h3 data-de="Karten im Nebel" data-en="Maps in the fog"></h3><p data-de="Die Spielleitung deckt Feld für Feld auf. Spieler sehen nur, wo sie schon waren, dazu Bilder und Rätsel." data-en="The game master reveals square by square. Players only see where they have been, plus handouts and puzzles."></p></div>
+    <div class="f"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#a88a52" stroke-width="1.4" aria-hidden="true"><path d="M12 4h22l8 8v36H12z"/><path d="M34 4v8h8"/><path d="M18 20h18M18 26h18M18 32h11"/><circle cx="34" cy="40" r="5" fill="#8c1d15" stroke="#b0281d"/></svg><h3 data-de="Digitale Charakterbögen" data-en="Digital character sheets"></h3><p data-de="Hope, Stress, Lebenspunkte und Inventar direkt am Handy führen. Die Spielleitung sieht jeden Bogen live." data-en="Track Hope, Stress, hit points and inventory on your phone. The game master sees every sheet live."></p></div>
+  </div>
+  <p class="mcta"><a class="btn red" href="app/" data-de="Zum Mitgliederbereich" data-en="Enter the member area"></a></p>
 </div></section>
 </main>
 <footer class="foot">
   <p data-de="Inoffizielle Fan-Inhalte, nicht kommerziell. Kingdom Death: Monster ist ein Produkt von Kingdom Death; diese Seite ist nicht mit Kingdom Death verbunden und nutzt keine offiziellen Grafiken." data-en="Unofficial fan content, non-commercial. Kingdom Death: Monster is a product of Kingdom Death; this site is not affiliated with Kingdom Death and uses no official artwork."></p>
   <p>This product includes materials from the Daggerheart System Reference Document 1.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at <a href="https://www.darringtonpress.com/license">darringtonpress.com/license</a>. There are no previous modifications by others.</p>
-  <p><span data-de="Ein Projekt von Team Monolith, Wien" data-en="A Team Monolith project, Vienna"></span> · <a href="https://monolith40k.at">monolith40k.at</a> · monolith40k@gmail.com</p>
+  <p class="sig caps">✠ <span data-de="Ein Werk von Team Monolith, Wien" data-en="A work of Team Monolith, Vienna"></span> ✠</p>
+  <p><a href="https://monolith40k.at">monolith40k.at</a> · monolith40k@gmail.com</p>
 </footer>
 
 <script>
 {
 const SYS={kdm:{de:"Kingdom Death: Monster",en:"Kingdom Death: Monster"},daggerheart:{de:"Daggerheart",en:"Daggerheart"}};
-const UI={de:{all:"Alle",open:"Spielleitung öffnen",sheets:"Bögen",err:"Die Bibliothek konnte nicht geladen werden."},en:{all:"All",open:"Open GM tool",sheets:"Sheets",err:"The library could not be loaded."}};
+const UI={de:{all:"Alle",open:"Spielleitung öffnen",sheets:"Bögen",err:"Die Bibliothek konnte nicht geöffnet werden."},en:{all:"All",open:"Open GM tool",sheets:"Sheets",err:"The library could not be opened."}};
 let lang="de",filter="all",V=[];
 try{lang=localStorage.getItem("rpg-lang")||((navigator.language||"de").startsWith("de")?"de":"en")}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const stars=document.getElementById("stars");stars.innerHTML=Array.from({length:70},()=>`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*300).toFixed(0)}" r="${(rnd()*1.4+.3).toFixed(1)}"/>`).join("");
+document.getElementById("spokes").innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${(12*Math.cos(a)).toFixed(1)} ${(12*Math.sin(a)).toFixed(1)}L${(62*Math.cos(a)).toFixed(1)} ${(62*Math.sin(a)).toFixed(1)}"/><circle cx="${(51*Math.cos(a+Math.PI/12)).toFixed(1)}" cy="${(51*Math.sin(a+Math.PI/12)).toFixed(1)}" r="7"/>`}).join("");
+// covers: line-engraved sigils on soot, one accent colour each
+const frame=(acc,inner)=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g${acc.slice(1)}" cx="50%" cy="48%" r="60%"><stop offset="0" stop-color="${acc}" stop-opacity=".16"/><stop offset="1" stop-color="#090807" stop-opacity="0"/></radialGradient></defs><rect width="320" height="200" fill="#0d0b0a"/><rect width="320" height="200" fill="url(#g${acc.slice(1)})"/><g fill="none" stroke="#3a332b" stroke-width="1"><circle cx="160" cy="96" r="74"/><circle cx="160" cy="96" r="68" stroke-dasharray="2 4"/></g><g fill="none" stroke="#d9d0bd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
 const COVERS={
- bell:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cb" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3a2f5a"/><stop offset="1" stop-color="#15141f"/></radialGradient></defs><rect width="320" height="200" fill="url(#cb)"/><path d="M0 160 Q40 120 70 150 T140 140 T220 150 T320 135 V200 H0Z" fill="#1d2a1d"/><g stroke="#2e4a2c" stroke-width="3" fill="none"><path d="M20 170q10-30 30-20M260 165q14-26 34-14M90 175q8-20 24-12"/></g><path d="M160 30v14" stroke="#cfc8b8" stroke-width="3"/><path d="M132 112c0-40 10-62 28-62s28 22 28 62l8 10h-72z" fill="#d9dbe6"/><path d="M132 112c0-40 10-62 28-62 -10 10-14 40-14 72h-22z" fill="#f4f5fa"/><circle cx="160" cy="128" r="7" fill="#8f6bd6"/><g fill="#f0bf5a"><circle cx="95" cy="60" r="1.6"/><circle cx="230" cy="48" r="1.6"/><circle cx="250" cy="80" r="1.2"/></g></svg>`,
- lion:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#16161a"/><circle cx="110" cy="120" r="80" fill="#f0bf5a" opacity=".12"/><circle cx="110" cy="120" r="40" fill="#f0bf5a" opacity=".16"/><g transform="translate(110 120)"><rect x="-12" y="-24" width="24" height="34" rx="5" fill="#f6d488"/><path d="M-16 10h32l-4 7h-24z" fill="#4b3a26"/><path d="M-8 -30h16l-3 6h-10z" fill="#4b3a26"/></g><path d="M0 172 Q160 150 320 168 V200 H0Z" fill="#e9e6df"/><path d="M0 182 Q160 165 320 180 V200 H0Z" fill="#cfcac0"/><g fill="#f0bf5a"><ellipse cx="248" cy="104" rx="5" ry="3"/><ellipse cx="268" cy="104" rx="5" ry="3"/></g><g fill="#e9e6df" opacity=".7"><circle cx="40" cy="40" r="2"/><circle cx="200" cy="30" r="1.6"/><circle cx="290" cy="60" r="2"/><circle cx="160" cy="70" r="1.4"/><circle cx="70" cy="90" r="1.6"/></g></svg>`,
- phoenix:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f0c"/><stop offset="1" stop-color="#7a2a12"/></linearGradient></defs><rect width="320" height="200" fill="url(#cp)"/><circle cx="160" cy="92" r="58" fill="#f0bf5a" opacity=".18"/><g transform="translate(160 96)"><path d="M0 -40C-30 -10-70 -6-110 -30 -80 10-40 24 0 20 40 24 80 10 110 -30 70 -6 30 -10 0 -40Z" fill="#f08a2c"/><path d="M0 -26C-20 -6-46 -2-70 -16-50 8-24 16 0 14 24 16 50 8 70 -16 46 -2 20 -6 0 -26Z" fill="#f6c84f"/><path d="M0 -50c8 10 8 40 0 70 -8-30-8-60 0-70z" fill="#fff1c4"/></g><g fill="#f6c84f"><path d="M60 170l4-10 4 10z"/><path d="M240 160l3-8 3 8z"/><path d="M120 180l3-7 3 7z"/></g><path d="M0 178 Q160 160 320 178 V200 H0Z" fill="#2a120c"/></svg>`,
- witch:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#120f12"/><g fill="none" stroke="#b8352b"><circle cx="160" cy="120" r="70" stroke-width="3" opacity=".9"/><circle cx="160" cy="120" r="52" stroke-width="2" opacity=".6"/><circle cx="160" cy="120" r="34" stroke-width="1.5" opacity=".4"/></g><g fill="#7d1a14"><path d="M100 150c0-50 8-80 18-80s18 30 18 80z"/><path d="M146 150c0-56 6-90 14-90s14 34 14 90z"/><path d="M186 150c0-50 8-80 18-80s18 30 18 80z"/></g><g fill="#f0bf5a"><circle cx="40" cy="160" r="5"/><circle cx="280" cy="150" r="5"/></g><path d="M0 170 Q160 158 320 170 V200 H0Z" fill="#1d1416"/></svg>`};
+ bell:frame("#a88a52",`<path d="M160 40v12"/><path d="M152 40h16"/><path d="M134 120c0-38 9-62 26-62s26 24 26 62l9 9h-70z"/><path d="M146 92c2-14 6-24 14-28"/><path d="M160 58l-4 18 6 10-5 14" stroke="#a88a52"/><path d="M152 138a8 8 0 0 0 16 0"/><path d="M96 150c14-18 22-6 34-16M224 150c-14-18-22-6-34-16M108 160l6-6M212 160l-6-6M118 144l4 3M202 144l-4 3" stroke="#6d6253"/>`),
+ lion:frame("#c98a3a",`<path d="M150 66h20l-3 6h-14z"/><path d="M154 60a6 6 0 0 1 12 0"/><path d="M146 72h28l-3 44h-22z"/><path d="M160 72v44M146 94h28"/><path d="M142 116h36l-4 7h-28z"/><path d="M160 84l-3 8 3 6 3-6z" fill="#c98a3a" stroke="#c98a3a"/><g stroke="#c98a3a"><path d="M100 88q6-5 12 0q-6 5-12 0z"/><path d="M208 88q6-5 12 0q-6 5-12 0z"/></g><path d="M92 150q34-10 68-4t68-4" stroke="#6d6253"/>`),
+ phoenix:frame("#b0281d",`<path d="M160 48c6 14 6 50 0 96c-6-46-6-82 0-96z"/><path d="M156 92c-20-6-44-2-66-22c10 26 34 40 66 40"/><path d="M164 92c20-6 44-2 66-22c-10 26-34 40-66 40"/><path d="M154 104c-16 2-34 10-48 4M166 104c16 2 34 10 48 4"/><path d="M152 132l-14 20M168 132l14 20M160 144v14" stroke="#b0281d"/><circle cx="160" cy="66" r="3" fill="#b0281d" stroke="#b0281d"/>`),
+ witch:frame("#8c1d15",`<path d="M118 140c0-40 6-70 14-78c8 8 14 38 14 78z"/><path d="M146 140c0-46 6-80 14-90c8 10 14 44 14 90z"/><path d="M174 140c0-40 6-70 14-78c8 8 14 38 14 78z"/><path d="M110 140h100"/><g stroke="#b0281d"><path d="M132 100h0M160 92h0M188 100h0" stroke-width="4"/></g><path d="M100 96a60 60 0 0 0 120 0" stroke="#8c1d15" stroke-dasharray="1 5" stroke-width="2"/>`)};
 function cards(){const u=UI[lang];const list=V.filter(v=>filter==="all"||v.system===filter);
-  document.getElementById("grid").innerHTML=list.map(v=>`<article class="card"><div class="cover">${COVERS[v.cover]||""}<span class="badge ${v.system}">${esc(SYS[v.system][lang])}</span>${v.tag?`<span class="tag">${esc(v.tag[lang])}</span>`:""}</div><div class="body"><h3>${esc(v.title[lang])}</h3><p>${esc(v.blurb[lang])}</p><div class="meta">${v.meta[lang].map(m=>`<span>${esc(m)}</span>`).join("")}</div><div class="acts"><a class="btn open ${v.system}" href="${esc(v.href)}">${u.open}</a>${v.sheets?`<span class="sh">${u.sheets}<a href="sheets/${esc(v.sheets)}-de.pdf" aria-label="${u.sheets} DE (PDF)">DE</a><a href="sheets/${esc(v.sheets)}-en.pdf" aria-label="${u.sheets} EN (PDF)">EN</a></span>`:""}</div></div></article>`).join("");}
+  document.getElementById("grid").innerHTML=list.map(v=>`<article class="card"><div class="cover">${COVERS[v.cover]||""}<span class="badge caps ${v.system}">${esc(SYS[v.system][lang])}</span>${v.tag?`<span class="tag caps">${esc(v.tag[lang])}</span>`:""}</div><div class="body"><h3>${esc(v.title[lang])}</h3><p>${esc(v.blurb[lang])}</p><div class="meta">${v.meta[lang].map(m=>`<span>${esc(m)}</span>`).join("")}</div><div class="acts"><a class="btn red" href="${esc(v.href)}">${u.open}</a>${v.sheets?`<span class="sh caps">${u.sheets}<a href="sheets/${esc(v.sheets)}-de.pdf" aria-label="${u.sheets} DE (PDF)">DE</a><a href="sheets/${esc(v.sheets)}-en.pdf" aria-label="${u.sheets} EN (PDF)">EN</a></span>`:""}</div></div></article>`).join("");}
 function filters(){const u=UI[lang];const sys=["all",...new Set(V.map(v=>v.system))];
   document.getElementById("filters").innerHTML=sys.map(s=>`<button class="chip" data-f="${s}" aria-pressed="${s===filter}">${s==="all"?u.all:esc(SYS[s][lang])}</button>`).join("");}
 function render(){document.documentElement.lang=lang;document.querySelectorAll("[data-de]").forEach(el=>el.textContent=el.dataset[lang]);
