@@ -36,28 +36,26 @@
   "id": "lion",
   "system": "kdm",
   "href": "kdm/#lion",
-  "sheets": "kdm-white-lion",
+  "sheets": "kdm-fang-im-schnee",
   "cover": "lion",
   "title": {
    "de": "Fang im Schnee",
    "en": "Fang in the Snow"
   },
   "blurb": {
-   "de": "Vier Survivors tragen ein Neugeborenes nach Hause, während die Laterne erlischt und der White Lion ihre Spur aufnimmt.",
-   "en": "Four survivors carry a newborn home as the lantern dies and the White Lion picks up their scent."
+   "de": "Vier Survivors tragen ein Neugeborenes nach Hause, während die Laterne erlischt. Und im hohen Gras folgt ihnen etwas, lautlos und immer gleich weit entfernt.",
+   "en": "Four survivors carry a newborn home as the lantern dies. And in the tall grass something follows them, silent and always the same distance away."
   },
   "meta": {
    "de": [
-    "White Lion Lv 1",
     "4 Survivors",
     "90–120 Min.",
-    "Finaler Showdown"
+    "4 Akte"
    ],
    "en": [
-    "White Lion lv 1",
     "4 survivors",
     "90–120 min",
-    "Final showdown"
+    "4 acts"
    ]
   },
   "tag": {
@@ -69,28 +67,26 @@
   "id": "phoenix",
   "system": "kdm",
   "href": "kdm/#phoenix",
-  "sheets": "kdm-phoenix",
+  "sheets": "kdm-asche-der-zeit",
   "cover": "phoenix",
   "title": {
    "de": "Asche der Zeit",
    "en": "Ashes of Time"
   },
   "blurb": {
-   "de": "Alte Veteranen jagen den Phoenix, der ihnen die Jugend zurückbietet. Jeder Treffer lässt sie altern, jede Schleife macht den Vogel stärker.",
-   "en": "Old veterans hunt the Phoenix, which offers them their youth back. Every hit ages them, every loop makes the bird stronger."
+   "de": "Alten Veteranen wird angeboten, was sie längst verloren haben: ihre Jugend. Jedes geschenkte Jahr hat einen Preis, und je öfter sie annehmen, desto schwerer wird es, Nein zu sagen.",
+   "en": "Old veterans are offered what they lost long ago: their youth. Every gifted year has a price, and the more often they accept, the harder it gets to say no."
   },
   "meta": {
    "de": [
-    "Phoenix Lv 1",
     "4 Veteranen",
     "2–3 Std.",
-    "Finaler Showdown"
+    "4 Akte"
    ],
    "en": [
-    "Phoenix lv 1",
     "4 veterans",
     "2–3 h",
-    "Final showdown"
+    "4 acts"
    ]
   },
   "tag": {
@@ -102,28 +98,26 @@
   "id": "witch",
   "system": "kdm",
   "href": "kdm/#witch",
-  "sheets": "kdm-red-witches",
+  "sheets": "kdm-der-rote-zirkel",
   "cover": "witch",
   "title": {
    "de": "Der rote Zirkel",
    "en": "The Red Circle"
   },
   "blurb": {
-   "de": "Die Red Witches holen sich eine entlaufene White Speakerin zurück. Drei Showdowns, ein wachsender Blutkreis und eine Stimme, die Laternen entzündet.",
-   "en": "The Red Witches come to reclaim a runaway White Speaker. Three showdowns, a growing blood circle and a voice that lights lanterns."
+   "de": "Eine entlaufene White Speakerin sucht Schutz in der Siedlung. Die, vor denen sie geflohen ist, wollen sie zurück. Ein wachsender Blutkreis und eine Stimme, die Laternen entzündet.",
+   "en": "A runaway White Speaker seeks shelter in the settlement. Those she fled from want her back. A growing blood circle and a voice that lights lanterns."
   },
   "meta": {
    "de": [
-    "Red Witches",
     "4 Survivors",
     "3–4 Std.",
-    "3 Showdowns"
+    "4 Akte"
    ],
    "en": [
-    "Red Witches",
     "4 survivors",
     "3–4 h",
-    "3 showdowns"
+    "4 acts"
    ]
   },
   "tag": {
@@ -142,8 +136,8 @@
    "en": "The Graves of Ashgrove"
   },
   "blurb": {
-   "de": "Jemand hat den Stein gestohlen, der die Toten der Abtei schlafen ließ. Jetzt klopft es nachts an jede Tür, und in der Gruft wartet ein Ritter.",
-   "en": "Someone stole the stone that kept the abbey's dead asleep. Now there is knocking at every door at night, and a knight waits in the crypt."
+   "de": "Jemand hat den Stein gestohlen, der die Toten der Abtei schlafen ließ. Jetzt klopft es nachts an jede Tür, und unter der Abtei ist etwas wach geworden.",
+   "en": "Someone stole the stone that kept the abbey's dead asleep. Now there is knocking at every door at night, and beneath the abbey something has woken."
   },
   "meta": {
    "de": [
@@ -201,7 +195,7 @@
   "id": "slender",
   "system": "kdm",
   "href": "kdm/#slender",
-  "sheets": "kdm-slenderman",
+  "sheets": "kdm-das-loch-im-gedaechtnis",
   "cover": "slender",
   "title": {
    "de": "Das Loch im Gedächtnis",
@@ -213,16 +207,14 @@
   },
   "meta": {
    "de": [
-    "Slenderman Lv 1",
     "4 Survivors",
     "90–120 Min.",
-    "Finaler Showdown"
+    "4 Akte"
    ],
    "en": [
-    "Slenderman lv 1",
     "4 survivors",
     "90–120 min",
-    "Final showdown"
+    "4 acts"
    ]
   },
   "tag": {
@@ -234,7 +226,7 @@
   "id": "watcher",
   "system": "kdm",
   "href": "kdm/#watcher",
-  "sheets": "kdm-watcher",
+  "sheets": "kdm-die-letzte-laterne",
   "cover": "watcher",
   "title": {
    "de": "Die letzte Laterne",
@@ -246,16 +238,14 @@
   },
   "meta": {
    "de": [
-    "Watcher",
     "4 Survivors",
     "2–3 Std.",
-    "Finaler Showdown"
+    "4 Akte"
    ],
    "en": [
-    "Watcher",
     "4 survivors",
     "2–3 h",
-    "Final showdown"
+    "4 acts"
    ]
   },
   "tag": {
@@ -267,7 +257,7 @@
   "id": "manhunter",
   "system": "kdm",
   "href": "kdm/#manhunter",
-  "sheets": "kdm-manhunter",
+  "sheets": "kdm-der-mann-mit-dem-hut",
   "cover": "hat",
   "title": {
    "de": "Der Mann mit dem Hut",
@@ -279,16 +269,14 @@
   },
   "meta": {
    "de": [
-    "Manhunter Lv 1",
     "4 Survivors",
     "90–120 Min.",
-    "Finaler Showdown"
+    "4 Akte"
    ],
    "en": [
-    "Manhunter lv 1",
     "4 survivors",
     "90–120 min",
-    "Final showdown"
+    "4 acts"
    ]
   },
   "tag": {
@@ -300,28 +288,26 @@
   "id": "flower",
   "system": "kdm",
   "href": "kdm/#flower",
-  "sheets": "kdm-flower-knight",
+  "sheets": "kdm-das-maerchen-der-alten",
   "cover": "flower",
   "title": {
    "de": "Das Märchen der Alten",
    "en": "The Crone's Tale"
   },
   "blurb": {
-   "de": "Die alte Hesse ist ihrer eigenen Geschichte in den Wald gefolgt. Dort wartet ein Ritter aus Blüten, und der Duft macht es schwer, wieder zu gehen.",
-   "en": "Old Hesse followed her own story into the forest. A knight of blossoms waits there, and the scent makes it hard to leave."
+   "de": "Die alte Hesse ist ihrer eigenen Geschichte in den Wald gefolgt. Dort blüht etwas, und sein Duft macht es schwer, wieder zu gehen.",
+   "en": "Old Hesse followed her own story into the forest. Something blooms there, and its scent makes it hard to leave."
   },
   "meta": {
    "de": [
-    "Flower Knight Lv 1",
     "4 Survivors",
     "90–120 Min.",
-    "Finaler Showdown"
+    "4 Akte"
    ],
    "en": [
-    "Flower Knight lv 1",
     "4 survivors",
     "90–120 min",
-    "Final showdown"
+    "4 acts"
    ]
   },
   "tag": {
@@ -333,7 +319,7 @@
   "id": "pariah",
   "system": "kdm",
   "href": "kdm/#pariah",
-  "sheets": "kdm-pariah",
+  "sheets": "kdm-geschenke-von-unten",
   "cover": "pariah",
   "title": {
    "de": "Geschenke von unten",
@@ -345,16 +331,14 @@
   },
   "meta": {
    "de": [
-    "Pariah Lv 1",
     "4 Survivors",
     "90–120 Min.",
-    "Finaler Showdown"
+    "4 Akte"
    ],
    "en": [
-    "Pariah lv 1",
     "4 survivors",
     "90–120 min",
-    "Final showdown"
+    "4 acts"
    ]
   },
   "tag": {

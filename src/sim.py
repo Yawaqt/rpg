@@ -15,8 +15,20 @@ def run(path):
     trk={t['id']:(t['min'],t['max'],t['start']) for t in d.get('trackers',[])}
     for combo in combos:
         gear={c['n']:list(c['gear']) for c in d['chars']}; t={k:v[2] for k,v in trk.items()}
+        sel={}
+        def ok(w):
+            for cd in (w or []):
+                cid,l=cd.split(':',1);neg=l.startswith('!');allowed=(l[1:] if neg else l).split('|')
+                hit=[x for x in sel if x==cid]
+                if not hit:return False
+                if (sel[cid] in allowed)==neg:return False
+            return True
+        valid=True
         for (ai,ci,c),oi in zip(chs,combo):
+            if not ok(c.get('when')):continue
             o=c['opts'][oi]
+            if not ok(o.get('when')):valid=False;break
+            if c.get('id'):sel[c['id']]=o.get('id',str(oi))
             if c.get('req') and c['req'][1] not in gear[c['req'][0]]: continue
             if o.get('req') and o['req'][1] not in gear[o['req'][0]]: break
             for f in o.get('fx',[]):
@@ -27,7 +39,7 @@ def run(path):
                     if k not in t: probs.add(f"unbekannter Tracker {k}: {where}");continue
                     t[k]=max(trk[k][0],min(trk[k][1],t[k]+v));continue
                 if w=='holder':
-                    if k and k not in names: probs.add(f"Träger unbekannt {k}: {where}")
+                    if k and k!='?' and k not in names: probs.add(f"Träger unbekannt {k}: {where}")
                     continue
                 if w not in('all','?') and w not in names: probs.add(f"Figur unbekannt '{w}': {where}");continue
                 who=list(names) if w=='all' else ([n for n in names if k!='-gear' or v in gear[n]][:1] or [sorted(names)[0]]) if w=='?' else [w]

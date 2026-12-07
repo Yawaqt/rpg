@@ -690,8 +690,8 @@
    "n": "Kael",
    "role": "Schildträger, Selas Beschützer ¦ Shield bearer, Sela's protector",
    "bg": "Kael hat Sela gefunden, halb erfroren am Rand des Lichts, und ihr die Fäden aus den Lippen geschnitten. Seitdem weicht er nicht von ihrer Seite. ¦ Kael found Sela half frozen at the edge of the light and cut the threads from her lips. He hasn't left her side since.",
-   "voice": "Ruhig, fest, beschützend bis zur Sturheit. Er spricht mit den Witches, als wären sie Menschen. ¦ Calm, firm, protective to the point of stubbornness. He talks to the witches as if they were people.",
-   "goal": "Niemand rührt sie an. Hat Sela bei Showdown-Ende keine Fessel, bekommt Kael +1 Courage. ¦ No one touches her. If Sela has no shackle at the end of the showdown, Kael gains +1 courage.",
+   "voice": "Ruhig, fest, beschützend bis zur Sturheit. Er spricht mit ihren Verfolgerinnen, als wären sie Menschen. ¦ Calm, firm, protective to the point of stubbornness. He talks to her pursuers as if they were people.",
+   "goal": "Niemand rührt sie an. Hat Sela am Ende der Vignette keine Fessel, bekommt Kael +1 Courage. ¦ No one touches her. If Sela has no shackle at the end of the vignette, Kael gains +1 courage.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -724,9 +724,9 @@
   {
    "n": "Runa",
    "role": "Schwertkämpferin ¦ Sword fighter",
-   "bg": "Runa traut Sela nicht. Sie glaubt, dass die Entlaufene die Witches erst in die Siedlung gebracht hat, und sie hat vielleicht recht. Sie kämpft trotzdem. ¦ Runa doesn't trust Sela. She believes the runaway brought the witches to the settlement, and she may be right. She fights anyway.",
+   "bg": "Runa traut Sela nicht. Sie glaubt, dass die Entlaufene die Verfolgerinnen erst in die Siedlung gebracht hat, und sie hat vielleicht recht. Sie kämpft trotzdem. ¦ Runa doesn't trust Sela. She believes the runaway brought her pursuers to the settlement, and she may be right. She fights anyway.",
    "voice": "Misstrauisch, direkt, provoziert Sela gern. Im Kampf wird sie still und genau. ¦ Suspicious, blunt, likes to provoke Sela. In battle she turns quiet and precise.",
-   "goal": "Bring es zu Ende. Versetzt Runa einer Witch den letzten Treffer, bekommt sie +1 Strength für den Rest der Vignette. ¦ Finish it. If Runa lands the final blow on a witch, she gains +1 strength for the rest of the vignette.",
+   "goal": "Bring es zu Ende. Versetzt Runa einer Verfolgerin den letzten Treffer, bekommt sie +1 Strength für den Rest der Vignette. ¦ Finish it. If Runa lands the final blow on a pursuer, she gains +1 strength for the rest of the vignette.",
    "stats": {
     "Movement": 6,
     "Accuracy": 0,
@@ -759,7 +759,7 @@
    "n": "Fenn",
    "role": "Speerträger ¦ Spearman",
    "bg": "Fenn hat als Einziger in der Siedlung von Sela das Lesen der Laternenzeichen gelernt. Er ist ein bisschen in sie verliebt, und alle wissen es außer ihm. ¦ Fenn is the only one in the settlement Sela taught to read the lantern signs. He is a little in love with her, and everyone knows except him.",
-   "voice": "Freundlich, neugierig, stellt den Witches Fragen statt zu drohen. Wird wütend, wenn jemand Sela verletzt. ¦ Friendly, curious, asks the witches questions instead of threatening. Gets angry when someone hurts Sela.",
+   "voice": "Freundlich, neugierig, stellt den Verfolgerinnen Fragen statt zu drohen. Wird wütend, wenn jemand Sela verletzt. ¦ Friendly, curious, asks her pursuers questions instead of threatening. Gets angry when someone hurts Sela.",
    "goal": "Verstehe sie. Steht Fenn neben Sela, wenn sie zum ersten Mal spricht, bekommt er +1 Understanding. ¦ Understand her. If Fenn stands next to Sela when she speaks for the first time, he gains +1 understanding.",
    "stats": {
     "Movement": 5,
@@ -816,8 +816,8 @@
    ],
    "fa": [],
    "special": [
-    "Gebrochenes Schweigen: Einmal pro Runde Activation ausgeben und 1 Bleeding Token nehmen. Wort des Lichts: alle Blutkreise im Abstand 2 entfernen. Wort des Bannes: nächste AI-Karte einer Witch ablegen und neu ziehen. ¦ Broken Silence: once per round spend an activation and take 1 bleeding token. Word of Light: remove all blood circles within 2 spaces. Word of Binding: discard a witch's next AI card and draw a new one.",
-    "Sie wollen sie lebend: Ein Treffer einer Witch gibt Sela 1 Fessel statt Schaden. Bei 3 Fesseln ist sie verschleppt. ¦ They want her alive: a witch hit gives Sela 1 shackle instead of damage. At 3 shackles she is dragged away.",
+    "Gebrochenes Schweigen: Einmal pro Runde Activation ausgeben und 1 Bleeding Token nehmen. Wort des Lichts: alle Blutkreise im Abstand 2 entfernen. Wort des Bannes: nächste AI-Karte einer Verfolgerin ablegen und neu ziehen. ¦ Broken Silence: once per round spend an activation and take 1 bleeding token. Word of Light: remove all blood circles within 2 spaces. Word of Binding: discard a pursuer's next AI card and draw a new one.",
+    "Sie wollen sie lebend: Ein Treffer einer Verfolgerin gibt Sela 1 Fessel statt Schaden. Bei 3 Fesseln ist sie verschleppt. ¦ They want her alive: a hit from a pursuer gives Sela 1 shackle instead of damage. At 3 shackles she is dragged away.",
     "Survival-Aktionen: Dodge, Encourage, Dash (kein Surge). ¦ Survival actions: Dodge, Encourage, Dash (no Surge)."
    ],
    "track": "Fesseln"

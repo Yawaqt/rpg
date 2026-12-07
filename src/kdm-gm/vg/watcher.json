@@ -623,7 +623,7 @@
    "role": "Die Älteste, Shield ¦ The eldest, shield",
    "bg": "Mabh war eine der ersten Kinder, die in der Siedlung geboren wurden. Sie hat jeden Gründer sterben sehen und jede Laterne gezählt. ¦ Mabh was one of the first children born in the settlement. She saw every founder die and counted every lantern.",
    "voice": "Ruhig, feierlich, spricht die Toten mit Namen an, als wären sie da. ¦ Calm, solemn, addresses the dead by name as if they were present.",
-   "goal": "Halte das Licht. Wenn bei Showdown-Ende mindestens 3 Laternen brennen, +1 Understanding. ¦ Keep the light. If at least 3 lanterns burn at the end of the showdown, +1 understanding.",
+   "goal": "Halte das Licht. Wenn am Ende der Vignette mindestens 3 Laternen brennen, +1 Understanding. ¦ Keep the light. If at least 3 lanterns burn at the end of the vignette, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 1,
@@ -658,7 +658,7 @@
    "role": "Champion, Grand Weapon ¦ Champion, grand weapon",
    "bg": "Halvard hat mehr Monster erschlagen als jeder andere. Seit sein Sohn starb, kämpft er, als hätte er nichts mehr zu verlieren. ¦ Halvard has slain more monsters than anyone else. Since his son died he fights as if he had nothing left to lose.",
    "voice": "Laut, stolz, spöttisch gegenüber Angst, auch der eigenen. ¦ Loud, proud, mocking of fear, his own included.",
-   "goal": "Ein letzter großer Schlag. Wenn Halvard einen Perfect Hit gegen den Watcher landet, +1 Courage. ¦ One last great blow. If Halvard lands a perfect hit on the Watcher, +1 courage.",
+   "goal": "Ein letzter großer Schlag. Wenn Halvard einen Perfect Hit gegen das, was die Siedlung beobachtet, landet, +1 Courage. ¦ One last great blow. If Halvard lands a perfect hit on what watches the settlement, +1 courage.",
    "stats": {
     "Movement": 6,
     "Accuracy": 0,
@@ -727,9 +727,9 @@
   {
    "n": "Rodrik",
    "role": "Chronist, Spear ¦ Chronicler, spear",
-   "bg": "Rodrik hat jeden Namen an die Wand geritzt, zwanzig Jahre lang. Er glaubt, dass der Watcher dieselben Namen kennt und sie auf seine Art bewahrt. ¦ Rodrik carved every name on the wall, for twenty years. He believes the Watcher knows the same names and keeps them in its own way.",
+   "bg": "Rodrik hat jeden Namen an die Wand geritzt, zwanzig Jahre lang. Er glaubt, dass das, was die Siedlung beobachtet, dieselben Namen kennt und sie auf seine Art bewahrt. ¦ Rodrik carved every name on the wall, for twenty years. He believes what watches the settlement knows the same names and keeps them in its own way.",
    "voice": "Bedächtig, gelehrt, zitiert ständig Tote. ¦ Deliberate, learned, constantly quotes the dead.",
-   "goal": "Bewahre die Namen. Wenn bei Showdown-Ende Gerufene Ahnen mindestens 1 ist, +1 Understanding. ¦ Preserve the names. If ancestors called is at least 1 at the end of the showdown, +1 understanding.",
+   "goal": "Bewahre die Namen. Wenn am Ende der Vignette Gerufene Ahnen mindestens 1 ist, +1 Understanding. ¦ Preserve the names. If ancestors called is at least 1 at the end of the vignette, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 1,

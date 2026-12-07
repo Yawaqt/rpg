@@ -37,3 +37,13 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - WIP-Schalter (vignettes.wip): Karte mit WIP-Maske, nicht klickbar, nicht für Kampagnen wählbar, in den Werkzeugen gesperrt (?wip=1 zum Testen).
 - Szenario-Editor für alle (#mine, #edit=u-…): geführte Schritte, Autosave, Vorlagen, Prüfung, Vorschau im Werkzeug (?draft=<id>), Einreichen; Admin veröffentlicht oder gibt mit Notiz zurück. Spalten owner/status/review_note, Autoren-RLS, Trigger vignettes_guard. Quelltext: /home/claude/editor_snippet.js (in app/index.html zwischen EDITOR START/END).
 - Daggerheart-Werkzeug: Finale wird gesucht (kind=final) statt fest Akt IV; beliebig viele Akte.
+
+## Dezember 2026 (3)
+- Bedingte Entscheidungen: `when: ["frage-id:antwort|antwort", "frage-id:!antwort"]` an Frage oder Antwort; Fragen/Antworten brauchen dafür `id`. Werkzeuge nehmen Folgen ungültig gewordener Entscheidungen automatisch zurück (cleanupAll), Bündelträger wird aus den aktuellen Entscheidungen berechnet.
+- „Wahl der Gruppe“: Folgen mit `"?"` als Ziel (auch `["holder","?"]`); nach der Antwort wählt die Gruppe die Figur.
+- „Etwas anderes …“ bei jeder Entscheidung (eigene Lösung, ohne feste Folgen).
+- Fang im Schnee neu: verkettete Entscheidungen (Kind zurücklassen → weinen, Fluss → Eis, Sachen genommen → Streit, Kundschafter → Bericht, Zusatzantworten nach Köder/Begräbnis/Fieber).
+- Spoilerfrei: Bibliothek ohne Monster/Showdown, Figurentexte neutral, PDF-Namen nach Titeln (kdm-fang-im-schnee-de.pdf …).
+- Mitglieder dürfen Kampagnen für offene Szenarien starten (create_campaign, max. 20), Admins alles.
+- Daggerheart: eigene Charaktere mitbringen (Mitgliederbereich-Formular, sheet.data.own; im Schirm „Mitgebrachten Charakter eintragen“), Szenarien ohne vorgegebene Figuren.
+- Mitglieder sehen „Was bisher geschah“ (campaigns.progress) und wer das Bündel trägt.

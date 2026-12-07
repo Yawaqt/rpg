@@ -580,7 +580,7 @@
    "role": "Wächterin, Sword ¦ Guardian, sword",
    "bg": "Greta hat die Siedlung schon gegen den Löwen verteidigt. Sie weigert sich zu glauben, dass ein Mensch gefährlicher sein kann als ein Monster. ¦ Greta has already defended the settlement against the lion. She refuses to believe a man can be more dangerous than a monster.",
    "voice": "Laut, klar, stur. Spricht für alle, ob sie wollen oder nicht. ¦ Loud, clear, stubborn. Speaks for everyone whether they like it or not.",
-   "goal": "Niemand wird ausgeliefert. Wenn die Schuld der Siedlung bei Showdown-Ende 0 ist, +1 Courage. ¦ No one is handed over. If the settlement's debt is 0 at the end of the showdown, +1 courage.",
+   "goal": "Niemand wird ausgeliefert. Wenn die Schuld der Siedlung am Ende der Vignette 0 ist, +1 Courage. ¦ No one is handed over. If the settlement's debt is 0 at the end of the vignette, +1 courage.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -644,7 +644,7 @@
    "role": "Händler, Dagger ¦ Trader, dagger",
    "bg": "Lutz glaubt, dass man mit jedem verhandeln kann. Er hat schon mit Monstern gefeilscht, wenn man ihm glaubt. ¦ Lutz believes you can bargain with anyone. He has haggled with monsters, if you believe him.",
    "voice": "Freundlich, schnell, nie ganz ehrlich. Redet, wenn er Angst hat. ¦ Friendly, quick, never quite honest. Talks when he's afraid.",
-   "goal": "Ein guter Handel. Wenn Lutz die Gefälschte Münze im Showdown einsetzt und überlebt, +1 Understanding. ¦ A good deal. If Lutz uses the false coin in the showdown and survives, +1 understanding.",
+   "goal": "Ein guter Handel. Wenn Lutz die Gefälschte Münze im Kampf einsetzt und überlebt, +1 Understanding. ¦ A good deal. If Lutz uses the false coin in the fight and survives, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -676,7 +676,7 @@
    "role": "Jäger, Bone Darts ¦ Hunter, bone darts",
    "bg": "Wilm ist der beste Werfer der Siedlung und der stillste Mensch, den die anderen kennen. Er hat als Einziger bemerkt, dass der Mann mit dem Hut nie blinzelt. ¦ Wilm is the settlement's best thrower and the quietest person the others know. He alone noticed that the man in the hat never blinks.",
    "voice": "Kaum Worte, genaue Beobachtungen, oft unheimlich treffend. ¦ Barely any words, precise observations, often eerily accurate.",
-   "goal": "Sieh ihn fallen. Wenn Wilm den Manhunter mindestens zweimal verwundet, +1 Understanding. ¦ See him fall. If Wilm wounds the Manhunter at least twice, +1 understanding.",
+   "goal": "Sieh ihn fallen. Wenn Wilm den Fremden mit dem Hut mindestens zweimal verwundet, +1 Understanding. ¦ See him fall. If Wilm wounds the stranger in the hat at least twice, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 1,

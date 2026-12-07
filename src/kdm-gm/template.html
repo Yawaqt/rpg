@@ -323,7 +323,7 @@ function fxText(f){
   const [w,k,v]=f,t=L();
   if(w==="mod")return ["m",t.sdPre+modT(k)];
   if(w==="trk")return ["",tname(k)+" "+(v>0?"+":"")+v];
-  if(w==="holder")return ["",k?k+" "+t.carries:t.nobodyCarries];
+  if(w==="holder")return ["",k==="?"?t.groupPick+": "+t.carries:k?k+" "+t.carries:t.nobodyCarries];
   const who=w==="all"?t.all:w==="?"?t.groupPick:w;
   if(k==="+gear")return ["g",who+" "+t.gets+" "+nm(v)];
   if(k==="-gear")return ["g",who+" "+t.loses+" "+nm(v)];
@@ -338,7 +338,7 @@ function applyFx(list,sign,src){
   for(const f of list){const [w,k,v]=f;
     if(w==="mod"){if(sign>0)s.mods.push([k,src]);else{const i=s.mods.findIndex(m=>m[0]===k);if(i>=0)s.mods.splice(i,1)}continue}
     if(w==="trk"){setT(k,s.t[k]+v*sign);continue}
-    if(w==="holder"){s.holder=sign>0?(k?idx(k):-1):idx("Brann");continue}
+    if(w==="holder"){if(sign>0)s.holder=k?idx(k):-1;continue}
     const targets=w==="all"?s.sv.map((_,i)=>i):[idx(w)];
     for(const i of targets){const x=s.sv[i];if(!x)continue;
       const arr={"+gear":"gear","+fa":"fa","+ab":"ab","+dis":"dis"}[k];
@@ -375,23 +375,31 @@ function gmxBlock(){const g=AX().gmx[S().act],t=L();if(!g)return "";
   if(g.desc.length)h+=`<h4>${t.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   return h+`</div></details>`;}
 const PICK=()=>{const x=S();x.pick=x.pick||{};return x.pick};
-const rfx=(fx,key,only)=>{const w=PICK()[key];return fx.filter(f=>only?f[0]==="?":true).filter(f=>f[0]!=="?"||w).map(f=>f[0]==="?"?[w,...f.slice(1)]:f)};
-const hasQ=fx=>fx.some(f=>f[0]==="?");
+const qPos=f=>f[0]==="?"?0:(f[0]==="holder"&&f[1]==="?"?1:-1);
+const rfx=(fx,key,only)=>{const w=PICK()[key];return fx.filter(f=>only?qPos(f)>=0:true).filter(f=>qPos(f)<0||w).map(f=>{const q=qPos(f);if(q<0)return f;const g=[...f];g[q]=w;return g})};
+const hasQ=fx=>fx.some(f=>qPos(f)>=0);
+const findC=id=>{const A=AD().acts;for(let ai=0;ai<A.length;ai++){const cs=A[ai].choices||[];for(let ci=0;ci<cs.length;ci++)if(cs[ci].id===id)return {key:ai+"-"+ci,c:cs[ci]}}return null};
+// "id:a|b" = earlier decision id was answered a or b; "id:!a" = answered, but not a
+const whenOk=w=>!w||!w.length||w.every(cd=>{const i=cd.indexOf(":"),id=cd.slice(0,i),l=cd.slice(i+1),neg=l[0]==="!",ids=(neg?l.slice(1):l).split("|");const r=findC(id);if(!r)return false;const sel=S().ch[r.key];if(sel===undefined||!r.c.opts[sel])return false;const oid=r.c.opts[sel].id||String(sel);return neg?!ids.includes(oid):ids.includes(oid)});
+function recomputeHolder(){if(!AD().holder)return;const s=S();let h=idx("Brann");AD().acts.forEach((a,ai)=>(a.choices||[]).forEach((c,ci)=>{const key=ai+"-"+ci,sel=s.ch[key];if(sel===undefined||!c.opts[sel])return;rfx(c.opts[sel].fx,key).forEach(f=>{if(f[0]==="holder")h=f[1]?idx(f[1]):-1})}));s.holder=h}
+function cleanupAll(){const A=AD().acts;let again=true,n=0;while(again&&n++<10){again=false;A.forEach((a,ai)=>(a.choices||[]).forEach((c,ci)=>{const key=ai+"-"+ci,sel=S().ch[key];
+  if(sel!==undefined&&(!whenOk(c.when)||!whenOk((c.opts[sel]||{}).when)||!hasReq(c.req)||!hasReq((c.opts[sel]||{}).req))){applyFx(rfx(c.opts[sel].fx,key),-1);delete S().ch[key];delete PICK()[key];again=true;recomputeHolder()}
+  if(!whenOk(c.when)&&OWN()[key]!==undefined)delete OWN()[key]}))}}
 const hasReq=r=>{if(!r)return true;const x=S().sv[idx(r[0])];return !!x&&x.gear.includes(r[1])};
 const OWN=()=>{const x=S();x.own=x.own||{};return x.own};
 const OWNT=()=>(lang==="de"?{own:"Etwas anderes …",ownE:"Die Gruppe hat eine eigene Idee. Keine festen Folgen.",ownH:"Was macht die Gruppe? Gib höchstens eine kleine passende Folge von Hand (z. B. +1 Survival oder −1 auf einen Tracker).",ownPh:"Kurz notieren …",lOwn:"Eigene Lösung"}:{own:"Something else…",ownE:"The group has its own idea. No fixed effects.",ownH:"What does the group do? Give at most one small fitting effect by hand (e.g. +1 survival or −1 on a tracker).",ownPh:"Note it briefly…",lOwn:"Own solution"});
 function pickRow(key,fx){const t=L(),s=S(),cur=PICK()[key];const need=fx.filter(f=>f[0]==="?"&&f[1]==="-gear").map(f=>f[2]);
   return `<div class="pickrow"><b>${t.pickQ}</b>${cur===undefined?` <span class="pickopen">${t.pickOpen}</span>`:""}<div class="chips">${DD().map((c,i)=>{const x=s.sv[i];const ok=!x.dead&&(c.n===cur||need.every(g=>x.gear.includes(g)));return `<button class="chip" data-pick="${key}" data-who="${esc(c.n)}" aria-pressed="${cur===c.n}" ${ok?"":"disabled"}>${esc(c.n)}</button>`}).join("")}</div></div>`}
-function choicesBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();let h="";
+function choicesBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();let h="",VN=0;
   (a.choices||[]).forEach((c,ci)=>{const key=s.act+"-"+ci,cx=ax.choices[ci];
-    if(s.ch[key]!==undefined&&(!hasReq(c.req)||!hasReq(c.opts[s.ch[key]].req))){applyFx(rfx(c.opts[s.ch[key]].fx,key),-1);delete s.ch[key];delete PICK()[key]}
+    if(!whenOk(c.when))return;VN++;
     const sel=s.ch[key];
-    if(!hasReq(c.req)){h+=`<div class="choice off"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><p class="kick">${esc(t.reqSkip(c.req[0],nm(c.req[1])))}</p></div>`;return}
-    h+=`<div class="choice"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}" ${hasReq(o.req)?"":"disabled"}><b>${esc(cx.opts[oi].l)}</b>${o.req&&!hasReq(o.req)?`<span class="fl"><i>${esc(t.reqOpt(o.req[0],nm(o.req[1])))}</i></span>`:""}<span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}${sel!==undefined&&hasQ(c.opts[sel].fx)?pickRow(key,c.opts[sel].fx):""}<button class="opt own" data-own="${key}" aria-pressed="${OWN()[key]!==undefined}"><b>${esc(OWNT().own)}</b><span class="fl">${esc(OWNT().ownE)}</span></button></div>${OWN()[key]!==undefined?`<label class="ownl">${esc(OWNT().ownH)}<input type="text" data-ownt="${key}" value="${esc(OWN()[key])}" placeholder="${esc(OWNT().ownPh)}" maxlength="200"></label>`:""}</div>`});
+    if(!hasReq(c.req)){h+=`<div class="choice off"><h3><span class="cnum">${VN}.</span> ${esc(cx.q)}</h3><p class="kick">${esc(t.reqSkip(c.req[0],nm(c.req[1])))}</p></div>`;return}
+    h+=`<div class="choice"><h3><span class="cnum">${VN}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>!whenOk(o.when)?"":`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}" ${hasReq(o.req)?"":"disabled"}><b>${esc(cx.opts[oi].l)}</b>${o.req&&!hasReq(o.req)?`<span class="fl"><i>${esc(t.reqOpt(o.req[0],nm(o.req[1])))}</i></span>`:""}<span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}${sel!==undefined&&hasQ(c.opts[sel].fx)?pickRow(key,c.opts[sel].fx):""}<button class="opt own" data-own="${key}" aria-pressed="${OWN()[key]!==undefined}"><b>${esc(OWNT().own)}</b><span class="fl">${esc(OWNT().ownE)}</span></button></div>${OWN()[key]!==undefined?`<label class="ownl">${esc(OWNT().ownH)}<input type="text" data-ownt="${key}" value="${esc(OWN()[key])}" placeholder="${esc(OWNT().ownPh)}" maxlength="200"></label>`:""}</div>`});
   return h;}
 function act(){
   const s=S(),a=ACT(),ax=ACTX(),t=L();
-  let h=`<h2>${t.act} ${ROM[s.act]}: ${esc(ax.t)}</h2><p class="kick">${a.show?(a.final?t.finalSd:t.sd+" "+["","I","II"][s.act]):t.storyAct((a.choices||[]).length)}</p>`;
+  let h=`<h2>${t.act} ${ROM[s.act]}: ${esc(ax.t)}</h2><p class="kick">${a.show?(a.final?t.finalSd:t.sd+" "+["","I","II"][s.act]):t.storyAct((a.choices||[]).filter(c=>whenOk(c.when)).length)}</p>`;
   h+=`<span class="lbl">${t.read}</span>`+readBlock(ax.read);
   h+=`<span class="lbl">${t.forGm}</span><ul class="gm">${ax.gm.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`;
   h+=gmxBlock();
@@ -472,7 +480,7 @@ function chview(){
   $("chView").innerHTML=h;
 }
 
-function render(){tabs();trail();$("title").textContent=AX().name;$("sub").textContent=AX().sub;document.title=lang==="en"?"KDM Vignette Game Master":"KDM Vignetten-Spielleitung";
+function render(){if(typeof cleanupAll==="function")cleanupAll();tabs();trail();$("title").textContent=AX().name;$("sub").textContent=AX().sub;document.title=lang==="en"?"KDM Vignette Game Master":"KDM Vignetten-Spielleitung";
   $("gmView").hidden=view!=="gm";$("chView").hidden=view!=="ch";
   if(view==="gm"){act();sheet()}else chview();save();}
 
@@ -488,10 +496,10 @@ document.addEventListener("click",e=>{
   if(b.id==="prev"){s.act--;render();window.scrollTo({top:0});return}
   if(b.id==="next"){s.act++;log(t.lNext+ROM[s.act]+": "+AX().acts[s.act].t);if(d.acts[s.act].show){s.round=1;s.phase=d.acts[s.act].first||"Monster"}render();window.scrollTo({top:0});return}
   if(b.dataset.pick){const key=b.dataset.pick,who=b.dataset.who,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],oi=s.ch[key];if(oi===undefined||PICK()[key]===who)return;const fx=c.opts[oi].fx;
-    if(PICK()[key]!==undefined)applyFx(rfx(fx,key,true),-1);PICK()[key]=who;applyFx(rfx(fx,key,true),1,[ai,ci,oi]);log(t.lPick(who,AX().acts[ai].choices[ci].q));render();return}
-  if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(rfx(c.opts[old].fx,key),-1);delete s.ch[key];delete PICK()[key]}OWN()[key]="";log(t.lDec+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
+    if(PICK()[key]!==undefined)applyFx(rfx(fx,key,true),-1);PICK()[key]=who;applyFx(rfx(fx,key,true),1,[ai,ci,oi]);recomputeHolder();log(t.lPick(who,AX().acts[ai].choices[ci].q));render();return}
+  if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(rfx(c.opts[old].fx,key),-1);delete s.ch[key];delete PICK()[key]}OWN()[key]="";recomputeHolder();log(t.lDec+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
   if(b.dataset.ch){const key=b.dataset.ch,oi=+b.dataset.o,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];
-    if(old===oi)return;delete OWN()[key];if(old!==undefined)applyFx(rfx(c.opts[old].fx,key),-1);delete PICK()[key];applyFx(rfx(c.opts[oi].fx,key),1,[ai,ci,oi]);s.ch[key]=oi;log(t.lDec+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l);render();return}
+    if(old===oi)return;delete OWN()[key];if(old!==undefined)applyFx(rfx(c.opts[old].fx,key),-1);delete PICK()[key];applyFx(rfx(c.opts[oi].fx,key),1,[ai,ci,oi]);s.ch[key]=oi;recomputeHolder();log(t.lDec+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l);render();return}
   if(b.id==="wroll"){const r=1+Math.floor(Math.random()*10);s.roll=[s.act,r];log(t.lRoad+r);render();return}
   if(b.id==="carry"){s.sv.forEach(x=>{if(!x.dead)x.surv=2});AD().trackers.forEach(x=>s.t[x.id]=x.start);log(t.lCarry);render();return}
   if(b.dataset.out){s.out=b.dataset.out;log(t.lOut+(s.out==="win"?t.win:t.lose));render();return}

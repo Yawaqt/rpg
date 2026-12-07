@@ -23,7 +23,7 @@ REPL_EN = [
 VIG = {"lion": ("Fang im Schnee", "White Lion"), "phoenix": ("Asche der Zeit", "Phoenix"), "witch": ("Der rote Zirkel", "Red Witches"),
  "slender": ("Das Loch im Gedächtnis", "Slenderman"), "watcher": ("Die letzte Laterne", "Watcher"), "manhunter": ("Der Mann mit dem Hut", "Manhunter"),
  "flower": ("Das Märchen der Alten", "Flower Knight"), "pariah": ("Geschenke von unten", "Pariah")}
-SLUG = {"lion":"white-lion","phoenix":"phoenix","witch":"red-witches","slender":"slenderman","watcher":"watcher","manhunter":"manhunter","flower":"flower-knight","pariah":"pariah"}
+SLUG = {"lion": "fang-im-schnee", "phoenix": "asche-der-zeit", "witch": "der-rote-zirkel", "slender": "das-loch-im-gedaechtnis", "watcher": "die-letzte-laterne", "manhunter": "der-mann-mit-dem-hut", "flower": "das-maerchen-der-alten", "pariah": "geschenke-von-unten"}
 e = html.escape
 
 CSS = """
@@ -106,7 +106,7 @@ def sheet(k, c):
     <div class="sec"><h2>Hit Locations</h2><table class="hl"><tr><th>Ort</th><th>Armor</th><th>Verletzung</th></tr>{hl}</table><p class="foot">Armor-Werte aus den Gear-Karten eintragen. L = Light, H = Heavy Injury.</p></div>
 '''
     return f'''<section class="page">
-    <div class="hd"><div><h1>{e(c["n"])}</h1><div class="role">{e(c["role"])}</div></div><div class="vig"><b>{e(title)}</b>Kingdom Death: Monster · {e(mon)}<br>Fan-Vignette, Charakterbogen</div></div>
+    <div class="hd"><div><h1>{e(c["n"])}</h1><div class="role">{e(c["role"])}</div></div><div class="vig"><b>{e(title)}</b>Kingdom Death: Monster<br>Fan-Vignette, Charakterbogen</div></div>
     <div class="stats">{st}</div>
     <div class="tracks">{tr}</div>
     <div class="cols"><div>{left}</div><div>{right}</div></div>

@@ -613,7 +613,7 @@
    "role": "Schreiberin, Spear ¦ Scribe, spear",
    "bg": "Vera ritzt seit Jahren die Namen der Toten in die Knochenwand. Sie hat Angst, dass eines Tages auch ihr eigener Name dort steht und sie sich nicht erinnert, wann sie ihn geschrieben hat. ¦ For years Vera has carved the names of the dead into the bone wall. She fears that one day her own name will be there and she won't remember writing it.",
    "voice": "Leise, genau, fragt ständig nach Namen und Zeiten. ¦ Quiet, precise, keeps asking for names and times.",
-   "goal": "Halte fest, was geschieht. Wenn Vera im Showdown mindestens zweimal Namen ruft, +1 Understanding. ¦ Keep a record. If Vera calls a name at least twice in the showdown, +1 understanding.",
+   "goal": "Halte fest, was geschieht. Wenn Vera im Kampf mindestens zweimal Namen ruft, +1 Understanding. ¦ Keep a record. If Vera calls a name at least twice in the fight, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 1,
@@ -646,7 +646,7 @@
    "role": "Der Älteste, Axe ¦ The eldest, axe",
    "bg": "Odo war beim letzten Mal dabei. Er weiß nicht mehr, wie viele damals losgegangen sind, nur dass er allein zurückkam. ¦ Odo was there last time. He no longer knows how many set out back then, only that he came back alone.",
    "voice": "Brummig, abergläubisch, erzählt Geschichten, die mittendrin enden. ¦ Grumpy, superstitious, tells stories that end halfway.",
-   "goal": "Diesmal kommen alle zurück. Wenn bei Showdown-Ende kein Survivor tot ist, +1 Courage. ¦ This time everyone comes back. If no survivor is dead at the end of the showdown, +1 courage.",
+   "goal": "Diesmal kommen alle zurück. Wenn am Ende der Vignette kein Survivor tot ist, +1 Courage. ¦ This time everyone comes back. If no survivor is dead at the end of the vignette, +1 courage.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -708,7 +708,7 @@
   {
    "n": "Kaspar",
    "role": "Einzelgänger, Dagger ¦ Loner, dagger",
-   "bg": "Kaspar glaubt, dass der Slenderman ihm etwas genommen hat, das er nicht benennen kann. Er schläft nicht mehr im Dunkeln. ¦ Kaspar believes the Slenderman took something from him that he can't name. He no longer sleeps in the dark.",
+   "bg": "Kaspar glaubt, dass das Ding im Wald ihm etwas genommen hat, das er nicht benennen kann. Er schläft nicht mehr im Dunkeln. ¦ Kaspar believes the thing in the forest took something from him that he can't name. He no longer sleeps in the dark.",
    "voice": "Bitter, spöttisch, unerwartet ehrlich, wenn man ihn ernst nimmt. ¦ Bitter, mocking, unexpectedly honest when taken seriously.",
    "goal": "Sieh ihm in die Augen. Wenn Kaspar die letzte Wunde zufügt, +1 Understanding. ¦ Look it in the eye. If Kaspar deals the final wound, +1 understanding.",
    "stats": {

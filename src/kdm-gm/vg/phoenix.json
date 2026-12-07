@@ -691,7 +691,7 @@
    "role": "Axtkämpferin ¦ Axe fighter",
    "bg": "Mira hat drei Kinder großgezogen, die alle vor ihr gestorben sind. Sie kämpft, weil sie nicht weiß, was sie sonst tun soll. ¦ Mira raised three children, all of whom died before her. She fights because she doesn't know what else to do.",
    "voice": "Trocken, bitter, mit schwarzem Humor. Sagt Dinge zweimal, ohne es zu merken. ¦ Dry, bitter, with black humor. Says things twice without noticing.",
-   "goal": "Halte die Linie. Steht Mira bei Showdown-Ende neben einem anderen lebenden Survivor, bekommt sie +1 Survival. ¦ Hold the line. If Mira stands next to another living survivor at the end of the showdown, she gains +1 survival.",
+   "goal": "Halte die Linie. Steht Mira am Ende der Vignette neben einem anderen lebenden Survivor, bekommt sie +1 Survival. ¦ Hold the line. If Mira stands next to another living survivor at the end of the vignette, she gains +1 survival.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -761,7 +761,7 @@
    "n": "Greta",
    "role": "Fernkämpferin, Skeptikerin ¦ Ranged fighter, skeptic",
    "bg": "Greta glaubt an nichts, was sie nicht anfassen kann. Sie ist mitgekommen, um Tobin vor sich selbst zu schützen, auch wenn sie das nie zugeben würde. ¦ Greta believes in nothing she can't touch. She came to protect Tobin from himself, though she would never admit it.",
-   "voice": "Spöttisch, präzise, warnt immer einen Moment zu früh. Nennt den Phoenix nur „den Vogel“. ¦ Mocking, precise, always warns a moment too early. Only calls the Phoenix \"the bird\".",
+   "voice": "Spöttisch, präzise, warnt immer einen Moment zu früh. Nennt das, was sie jagen, nur „den Vogel“. ¦ Mocking, precise, always warns a moment too early. Only calls what they hunt \"the bird\".",
    "goal": "Niemand nimmt das Angebot an. Hat bei Sieg niemand die Jugend angenommen, bekommt Greta +1 Luck. ¦ No one accepts the offer. If no one accepted youth on victory, Greta gains +1 luck.",
    "stats": {
     "Movement": 5,
