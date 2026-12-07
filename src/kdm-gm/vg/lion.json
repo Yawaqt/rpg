@@ -81,17 +81,17 @@
       },
       {
        "l": "Ihre Sachen nehmen ¦ Take her belongings",
-       "e": "Ilse findet einen halbvollen Ölkrug. Brann verzeiht es ihr nicht. ¦ Ilse finds a half-full oil jug. Brann never forgives her.",
+       "e": "Jemand durchsucht ihr Bündel und findet einen halbvollen Ölkrug. Die Toten brauchen kein Öl, aber es fühlt sich falsch an. ¦ Someone searches her bundle and finds a half-full oil jug. The dead need no oil, but it feels wrong.",
        "fx": [
         [
-         "Ilse",
+         "?",
          "+gear",
          "Ölkrug"
         ],
         [
-         "Brann",
-         "+dis",
-         "Rageholic"
+         "?",
+         "ins",
+         1
         ]
        ],
        "id": "sachen"
@@ -528,15 +528,44 @@
      "when": [
       "mutter:sachen"
      ],
-     "q": "Brann hat nicht vergessen, dass Ilse die Sachen der Toten genommen hat. Er stellt sie zur Rede. ¦ Brann hasn't forgotten that Ilse took the dead woman's things. He confronts her.",
+     "q": "Am Abend fragt jemand leise, ob es richtig war, die Tote zu bestehlen. ¦ In the evening someone quietly asks whether it was right to rob the dead woman.",
      "opts": [
       {
-       "id": "geben",
-       "l": "Ilse gibt ihm den Ölkrug ¦ Ilse gives him the oil jug",
-       "e": "Er nimmt ihn wortlos. Die Laterne ist jetzt nicht mehr in Ilses Hand allein. ¦ He takes it without a word. The lantern is no longer in Ilse's hands alone.",
+       "id": "zurueck",
+       "l": "Den Krug als Gabe für sie zurücklassen ¦ Leave the jug behind as a gift for her",
+       "e": "Wer ihn trägt, stellt ihn ins Gras. Es fühlt sich besser an, aber das Öl fehlt jetzt. ¦ Whoever carries it sets it down in the grass. It feels better, but the oil is gone now.",
        "fx": [
         [
-         "Ilse",
+         "?",
+         "-gear",
+         "Ölkrug"
+        ],
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "behalten",
+       "l": "Behalten, die Lebenden brauchen ihn ¦ Keep it, the living need it",
+       "e": "Niemand widerspricht, aber niemand sieht dem anderen in die Augen. ¦ Nobody objects, but nobody looks the others in the eye.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "brann",
+       "l": "Brann soll entscheiden, er stand ihr am nächsten ¦ Let Brann decide, he was closest to her",
+       "e": "Brann nimmt den Krug an sich und sagt den Rest des Weges kein Wort mehr. ¦ Brann takes the jug and doesn't say another word for the rest of the way.",
+       "fx": [
+        [
+         "?",
          "-gear",
          "Ölkrug"
         ],
@@ -544,39 +573,11 @@
          "Brann",
          "+gear",
          "Ölkrug"
-        ]
-       ]
-      },
-      {
-       "id": "hart",
-       "l": "Ilse bleibt hart ¦ Ilse stands firm",
-       "e": "„Tote brauchen kein Öl.“ Brann sagt danach kein Wort mehr zu ihr. ¦ “The dead need no oil.” Brann doesn't say another word to her.",
-       "fx": [
+        ],
         [
          "Brann",
-         "ins",
-         1
-        ],
-        [
-         "mod",
-         "Brann und Ilse dürfen sich im Showdown nicht gegenseitig encouragen. ¦ Brann and Ilse may not encourage each other in the showdown."
-        ]
-       ]
-      },
-      {
-       "id": "hedda",
-       "l": "Hedda geht dazwischen ¦ Hedda steps in",
-       "e": "Sie erinnert beide daran, wer im Gras wartet. Es hilft, aber es kostet sie Kraft. ¦ She reminds them both who is waiting in the grass. It helps, but it costs her.",
-       "fx": [
-        [
-         "Hedda",
-         "ins",
-         1
-        ],
-        [
-         "all",
-         "cou",
-         1
+         "+dis",
+         "Rageholic"
         ]
        ]
       }
