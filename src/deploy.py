@@ -83,7 +83,7 @@ def kdm():
     a = '<button class="tab" data-sc="${k}" aria-pressed="${k===cur}">${esc(A[lang][k].name)}</button>'
     assert a in s
     s = s.replace(a, '<button class="tab" data-sc="${k}" aria-pressed="${k===cur}" ${__wip(k)?"disabled":""}>${esc(A[lang][k].name)}${__wip(k)?" · WIP":""}</button>', 1)
-    a = 'document.addEventListener("input",e=>{const s=S();if(e.target.id==="notes")'
+    a = 'document.addEventListener("input",e=>{const s=S();'
     assert a in s
     s = s.replace(a, 'window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(A.de[h]&&!CAMP&&!__wip(h)){cur=h;render()}});\n' + a, 1)
     sync = BANNER + r'''

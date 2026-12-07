@@ -22,6 +22,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .choice.off{opacity:.6}.opt:disabled{opacity:.45;cursor:not-allowed}
+.opt.own{border-style:dashed}
+.ownl{display:grid;gap:6px;margin-top:10px;font-size:14px;color:var(--mute)}
+.ownl input{min-height:42px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:inherit;font:inherit}
 </style>
 <style id="world-kdm">
 /* World look: Kingdom Death — soot, bone, brass, dried blood; square frames; film grain */
@@ -371,12 +374,14 @@ function gmxBlock(){const g=AX().gmx[S().act],t=L();if(!g)return "";
   if(g.desc.length)h+=`<h4>${t.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   return h+`</div></details>`;}
 const hasReq=r=>{if(!r)return true;const x=S().sv[idx(r[0])];return !!x&&x.gear.includes(r[1])};
+const OWN=()=>{const x=S();x.own=x.own||{};return x.own};
+const OWNT=()=>(lang==="de"?{own:"Etwas anderes …",ownE:"Die Gruppe hat eine eigene Idee. Keine festen Folgen.",ownH:"Was macht die Gruppe? Gib höchstens eine kleine passende Folge von Hand (z. B. +1 Survival oder −1 auf einen Tracker).",ownPh:"Kurz notieren …",lOwn:"Eigene Lösung"}:{own:"Something else…",ownE:"The group has its own idea. No fixed effects.",ownH:"What does the group do? Give at most one small fitting effect by hand (e.g. +1 survival or −1 on a tracker).",ownPh:"Note it briefly…",lOwn:"Own solution"});
 function choicesBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();let h="";
   (a.choices||[]).forEach((c,ci)=>{const key=s.act+"-"+ci,cx=ax.choices[ci];
     if(s.ch[key]!==undefined&&(!hasReq(c.req)||!hasReq(c.opts[s.ch[key]].req))){applyFx(c.opts[s.ch[key]].fx,-1);delete s.ch[key]}
     const sel=s.ch[key];
     if(!hasReq(c.req)){h+=`<div class="choice off"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><p class="kick">${esc(t.reqSkip(c.req[0],nm(c.req[1])))}</p></div>`;return}
-    h+=`<div class="choice"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}" ${hasReq(o.req)?"":"disabled"}><b>${esc(cx.opts[oi].l)}</b>${o.req&&!hasReq(o.req)?`<span class="fl"><i>${esc(t.reqOpt(o.req[0],nm(o.req[1])))}</i></span>`:""}<span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}</div></div>`});
+    h+=`<div class="choice"><h3><span class="cnum">${ci+1}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}" ${hasReq(o.req)?"":"disabled"}><b>${esc(cx.opts[oi].l)}</b>${o.req&&!hasReq(o.req)?`<span class="fl"><i>${esc(t.reqOpt(o.req[0],nm(o.req[1])))}</i></span>`:""}<span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}<button class="opt own" data-own="${key}" aria-pressed="${OWN()[key]!==undefined}"><b>${esc(OWNT().own)}</b><span class="fl">${esc(OWNT().ownE)}</span></button></div>${OWN()[key]!==undefined?`<label class="ownl">${esc(OWNT().ownH)}<input type="text" data-ownt="${key}" value="${esc(OWN()[key])}" placeholder="${esc(OWNT().ownPh)}" maxlength="200"></label>`:""}</div>`});
   return h;}
 function act(){
   const s=S(),a=ACT(),ax=ACTX(),t=L();
@@ -476,8 +481,9 @@ document.addEventListener("click",e=>{
   if(b.dataset.act!==undefined){s.act=+b.dataset.act;render();return}
   if(b.id==="prev"){s.act--;render();window.scrollTo({top:0});return}
   if(b.id==="next"){s.act++;log(t.lNext+ROM[s.act]+": "+AX().acts[s.act].t);if(d.acts[s.act].show){s.round=1;s.phase=d.acts[s.act].first||"Monster"}render();window.scrollTo({top:0});return}
+  if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(c.opts[old].fx,-1);delete s.ch[key]}OWN()[key]="";log(t.lDec+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
   if(b.dataset.ch){const key=b.dataset.ch,oi=+b.dataset.o,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];
-    if(old===oi)return;if(old!==undefined)applyFx(c.opts[old].fx,-1);applyFx(c.opts[oi].fx,1,[ai,ci,oi]);s.ch[key]=oi;log(t.lDec+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l);render();return}
+    if(old===oi)return;delete OWN()[key];if(old!==undefined)applyFx(c.opts[old].fx,-1);applyFx(c.opts[oi].fx,1,[ai,ci,oi]);s.ch[key]=oi;log(t.lDec+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l);render();return}
   if(b.id==="wroll"){const r=1+Math.floor(Math.random()*10);s.roll=[s.act,r];log(t.lRoad+r);render();return}
   if(b.id==="carry"){s.sv.forEach(x=>{if(!x.dead)x.surv=2});AD().trackers.forEach(x=>s.t[x.id]=x.start);log(t.lCarry);render();return}
   if(b.dataset.out){s.out=b.dataset.out;log(t.lOut+(s.out==="win"?t.win:t.lose));render();return}
@@ -506,7 +512,7 @@ document.addEventListener("click",e=>{
     s.dieV=[ty,r,txt];log((ty==="w"?t.scent:t.die+ty)+": "+r);render();return}
   if(b.id==="reset"){if(!resetArm){resetArm=true;sheet();return}resetArm=false;all[cur]=fresh(cur);render();return}
 });
-document.addEventListener("input",e=>{const s=S();if(e.target.id==="notes"){s.notes=e.target.value;save()}if(e.target.id==="endname"){s.name=e.target.value;save()}});
+document.addEventListener("input",e=>{const s=S();if(e.target.dataset&&e.target.dataset.ownt!==undefined){OWN()[e.target.dataset.ownt]=e.target.value;save();return}if(e.target.id==="notes"){s.notes=e.target.value;save()}if(e.target.id==="endname"){s.name=e.target.value;save()}});
 render();
 }
 </script>

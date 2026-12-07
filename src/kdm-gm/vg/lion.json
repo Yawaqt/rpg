@@ -371,11 +371,11 @@
      ]
     },
     {
-     "q": "Oskar will vorauslaufen und Spuren lesen. ¦ Oskar wants to run ahead and read the tracks.",
+     "q": "Die Spuren verlieren sich im hohen Gras. Schickt die Gruppe jemanden voraus? ¦ The tracks vanish in the tall grass. Does the group send someone ahead?",
      "opts": [
       {
-       "l": "Ihn lassen ¦ Let him",
-       "e": "Er kommt mit leuchtenden Augen zurück. ¦ He comes back with shining eyes.",
+       "l": "Oskar läuft voraus ¦ Oskar runs ahead",
+       "e": "Der Jüngste brennt darauf. Er kommt mit leuchtenden Augen zurück. ¦ The youngest is burning to go. He comes back with shining eyes.",
        "fx": [
         [
          "Oskar",
@@ -390,18 +390,66 @@
        ]
       },
       {
-       "l": "Ihn zurückhalten ¦ Hold him back",
-       "e": "Er fügt sich und schmollt. ¦ He obeys and sulks.",
+       "l": "Hedda läuft voraus ¦ Hedda runs ahead",
+       "e": "Sie liest den Boden wie einen Körper. Allein im Gras hört sie Dinge, die sie nicht hören will. ¦ She reads the ground like a body. Alone in the grass she hears things she doesn't want to hear.",
        "fx": [
         [
-         "Oskar",
+         "Hedda",
+         "+ab",
+         "Spurenleser"
+        ],
+        [
+         "Hedda",
          "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Ilse läuft voraus ¦ Ilse runs ahead",
+       "e": "Die Anführerin geht selbst. Die Laterne bleibt so lange unbewacht zurück. ¦ The leader goes herself. The lantern is left unguarded meanwhile.",
+       "fx": [
+        [
+         "Ilse",
+         "+ab",
+         "Spurenleser"
+        ],
+        [
+         "trk",
+         "glut",
+         -1
+        ]
+       ]
+      },
+      {
+       "l": "Brann läuft voraus ¦ Brann runs ahead",
+       "e": "Er traut niemandem außer sich selbst. Die anderen sehen ihm beunruhigt nach. ¦ He trusts no one but himself. The others watch him go, uneasy.",
+       "fx": [
+        [
+         "Brann",
+         "+ab",
+         "Spurenleser"
+        ],
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "l": "Niemand, sie bleiben zusammen ¦ No one, they stay together",
+       "e": "Langsamer, aber niemand ist allein. Die Laterne brennt dabei weiter herunter. ¦ Slower, but nobody is alone. The lantern burns lower meanwhile.",
+       "fx": [
+        [
+         "all",
+         "cou",
          1
         ],
         [
-         "Ilse",
-         "cou",
-         1
+         "trk",
+         "glut",
+         -1
         ]
        ]
       }
@@ -419,8 +467,12 @@
       "Erzähl, dass die Senke leer ist. Kein Körper mehr. Alle +1 Insanity. ¦ Describe the hollow as empty. No body anymore. Everyone +1 insanity."
      ],
      [
-      "Oskar läuft gegen den Willen der Gruppe allein los ¦ Oskar runs off alone against the group's will",
-      "Er bekommt Spurenleser, aber startet im Showdown knocked down. ¦ He gets Tracker, but starts the showdown knocked down."
+      "Jemand läuft gegen den Willen der Gruppe allein los ¦ Someone runs off alone against the group's will",
+      "Diese Figur bekommt Spurenleser, startet im Showdown aber knocked down. ¦ That character gains Tracker but starts the showdown knocked down."
+     ],
+     [
+      "Die Gruppe hat eine ganz andere Idee (Umweg, Falle, Feuer …) ¦ The group has a completely different idea (detour, trap, fire…)",
+      "Im Werkzeug „Etwas anderes …“ wählen und kurz notieren. Gib eine kleine Belohnung oder einen kleinen Preis, der zur Idee passt, etwa +1 Survival für eine kluge Idee oder Glut −1 für alles, was Zeit kostet. ¦ Pick “Something else…” in the tool and note it briefly. Give a small reward or cost that fits the idea, e.g. +1 survival for a clever idea or glow −1 for anything that takes time."
      ]
     ],
     "dial": {
