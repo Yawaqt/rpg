@@ -1071,7 +1071,7 @@
  "chars": [
   {
    "n": "Ilse",
-   "role": "Anführerin, trägt die Laterne ¦ Leader, carries the lantern",
+   "role": "Anführerin der Gruppe ¦ Leader of the group",
    "bg": "Ilse hat die Gruppe hinaus zu den Steingesichtern geführt, weil die Mutter des Kindes darauf bestand. Jetzt fühlt sie sich für jeden Tod verantwortlich, der noch kommt. ¦ Ilse led the group out to the stone faces because the child's mother insisted. Now she feels responsible for every death still to come.",
    "voice": "Knappe Befehle, nie ein Wort zu viel. Sie schaut ständig zur Laterne. ¦ Short orders, never a word too many. She keeps glancing at the lantern.",
    "goal": "Bring alle lebend nach Hause. Wenn am Ende der Vignette kein Survivor tot ist, bekommt Ilse +1 Courage. ¦ Bring everyone home alive. If no survivor is dead at the end of the vignette, Ilse gains +1 courage.",
@@ -1136,7 +1136,7 @@
   },
   {
    "n": "Hedda",
-   "role": "Fernkämpferin ¦ Ranged fighter",
+   "role": "Hebamme der Siedlung ¦ The settlement's midwife",
    "bg": "Hedda war Hebamme der Siedlung, bevor sie jagen lernte. Sie hat das Kind geholt und die Mutter nicht retten können. Ihre Hände zittern nur, wenn sie nicht werfen. ¦ Hedda was the settlement's midwife before she learned to hunt. She delivered the child and couldn't save the mother. Her hands only shake when she isn't throwing.",
    "voice": "Sachlich, fast kalt. Sie spricht über die Jagd wie über eine Geburt: Atmung, Abstand, Zeitpunkt. ¦ Matter-of-fact, almost cold. She talks about the hunt like a birth: breathing, distance, timing.",
    "goal": "Triff das Auge. Fügt Hedda dem Verfolger einen Critical Wound zu, bekommt sie +1 Accuracy für den Rest des Kampfes. ¦ Hit the eye. If Hedda deals the pursuer a critical wound, she gains +1 accuracy for the rest of the fight.",
@@ -1167,7 +1167,7 @@
   },
   {
    "n": "Oskar",
-   "role": "Jäger, erste Jagd ¦ Hunter, first hunt",
+   "role": "Der Jüngste, erste Jagd ¦ The youngest, first hunt",
    "bg": "Oskar ist kaum alt genug für die Jagd und durfte nur mit, weil sonst niemand mehr da war. Er hat noch nie ein Monster aus der Nähe gesehen. ¦ Oskar is barely old enough to hunt and only came because no one else was left. He has never seen a monster up close.",
    "voice": "Redet zu viel, wenn er Angst hat, und gar nicht, wenn es ernst wird. Will Ilse beeindrucken. ¦ Talks too much when he's afraid and not at all when it matters. Wants to impress Ilse.",
    "goal": "Beweise dich. Trifft Oskar den Verfolger in einer Runde, in der er selbst knocked down war, bekommt er +1 Courage. ¦ Prove yourself. If Oskar hits the pursuer in a round in which he was knocked down, he gains +1 courage.",

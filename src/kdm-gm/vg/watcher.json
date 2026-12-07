@@ -620,7 +620,7 @@
  "chars": [
   {
    "n": "Mabh",
-   "role": "Die Älteste, Shield ¦ The eldest, shield",
+   "role": "Die Älteste ¦ The eldest",
    "bg": "Mabh war eine der ersten Kinder, die in der Siedlung geboren wurden. Sie hat jeden Gründer sterben sehen und jede Laterne gezählt. ¦ Mabh was one of the first children born in the settlement. She saw every founder die and counted every lantern.",
    "voice": "Ruhig, feierlich, spricht die Toten mit Namen an, als wären sie da. ¦ Calm, solemn, addresses the dead by name as if they were present.",
    "goal": "Halte das Licht. Wenn am Ende der Vignette mindestens 3 Laternen brennen, +1 Understanding. ¦ Keep the light. If at least 3 lanterns burn at the end of the vignette, +1 understanding.",
@@ -655,7 +655,7 @@
   },
   {
    "n": "Halvard",
-   "role": "Champion, Grand Weapon ¦ Champion, grand weapon",
+   "role": "Champion der Siedlung ¦ Champion of the settlement",
    "bg": "Halvard hat mehr Monster erschlagen als jeder andere. Seit sein Sohn starb, kämpft er, als hätte er nichts mehr zu verlieren. ¦ Halvard has slain more monsters than anyone else. Since his son died he fights as if he had nothing left to lose.",
    "voice": "Laut, stolz, spöttisch gegenüber Angst, auch der eigenen. ¦ Loud, proud, mocking of fear, his own included.",
    "goal": "Ein letzter großer Schlag. Wenn Halvard einen Perfect Hit gegen das, was die Siedlung beobachtet, landet, +1 Courage. ¦ One last great blow. If Halvard lands a perfect hit on what watches the settlement, +1 courage.",
@@ -690,7 +690,7 @@
   },
   {
    "n": "Tamsin",
-   "role": "Mutter der Siedlung, Bone Darts ¦ Mother of the settlement, bone darts",
+   "role": "Mutter der Siedlung ¦ Mother of the settlement",
    "bg": "Tamsin hat die Hälfte der Kinder der Siedlung geboren oder großgezogen. Sie kämpft nur noch selten, aber nie daneben. ¦ Tamsin bore or raised half the settlement's children. She seldom fights any more, but never misses.",
    "voice": "Warm, bestimmt, mütterlich auch zu den anderen Alten. ¦ Warm, firm, motherly even towards the other elders.",
    "goal": "Die Kinder sehen den Morgen. Wenn kein Survivor stirbt, +1 Survival und +1 Courage. ¦ The children see the morning. If no survivor dies, +1 survival and +1 courage.",
@@ -726,7 +726,7 @@
   },
   {
    "n": "Rodrik",
-   "role": "Chronist, Spear ¦ Chronicler, spear",
+   "role": "Chronist ¦ Chronicler",
    "bg": "Rodrik hat jeden Namen an die Wand geritzt, zwanzig Jahre lang. Er glaubt, dass das, was die Siedlung beobachtet, dieselben Namen kennt und sie auf seine Art bewahrt. ¦ Rodrik carved every name on the wall, for twenty years. He believes what watches the settlement knows the same names and keeps them in its own way.",
    "voice": "Bedächtig, gelehrt, zitiert ständig Tote. ¦ Deliberate, learned, constantly quotes the dead.",
    "goal": "Bewahre die Namen. Wenn am Ende der Vignette Gerufene Ahnen mindestens 1 ist, +1 Understanding. ¦ Preserve the names. If ancestors called is at least 1 at the end of the vignette, +1 understanding.",

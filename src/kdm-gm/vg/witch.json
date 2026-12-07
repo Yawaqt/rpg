@@ -688,7 +688,7 @@
  "chars": [
   {
    "n": "Kael",
-   "role": "Schildträger, Selas Beschützer ¦ Shield bearer, Sela's protector",
+   "role": "Selas Beschützer ¦ Sela's protector",
    "bg": "Kael hat Sela gefunden, halb erfroren am Rand des Lichts, und ihr die Fäden aus den Lippen geschnitten. Seitdem weicht er nicht von ihrer Seite. ¦ Kael found Sela half frozen at the edge of the light and cut the threads from her lips. He hasn't left her side since.",
    "voice": "Ruhig, fest, beschützend bis zur Sturheit. Er spricht mit ihren Verfolgerinnen, als wären sie Menschen. ¦ Calm, firm, protective to the point of stubbornness. He talks to her pursuers as if they were people.",
    "goal": "Niemand rührt sie an. Hat Sela am Ende der Vignette keine Fessel, bekommt Kael +1 Courage. ¦ No one touches her. If Sela has no shackle at the end of the vignette, Kael gains +1 courage.",
@@ -723,7 +723,7 @@
   },
   {
    "n": "Runa",
-   "role": "Schwertkämpferin ¦ Sword fighter",
+   "role": "Die Misstrauische ¦ The distrustful one",
    "bg": "Runa traut Sela nicht. Sie glaubt, dass die Entlaufene die Verfolgerinnen erst in die Siedlung gebracht hat, und sie hat vielleicht recht. Sie kämpft trotzdem. ¦ Runa doesn't trust Sela. She believes the runaway brought her pursuers to the settlement, and she may be right. She fights anyway.",
    "voice": "Misstrauisch, direkt, provoziert Sela gern. Im Kampf wird sie still und genau. ¦ Suspicious, blunt, likes to provoke Sela. In battle she turns quiet and precise.",
    "goal": "Bring es zu Ende. Versetzt Runa einer Verfolgerin den letzten Treffer, bekommt sie +1 Strength für den Rest der Vignette. ¦ Finish it. If Runa lands the final blow on a pursuer, she gains +1 strength for the rest of the vignette.",
@@ -757,7 +757,7 @@
   },
   {
    "n": "Fenn",
-   "role": "Speerträger ¦ Spearman",
+   "role": "Selas Schüler ¦ Sela's student",
    "bg": "Fenn hat als Einziger in der Siedlung von Sela das Lesen der Laternenzeichen gelernt. Er ist ein bisschen in sie verliebt, und alle wissen es außer ihm. ¦ Fenn is the only one in the settlement Sela taught to read the lantern signs. He is a little in love with her, and everyone knows except him.",
    "voice": "Freundlich, neugierig, stellt den Verfolgerinnen Fragen statt zu drohen. Wird wütend, wenn jemand Sela verletzt. ¦ Friendly, curious, asks her pursuers questions instead of threatening. Gets angry when someone hurts Sela.",
    "goal": "Verstehe sie. Steht Fenn neben Sela, wenn sie zum ersten Mal spricht, bekommt er +1 Understanding. ¦ Understand her. If Fenn stands next to Sela when she speaks for the first time, he gains +1 understanding.",
@@ -791,7 +791,7 @@
   },
   {
    "n": "Sela",
-   "role": "Die Entlaufene (White Speakerin) ¦ The runaway (White Speaker)",
+   "role": "Die Entlaufene ¦ The runaway",
    "bg": "Sela war Novizin des White-Speaker-Kults, bis sie floh. Was sie dort gesehen hat, erzählt sie nicht. Braal war ihre Lehrerin, Nico ihre Rivalin, Seer etwas wie eine Mutter. ¦ Sela was a novice of the White Speaker cult until she fled. What she saw there she doesn't tell. Braal was her teacher, Nico her rival, Seer something like a mother.",
    "voice": "Fast stumm. Gesten, Blicke, einzelne Worte. Wenn sie einen ganzen Satz sagt, sollte es am Tisch still werden. ¦ Almost mute. Gestures, glances, single words. When she says a whole sentence, the table should go quiet.",
    "goal": "Sag ihnen die Wahrheit. Spricht Sela in jedem Akt mindestens einmal, bekommt sie bei Sieg +1 Understanding. ¦ Tell them the truth. If Sela speaks at least once in every act, she gains +1 understanding on victory.",
