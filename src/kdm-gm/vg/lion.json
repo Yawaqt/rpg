@@ -378,7 +378,7 @@
      ],
      [
       "Jemand will die Mutter mitnehmen ¦ Someone wants to carry the mother along",
-      "Ihr Körper liegt im Showdown als Terrain neben der Laterne. Alle −1 Survival, nur Hedda +1 Survival. ¦ Her body lies next to the lantern as terrain in the showdown. Everyone −1 survival, only Hedda +1 survival."
+      "Sie tragen sie bis zur Siedlung und legen sie auf den Dorfplatz. Das kostet Kraft: Alle −1 Survival, nur Hedda stattdessen +1 Survival. ¦ They carry her to the settlement and lay her on the square. It costs strength: everyone −1 survival, only Hedda +1 survival instead."
      ],
      [
       "Die Gruppe streitet lange ¦ The group argues for too long",
@@ -475,7 +475,7 @@
         ],
         [
          "mod",
-         "Terrain: kein Tall Grass. Der Löwe startet an der kurzen Kante. ¦ Terrain: no tall grass. The lion starts at the short edge."
+         "Terrain: kein Tall Grass. Die Löwin startet an der kurzen Kante. ¦ Terrain: no tall grass. The lioness starts at the short edge."
         ]
        ],
        "id": "fluss"
@@ -1062,7 +1062,7 @@
     "wenn": [
      [
       "Die Spieler wollen die Siedlung verlassen und zu den Steingesichtern ¦ The players want to leave and go to the stone faces",
-      "Die Löwin folgt ihnen. Der Showdown findet dann im Freien statt, ohne Hütten als Terrain, und die Glut sinkt sofort um 1. ¦ The lioness follows. The showdown then happens in the open, without huts as terrain, and the glow drops by 1 at once."
+      "Die Löwin folgt ihnen. Der Showdown findet dann im offenen Grasland statt: Legt zusätzlich 2 Tall Grass, und die Glut sinkt sofort um 1. ¦ The lioness follows. The showdown then happens in the open grassland: add 2 tall grass, and the glow drops by 1 at once."
      ],
      [
       "Jemand will allein einen Ort erkunden ¦ Someone wants to explore a place alone",
@@ -1701,17 +1701,17 @@
    "show": true,
    "final": true,
    "read": [
-    "Dann hört das Schreien auf. Zwischen den Hütten tritt etwas Weißes auf den Platz. Die Löwin hat lange genug gewartet. ¦ Then the screaming stops. Between the huts something white steps onto the square. The lionessess has waited long enough.",
+    "Dann hört das Schreien auf. Zwischen den Hütten tritt etwas Weißes auf den Platz. Die Löwin hat lange genug gewartet. ¦ Then the screaming stops. Between the huts something white steps onto the square. The lioness has waited long enough.",
     "Ilse stellt die Laterne auf den Boden. „Hinter mich. Alle.“ ¦ Ilse sets the lantern on the ground. “Behind me. All of you.”"
    ],
    "gm": [
-    "Board aufbauen: der Dorfplatz. Die Laterne steht in der Mitte, wo das große Feuer war; 3–4 Hütten als Terrain an den Rändern. Die Survivors stehen neben der Laterne, die Löwin 6 Felder entfernt (oder wo die Showdown-Regeln es sagen). Danach alle Showdown-Regeln aus Akt I–III anwenden (Liste rechts). ¦ Set up the board: the square. The lantern stands in the middle where the great fire was; 3–4 huts as terrain at the edges. The survivors stand next to the lantern, the lionessess 6 spaces away (or where the showdown rules say). Then apply all showdown rules from Acts I–III (list on the right).",
+    "Board aufbauen: der Dorfplatz. Die Laterne steht in der Mitte, wo das große Feuer war. Terrain wie beim White Lion üblich; die Hütten sind nur Erzählung rund um das Board. Die Survivors stehen neben der Laterne, die Löwin 6 Felder entfernt (oder wo die Showdown-Regeln es sagen). Danach alle Showdown-Regeln aus Akt I–III anwenden (Liste rechts). ¦ Set up the board: the square. The lantern stands in the middle where the great fire was. Terrain as usual for the White Lion; the huts are only narration around the board. The survivors stand next to the lantern, the lioness 6 spaces away (or where the showdown rules say). Then apply all showdown rules from Acts I–III (list on the right).",
     "Gear, Fighting Arts und Disorders aus den Entscheidungen gelten. Sie stehen auf der Charaktere-Ansicht und sollten auf den Bögen eingetragen sein. ¦ Gear, fighting arts and disorders from the decisions apply. They are in the Characters view and should be written on the sheets.",
     "Witterung: Ist der Bündelträger in Reichweite, W10 würfeln; bei 1–4 (1–7, wenn das Kind schreit) wird er zum Ziel. Liegt das Bündel am Boden, zielt Witterung immer darauf. ¦ Scent: if the bundle carrier is in range, roll d10; on 1–4 (1–7 if the child is crying) they become the target. If the bundle lies on the ground, Scent always targets it.",
     "Das Bündel: Der Träger kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben an einen Nachbarn kostet die Movement-Aktion, Aufheben eine Activation. ¦ The bundle: the carrier can't use two-handed weapons and gains no speed bonuses. Handing it to a neighbour costs the movement action, picking it up an activation.",
     "Verloren, wenn die Löwin auf dem liegenden Bündel endet oder der Träger mit dem Bündel stirbt. ¦ Lost if the lioness ends its move on the dropped bundle or the carrier dies holding the bundle.",
     "Gelüftete Geheimnisse mit Showdown-Wirkung stehen schon rechts in den Modifikatoren. Frag vor Runde 1, ob jemand jetzt noch etwas sagen will: Oskars Moment ist genau hier. ¦ Revealed secrets with a showdown effect are already listed on the right under modifiers. Before round 1, ask whether anyone wants to say something now: this is exactly Oskar's moment.",
-    "Finsternis bei Glut 0: Survivors −1 Accuracy, die Löwin +1 Accuracy und +1 Movement. Glut schüren hebt sie wieder auf. Großer Sieg nur mit Glut 1 oder mehr am Ende. ¦ Darkness at glow 0: survivors −1 accuracy, the lionessess +1 accuracy and +1 movement. Stoking the glow lifts it again. Great victory only with glow 1 or more at the end."
+    "Finsternis bei Glut 0: Survivors −1 Accuracy, die Löwin +1 Accuracy und +1 Movement. Glut schüren hebt sie wieder auf. Großer Sieg nur mit Glut 1 oder mehr am Ende. ¦ Darkness at glow 0: survivors −1 accuracy, the lioness +1 accuracy and +1 movement. Stoking the glow lifts it again. Great victory only with glow 1 or more at the end."
    ],
    "events": [
     {
@@ -1722,9 +1722,9 @@
     },
     {
      "tr": "3. Wunde am Löwen ¦ 3rd wound on the lioness",
-     "n": "Rückzug zwischen die Hütten ¦ Retreat between the huts",
-     "r": "Die Löwin brüllt, dreht ab und verschwindet zwischen den Hütten. ¦ The lionessess roars, turns away and disappears between the huts.",
-     "x": "Die Löwin bewegt sich mit voller Movement hinter die nächste Hütte (ohne Hütten: zur Board-Kante). Nächste Attacke +1 Accuracy. ¦ The lionessess moves its full movement behind the nearest hut (without huts: to the board edge). Next attack +1 accuracy."
+     "n": "Rückzug in die Dunkelheit ¦ Retreat into the dark",
+     "r": "Die Löwin brüllt, dreht ab und verschwindet zwischen den Hütten. ¦ The lioness roars, turns away and disappears between the huts.",
+     "x": "Die Löwin bewegt sich mit voller Movement zur nächsten Board-Kante, weg von den Survivors. Nächste Attacke +1 Accuracy. ¦ The lioness moves her full movement to the nearest board edge, away from the survivors. Next attack +1 accuracy."
     },
     {
      "tr": "Start der Survivor Phase: W10 = 1 ¦ Start of survivor phase: d10 = 1",
@@ -1752,7 +1752,7 @@
     "Sie tragen es nach Hause, und dazu so viel Fell, wie sie schleppen können. ¦ They carry it home, and as much fur as they can haul."
    ],
    "lose": [
-    "Die Löwin nimmt sich, wofür sie gekommen ist, und verschwindet ohne Eile zwischen den Hütten. ¦ The lionessess takes what she came for and disappears between the huts without hurry.",
+    "Die Löwin nimmt sich, wofür sie gekommen ist, und verschwindet ohne Eile zwischen den Hütten. ¦ The lioness takes what she came for and disappears between the huts without hurry.",
     "Die Laterne brennt noch eine Weile weiter, für niemanden. ¦ The lantern burns on for a while, for no one.",
     "Im Frühjahr finden Jäger bei den Steingesichtern Spuren im Schlamm: große Tatzen, und daneben, ganz klein, die Füße eines Kindes. ¦ In spring, hunters find tracks in the mud by the stone faces: great paws, and beside them, very small, the feet of a child."
    ],
@@ -1787,7 +1787,7 @@
       "Witterung nur bei 1–3. ¦ Scent only on 1–3."
      ],
      "haerter": [
-      "Nach Rückzug zwischen die Hütten bekommt die Löwin Ambush. ¦ After Retreat between the Huts the lioness gains Ambush.",
+      "Nach Rückzug in die Dunkelheit bekommt die Löwin Ambush. ¦ After Retreat into the Dark the lioness gains Ambush.",
       "Finsternis gibt der Löwin zusätzlich +1 Speed. ¦ Darkness also gives the lioness +1 speed."
      ]
     },
@@ -1795,7 +1795,7 @@
      "Wenn die Löwin trifft: kein Brüllen, nur Fell auf Haut. ¦ When the lioness hits: no roar, only fur on skin.",
      "Wenn die Glut sinkt, zeigen alle Schatten zum Löwen. ¦ As the glow sinks, all shadows point toward the lioness.",
      "Kritischer Treffer: Die Löwin schreit wie ein Kind, und Brann zuckt zusammen, als hätte man ihn gerufen. ¦ Critical hit: the lioness screams like a child, and Brann flinches as if someone had called him.",
-     "Die Löwin hebt die Nase, sobald Oskar sich bewegt. Sie brüllt nicht. Sie ruft. ¦ The lionessess raises her nose whenever Oskar moves. She doesn't roar. She calls."
+     "Die Löwin hebt die Nase, sobald Oskar sich bewegt. Sie brüllt nicht. Sie ruft. ¦ The lioness raises her nose whenever Oskar moves. She doesn't roar. She calls."
     ]
    },
    "epi": [
@@ -1863,7 +1863,7 @@
       "!rev:Oskar",
       "alive:Oskar"
      ],
-     "t": "Oskar weiß, was die Löwin wollte. Er hat ihr etwas genommen, und die Löwin hat sich etwas zurückgeholt. Die Pfote vergräbt er bei den Steinen. ¦ Oskar knows what the lionessess wanted. He took something from her, and the lionessess took something back. He buries the paw by the stones."
+     "t": "Oskar weiß, was die Löwin wollte. Er hat ihr etwas genommen, und die Löwin hat sich etwas zurückgeholt. Die Pfote vergräbt er bei den Steinen. ¦ Oskar knows what the lioness wanted. He took something from her, and the lioness took something back. He buries the paw by the stones."
     },
     {
      "out": "lose",
@@ -1922,14 +1922,14 @@
      "when": [
       "eimer:hoch"
      ],
-     "t": "Der Junge aus dem Brunnen führt sie zu den Steingesichtern, wo die anderen warten. Er erzählt jedem, dass die Löwin Stimmen nachmacht. Niemand glaubt ihm, bis sie es selbst hören. ¦ The boy from the well leads them to the stone faces where the others wait. He tells everyone that the lionessess copies voices. Nobody believes him until they hear it themselves."
+     "t": "Der Junge aus dem Brunnen führt sie zu den Steingesichtern, wo die anderen warten. Er erzählt jedem, dass die Löwin Stimmen nachmacht. Niemand glaubt ihm, bis sie es selbst hören. ¦ The boy from the well leads them to the stone faces where the others wait. He tells everyone that the lioness copies voices. Nobody believes him until they hear it themselves."
     },
     {
      "out": "lose",
      "when": [
       "eimer:hoch"
      ],
-     "t": "Nur der Junge aus dem Brunnen kommt bei den Steingesichtern an. Er erzählt, dass die Löwin mit einer Kinderstimme gerufen hat und dass jemand geantwortet hat. ¦ Only the boy from the well reaches the stone faces. He tells them that the lionessess called with a child's voice, and that someone answered."
+     "t": "Nur der Junge aus dem Brunnen kommt bei den Steingesichtern an. Er erzählt, dass die Löwin mit einer Kinderstimme gerufen hat und dass jemand geantwortet hat. ¦ Only the boy from the well reaches the stone faces. He tells them that the lioness called with a child's voice, and that someone answered."
     },
     {
      "out": "win",
