@@ -538,7 +538,7 @@
     "say": [
      "Wenn ihr etwas Riskantes versucht, würfelt ihr zwei W12 in verschiedenen Farben. Der eine heißt Hope, der andere Fear. ¦ When you try something risky, you roll two d12 in different colours. One is called Hope, the other Fear.",
      "Zählt beide zusammen und addiert den passenden Trait von eurem Bogen, zum Beispiel Instinct +1. Erreicht ihr die Difficulty, die ich nenne, klappt es. ¦ Add both together, plus the matching trait from your sheet, for example Instinct +1. If you reach the Difficulty I name, it works.",
-     "Dann schauen wir, welcher Würfel höher ist. Ist es Hope, bekommt ihr einen Hope-Marker, und die Geschichte läuft für euch. Ist es Fear, bekomme ich einen Fear-Marker, und es gibt einen Haken. Zeigen beide Würfel dieselbe Zahl, ist es ein kritischer Erfolg: Es klappt großartig. ¦ Then we look at which die is higher. If it's Hope, you gain a Hope token and the story goes your way. If it's Fear, I gain a Fear token and there's a catch. If both dice show the same number, it's a critical success: it works brilliantly."
+     "Dann schauen wir, welcher Würfel höher ist. Ist es Hope, bekommt ihr einen Hope-Marker, und die Geschichte läuft für euch. Ist es Fear, bekomme ich einen Fear-Marker, und es gibt einen Haken. Zeigen beide Würfel dieselbe Zahl, ist es ein kritischer Erfolg: Es klappt großartig, ihr bekommt Hope und dürft 1 Stress löschen. ¦ Then we look at which die is higher. If it's Hope, you gain a Hope token and the story goes your way. If it's Fear, I gain a Fear token and there's a catch. If both dice show the same number, it's a critical success: it works brilliantly, you gain Hope and clear 1 Stress."
     ],
     "gm": [
      "Erklär nur das. Alles andere kommt, wenn es gebraucht wird. ¦ Explain only this. Everything else comes when it's needed.",
@@ -551,7 +551,7 @@
     "Jeder stellt die Verbindungsfrage von seinem Bogen. Die Antworten gelten ab jetzt. ¦ Everyone asks the connection question from their sheet. The answers are true from now on.",
     "Lies den Text oben vor, dann erklär den Aktionswurf mit dem Kasten „Neue Regel“. Frag: „Was tut ihr?“ ¦ Read the text above aloud, then explain the action roll with the “New rule” box. Ask: “What do you do?”",
     "Lass jeden Spieler hier mindestens einmal würfeln. Die Würfe unten passen; mit „In die Würfelhilfe“ landet der Wurf rechts im Werkzeug. ¦ Let every player roll at least once here. The rolls below fit; “Load into dice helper” puts the roll into the tool on the right.",
-    "Haben sie die Spur der Diebe (der Karren fuhr in den Briarwood), geht es weiter. Maud gibt jedem einen Heiltrank mit. ¦ Once they have the thieves' trail (the cart went into the Briarwood), move on. Maud gives each of them a healing potion."
+    "Haben sie die Spur (der Karren fuhr in den Briarwood), brechen sie noch in der Nacht auf. Maud gibt jedem einen kleinen Heiltrank mit. ¦ Once they have the trail (the cart went into the Briarwood), they set out that same night. Maud gives each of them a minor healing potion."
    ],
    "hooks": {
     "pre": [
@@ -573,19 +573,19 @@
      "fear": "Sie finden das Messer, aber eine morsche Stufe bricht: 1 Stress markieren. ¦ They find the knife, but a rotten step breaks: mark 1 Stress."
     },
     {
-     "s": "Die Dorfleute befragen ¦ Question the villagers",
+     "s": "Oren den Schmied und die kleine Pip befragen ¦ Question Oren the smith and little Pip",
      "tr": "Presence",
      "d": 10,
-     "ok": "Der junge Pell hat einen Karren mit vier Leuten gesehen, Richtung Briarwood, und eine Frau mit Wurfspeer. ¦ Young Pell saw a cart with four people, heading for the Briarwood, and a woman with a javelin.",
-     "fail": "Alle reden durcheinander. Sie erfahren nur: Richtung Wald. ¦ Everyone talks at once. They only learn: towards the wood.",
-     "fear": "Pell erzählt alles, aber nur gegen das Versprechen, dass er mitdarf. Wird er folgen? ¦ Pell tells everything, but only if they promise he can come along. Will he follow?"
+     "ok": "Oren hat vier Reiter mit einem Karren gesehen: eine Frau in feinem Ledermantel mit Wurfspeer, einer mit grün leuchtendem Stab. Pip ist ihnen bis zum Waldrand gefolgt und zeigt ihre Kreidekarte. ¦ Oren saw four riders with a cart: a woman in a fine leather coat carrying a javelin, one with a staff that glowed green. Pip followed them to the edge of the wood and shows her chalk map.",
+     "fail": "Oren brummt nur „Richtung Wald“. Pip traut sich nicht zu reden, solange alle zuschauen. ¦ Oren only grunts “towards the wood”. Pip won't talk while everyone is watching.",
+     "fear": "Sie erfahren alles, aber Oren will dafür, dass sie ihm sein gestohlenes Werkzeug zurückbringen. Die Diebe haben es mitgenommen. ¦ They learn everything, but Oren wants them to bring back his stolen tools in return. The thieves took them."
     },
     {
      "s": "Die Karrenspuren lesen ¦ Read the cart tracks",
      "tr": "Instinct",
      "d": 12,
      "ok": "Tiefe Spuren, schwer beladen, langsam. Die Diebe glauben, dass ihnen niemand folgt. ¦ Deep tracks, heavily loaded, slow. The thieves believe nobody is following.",
-     "fail": "Die Spuren verlieren sich im Gras am Waldrand. Sie brauchen Pell oder Maud, um weiterzukommen. ¦ The tracks vanish in the grass at the edge of the wood. They need Pell or Maud to go on."
+     "fail": "Die Spuren verlieren sich im Gras am Waldrand. Pips Kreidekarte zeigt ihnen den Weg, wenn sie Pip ernst nehmen. ¦ The tracks vanish in the grass at the edge of the wood. Pip's chalk map shows them the way, if they take Pip seriously."
     },
     {
      "s": "Die Leute beruhigen ¦ Calm the people",
@@ -638,7 +638,7 @@
    "steps": [
     "Lies vor. Lass die Gruppe entscheiden, was sie mit dem Verletzten tut. Für das Entscheiden braucht es keinen Wurf. ¦ Read aloud. Let the group decide what they do with the injured man. Deciding needs no roll.",
     "Erklär Experiences und Helfen, sobald ein passender Wurf kommt (meistens beim Verarzten oder beim Ausfragen). ¦ Explain experiences and helping as soon as a fitting roll comes up (usually when patching him up or questioning him).",
-    "Tobb ist verängstigt und redet, wenn man ihn gut behandelt. Er weiß: Die Bande lagert im alten Steinbruch, Vessa will die Glocke einschmelzen, und es gibt einen Ziegenpfad hinter das Lager. ¦ Tobb is scared and talks if treated well. He knows: the gang camps in the old quarry, Vessa wants to melt the bell down, and there is a goat path behind the camp.",
+    "Tobb ist verängstigt und redet, wenn man ihn gut behandelt. Er weiß: Die Bande lagert im alten Steinbruch. Der Hexer heizt dort seit drei Nächten eine Esse, heiß genug für gesegnetes Silber. Morgen früh wollen sie die Glocke einschmelzen. Und es gibt einen Ziegenpfad hinter das Lager. ¦ Tobb is scared and talks if treated well. He knows: the gang camps in the old quarry. For three nights the hexer has been heating a forge there, hot enough for blessed silver. Tomorrow at dawn they mean to melt the bell down. And there is a goat path behind the camp.",
     "Weiter zum Fluss, wenn sie wissen, wohin. ¦ On to the river once they know where to go."
    ],
    "hooks": {
@@ -671,8 +671,8 @@
      "tr": "Presence",
      "d": 12,
      "ok": "Er verrät den Ziegenpfad und dass Vessa Silber will, kein Blut. ¦ He reveals the goat path and that Vessa wants silver, not blood.",
-     "fail": "Er lügt. Er schickt sie den langen Weg. ¦ He lies. He sends them the long way.",
-     "fear": "Er redet, aber verlangt, mitgenommen zu werden. ¦ He talks, but demands to be taken along."
+     "fail": "Er lügt und schickt sie den langen Weg. Das kostet Stunden: Im Finale startet die Esse bei 6 statt 8. ¦ He lies and sends them the long way. That costs hours: in the finale the forge starts at 6 instead of 8.",
+     "fear": "Er redet, verlangt aber, mitgenommen zu werden. Mit seinem Bein muss ihn jemand tragen, auch über den Fluss. ¦ He talks, but demands to be taken along. With his leg, someone has to carry him, across the river too."
     }
    ],
    "moves": [
@@ -711,7 +711,7 @@
    "steps": [
     "Lies vor. Erklär den Countdown, sobald sie sich für einen Weg entscheiden. ¦ Read aloud. Explain the countdown as soon as they choose a way.",
     "Jeder Wurf zum Überqueren zählt den Countdown herunter. Bei 0 sind alle drüben. ¦ Each roll to cross ticks the countdown down. At 0 everyone is across.",
-    "Danach: Erklär die kurze Rast. Jeder darf zwei Dinge tun: 1W4 HP oder Stress heilen, Rüstung flicken oder sich auf etwas vorbereiten (+1 Hope). Du bekommst 1W4 Fear. ¦ Afterwards: explain the short rest. Everyone may do two things: heal 1d4 HP or Stress, repair armour, or prepare for something (+1 Hope). You gain 1d4 Fear."
+    "Danach: Erklär die kurze Rast. Jeder wählt zwei Dinge: Wunden versorgen (1W4+1 HP löschen), durchatmen (1W4+1 Stress löschen), Rüstung flicken (1W4+1 Armor Slots) oder sich vorbereiten (+1 Hope, +2, wenn sich mehrere gemeinsam vorbereiten). Du bekommst 1W4 Fear. ¦ Afterwards: explain the short rest. Everyone picks two: tend to wounds (clear 1d4+1 HP), catch your breath (clear 1d4+1 Stress), repair armour (1d4+1 armour slots) or prepare (+1 Hope, +2 if several prepare together). You gain 1d4 Fear."
    ],
    "rolls": [
     {
@@ -746,7 +746,8 @@
    "moves": [
     "Treibholz kracht gegen den Pfeiler, auf dem gerade jemand steht. ¦ Driftwood crashes against the post someone is standing on.",
     "Ein Rucksack geht über Bord: Ein Gegenstand ist verloren. ¦ A pack goes overboard: one item is lost.",
-    "Am anderen Ufer: frische Spuren. Jemand hat sie beobachtet. ¦ On the far bank: fresh tracks. Someone was watching them."
+    "Am anderen Ufer: frische Spuren. Jemand hat sie beobachtet. ¦ On the far bank: fresh tracks. Someone was watching them.",
+    "Ist Tobb dabei: Er rutscht ab, und wer ihn trägt, muss sich entscheiden, ob er loslässt. ¦ If Tobb is with them: he slips, and whoever carries him has to decide whether to let go."
    ],
    "npcs": []
   },
@@ -768,8 +769,8 @@
     ]
    },
    "read": [
-    "Im Morgengrauen erreichen sie einen alten Steinbruch. Rauch steigt aus der Mitte auf: eine Esse, rot glühend. Daneben, auf einem Karren, die Silberglocke. ¦ At dawn they reach an old quarry. Smoke rises from its centre: a forge, glowing red. Next to it, on a cart, the silver bell.",
-    "Am Eingang sitzen drei Wachen um ein Feuer und würfeln. Einer gähnt. ¦ At the entrance three guards sit around a fire, playing dice. One yawns."
+    "Im Morgengrauen liegen sie am Rand eines alten Steinbruchs und schauen hinunter. In der Mitte glüht eine Esse rot, daneben steht ein Karren mit der Silberglocke. Zwischen den Zelten bewegen sich Gestalten. ¦ At dawn they lie at the rim of an old quarry and look down. In the middle a forge glows red; next to it stands a cart with the silver bell. Figures move between the tents.",
+    "Unten am einzigen Eingang sitzen drei Wachen um ein Feuer und würfeln. Einer gähnt. ¦ Down at the only entrance three guards sit around a fire, playing dice. One yawns."
    ],
    "learn": {
     "h": "Kämpfen: Spotlight, Angriff, Schaden ¦ Fighting: spotlight, attack, damage",
@@ -785,9 +786,11 @@
     ]
    },
    "steps": [
-    "Lies vor. Frag: „Wie geht ihr vor?“ Kämpfen, schleichen, ablenken: alles ist erlaubt. ¦ Read aloud. Ask: “How do you go about it?” Fight, sneak, distract: everything is allowed.",
-    "Im Kampf: Lass die Spieler reihum handeln, wie es passt. Nach einem Fehlschlag oder einem Wurf mit Fear: Ein Gegner greift an (Angriffshilfe rechts). Dann zurück an die Spieler. ¦ In the fight: let the players act as it suits them. After a failure or a roll with Fear: an enemy attacks (attack helper on the right). Then back to the players.",
-    "Danach, oben am Rand des Steinbruchs: Lass sie planen. Was im Plan gelingt, hakst du im Finale unter „Was die Gruppe vorbereitet hat“ an. ¦ Afterwards, at the rim of the quarry: let them plan. Whatever succeeds in the plan, tick it in the finale under “What the group prepared”."
+    "Lies vor. Vom Rand aus können sie das Lager auskundschaften (Wurf unten). Dann frag: „Wie kommt ihr hinein?“ ¦ Read aloud. From the rim they can scout the camp (roll below). Then ask: “How do you get in?”",
+    "Drei Wege: am Eingang kämpfen, an den Wachen vorbeischleichen oder sie ablenken, oder, wenn Tobb davon erzählt hat, über den Ziegenpfad hinter das Lager. Nur der Eingang führt zum Übungskampf. ¦ Three ways: fight at the entrance, sneak past or distract the guards, or, if Tobb told them about it, take the goat path behind the camp. Only the entrance leads to the practice fight.",
+    "Im Kampf: Lass die Spieler handeln, wie es passt. Nach einem Fehlschlag oder einem Wurf mit Fear greift ein Gegner an (Angriffshilfe rechts). Dann zurück an die Spieler. ¦ In the fight: let the players act as it suits them. After a failure or a roll with Fear an enemy attacks (attack helper on the right). Then back to the players.",
+    "Weichen sie dem Kampf aus, erklär die Kampfregeln zu Beginn des Finales mit dem Kasten hier. ¦ If they avoid the fight, explain the combat rules at the start of the finale using the box here.",
+    "Hak im Finale unter „Was die Gruppe vorbereitet hat“ an, was gelungen ist. ¦ In the finale, tick under “What the group prepared” whatever succeeded."
    ],
    "hooks": {
     "pre": [
@@ -798,6 +801,13 @@
     ]
    },
    "rolls": [
+    {
+     "s": "Vom Rand aus das Lager auskundschaften ¦ Scout the camp from the rim",
+     "tr": "Instinct",
+     "d": 12,
+     "ok": "Sie zählen die Banditen, sehen den Scharfschützen auf der Mauer und den Hexer an der Esse. Neben der Esse liegt Orens Werkzeug. ¦ They count the bandits, spot the sniper on the wall and the hexer by the forge. Oren's tools lie next to the forge.",
+     "fail": "Ein Stein löst sich. Unten schaut jemand hoch. ¦ A stone comes loose. Down below someone looks up."
+    },
     {
      "s": "Gemeinsam anschleichen (Gruppenwurf) ¦ Sneak in together (group roll)",
      "tr": "Finesse",
@@ -810,15 +820,8 @@
      "tr": "Presence",
      "d": 13,
      "ok": "Die Wachen laufen dem Lärm nach. Der Weg ist frei. ¦ The guards run after the noise. The way is clear.",
-     "fail": "Die Wachen werden misstrauisch und rufen Verstärkung. ¦ The guards get suspicious and call for backup.",
+     "fail": "Die Wachen werden misstrauisch. Ein dritter Handlanger kommt dazu, und es gibt einen Kampf. ¦ The guards get suspicious. A third lackey joins them, and there's a fight.",
      "fear": "Es klappt, aber einer bleibt am Feuer sitzen. ¦ It works, but one stays by the fire."
-    },
-    {
-     "s": "Vom Rand aus das Lager auskundschaften ¦ Scout the camp from the rim",
-     "tr": "Instinct",
-     "d": 12,
-     "ok": "Sie zählen die Banditen, sehen den Scharfschützen auf der Mauer und den Hexer an der Esse. ¦ They count the bandits, spot the sniper on the wall and the hexer by the forge.",
-     "fail": "Ein Stein löst sich. Unten schaut jemand hoch. ¦ A stone comes loose. Down below someone looks up."
     },
     {
      "s": "Den Ziegenpfad hinter das Lager nehmen (wenn Tobb davon erzählt hat) ¦ Take the goat path behind the camp (if Tobb told them)",
@@ -838,11 +841,12 @@
   {
    "t": "Die Glocke läutet wieder ¦ The bell rings again",
    "read": [
-    "Vessa steht auf und lässt ihren Wurfspeer kreisen. „Sieh an“, sagt sie lächelnd, „Besuch aus Hollowmere.“ Rund um die Esse werden Messer gezogen. ¦ Vessa stands up and twirls her javelin. “Well, well,” she says, smiling, “visitors from Hollowmere.” Around the forge, knives come out.",
+    "Vessa Krell steht am Karren und lässt ihren Wurfspeer kreisen. Als sie die Gruppe entdeckt, lächelt sie. „Sieh an. Besuch aus Hollowmere.“ Rund um die Esse werden Messer gezogen. ¦ Vessa Krell stands by the cart, twirling her javelin. When she spots the group, she smiles. “Well, well. Visitors from Hollowmere.” Around the forge, knives come out.",
     "Am Rand des Steinbruchs kriechen die ersten Dornen über die Steine. Die Glocke liegt direkt dort auf dem Karren. Ein kräftiger Zug am Seil, und sie würde läuten. ¦ At the quarry's edge, the first brambles crawl over the stones. The bell is right there on the cart. One good pull on the rope, and it would ring."
    ],
    "steps": [
     "Aufbau: Karren mit Glocke in der Mitte, Esse daneben, Vessa am Karren, Banditen drumherum. Hak unter „Was die Gruppe vorbereitet hat“ an, was gelungen ist. ¦ Setup: cart with the bell in the middle, forge next to it, Vessa by the cart, bandits around. Tick under “What the group prepared” whatever succeeded.",
+    "Kommt die Gruppe unentdeckt herein, lies den ersten Absatz erst vor, wenn sie sich zeigt oder entdeckt wird. ¦ If the group gets in unseen, only read the first paragraph once they show themselves or are spotted.",
     "Stell die drei Countdowns rechts ein. Glocke läuten: Eine Figur am Karren würfelt Strength oder Presence gegen 13. Die Esse sinkt bei jedem Aktionswurf einer Figur um 1. Die Dornenflut bringt bei 0 vier Tangle Brambles und startet neu. ¦ Set the three countdowns on the right. Ring the bell: a character at the cart rolls Strength or Presence against 13. The forge drops by 1 on every action roll a character makes. The bramble tide brings four tangle brambles at 0 and starts again.",
     "Dein Zug: Nach einem Fehlschlag oder einem Wurf mit Fear handelt ein Gegner. Gib 1 Fear aus, damit ein weiterer handelt. Dann: „Was tut ihr?“ ¦ Your turn: after a failure or a roll with Fear, one enemy acts. Spend 1 Fear for another to act. Then: “What do you do?”",
     "Markiert eine Figur ihren letzten HP, lies die drei Death Moves aus dem Glossar vor und lass sie wählen. ¦ If a character marks their last HP, read the three death moves from the glossary aloud and let them choose.",
@@ -903,13 +907,13 @@
      "tr": "Vessa markiert die Hälfte ihrer HP (wenn Tobb von ihrer Gier erzählt hat) ¦ Vessa marks half her HP (if Tobb told them about her greed)",
      "n": "Ein Handel ¦ A Deal",
      "r": "„Schon gut! Schon gut. Nehmt eure Glocke. Ich nehme den Karren und meine Leute, und wir sind weg.“ ¦ 'Fine! Fine. Take your bell. I'll take the cart and my people, and we're gone.'",
-     "x": "Stimmen die Charaktere zu, ziehen die Banditen ab und der Kampf endet. Ist die Figur mit der Bandenvergangenheit da, fügt sie hinzu: „Letzte Chance, nach Hause zu kommen, Wick.“ ¦ If the PCs agree, the bandits leave and the fight ends. If the character with a gang past is there, she adds: 'Last chance to come home, Wick.'"
+     "x": "Stimmen die Charaktere zu, ziehen die Banditen mit dem Karren ab, und der Kampf endet. Ist die Figur mit der Bandenvergangenheit dabei, sagt Vessa zu ihr: „Letzte Chance, nach Hause zu kommen.“ ¦ If the characters agree, the bandits leave with the cart and the fight ends. If the character with a gang past is there, Vessa tells them: “Last chance to come home.”"
     },
     {
      "tr": "Die Esse erreicht 0 ¦ The Forge reaches 0",
      "n": "Die Glocke bekommt einen Sprung ¦ The Bell Cracks",
      "r": "Ein schrecklicher Ton, wie ein Schrei aus Metall. Ein Riss läuft durch das Silber. ¦ A terrible sound, like a scream in metal. A crack runs through the silver.",
-     "x": "Die Glocke kann noch heimgebracht werden, läutet aber nicht mehr richtig. Glocke läuten kann nicht mehr abgeschlossen werden; die Dornen kommen weiter. ¦ The bell can still be taken home, but it can't ring properly. Ring the Bell can't finish anymore; the brambles keep coming."
+     "x": "Die Glocke lässt sich noch mitnehmen, aber nicht mehr richtig läuten: „Glocke läuten“ kann nicht mehr fertig werden, und die Dornen kommen weiter. Der Kampf endet, wenn die Banditen besiegt sind oder fliehen, oder wenn die Gruppe mit der Glocke entkommt. ¦ The bell can still be taken home, but it can't ring properly anymore: Ring the Bell can't finish, and the brambles keep coming. The fight ends when the bandits are defeated or flee, or when the group escapes with the bell."
     },
     {
      "tr": "Glocke läuten erreicht 0 ¦ Ring the Bell reaches 0",
@@ -919,7 +923,7 @@
     }
    ],
    "win": [
-    "Sie bringen die Glocke auf Vessas eigenem Karren nach Hause. Hollowmere wartet an der Palisade, Laternen in der Hand. ¦ They bring the bell home on Vessa's own cart. Hollowmere is waiting at the palisade, lanterns in hand.",
+    "Sie bringen die Glocke nach Hause, auf Vessas Karren oder an Stangen zwischen sich. Hollowmere wartet an der Palisade, mit Laternen in der Hand. ¦ They bring the bell home, on Vessa's cart or slung on poles between them. Hollowmere is waiting at the palisade, lanterns in hand.",
     "In der Dämmerung läutet die Glocke wieder. Das ganze Dorf singt das alte Glockenlied, zum ersten Mal seit drei Tagen. Am Waldrand ziehen sich die Dornen zurück. ¦ At dusk the bell rings again. The whole village sings the old bell song, for the first time in three days. At the edge of the wood the thorns pull back."
    ],
    "cracked": [
@@ -983,8 +987,8 @@
     },
     {
      "id": "guards",
-     "n": "Die Wachen besiegt oder abgelenkt, ohne Alarm ¦ Guards defeated or distracted, no alarm",
-     "x": "Das Ereignis „Überraschung!“ entfällt. ¦ The event “Surprise!” doesn't happen."
+     "n": "Ohne Alarm an den Wachen vorbei ¦ Past the guards without an alarm",
+     "x": "Leise besiegt, abgelenkt oder über den Ziegenpfad umgangen: Das Ereignis „Überraschung!“ entfällt. ¦ Quietly defeated, distracted or bypassed via the goat path: the event “Surprise!” doesn't happen."
     }
    ]
   }
@@ -1044,7 +1048,7 @@
    "wenn": [
     [
      "Die Gruppe will um den Fluss herumgehen ¦ The group wants to go around the river",
-     "Ein halber Tag Umweg: Im Finale startet die Esse bei 4 statt 6. ¦ Half a day's detour: in the finale the forge starts at 4 instead of 6."
+     "Ein halber Tag Umweg: Im Finale startet die Esse bei 6 statt 8. ¦ Half a day's detour: in the finale the forge starts at 6 instead of 8."
     ],
     [
      "Jemand treibt ab ¦ Someone drifts off",
@@ -1141,7 +1145,7 @@
   },
   "river": {
    "n": "Flussüberquerung ¦ River crossing",
-   "h": "Fortschritts-Countdown für Akt II. Erfolg mit Hope −2, Erfolg mit Fear −1, kritisch −3. ¦ Progress countdown for Act II. Success with Hope −2, success with Fear −1, crit −3.",
+   "h": "Fortschritts-Countdown für Szene III. Erfolg mit Hope −2, Erfolg mit Fear −1, kritisch −3. ¦ Progress countdown for scene III. Success with Hope −2, success with Fear −1, crit −3.",
    "kind": "progress",
    "start": 4
   }
