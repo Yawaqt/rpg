@@ -107,7 +107,7 @@ if(CAMP){
   sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).subscribe();
  })();
  window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const s=S(),st={...s};delete st.sv;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);
-  {const pr={act:s.act,ch:s.ch||{},own:s.own||{},pick:s.pick||{},out:s.out||null,holder:s.holder==null?null:(s.holder>=0?(D.de[cur][s.holder]||{}).n||null:""),maps:Object.fromEntries(Object.entries(s.maps||{}).map(([k,v])=>[k,{rev:v.rev||[],vis:v.vis||[]}]))};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
+  {const pr={act:s.act,ch:s.ch||{},own:s.own||{},pick:s.pick||{},out:s.out||null,holder:s.holder==null?null:(s.holder>=0?(D.de[cur][s.holder]||{}).n||null:""),maps:Object.fromEntries(Object.entries(s.maps||{}).map(([k,v])=>[k,{rev:v.rev||[],vis:v.vis||[]}])),show:s.show||null};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
   const nm=names();for(let i=0;i<nm.length;i++){const pk=pick(s.sv[i]),js=JSON.stringify(pk);if(js===last[nm[i]])continue;last[nm[i]]=js;
    const cr=await sb.from("sheets").select("data").eq("campaign_id",CAMP).eq("pc",nm[i]).maybeSingle();
    await sb.from("sheets").update({data:{...((cr.data&&cr.data.data)||{}),...pk}}).eq("campaign_id",CAMP).eq("pc",nm[i])}},600)};
