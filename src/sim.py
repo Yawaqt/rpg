@@ -58,7 +58,7 @@ def run(path):
                         if v not in gear[x]: probs.add(f"{x} soll '{v}' verlieren, hat es aber nicht (Weg: {where})")
                         else: gear[x].remove(v)
                 elif k in('+fa','+dis','+ab'): ref(v,{'+fa':'fa','+dis':'dis','+ab':'ab'}[k],where)
-                elif k in('surv','ins','cou','und','years','Movement','Accuracy','Strength','Evasion','Luck','Speed','-dis','-fa','-ab'): pass
+                elif k in('surv','ins','cou','und','years','mem','Movement','Accuracy','Strength','Evasion','Luck','Speed','-dis','-fa','-ab'): pass
                 else: probs.add(f"unbekannter Effekt {k}: {where}")
     missing={n:r for n,r in refs.items() if n not in TIPS and n not in items}
     return d,probs,refs,missing

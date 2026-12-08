@@ -2,7 +2,16 @@
  "id": "phoenix",
  "name": "Asche der Zeit ¦ Ashes of Time",
  "sub": "Phoenix · Level 1 · finaler Showdown in Akt IV ¦ Phoenix · Level 1 · final showdown in Act IV",
- "trackers": [],
+ "trackers": [
+  {
+   "id": "zeit",
+   "n": "Bis der Vogel zurückkehrt ¦ Until the bird returns",
+   "min": 0,
+   "max": 8,
+   "start": 8,
+   "h": "Der Phoenix ist fort, aber er kommt zurück. Jeder Umweg und jeder Ort am Glasberg kostet Zeit. Bei 0 ist er da, und der Showdown beginnt sofort. Was übrig bleibt, ist Vorbereitung: Pro 2 übriger Zeit bekommen alle zu Beginn des Showdowns +1 Survival. ¦ The Phoenix is gone, but it returns. Every detour and every place on the glass mountain costs time. At 0 it is here and the showdown starts at once. Whatever is left is preparation: for every 2 time left, everyone gains +1 survival at the start of the showdown."
+  }
+ ],
  "items": {
   "Gretas Sanduhr ¦ Greta's Hourglass": "Item. Einmal pro Showdown: Muss ein Survivor im Abstand von 2 eine Erinnerung opfern, behält er sie. ¦ Item. Once per showdown: if a survivor within 2 spaces has to sacrifice a memory, they keep it.",
   "Glutfeder ¦ Ember Feather": "Item. Einmal pro Showdown: Ein Survivor im Abstand von 2 verliert 1 Lebensjahr. ¦ Item. Once per showdown: a survivor within 2 spaces loses 1 year.",
@@ -12,14 +21,19 @@
   "Junges Herz ¦ Young Heart": "Ability. Solange dieser Survivor 0 Lebensjahre hat, +1 Speed. ¦ Ability. While this survivor has 0 years, +1 speed.",
   "Alte Wunden ¦ Old Wounds": "Ability. Ab 3 Lebensjahren +1 Strength. ¦ Ability. From 3 years on, +1 strength.",
   "Zweites Gesicht ¦ Second Sight": "Ability. Zu Beginn jeder Runde darf dieser Survivor die oberste AI-Karte des Phoenix ansehen. ¦ Ability. At the start of each round, this survivor may look at the Phoenix's top AI card.",
-  "Das Versprechen ¦ The Promise": "Ability. Nimmt dieser Survivor die Jugend an, behält er eine Erinnerung. ¦ Ability. If this survivor accepts youth, they keep one memory."
+  "Das Versprechen ¦ The Promise": "Ability. Nimmt dieser Survivor die Jugend an, behält er eine Erinnerung. ¦ Ability. If this survivor accepts youth, they keep one memory.",
+  "Spiegelscherbe ¦ Mirror shard": "Item. Einmal pro Showdown: Wenn ein Survivor eine Erinnerung opfern würde, darf er stattdessen 2 Survival ausgeben. ¦ Item. Once per showdown: when a survivor would sacrifice a memory, they may spend 2 survival instead.",
+  "Glasdolch ¦ Glass dagger": "Waffe, Dagger. Speed 2, Accuracy 7+, Strength 2. Sharp. Zerbricht beim ersten Critical Wound (archivieren). ¦ Weapon, dagger. Speed 2, accuracy 7+, strength 2. Sharp. Breaks on the first critical wound (archive it).",
+  "Kinderrassel der ersten Generation ¦ First generation rattle": "Item. Einmal pro Showdown: Ein Survivor im Abstand von 2 bekommt 1 Erinnerung zurück. ¦ Item. Once per showdown: a survivor within 2 spaces gets 1 memory back.",
+  "Sonnenstein ¦ Sun stone": "Item. Zu Beginn des Showdowns: +1 Zeit, bevor die Survival-Boni verteilt werden. ¦ Item. At the start of the showdown: +1 time before the survival bonuses are handed out."
  },
  "acts": [
   {
    "t": "Die Letzten ¦ The Last Ones",
    "read": [
-    "Aldo zählt die Narben an seinen Händen und kommt jedes Mal auf eine andere Zahl. Mira sagt, das sei das Alter. Tobin sagt, es sei der Vogel. ¦ Aldo counts the scars on his hands and gets a different number every time. Mira says it's age. Tobin says it's the bird.",
-    "Sie sind die Letzten der ersten Generation. Sela, die junge Chronistin, hat in den alten Rinden gelesen: Der Phoenix gibt verlorene Jahre zurück. Er nimmt dafür etwas anderes. ¦ They are the last of the first generation. Sela, the young chronicler, has read it in the old bark: the Phoenix gives back lost years. It takes something else in return."
+    "Die Jungen jagen jetzt. Die Alten flicken Netze und warten. Aldo zählt die Narben an seinen Händen und kommt jedes Mal auf eine andere Zahl. ¦ The young ones hunt now. The old ones mend nets and wait. Aldo counts the scars on his hands and gets a different number every time.",
+    "Sela, die junge Chronistin, hat in den ältesten Rinden gelesen: Am Glasberg nistet ein Vogel, der verlorene Jahre zurückgibt. Er nimmt dafür etwas anderes. Tobin hat beschlossen hinzugehen, mit seinen kaputten Knien, allein, wenn es sein muss. ¦ Sela, the young chronicler, has read it in the oldest bark: on the glass mountain nests a bird that gives back lost years. It takes something else in return. Tobin has decided to go, with his ruined knees, alone if he must.",
+    "Mira, Greta und Aldo lassen ihn nicht allein. Sie sind die Letzten der ersten Generation. Alle schauen auf Aldo, den Ältesten. Er sagt lange nichts. ¦ Mira, Greta and Aldo won't let him go alone. They are the last of the first generation. Everyone looks at Aldo, the eldest. For a long time he says nothing."
    ],
    "gm": [
     "Die Mechanik dieser Vignette: Erinnerungen. Jeder Veteran hat drei Erinnerungen auf seinem Bogen. Der Phoenix frisst Zeit, und Erinnerungen sind das, was Zeit zurücklässt. Manche Entscheidungen kosten eine Erinnerung: Der Spieler wählt eine aus, erzählt sie ein letztes Mal laut und streicht sie. Sein Survivor kann sich nie wieder daran erinnern; spielt das aus. ¦ This vignette's mechanic: memories. Each veteran has three memories on their sheet. The Phoenix eats time, and memories are what time leaves behind. Some decisions cost a memory: the player picks one, tells it out loud one last time and crosses it out. Their survivor can never remember it again; play that out.",
@@ -234,15 +248,15 @@
    ]
   },
   {
-   "t": "Die brennende Ebene ¦ The Burning Plain",
+   "t": "Die brennende Ebene ¦ The burning plain",
    "read": [
-    "Der Himmel über der Ebene fängt an zu brennen. Federn aus Glut sinken herab. ¦ The sky over the plain begins to burn. Feathers of ember drift down.",
+    "Zwischen der Siedlung und dem Glasberg liegt eine Ebene, über der der Himmel brennt. Federn aus Glut sinken herab und verlöschen, bevor sie den Boden berühren. ¦ Between the settlement and the glass mountain lies a plain where the sky burns. Feathers of ember drift down and go out before they touch the ground.",
     "Für einen Moment sieht Aldo seine Hände ohne eine einzige Narbe. ¦ For a moment Aldo sees his hands without a single scar."
    ],
    "gm": [
-    "Jeder Spieler beschreibt, welches jüngere Ich sein Survivor in den Federn sieht. ¦ Each player describes which younger self their survivor sees in the feathers.",
-    "Miras Moment ist hier: Wenn sie ihr Geheimnis lüftet, entfällt das Wegereignis. ¦ Mira's moment is here: if she reveals her secret, the road event doesn't happen.",
-    "Drei Entscheidungen, dann Wegereignis würfeln. ¦ Three decisions, then roll the road event."
+    "Die Karte zeigt den Weg. Die gewählte Route wird automatisch besucht. Den Glasberg deckst du am Ende des Akts auf. ¦ The map shows the way. The chosen route is visited automatically. Reveal the glass mountain at the end of the act.",
+    "Miras Moment ist hier: Lüftet sie ihr Geheimnis, entfällt das Wegereignis. ¦ Mira's moment is here: if she reveals her secret, the road event doesn't happen.",
+    "Jeder Spieler beschreibt, welches jüngere Ich sein Survivor in den Federn sieht. Dann die Entscheidungen, dann das Wegereignis. ¦ Each player describes which younger self their survivor sees in the feathers. Then the decisions, then the road event."
    ],
    "roll": {
     "n": "Wegereignis (W10) ¦ Road event (d10)",
@@ -262,6 +276,189 @@
     ]
    },
    "choices": [
+    {
+     "id": "route",
+     "q": "Wie überqueren sie die Ebene? ¦ How do they cross the plain?",
+     "opts": [
+      {
+       "id": "asche",
+       "l": "Durch die Ascheseen, der kürzeste Weg ¦ Through the ash lakes, the shortest way",
+       "e": "Schnell, aber jeder Schritt zieht an den Knien. ¦ Fast, but every step drags at the knees.",
+       "fx": [
+        [
+         "go",
+         "asche"
+        ],
+        [
+         "all",
+         "years",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "glas",
+       "l": "Über die Glasfelder ¦ Across the glass fields",
+       "e": "Sicherer Boden, aber die Spiegelungen halten sie auf. ¦ Safe ground, but the reflections slow them down.",
+       "fx": [
+        [
+         "go",
+         "glas"
+        ],
+        [
+         "trk",
+         "zeit",
+         -1
+        ]
+       ]
+      },
+      {
+       "id": "knochen",
+       "l": "Dem Knochenpfad folgen ¦ Follow the bone path",
+       "e": "Ein Umweg. Aldo geht ihn, ohne nachzudenken, als wüssten seine Füße mehr als er. ¦ A detour. Aldo walks it without thinking, as if his feet knew more than he does.",
+       "fx": [
+        [
+         "go",
+         "knochen"
+        ],
+        [
+         "trk",
+         "zeit",
+         -2
+        ],
+        [
+         "all",
+         "und",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sinken",
+     "when": [
+      "route:asche"
+     ],
+     "q": "Greta sinkt bis zur Hüfte in die Asche. Sie ruft nicht um Hilfe. ¦ Greta sinks into the ash up to her hips. She doesn't call for help.",
+     "opts": [
+      {
+       "id": "ziehen",
+       "l": "Tobin zieht sie heraus ¦ Tobin pulls her out",
+       "e": "Seine Knie knacken. Er zieht trotzdem. ¦ His knees crack. He pulls anyway.",
+       "fx": [
+        [
+         "Tobin",
+         "years",
+         1
+        ],
+        [
+         "Greta",
+         "cou",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "seil",
+       "l": "Alle zusammen, mit einem Seil ¦ Everyone together, with a rope",
+       "e": "Es dauert, aber niemand bleibt zurück. ¦ It takes time, but nobody is left behind.",
+       "fx": [
+        [
+         "trk",
+         "zeit",
+         -1
+        ],
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spiegel",
+     "when": [
+      "route:glas"
+     ],
+     "q": "Im Glas spiegelt sich jeder so, wie er mit zwanzig war. Das Spiegelbild bewegt die Lippen. ¦ In the glass everyone is reflected as they were at twenty. The reflection moves its lips.",
+     "opts": [
+      {
+       "id": "hoeren",
+       "l": "Hinhören ¦ Listen",
+       "e": "Die Gruppe wählt, wer. Das junge Ich erzählt eine Erinnerung, die er längst vergessen hatte. ¦ The group picks who. The young self tells a memory long forgotten.",
+       "fx": [
+        [
+         "?",
+         "mem",
+         1
+        ],
+        [
+         "?",
+         "years",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "zerbrechen",
+       "l": "Das Glas zerbrechen ¦ Break the glass",
+       "e": "Eine Scherbe bleibt heil. Sie ist warm. ¦ One shard stays whole. It is warm.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Spiegelscherbe"
+        ],
+        [
+         "?",
+         "surv",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pfad",
+     "when": [
+      "route:knochen"
+     ],
+     "q": "Am Ende des Pfads steht ein Steinhaufen mit einer Laterne darauf, die noch brennt. ¦ At the end of the path stands a cairn with a lantern on top, still burning.",
+     "opts": [
+      {
+       "id": "nehmen",
+       "l": "Die Laterne mitnehmen ¦ Take the lantern",
+       "e": "Aldo hält sie fest, als hätte er sie selbst dort hingestellt. ¦ Aldo holds it tight, as if he had put it there himself.",
+       "fx": [
+        [
+         "Aldo",
+         "und",
+         1
+        ],
+        [
+         "Aldo",
+         "cou",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "lassen",
+       "l": "Stehen lassen, für die, die nach ihnen kommen ¦ Leave it, for those who come after",
+       "e": "Niemand weiß, wer sie zuletzt angezündet hat. ¦ Nobody knows who lit it last.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      }
+     ]
+    },
     {
      "id": "vision",
      "q": "In den fallenden Federn sehen sie sich jung. Was tun sie? ¦ In the falling feathers they see themselves young. What do they do?",
@@ -402,8 +599,13 @@
       {
        "id": "begraben",
        "l": "Die Toten begraben ¦ Bury the dead",
-       "e": "Es kostet Kraft, aber es fühlt sich richtig an. ¦ It costs strength, but it feels right.",
+       "e": "Es kostet Zeit, aber es fühlt sich richtig an. ¦ It costs time, but it feels right.",
        "fx": [
+        [
+         "trk",
+         "zeit",
+         -1
+        ],
         [
          "all",
          "surv",
@@ -446,59 +648,115 @@
    },
    "npcs": [
     "sela"
-   ]
+   ],
+   "map": {
+    "w": 100,
+    "h": 60,
+    "bg": "plain",
+    "img": "maps/phoenix-route.svg",
+    "nodes": [
+     {
+      "id": "tor",
+      "n": "Die Siedlung ¦ The settlement",
+      "x": 7,
+      "y": 30,
+      "start": true,
+      "link": [
+       "asche",
+       "glas",
+       "knochen"
+      ],
+      "t": "Hinter ihnen die Laternen der Jungen. Keiner winkt. ¦ Behind them the lanterns of the young. Nobody waves."
+     },
+     {
+      "id": "asche",
+      "n": "Die Ascheseen ¦ The ash lakes",
+      "x": 36,
+      "y": 13,
+      "link": [
+       "fuss"
+      ],
+      "t": "Graue Seen aus feiner Asche. Wer stehen bleibt, sinkt ein. ¦ Grey lakes of fine ash. Whoever stands still sinks in."
+     },
+     {
+      "id": "glas",
+      "n": "Die Glasfelder ¦ The glass fields",
+      "x": 36,
+      "y": 31,
+      "link": [
+       "fuss"
+      ],
+      "t": "Der Boden ist zu Glas geschmolzen. Darin spiegeln sich Gesichter, die jünger sind als ihre. ¦ The ground has melted into glass. Faces younger than theirs are reflected in it."
+     },
+     {
+      "id": "knochen",
+      "n": "Der Knochenpfad ¦ The bone path",
+      "x": 36,
+      "y": 49,
+      "link": [
+       "fuss"
+      ],
+      "t": "Ein Pfad aus Knochen, sorgfältig gelegt. Jemand ist diesen Weg schon gegangen, oft. ¦ A path of bones, carefully laid. Someone has walked this way before, often."
+     },
+     {
+      "id": "fuss",
+      "n": "Am Fuß des Berges ¦ At the foot of the mountain",
+      "x": 68,
+      "y": 31,
+      "link": [
+       "berg"
+      ],
+      "t": "Der Wind riecht nach verbranntem Haar. ¦ The wind smells of burnt hair."
+     },
+     {
+      "id": "berg",
+      "n": "Der Glasberg ¦ The glass mountain",
+      "x": 92,
+      "y": 31,
+      "big": true,
+      "t": "Oben, auf dem Gipfel, glüht etwas. ¦ Up on the summit, something glows."
+     }
+    ]
+   }
   },
   {
-   "t": "Das Nest ¦ The Nest",
+   "t": "Der Glasberg ¦ The glass mountain",
    "read": [
-    "Auf einem Felsen am Ende der Ebene liegt ein Nest aus geschmolzenem Glas. Darin ein einzelnes Ei, das leise klopft. ¦ On a rock at the end of the plain lies a nest of molten glass. Inside, a single egg that knocks softly.",
-    "Der Phoenix ist nicht da. Noch nicht. ¦ The Phoenix isn't here. Not yet."
+    "Der Berg ist aus geschmolzenem Glas, und in jeder Fläche spiegelt sich ein anderes Jahr. Oben auf dem Gipfel liegt ein Nest, darin ein einzelnes Ei, das leise klopft. ¦ The mountain is made of molten glass, and every surface reflects a different year. On the summit lies a nest, and in it a single egg that knocks softly.",
+    "Der Phoenix ist nicht da. Noch nicht. Aber der Himmel wird heller, und alle wissen, was das heißt. ¦ The Phoenix isn't here. Not yet. But the sky is getting brighter, and everyone knows what that means."
    ],
    "gm": [
-    "Die letzte Szene vor dem Showdown. Tobins Moment ist hier, wenn sie vor dem Ei stehen. ¦ The last scene before the showdown. Tobin's moment is here, when they stand before the egg.",
-    "Die letzte Nacht ist die einzige Gelegenheit, verlorene Erinnerungen zurückzuholen: Die anderen erzählen sie dem, der sie vergessen hat. ¦ The last night is the only chance to win back lost memories: the others tell them to whoever forgot them."
+    "Das ist der Hauptakt vor dem Showdown. Die Gruppe erkundet den Glasberg auf der Karte, in beliebiger Reihenfolge. Jeder Ort kostet 1 Zeit. Bei 0 kehrt der Vogel zurück: sofort zu Akt IV. ¦ This is the main act before the showdown. The group explores the glass mountain on the map, in any order. Every place costs 1 time. At 0 the bird returns: straight to Act IV.",
+    "Übrige Zeit lohnt sich: Pro 2 Zeit bekommen alle zu Beginn des Showdowns +1 Survival. Die Gruppe kann jederzeit zum Nest gehen und warten. ¦ Leftover time pays off: for every 2 time, everyone gains +1 survival at the start of the showdown. The group can go to the nest and wait at any time.",
+    "Tobins Moment ist am Nest, vor dem Ei. Würfle bei jedem neuen Ort einmal auf die Tabelle. ¦ Tobin's moment is at the nest, before the egg. Roll once on the table for each new place."
    ],
    "choices": [
     {
-     "id": "ei",
-     "q": "Was machen sie mit dem Ei? ¦ What do they do with the egg?",
+     "id": "gefolgt",
+     "when": [
+      "sela:bleibt"
+     ],
+     "q": "Am Fuß des Berges raschelt es hinter ihnen. Sela ist ihnen heimlich gefolgt, die Rinden unter dem Arm. ¦ At the foot of the mountain something rustles behind them. Sela has secretly followed them, her bark under her arm.",
      "opts": [
       {
-       "id": "zerschlagen",
-       "l": "Zerschlagen ¦ Smash it",
-       "e": "Ein Schrei, der aus allen Richtungen kommt. Das Ei ist fort, und mit ihm der Anker. ¦ A scream from every direction. The egg is gone, and with it the anchor.",
+       "id": "gefolgt",
+       "l": "Sie darf bleiben ¦ She may stay",
+       "e": "Aldo schimpft und gibt ihr dann seinen Mantel. ¦ Aldo scolds her and then gives her his coat.",
        "fx": [
         [
-         "all",
-         "surv",
-         -1
-        ],
-        [
          "mod",
-         "Der Phoenix startet mit 1 Wunde (eine AI-Karte weniger), bekommt aber +1 Accuracy. ¦ The Phoenix starts with 1 wound (one AI card fewer) but gains +1 accuracy."
+         "Sela ist da: Die erste Erinnerung, die im Showdown geopfert wird, schreibt sie auf. Der Survivor bekommt sie sofort zurück. ¦ Sela is here: the first memory sacrificed in the showdown, she records. The survivor gets it back at once."
         ]
        ]
       },
       {
-       "id": "mit",
-       "l": "Mitnehmen ¦ Take it",
-       "e": "Aldo trägt es wie ein Kind. ¦ Aldo carries it like a child.",
-       "fx": [
-        [
-         "Aldo",
-         "+gear",
-         "Phoenix-Ei"
-        ]
-       ]
-      },
-      {
-       "id": "liegen",
-       "l": "Liegen lassen ¦ Leave it",
-       "e": "Sie treten zurück und warten. ¦ They step back and wait.",
+       "id": "zurueck",
+       "l": "Zurückschicken, allein ¦ Send her back, alone",
+       "e": "Sie geht, ohne sich umzudrehen. Ob sie heil nach Hause kommt, weiß niemand. ¦ She goes without looking back. Whether she gets home safely, nobody knows.",
        "fx": [
         [
          "mod",
-         "Die Survivors sind in Runde 1 zuerst dran und stellen sich frei auf. ¦ The survivors go first in round 1 and deploy freely."
+         "Selas Stimme: Zu Beginn von Runde 2 ruft eine junge Stimme vom Fuß des Berges. Würfle W10. 1–5: Es ist der Vogel, er hat sie gefunden; jeder verliert 1 Survival. 6–10: Es ist Sela, sie ruft euch eine Warnung zu: Alle +1 Evasion bis Rundenende. ¦ Sela's voice: at the start of round 2 a young voice calls from the foot of the mountain. Roll d10. 1–5: it's the bird, it found her; everyone loses 1 survival. 6–10: it's Sela, she shouts a warning: all +1 evasion until the end of the round."
         ]
        ]
       }
@@ -545,8 +803,418 @@
      ]
     },
     {
+     "id": "f_hort",
+     "loc": "hort",
+     "q": "Fund: Im Hort liegen eine Bone Axe und ein Skull Helm. ¦ Find: in the hoard lie a bone axe and a skull helm.",
+     "opts": [
+      {
+       "id": "axt",
+       "l": "Die Bone Axe ¦ The bone axe",
+       "e": "Der Griff ist abgegriffen von einer anderen Hand. ¦ The grip is worn by another hand.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Bone Axe"
+        ]
+       ]
+      },
+      {
+       "id": "helm",
+       "l": "Den Skull Helm ¦ The skull helm",
+       "e": "Er passt, als wäre er für einen von ihnen gemacht. ¦ It fits, as if it were made for one of them.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Skull Helm"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hort",
+     "loc": "hort",
+     "q": "Die Waffen gehörten der ersten Generation. Was tun sie damit? ¦ The weapons belonged to the first generation. What do they do with them?",
+     "opts": [
+      {
+       "id": "ehren",
+       "l": "Sie ordnen sie und sprechen die Namen ¦ They arrange them and speak the names",
+       "e": "Aldo kennt alle Namen. Bei einem stockt er. ¦ Aldo knows all the names. At one he falters.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "plündern",
+       "l": "Sie nehmen, was sie tragen können ¦ They take what they can carry",
+       "e": "Es fühlt sich an wie Grabraub. Aber die Toten brauchen es nicht mehr. ¦ It feels like grave robbing. But the dead don't need it any more.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Founding Stone"
+        ],
+        [
+         "?",
+         "surv",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_lager",
+     "loc": "lager",
+     "q": "Fund: Zwischen den Schlafplätzen eine Kinderrassel und eine Dose Monster Grease. ¦ Find: between the sleeping places a child's rattle and a tin of monster grease.",
+     "opts": [
+      {
+       "id": "rassel",
+       "l": "Die Rassel ¦ The rattle",
+       "e": "Wer sie schüttelt, erinnert sich an etwas, das er nicht erlebt hat. ¦ Whoever shakes it remembers something they never lived.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Kinderrassel der ersten Generation"
+        ]
+       ]
+      },
+      {
+       "id": "grease",
+       "l": "Das Monster Grease ¦ The monster grease",
+       "e": "Alt, aber es hält. ¦ Old, but it works.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Monster Grease"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rinde",
+     "loc": "lager",
+     "q": "Die Rinde mit den vier Namen. Der vierte ist nicht durchgestrichen. Er ist abgekratzt. ¦ The bark with four names. The fourth isn't crossed out. It has been scratched off.",
+     "opts": [
+      {
+       "id": "sela",
+       "l": "Sela soll den Namen lesen ¦ Sela should read the name",
+       "e": "Sie fährt mit dem Finger über die Kerben. „A… L…“ Dann hört sie auf und sieht Aldo an. ¦ She runs a finger over the notches. “A… L…” Then she stops and looks at Aldo.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "Aldo",
+         "cou",
+         -1
+        ]
+       ],
+       "when": [
+        "sela:mit"
+       ]
+      },
+      {
+       "id": "sela2",
+       "l": "Sela soll den Namen lesen ¦ Sela should read the name",
+       "e": "Sie fährt mit dem Finger über die Kerben. „A… L…“ Dann hört sie auf und sieht Aldo an. ¦ She runs a finger over the notches. “A… L…” Then she stops and looks at Aldo.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "Aldo",
+         "cou",
+         -1
+        ]
+       ],
+       "when": [
+        "gefolgt:gefolgt"
+       ]
+      },
+      {
+       "id": "einstecken",
+       "l": "Einstecken ¦ Pocket it",
+       "e": "Greta steckt sie ein, ohne zu fragen. ¦ Greta pockets it without asking.",
+       "fx": [
+        [
+         "Greta",
+         "und",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "liegen",
+       "l": "Liegen lassen ¦ Leave it",
+       "e": "Manches soll vergessen bleiben. ¦ Some things should stay forgotten.",
+       "fx": []
+      }
+     ]
+    },
+    {
+     "id": "f_quelle",
+     "loc": "quelle",
+     "q": "Fund: Am Rand der Quelle wächst ein Moos, das Wunden schließt. ¦ Find: at the edge of the spring grows a moss that closes wounds.",
+     "opts": [
+      {
+       "id": "moos",
+       "l": "Das Moos sammeln ¦ Gather the moss",
+       "e": "Es riecht nach Regen, den es hier nie gibt. ¦ It smells of rain that never falls here.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "baden",
+       "l": "Baden ¦ Bathe",
+       "e": "Für einen Moment tut nichts weh. Danach ist jemand ein Jahr jünger und weiß nicht mehr, wie er hierherkam. ¦ For a moment nothing hurts. Afterwards someone is a year younger and no longer knows how they got here.",
+       "fx": [
+        [
+         "?",
+         "years",
+         -1
+        ],
+        [
+         "?",
+         "mem",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_feder",
+     "loc": "feder",
+     "q": "Fund: Eine Feder, die noch glüht, und ein Splitter Glas, scharf wie ein Messer. ¦ Find: a feather that still glows, and a splinter of glass as sharp as a knife.",
+     "opts": [
+      {
+       "id": "feder",
+       "l": "Die Glutfeder ¦ The ember feather",
+       "e": "Sie wärmt, ohne zu brennen. ¦ It warms without burning.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Glutfeder"
+        ]
+       ]
+      },
+      {
+       "id": "dolch",
+       "l": "Den Glassplitter ¦ The glass splinter",
+       "e": "Mit etwas Leder wird ein Dolch daraus. ¦ With a bit of leather it becomes a dagger.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Glasdolch"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kinder",
+     "loc": "hoehle",
+     "q": "Die Kinder mit den alten Augen. Eines sagt: „Wir haben ja gesagt.“ ¦ The children with old eyes. One says: “We said yes.”",
+     "opts": [
+      {
+       "id": "fragen",
+       "l": "Fragen, was der Vogel genommen hat ¦ Ask what the bird took",
+       "e": "„Alles, was vorher war.“ Sie wissen nicht mehr, wie ihre Eltern hießen. ¦ “Everything that came before.” They no longer know their parents' names.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "mod",
+         "Ihr habt die Kinder gesehen: Wer im Showdown die Jugend annehmen will, muss vorher 1 Runde warten. ¦ You have seen the children: whoever wants to accept youth in the showdown must wait 1 round first."
+        ]
+       ]
+      },
+      {
+       "id": "mitnehmen",
+       "l": "Ein Kind mitnehmen ¦ Take a child along",
+       "e": "Es kommt mit, ohne zu fragen. Im Showdown steht es neben euch und sieht zu. ¦ It comes without asking. In the showdown it stands beside you and watches.",
+       "fx": [
+        [
+         "mod",
+         "Das Kind ist dabei: Einmal im Showdown erinnert es einen Survivor an etwas, das er verloren hat: +1 Erinnerung. ¦ The child is there: once in the showdown it reminds a survivor of something they lost: +1 memory."
+        ]
+       ]
+      },
+      {
+       "id": "fliehen",
+       "l": "Rückwärts hinausgehen ¦ Back out",
+       "e": "Niemand dreht sich um, bevor sie draußen sind. ¦ Nobody turns around until they are outside.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_uhr",
+     "loc": "uhr",
+     "q": "Fund: In einer Kerbe des Sonnensteins steckt ein kleiner, warmer Stein. ¦ Find: in a notch of the sun stone sits a small, warm stone.",
+     "opts": [
+      {
+       "id": "stein",
+       "l": "Den Stein herausbrechen ¦ Break out the stone",
+       "e": "Der Schatten bleibt stehen, nur für einen Moment. ¦ The shadow stops, just for a moment.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Sonnenstein"
+        ]
+       ]
+      },
+      {
+       "id": "drehen",
+       "l": "Den Schatten zurückschieben ¦ Push the shadow back",
+       "e": "Greta legt ihre Sanduhr daneben und dreht sie um. Der Schatten wandert zurück. ¦ Greta places her hourglass beside it and turns it. The shadow moves back.",
+       "fx": [
+        [
+         "trk",
+         "zeit",
+         2
+        ]
+       ],
+       "when": [
+        "gepaeck:sanduhr"
+       ]
+      },
+      {
+       "id": "warten",
+       "l": "Nur zusehen ¦ Only watch",
+       "e": "Der Schatten wandert weiter. Jetzt wissen sie, wie viel Zeit bleibt. ¦ The shadow moves on. Now they know how much time is left.",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "zukunft",
+     "loc": "spiegel",
+     "q": "In der Spiegelwand sehen sie sich im Kampf, ein Stück in der Zukunft. ¦ In the mirror wall they see themselves fighting, a little in the future.",
+     "opts": [
+      {
+       "id": "ansehen",
+       "l": "Genau hinsehen ¦ Look closely",
+       "e": "Sie sehen, wohin der Vogel zuerst schlägt. ¦ They see where the bird strikes first.",
+       "fx": [
+        [
+         "mod",
+         "Ihr habt den Kampf gesehen: Die Survivors wählen ihre Startfelder selbst. ¦ You have seen the fight: the survivors choose their own starting spaces."
+        ]
+       ]
+      },
+      {
+       "id": "ende",
+       "l": "Bis zum Ende hinsehen ¦ Watch until the end",
+       "e": "Was sie sehen, erzählt niemand. Aber jeder weiß jetzt, wofür er kämpft. ¦ What they see, nobody tells. But everyone now knows what they are fighting for.",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ],
+        [
+         "?",
+         "mem",
+         -1
+        ]
+       ]
+      },
+      {
+       "id": "weg",
+       "l": "Wegsehen ¦ Look away",
+       "e": "Manche Dinge will man nicht vorher wissen. ¦ Some things you don't want to know in advance.",
+       "fx": []
+      }
+     ]
+    },
+    {
+     "id": "ei",
+     "q": "Was machen sie mit dem Ei? ¦ What do they do with the egg?",
+     "opts": [
+      {
+       "id": "zerschlagen",
+       "l": "Zerschlagen ¦ Smash it",
+       "e": "Ein Schrei, der aus allen Richtungen kommt. Das Ei ist fort, und mit ihm der Anker. ¦ A scream from every direction. The egg is gone, and with it the anchor.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         -1
+        ],
+        [
+         "mod",
+         "Der Phoenix startet mit 1 Wunde (eine AI-Karte weniger), bekommt aber +1 Accuracy. ¦ The Phoenix starts with 1 wound (one AI card fewer) but gains +1 accuracy."
+        ]
+       ]
+      },
+      {
+       "id": "mit",
+       "l": "Mitnehmen ¦ Take it",
+       "e": "Aldo trägt es wie ein Kind. ¦ Aldo carries it like a child.",
+       "fx": [
+        [
+         "Aldo",
+         "+gear",
+         "Phoenix-Ei"
+        ]
+       ]
+      },
+      {
+       "id": "liegen",
+       "l": "Liegen lassen ¦ Leave it",
+       "e": "Sie treten zurück und warten. ¦ They step back and wait.",
+       "fx": [
+        [
+         "mod",
+         "Die Survivors sind in Runde 1 zuerst dran und stellen sich frei auf. ¦ The survivors go first in round 1 and deploy freely."
+        ]
+       ]
+      }
+     ],
+     "loc": "nest"
+    },
+    {
      "id": "nacht",
-     "q": "Die letzte Nacht vor dem Vogel. ¦ The last night before the bird.",
+     "loc": "nest",
+     "q": "Am Nest, die letzte Stunde vor dem Vogel. ¦ At the nest, the last hour before the bird.",
      "opts": [
       {
        "id": "erzaehlen",
@@ -600,30 +1268,225 @@
    "gmx": {
     "wenn": [
      [
-      "Die Spieler wollen das Ei ausbrüten ¦ The players want to hatch the egg",
-      "Erlaubt: Aldo nimmt es mit, und im Showdown schlüpft in Runde 3 ein Küken. Es ist ein Survivor-Verbündeter mit Movement 3 und einer Attacke Strength 1, und der Phoenix greift es nie an. ¦ Allowed: Aldo carries it, and in round 3 of the showdown a chick hatches. It is a survivor ally with movement 3 and one attack at strength 1, and the Phoenix never attacks it."
+      "Die Gruppe will ohne Erkundung zum Nest ¦ The group wants to go straight to the nest",
+      "Erlaube es: Die übrige Zeit gibt Survival zu Beginn des Showdowns. ¦ Allow it: the leftover time gives survival at the start of the showdown."
      ],
      [
-      "Tobin will heimlich gehen ¦ Tobin wants to leave secretly",
-      "Lass den Spieler entscheiden. Wenn er geht, startet Tobin im Showdown neben dem Phoenix und hat die Jugend schon angenommen. ¦ Let the player decide. If he goes, Tobin starts the showdown next to the Phoenix and has already accepted youth."
+      "Jemand will allein einen Ort erkunden ¦ Someone wants to explore a place alone",
+      "Der Ort kostet keine Zeit, aber der Survivor bekommt 1 Lebensjahr. ¦ The place costs no time, but the survivor gains 1 year."
+     ],
+     [
+      "Die Spieler fragen, wer der vierte Name ist ¦ The players ask who the fourth name is",
+      "Niemand weiß es. Nur Aldo, und er weiß nicht, dass er es weiß. ¦ Nobody knows. Only Aldo, and he doesn't know that he knows."
      ]
     ],
     "dial": {
      "leichter": [
-      "Zwei Entscheidungen der letzten Nacht dürfen kombiniert werden. ¦ Two of the last-night options may be combined."
+      "Die Höhle der Jahre kostet keine Zeit. ¦ The cave of years costs no time."
      ],
      "haerter": [
-      "Liegen lassen gibt es nicht: Das Ei schlüpft, sobald sie zögern (wie Zerschlagen, aber ohne Wunde). ¦ Leave it is not available: the egg hatches as soon as they hesitate (like Smash it, but without the wound)."
+      "Ab dem vierten Ort kostet jeder Ort 2 Zeit. ¦ From the fourth place on, every place costs 2 time."
      ]
     },
     "desc": [
-     "Das Ei klopft im Takt eines Herzschlags. Es ist Aldos. ¦ The egg knocks to the beat of a heart. It is Aldo's.",
-     "Das Nest riecht nach Haar, das zu nah am Feuer war. ¦ The nest smells of hair that got too close to the fire."
+     "Das Klopfen des Eis wird schneller, je näher sie kommen. ¦ The egg's knocking grows faster the closer they get.",
+     "Im Glas läuft ihr Spiegelbild einen Schritt hinter ihnen her. ¦ In the glass their reflection walks one step behind them.",
+     "Federn fallen, ohne dass Wind geht. ¦ Feathers fall without any wind.",
+     "Aldo bleibt stehen und sagt einen Namen, den niemand kennt. ¦ Aldo stops and says a name nobody knows."
     ]
    },
    "npcs": [
     "sela"
-   ]
+   ],
+   "alarm": {
+    "trk": "zeit",
+    "at": 0,
+    "t": "Der Himmel reißt auf. Der Vogel ist zurück: Geht sofort zu Akt IV. ¦ The sky tears open. The bird is back: go straight to Act IV."
+   },
+   "roll": {
+    "n": "Beim Betreten eines Ortes (W10) ¦ When entering a place (d10)",
+    "rows": [
+     [
+      "1–2",
+      "Das Glas bricht unter einem Fuß: Ein Survivor deiner Wahl bekommt 1 Lebensjahr. ¦ The glass breaks under a foot: a survivor of your choice gains 1 year."
+     ],
+     [
+      "3–4",
+      "Ein Spiegelbild spricht mit der Stimme eines Toten. Wer zuhört, verliert 1 Survival. ¦ A reflection speaks with a dead person's voice. Whoever listens loses 1 survival."
+     ],
+     [
+      "5–8",
+      "Nur das Klopfen des Eis, irgendwo über ihnen. ¦ Only the knocking of the egg, somewhere above them."
+     ],
+     [
+      "9–10",
+      "Ein Sonnenfleck auf dem Glas wärmt: Zeit +1. ¦ A sunspot on the glass warms them: time +1."
+     ]
+    ]
+   },
+   "map": {
+    "w": 100,
+    "h": 70,
+    "bg": "mountain",
+    "img": "maps/phoenix-nest.svg",
+    "nodes": [
+     {
+      "id": "fuss",
+      "n": "Der Aufstieg ¦ The ascent",
+      "x": 50,
+      "y": 64,
+      "start": true,
+      "link": [
+       "hort",
+       "quelle",
+       "feder"
+      ],
+      "t": "Stufen, ins Glas geschlagen. Sie sind abgetreten. ¦ Steps cut into the glass. They are worn down."
+     },
+     {
+      "id": "hort",
+      "n": "Der Hort der ersten Generation ¦ The first generation's hoard",
+      "x": 22,
+      "y": 50,
+      "link": [
+       "lager",
+       "fuss"
+      ],
+      "fx": [
+       [
+        "trk",
+        "zeit",
+        -1
+       ]
+      ],
+      "t": "Waffen und Rüstungen, sorgfältig gestapelt, als wollten ihre Besitzer sie noch abholen. ¦ Weapons and armour, carefully stacked, as if their owners meant to come back for them."
+     },
+     {
+      "id": "lager",
+      "n": "Das alte Lager ¦ The old camp",
+      "x": 14,
+      "y": 28,
+      "link": [
+       "hort",
+       "spiegel"
+      ],
+      "fx": [
+       [
+        "trk",
+        "zeit",
+        -1
+       ]
+      ],
+      "t": "Vier Schlafplätze in der Asche. Auf einem liegt eine Rinde mit vier Namen. Drei sind durchgestrichen. ¦ Four sleeping places in the ash. On one lies a strip of bark with four names. Three are crossed out."
+     },
+     {
+      "id": "quelle",
+      "n": "Die heiße Quelle ¦ The hot spring",
+      "x": 72,
+      "y": 52,
+      "link": [
+       "fuss",
+       "hoehle"
+      ],
+      "fx": [
+       [
+        "trk",
+        "zeit",
+        -1
+       ]
+      ],
+      "t": "Dampfendes Wasser in einer Glasschale. Wer hineinsieht, sieht sich als Kind. ¦ Steaming water in a glass bowl. Whoever looks in sees themselves as a child."
+     },
+     {
+      "id": "feder",
+      "n": "Der Federwald ¦ The feather forest",
+      "x": 50,
+      "y": 44,
+      "link": [
+       "fuss",
+       "uhr",
+       "nest"
+      ],
+      "fx": [
+       [
+        "trk",
+        "zeit",
+        -1
+       ]
+      ],
+      "t": "Mannshohe Federn stecken im Glas wie Bäume. Manche glühen noch. ¦ Feathers as tall as men stand in the glass like trees. Some still glow."
+     },
+     {
+      "id": "hoehle",
+      "n": "Die Höhle der Jahre ¦ The cave of years",
+      "x": 86,
+      "y": 34,
+      "link": [
+       "quelle",
+       "uhr"
+      ],
+      "fx": [
+       [
+        "trk",
+        "zeit",
+        -1
+       ]
+      ],
+      "t": "Drinnen sitzen Kinder um ein kaltes Feuer. Ihre Augen sind alt. ¦ Inside, children sit around a cold fire. Their eyes are old."
+     },
+     {
+      "id": "uhr",
+      "n": "Der Sonnenstein ¦ The sun stone",
+      "x": 70,
+      "y": 22,
+      "link": [
+       "feder",
+       "hoehle",
+       "nest"
+      ],
+      "fx": [
+       [
+        "trk",
+        "zeit",
+        -1
+       ]
+      ],
+      "t": "Ein Stein mit Kerben, über den ein Schatten wandert, schneller als er sollte. ¦ A notched stone over which a shadow moves, faster than it should."
+     },
+     {
+      "id": "spiegel",
+      "n": "Die Spiegelwand ¦ The mirror wall",
+      "x": 28,
+      "y": 14,
+      "link": [
+       "lager",
+       "nest"
+      ],
+      "fx": [
+       [
+        "trk",
+        "zeit",
+        -1
+       ]
+      ],
+      "t": "Eine glatte Wand aus Glas. Darin steht die Gruppe noch einmal, ein Stück weiter in der Zukunft. ¦ A smooth wall of glass. In it the group stands again, a little further in the future."
+     },
+     {
+      "id": "nest",
+      "n": "Das Nest ¦ The nest",
+      "x": 50,
+      "y": 10,
+      "big": true,
+      "link": [
+       "feder",
+       "uhr",
+       "spiegel"
+      ],
+      "t": "Ein Nest aus geschmolzenem Glas. Darin das Ei. Es klopft im Takt eines Herzens. ¦ A nest of molten glass. In it the egg. It knocks to the rhythm of a heart.",
+      "gm": "Hier findet der Showdown statt. Tobins Moment. ¦ The showdown happens here. Tobin's moment."
+     }
+    ]
+   }
   },
   {
    "t": "Der Vogel ¦ The Bird",
@@ -635,7 +1498,7 @@
     "„Nicht hinsehen“, sagt Greta. „Das will er doch nur.“ ¦ \"Don't look,\" says Greta. \"That's what it wants.\""
    ],
    "gm": [
-    "Setup laut Dokument: Phoenix in der Mitte, Survivors auf den 4 Startfeldern. Danach alle Showdown-Modifikatoren aus Akt I–III anwenden. Aldos Moment ist jetzt, bevor Runde 1 beginnt. ¦ Setup per the document: Phoenix in the middle, survivors on the 4 starting spaces. Then apply all showdown modifiers from Acts I–III. Aldo's moment is now, before round 1 begins.",
+    "Setup laut Dokument, auf dem Gipfel am Nest: Phoenix in der Mitte, Survivors auf den 4 Startfeldern, Terrain wie im Phoenix-Showdown üblich. Zuerst die übrige Zeit abrechnen: pro 2 Zeit alle +1 Survival. Dann alle Showdown-Modifikatoren aus Akt I–III anwenden. Aldos Moment ist jetzt, vor Runde 1. ¦ Setup per the document, on the summit at the nest: Phoenix in the middle, survivors on the 4 starting spaces, terrain as usual for the Phoenix showdown. First settle the leftover time: for every 2 time, everyone +1 survival. Then apply all showdown modifiers from Acts I–III. Aldo's moment is now, before round 1.",
     "Jeder Treffer des Phoenix gibt 1 Lebensjahr: ab 2 −1 Movement, ab 4 zusätzlich −1 Strength und −1 Evasion, bei 6 zerfällt der Survivor zu Staub (kein Zurückspulen). ¦ Every Phoenix hit gives 1 year: from 2 −1 movement, from 4 also −1 strength and −1 evasion, at 6 the survivor turns to dust (no rewind).",
     "Fällt ein Survivor: Er darf eine Erinnerung opfern und wird zurückgespult (Knopf „Zurückspulen“). Der Phoenix bietet die Jugend an: Knopf „Jugend angenommen“, das kostet alle Erinnerungen. ¦ If a survivor falls: they may sacrifice a memory and are rewound (button “Rewind”). The Phoenix offers youth: button “Accepted youth”; it costs all memories."
    ],
@@ -798,6 +1661,27 @@
       "schwur:ja"
      ],
      "t": "Ob der Schwur gehalten hat, steht in keiner Rinde. Greta hat es nie wieder erwähnt. ¦ Whether the oath held is written in no bark. Greta never mentioned it again."
+    },
+    {
+     "out": "win",
+     "when": [
+      "gefolgt:gefolgt"
+     ],
+     "t": "Sela ist ihnen heimlich gefolgt, und jetzt ist sie die Einzige, die alles gesehen hat. Ihre Rinden werden die wichtigsten der Siedlung. ¦ Sela secretly followed them, and now she is the only one who saw everything. Her bark becomes the settlement's most important."
+    },
+    {
+     "out": "any",
+     "when": [
+      "gefolgt:zurueck"
+     ],
+     "t": "Ob Sela damals heil nach Hause kam, steht in keiner Rinde. Ihre Rinden findet man Jahre später am Fuß des Berges, sorgfältig gestapelt. ¦ Whether Sela got home safely back then is written in no bark. Years later her bark strips are found at the foot of the mountain, carefully stacked."
+    },
+    {
+     "out": "win",
+     "when": [
+      "kinder:mitnehmen"
+     ],
+     "t": "Das Kind aus der Höhle bleibt in der Siedlung. Es lernt die Namen aller, die es aufnehmen, und vergisst keinen davon. ¦ The child from the cave stays in the settlement. It learns the names of everyone who takes it in, and forgets none of them."
     }
    ]
   }

@@ -318,6 +318,139 @@ def village(m):
     return p.svg()
 
 
+def glass_shard(p, x, y, sz=14, o=.75):
+    pts=[(x+math.cos(a)*sz*p.r.uniform(.4,1),y+math.sin(a)*sz*p.r.uniform(.4,1)*.8) for a in [k*6.283/5+p.j(.3) for k in range(5)]]
+    p.add('<path d="M'+" L".join(f"{a:.1f},{b:.1f}" for a,b in pts)+'Z" fill="#1b1916" opacity=".9"/>')
+    p.line(pts+[pts[0]], w=1.1, o=o, jit=.4, passes=1)
+    p.line([pts[0],(x,y),pts[2]], w=.6, o=o*.6, jit=.3, passes=1)
+
+
+def feather(p, x, y, h=40, rot=0, glow=False):
+    g=f'<g transform="rotate({rot} {x} {y})">'
+    p.add(g)
+    p.line([(x,y),(x+2,y-h)], w=1.4, o=.9, passes=1)
+    for k in range(1,9):
+        yy=y-h*k/9
+        p.line([(x+1,yy),(x-8+k*.4,yy-6)], w=.7, o=.6, jit=.3, passes=1)
+        p.line([(x+1,yy),(x+10-k*.4,yy-6)], w=.7, o=.6, jit=.3, passes=1)
+    p.add('</g>')
+    if glow: p.glow(x, y-h*.6, h*.9, .35)
+
+
+def phoenix_route(m):
+    p = Pic(m["w"], m["h"], 31)
+    P = {n["id"]: (n["x"] * 10, n["y"] * 10) for n in m["nodes"]}
+    W, H = p.W, p.H
+    # ash lakes (upper band): grey blobs with ripples
+    ax, ay = P["asche"]
+    for dx, dy, r in [(-90,-20,70),(40,-40,60),(110,10,55),(-20,30,50)]:
+        cx, cy = ax+dx, ay+dy
+        p.add(f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="{r*.45}" fill="#2a2622" opacity=".75"/>')
+        for k in (1,.7,.45):
+            p.curve([(cx+math.cos(a/16*6.283)*r*k, cy+math.sin(a/16*6.283)*r*.45*k) for a in range(17)], w=.7, o=.3, passes=1)
+    # glass fields (middle): shards
+    gx, gy = P["glas"]
+    for _ in range(40):
+        x, y = gx+p.r.uniform(-170,170), gy+p.r.uniform(-60,60)
+        if math.hypot(x-gx,y-gy) < 28: continue
+        glass_shard(p, x, y, p.r.uniform(6,16))
+    # bone path (lower): line of bones and skulls
+    kx, ky = P["knochen"]
+    path=[(P["tor"][0]+40,P["tor"][1]+40),(kx-120,ky+20),(kx,ky+8),(kx+140,ky-10),(P["fuss"][0]-40,P["fuss"][1]+30)]
+    p.curve(path, w=.8, o=.35, passes=1)
+    for (x1,y1),(x2,y2) in zip(path,path[1:]):
+        for t in range(6):
+            p.bones(x1+(x2-x1)*t/6, y1+(y2-y1)*t/6, 1)
+    p.skull(kx+60, ky+30, 1.0); p.skull(kx-70, ky-26, .8)
+    # falling ember feathers across the sky
+    for _ in range(14):
+        feather(p, p.r.uniform(150, W-80), p.r.uniform(60, H-60), p.r.uniform(18,34), p.r.uniform(-60,60), glow=p.r.random()<.4)
+    # settlement at left: lanterns
+    tx, ty = P["tor"]
+    for dx, dy in [(-20,-30),(10,26),(-34,14)]:
+        p.glow(tx+dx, ty+dy, 26, .5)
+    p.hut(tx-10, ty-6, 22); p.hut(tx+18, ty+30, 18)
+    # glass mountain at right
+    mx, my = P["berg"]
+    pts=[(mx-150,H-20),(mx-60,my-40),(mx-10,my-170),(mx+30,my-120),(mx+90,my-40),(W+10,H-20)]
+    p.add('<path d="M'+" L".join(f"{a},{b}" for a,b in pts)+'Z" fill="#141210"/>')
+    p.line(pts, w=1.8, o=.9)
+    for _ in range(14):
+        x=mx+p.r.uniform(-90,80); y=my+p.r.uniform(-120,140)
+        p.line([(x,y),(x+p.j(18),y+p.r.uniform(10,30))], w=.7, o=.45, jit=.4, passes=1)
+    p.glow(mx-10, my-165, 60, .6)
+    fx_, fy_ = P["fuss"]
+    p.stipple(fx_, fy_, 60, 30, 120, o=.35)
+    return p.svg()
+
+
+def phoenix_nest(m):
+    p = Pic(m["w"], m["h"], 41)
+    P = {n["id"]: (n["x"] * 10, n["y"] * 10) for n in m["nodes"]}
+    W, H = p.W, p.H
+    # the mountain body: concentric terraces of glass
+    cx, cy = W/2, H*.58
+    for k, r in enumerate([540, 440, 330, 220, 120]):
+        ccy = H*.66 - k*95
+        pts=[(cx+math.cos(a/40*6.283)*r*(1+.06*math.sin(a*1.7)), ccy+math.sin(a/40*6.283)*r*.55) for a in range(41)]
+        p.add('<path d="M'+" L".join(f"{a:.1f},{b:.1f}" for a,b in pts)+f'Z" fill="#{15+k*2:02x}{13+k*2:02x}{11+k*2:02x}" opacity=".9"/>')
+        p.curve(pts, w=1.1, o=.45+k*.08, passes=1)
+    for _ in range(70):
+        x, y = p.r.uniform(80, W-80), p.r.uniform(80, H-40)
+        if min(math.hypot(x-a, y-b) for a, b in P.values()) < 40: continue
+        glass_shard(p, x, y, p.r.uniform(5,12), o=.55)
+    # nest on the summit
+    nx, ny = P["nest"]
+    p.glow(nx, ny, 90, .55)
+    for k in range(10):
+        a=k/10*6.283
+        p.line([(nx+math.cos(a)*30, ny+math.sin(a)*12+4),(nx+math.cos(a+.6)*44, ny+math.sin(a+.6)*18+6)], w=1.4, o=.85, passes=1)
+    p.add(f'<ellipse cx="{nx}" cy="{ny}" rx="9" ry="12" fill="{INK}" opacity=".85"/>')
+    # feather forest
+    fx_, fy_ = P["feder"]
+    for _ in range(12):
+        feather(p, fx_+p.r.uniform(-90,90), fy_+p.r.uniform(-10,50), p.r.uniform(30,55), p.r.uniform(-15,15), glow=p.r.random()<.35)
+    # hoard: stacked weapons
+    hx, hy = P["hort"]
+    for k in range(5):
+        p.line([(hx-30+k*12, hy+10),(hx-22+k*12, hy-30)], w=1.6, o=.85, passes=1)
+    p.skull(hx+30, hy+8, 1.0); p.bones(hx, hy+20, 4)
+    # old camp: four sleeping places in ash
+    lx, ly = P["lager"]
+    for dx, dy in [(-24,-10),(18,-14),(-14,16),(22,14)]:
+        p.add(f'<ellipse cx="{lx+dx}" cy="{ly+dy}" rx="11" ry="5" fill="{DIM}" opacity=".45"/>')
+    p.stipple(lx, ly, 10, 6, 40, o=.6, c="#5a524a")
+    # hot spring: steaming bowl
+    qx, qy = P["quelle"]
+    p.add(f'<ellipse cx="{qx}" cy="{qy}" rx="26" ry="11" fill="#0f1a1c" opacity=".9"/>')
+    p.curve([(qx+math.cos(a/14*6.283)*26, qy+math.sin(a/14*6.283)*11) for a in range(15)], w=1.4, o=.8)
+    for k in range(3):
+        p.curve([(qx-10+k*10, qy-8),(qx-14+k*10, qy-22),(qx-6+k*10, qy-34)], w=.8, o=.4, passes=1)
+    # cave of years: dark mouth
+    hx2, hy2 = P["hoehle"]
+    p.add(f'<path d="M{hx2-28},{hy2+12} Q{hx2},{hy2-36} {hx2+28},{hy2+12} Z" fill="{BG}"/>')
+    p.curve([(hx2-28,hy2+12),(hx2,hy2-36),(hx2+28,hy2+12)], w=1.8, o=.9)
+    p.glow(hx2, hy2, 18, .25)
+    # sun stone: notched disc with shadow
+    ux, uy = P["uhr"]
+    p.add(f'<circle cx="{ux}" cy="{uy}" r="22" fill="#1d1a16"/>')
+    p.curve([(ux+math.cos(a/20*6.283)*22, uy+math.sin(a/20*6.283)*22) for a in range(21)], w=1.4, o=.85)
+    for k in range(12):
+        a=k/12*6.283
+        p.line([(ux+math.cos(a)*16, uy+math.sin(a)*16),(ux+math.cos(a)*21, uy+math.sin(a)*21)], w=.7, o=.6, passes=1)
+    p.line([(ux,uy),(ux+16,uy-8)], w=2, o=.9, passes=1)
+    # mirror wall: tall pane
+    sx, sy = P["spiegel"]
+    p.add(f'<rect x="{sx-22}" y="{sy-34}" width="44" height="40" fill="#1f2326" opacity=".85"/>')
+    p.line([(sx-22,sy+6),(sx-22,sy-34),(sx+22,sy-34),(sx+22,sy+6)], w=1.6, o=.85)
+    p.line([(sx-14,sy-26),(sx+6,sy-6)], w=.6, o=.5, passes=1)
+    # steps at the ascent
+    ax, ay = P["fuss"]
+    for k in range(6):
+        p.line([(ax-26+k*2, ay-k*9),(ax+26-k*2, ay-k*9)], w=1.1, o=.6, passes=1)
+    return p.svg()
+
+
 if __name__ == "__main__":
     d = json.load(open("/home/claude/kdm-gm/vg/lion.json"))
     A = d["acts"]
@@ -326,5 +459,8 @@ if __name__ == "__main__":
     A[1]["map"]["img"] = "maps/lion-route.svg"
     A[2]["map"]["img"] = "maps/lion-village.svg"
     json.dump(d, open("/home/claude/kdm-gm/vg/lion.json", "w"), ensure_ascii=False, indent=1)
-    for f in ("lion-route.svg", "lion-village.svg"):
+    q = json.load(open("/home/claude/kdm-gm/vg/phoenix.json"))
+    open(f"{OUT}/phoenix-route.svg", "w").write(phoenix_route(q["acts"][1]["map"]))
+    open(f"{OUT}/phoenix-nest.svg", "w").write(phoenix_nest(q["acts"][2]["map"]))
+    for f in ("lion-route.svg", "lion-village.svg", "phoenix-route.svg", "phoenix-nest.svg"):
         print(f, os.path.getsize(f"{OUT}/{f}") // 1024, "KB")
