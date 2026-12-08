@@ -38,6 +38,10 @@ def run(path):
                 w,k=f[0],f[1]; v=f[2] if len(f)>2 else None
                 where=f"Akt {ai+1} · {sp(c['q'])} → {sp(o['l'])}"
                 if w=='mod':continue
+                if w=='go':
+                    m=d['acts'][ai].get('map') or {}
+                    if k not in [n['id'] for n in m.get('nodes',[])]: probs.add(f"Kartenort unbekannt {k}: {where}")
+                    continue
                 if w=='trk':
                     if k not in t: probs.add(f"unbekannter Tracker {k}: {where}");continue
                     t[k]=max(trk[k][0],min(trk[k][1],t[k]+v));continue

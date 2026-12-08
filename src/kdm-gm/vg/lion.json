@@ -416,12 +416,12 @@
   {
    "t": "Der Weg nach Hause ¦ The way home",
    "read": [
-    "Vier Lichtlängen bis zur Siedlung. Die Laterne flackert, das Öl reicht nicht mehr lange. ¦ Four lantern-lengths to the settlement. The lantern flickers, the oil won't last much longer.",
-    "Hinter ihnen im hohen Gras bewegt sich etwas Weißes, lautlos, immer gleich weit entfernt. ¦ Behind them in the tall grass something white is moving, silent, always the same distance away."
+    "Vier Lichtlängen bis zur Siedlung. Die Laternen flackern, das Öl reicht nicht mehr lange. ¦ Four light-lengths to the settlement. The lanterns flicker; the oil won't last much longer.",
+    "Hinter ihnen, am Rand des Lichts, bewegt sich etwas Weißes, lautlos, immer gleich weit entfernt. ¦ Behind them, at the edge of the light, something white moves, silent, always the same distance away."
    ],
    "gm": [
-    "Die Karte zeigt den Weg. Deck die Orte auf, sobald die Gruppe sie erreicht, und geh auf die Siedlung erst am Ende des Akts. ¦ The map shows the way. Reveal places once the group reaches them, and only step onto the settlement at the end of the act.",
-    "Ab jetzt wissen die Spieler, dass sie verfolgt werden. Mach es spürbar, zeig den Löwen aber nie ganz. ¦ From now on the players know they are being followed. Make it felt, but never show the lioness fully.",
+    "Die Karte zeigt den Weg. Die gewählte Route wird auf der Karte automatisch besucht und ihr Bild den Spielern gezeigt. Den letzten Hügel und die Siedlung deckst du am Ende des Akts auf. ¦ The map shows the way. The chosen route is visited on the map automatically and its picture shown to the players. Reveal the last hill and the settlement at the end of the act.",
+    "Ab jetzt wissen die Spieler, dass sie verfolgt werden. Mach es spürbar, zeig die Löwin aber nie ganz. ¦ From now on the players know they are being followed. Make it felt, but never show the lioness fully.",
     "Zwei bis drei Entscheidungen je nach Weg und dem, was in der Senke geschah. Danach einmal auf das Wegereignis würfeln. ¦ Two to three decisions depending on the path and on what happened in the hollow. Then roll once on the road event."
    ],
    "roll": {
@@ -433,7 +433,7 @@
      ],
      [
       "4–7",
-      "Stille. Nur das Gras und das Atmen des Kindes. ¦ Silence. Only the grass and the child's breathing."
+      "Stille. Nur der Wind und das Atmen des Kindes. ¦ Silence. Only the wind and the child's breathing."
      ],
      [
       "8–10",
@@ -450,8 +450,12 @@
        "e": "Schnell, aber blind. ¦ Fast, but blind.",
        "fx": [
         [
+         "go",
+         "gras"
+        ],
+        [
          "mod",
-         "Der Löwe startet nur 4 Felder entfernt. Seine erste Attacke bekommt +1 Accuracy. ¦ The lion starts only 4 spaces away. Its first attack gains +1 accuracy."
+         "Die Löwin startet nur 4 Felder entfernt. Ihre erste Attacke bekommt +1 Accuracy. ¦ The lioness starts only 4 spaces away. Her first attack gains +1 accuracy."
         ]
        ],
        "id": "gras"
@@ -460,6 +464,10 @@
        "l": "Um die Steingesichter ¦ Around the stone faces",
        "e": "Langsam, aber übersichtlich. ¦ Slow, but clear.",
        "fx": [
+        [
+         "go",
+         "steine"
+        ],
         [
          "trk",
          "glut",
@@ -477,6 +485,10 @@
        "e": "Kalt und eng, aber das Gras ist weg. ¦ Cold and narrow, but no grass.",
        "fx": [
         [
+         "go",
+         "fluss"
+        ],
+        [
          "all",
          "surv",
          -1
@@ -492,7 +504,61 @@
      "id": "weg"
     },
     {
-     "q": "Ein totes Antilopenkalb liegt im Gras. ¦ A dead antelope calf lies in the grass.",
+     "id": "fluester",
+     "when": [
+      "weg:gras"
+     ],
+     "q": "Im hohen Gras flüstert es. Zwischen den Halmen sind Gesichter, die nicht da sein sollten. ¦ In the tall grass something whispers. Between the stalks are faces that shouldn't be there.",
+     "opts": [
+      {
+       "id": "augen",
+       "l": "Weiter, nicht hinsehen ¦ Keep going, don't look",
+       "e": "Sie kommen schnell voran, aber niemand schläft in dieser Nacht. ¦ They make good time, but nobody sleeps that night.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         -1
+        ]
+       ]
+      },
+      {
+       "id": "leuchten",
+       "l": "Mit den Laternen hineinleuchten ¦ Shine the lanterns in",
+       "e": "Die Gesichter sind nur Rinde und Frost. Aber die Glut hat dafür gebrannt. ¦ The faces are only bark and frost. But the glow burned for it.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         -1
+        ],
+        [
+         "?",
+         "+ab",
+         "Wachsam"
+        ]
+       ]
+      },
+      {
+       "id": "antworten",
+       "l": "Antworten ¦ Answer",
+       "e": "Eine Stimme flüstert zurück, genau eure Worte, nur etwas zu spät. Jetzt wisst ihr, was euch folgt. ¦ A voice whispers back, exactly your words, just a little too late. Now you know what follows you.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "mod",
+         "Ihr wisst, dass sie Stimmen nachahmt: In Runde 1 wird nicht auf Witterung gewürfelt. ¦ You know she imitates voices: no Scent roll in round 1."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Ein totes Antilopenkalb liegt am Weg, kaum angefressen. ¦ A dead antelope calf lies by the path, barely eaten.",
      "opts": [
       {
        "l": "Häuten ¦ Skin it",
@@ -513,11 +579,11 @@
       },
       {
        "l": "Als Köder liegen lassen ¦ Leave it as bait",
-       "e": "Vielleicht frisst er zuerst. ¦ Maybe he eats first.",
+       "e": "Vielleicht frisst sie zuerst. ¦ Maybe he eats first.",
        "fx": [
         [
          "mod",
-         "Der Löwe verliert seine erste Activation (er frisst). ¦ The lion loses its first activation (it is feeding)."
+         "Die Löwin verliert ihre erste Activation (sie frisst). ¦ The lioness loses her first activation (she is feeding)."
         ]
        ],
        "id": "koeder"
@@ -537,7 +603,62 @@
      ],
      "id": "kalb",
      "when": [
-      "weg:gras|steine"
+      "weg:gras"
+     ]
+    },
+    {
+     "id": "gesicht",
+     "when": [
+      "weg:steine"
+     ],
+     "q": "Eines der Steingesichter ist umgestürzt. Darunter ragt ein alter Jägerbeutel hervor, und der Wind ist hier still. ¦ One of the stone faces has toppled. An old hunter's pouch sticks out from under it, and the wind is still here.",
+     "opts": [
+      {
+       "id": "beutel",
+       "l": "Den Beutel hervorziehen ¦ Pull out the pouch",
+       "e": "Darin: ein Knochenmesser, sauber eingewickelt. Wer ihn hervorzieht, schneidet sich an der Kante des Steins. ¦ Inside: a bone knife, neatly wrapped. Whoever pulls it out cuts themselves on the edge of the stone.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Bone Dagger"
+        ],
+        [
+         "?",
+         "surv",
+         -1
+        ]
+       ]
+      },
+      {
+       "id": "rast",
+       "l": "Im Windschatten rasten ¦ Rest in the lee of the stone",
+       "e": "Zum ersten Mal seit der Senke sitzen alle. Die Gesichter schauen über sie hinweg. ¦ For the first time since the hollow everyone sits. The faces look out over them.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         -1
+        ],
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "bitten",
+       "l": "Die Gesichter um Schutz bitten ¦ Ask the faces for protection",
+       "e": "Niemand weiß, ob sie zuhören. Aber das Kind hört auf zu weinen. ¦ Nobody knows whether they listen. But the child stops crying.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ]
+       ]
+      }
      ]
     },
     {
@@ -738,8 +859,8 @@
    "gmx": {
     "wenn": [
      [
-      "Die Spieler wollen den Löwen jetzt schon angreifen ¦ The players want to attack the lioness now",
-      "Er ist nie da, wo sie hinschlagen. Wer es versucht, verliert 1 Survival, und die Gruppe verliert Glut (−1). ¦ It is never where they strike. Whoever tries loses 1 survival, and the group loses glow (−1)."
+      "Die Spieler wollen die Löwin jetzt schon angreifen ¦ The players want to attack the lioness now",
+      "Sie ist nie da, wo sie hinschlagen. Wer es versucht, verliert 1 Survival, und die Gruppe verliert Glut (−1). ¦ She is never where they strike. Whoever tries loses 1 survival, and the group loses glow (−1)."
      ],
      [
       "Jemand will zurück zur Senke ¦ Someone wants to go back to the hollow",
@@ -767,7 +888,7 @@
      "Ein Atemzug, der nicht von ihnen stammt. ¦ A breath that isn't theirs.",
      "Hedda hebt zwei Finger: zwei Abdrücke, groß wie Teller. ¦ Hedda raises two fingers: two prints, as big as plates.",
      "Das Kind weint. Erst als Brann in der Nähe ist, wird es still. ¦ The child cries. Only when Brann comes near does it go quiet.",
-     "Wenn Oskar zurückbleibt, bleibt auch das Rascheln im Gras stehen. ¦ When Oskar falls behind, the rustling in the grass stops too."
+     "Wenn Oskar zurückbleibt, bleibt auch das Rascheln hinter ihnen stehen. ¦ When Oskar falls behind, the rustling behind them stops too."
     ]
    },
    "map": {
@@ -844,8 +965,7 @@
      }
     ],
     "img": "maps/lion-route.svg"
-   },
-   "pic": "maps/lion/steine.jpg"
+   }
   },
   {
    "t": "Die leere Siedlung ¦ The empty settlement",

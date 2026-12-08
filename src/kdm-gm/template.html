@@ -65,7 +65,7 @@ details.secret summary{cursor:pointer;font-family:Cinzel,serif;font-weight:600;c
 .mapsvg.ill .mn.sel circle{stroke:#fff;stroke-width:.7}
 .mappic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:8px 0 10px;border:1px solid var(--line);background:#090807}
 .actpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:6px 0 14px;border:1px solid var(--line);background:#090807}
-.picwrap{position:relative}.picwrap .picbtn{position:absolute;right:10px;bottom:22px;min-height:34px;padding:4px 12px;background:rgba(9,8,7,.78);color:#efe7d6;border:1px solid #d8cfbd55;border-radius:8px;font-size:13px}.picwrap .picbtn[aria-pressed=true]{background:#e0a24a;color:#1a1410;border-color:#e0a24a}
+.maphead .mapshow{margin-left:auto;min-height:34px;padding:4px 12px;border-radius:8px;font-size:13px}.maphead .mapshow[aria-pressed=true]{background:#e0a24a;color:#1a1410;border-color:#e0a24a}.picwrap{position:relative}.picwrap .picbtn{position:absolute;right:10px;bottom:22px;min-height:34px;padding:4px 12px;background:rgba(9,8,7,.78);color:#efe7d6;border:1px solid #d8cfbd55;border-radius:8px;font-size:13px}.picwrap .picbtn[aria-pressed=true]{background:#e0a24a;color:#1a1410;border-color:#e0a24a}
 .mn{cursor:pointer}
 .mn circle{fill:var(--stone2);stroke:var(--mute);stroke-width:.4}
 .mn text{font:600 2.6px Inter,sans-serif;fill:var(--mute);pointer-events:none}
@@ -390,6 +390,9 @@ function applyFx(list,sign,src){
   for(const f of (sign>0?list:[...list].reverse())){const [w,k,v]=f;
     if(w==="mod"){if(sign>0)s.mods.push([k,src]);else{const i=s.mods.findIndex(m=>m[0]===k);if(i>=0)s.mods.splice(i,1)}continue}
     if(w==="trk"){setT(k,s.t[k]+v*sign);continue}
+    if(w==="go"){const st=mapState(s.act),m=AD().acts[s.act].map;const n=m&&m.nodes.find(x=>x.id===k);if(!n)continue;
+      if(sign>0){if(!st.rev.includes(k))st.rev.push(k);if(!st.vis.includes(k))st.vis.push(k);(n.link||[]).forEach(l=>{if(!st.rev.includes(l))st.rev.push(l)});st.sel=k;if(n.pic){s.show={p:n.pic,at:Date.now()};s.seen=s.seen||[];if(!s.seen.includes(n.pic))s.seen.push(n.pic)}}
+      else{const i=st.vis.indexOf(k);if(i>=0)st.vis.splice(i,1)}continue}
     if(w==="holder"){if(sign>0)s.holder=k?idx(k):-1;continue}
     const targets=w==="all"?s.sv.map((_,i)=>i):[idx(w)];
     for(const i of targets){const x=s.sv[i];if(!x)continue;
@@ -492,7 +495,7 @@ function mapBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();if(!a.map)return "";cons
   let edges="";N.forEach(n=>(n.link||[]).forEach(l=>{const m=pos(l);if(!m||n.id>l&&(m.link||[]).includes(n.id))return;const vis=st.rev.includes(n.id)&&st.rev.includes(l);edges+=`<line x1="${n.x}" y1="${n.y}" x2="${m.x}" y2="${m.y}" class="${vis?"e on":"e"}"/>`}));
   const nodes=N.map((n,i)=>{const rv=st.rev.includes(n.id),vs=st.vis.includes(n.id),sel=st.sel===n.id;
     return `<g class="mn ${n.big?"big":""} ${rv?"rv":"hid"} ${vs?"vs":""} ${sel?"sel":""}" data-node="${n.id}" tabindex="0" role="button" aria-label="${esc(NX[i].n)}"><rect x="${n.x-7}" y="${n.y-4}" width="14" height="${n.big?13:12}" fill="transparent"/><circle cx="${n.x}" cy="${n.y}" r="${n.big?4.2:3.2}"/><text x="${n.x}" y="${n.y+(a.map.img?(n.big?4.6:3.9):(n.big?7.6:6.4))}" text-anchor="middle">${esc(NX[i].n)}</text></g>`}).join("");
-  let h=`<div class="mapbox"><div class="maphead"><span class="lbl" style="margin:0">${t.mapH}</span><span class="kick" style="margin:0">${t.mapKick}</span></div><svg class="mapsvg${a.map.img?" ill":""}" viewBox="${a.map.img?`0 0 ${W} ${H}`:`-2 -2 ${W+4} ${H+6}`}" preserveAspectRatio="xMidYMid meet">${a.map.img?mapArt(a.map,st.rev,"gm"):(a.map.bg==="village"?`<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" class="palisade"/>`:"")}${edges}${nodes}</svg>`;
+  let h=`<div class="mapbox"><div class="maphead"><span class="lbl" style="margin:0">${t.mapH}</span><span class="kick" style="margin:0">${t.mapKick}</span>${picBtn("map:"+s.act).replace("btn picbtn","btn picbtn mapshow")}</div><svg class="mapsvg${a.map.img?" ill":""}" viewBox="${a.map.img?`0 0 ${W} ${H}`:`-2 -2 ${W+4} ${H+6}`}" preserveAspectRatio="xMidYMid meet">${a.map.img?mapArt(a.map,st.rev,"gm"):(a.map.bg==="village"?`<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" class="palisade"/>`:"")}${edges}${nodes}</svg>`;
   if(st.sel){const i=N.findIndex(n=>n.id===st.sel),n=N[i],nx=NX[i],rv=st.rev.includes(n.id),vs=st.vis.includes(n.id);
     h+=`<div class="mapcard"><h3>${esc(nx.n)} <small>${vs?t.mapVisited:rv?"":t.mapHidden}</small></h3>${n.pic?`<div class="picwrap"><img class="mappic" src="../assets/${n.pic}" alt="" loading="lazy">${picBtn(n.pic)}</div>`:""}${nx.t&&(vs||n.start)?readBlock([nx.t].flat()):""}${nx.gm?`<p class="kick"><b>${t.mapGm}:</b> ${esc(nx.gm)}</p>`:""}
       ${(n.fx||[]).length&&!n.start?`<div class="fxs">${t.mapCost?"":""}${(n.fx||[]).map(f=>{const [c,x]=fxText(f);return `<span class="fx ${c}">${esc(x)}</span>`}).join("")}</div>`:""}
