@@ -40,6 +40,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @media(max-width:900px){.ab-jump{display:flex}}
 #scene,.tools .panel{scroll-margin-top:118px}
 @media(min-width:901px){#scene,.tools .panel{scroll-margin-top:70px}}
+.endcard{margin:18px 0 6px;border:1.5px solid var(--gold,#c9a35a);border-radius:12px;padding:14px 16px}.endcard h3{margin:0 0 6px}
 </style>
 <style id="world-dh">
 /* World look: Daggerheart — night indigo, Hope gold, Fear violet; soft rounded cards; faint starlight */
@@ -280,7 +281,7 @@ let SID=new URLSearchParams(location.search).get('s');if(!SC[SID]){try{SID=local
 const C=SC[SID].C,L=SC[SID].L,MODSDE=SC[SID].M;
 const T={
 en:{gm:"Game master",ch:"Characters",ru:"Rules in 5 minutes",act:"Act",story:"Story",fin:"Final fight",read:"Read aloud",steps:"Step by step",npcs:"People here",gmx:"If things go off-script",wenn:"If the players …",dials:"Adjusting during play",easier:"Too hard? Try",harder:"Too easy? Try",desc:"Descriptions to improvise with",
- choose:"Choose",enc:"Encounter",bp:(a,b)=>`Battle points: ${a} of ${b}`,back:"Back",next:"Next act",outcome:"Outcome and epilogue",oWin:"The bell rings",oCrack:"Bell saved, but cracked",oLose:"Defeat",after:"To close the session",
+ choose:"Choose",enc:"Encounter",bp:(a,b)=>`Battle points: ${a} of ${b}`,back:"Back",endV:"End the scenario",endNeedOut:"Pick an ending first",endedH:"The scenario is over",endHint:"Everything is saved. Use “Start over” to begin a new round.",endCampHint:"The players now see the ending in the member area. Record the ending there too.",endToCamp:"Go to the campaign",endReopen:"Keep playing after all",next:"Next act",outcome:"Outcome and epilogue",oWin:"The bell rings",oCrack:"Bell saved, but cracked",oLose:"Defeat",after:"To close the session",
  fear:"Fear (GM)",fearH:"You gain 1 Fear on every roll with Fear. Spend it to interrupt, to spotlight extra enemies or for Fear features. Max 12. You start with 4 (one per player).",
  roller:"Dice helper: a player rolls",who:"Who rolls?",trait:"Trait",diff:"Difficulty",adv:"Advantage",none:"none",advA:"advantage (+d6)",advD:"disadvantage (−d6)",cdTick:"Counts for countdown",cdNone:"none",exp:"Experiences (1 Hope each, +2)",roll:"Roll the dice",manual:"or enter rolled dice:",hopeD:"Hope die",fearD:"Fear die",use:"Use these",
  rCrit:"Critical success!",rSH:"Success with Hope",rSF:"Success with Fear",rFH:"Failure with Hope",rFF:"Failure with Fear",
@@ -303,7 +304,7 @@ en:{gm:"Game master",ch:"Characters",ru:"Rules in 5 minutes",act:"Act",story:"St
  outT:"The five results",
  attr:"This product includes materials from the Daggerheart System Reference Document 1.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.darringtonpress.com/license. There are no previous modifications by others. Unofficial fan adventure. Progress is saved in this browser."},
 de:{gm:"Spielleitung",ch:"Charaktere",ru:"Regeln in 5 Minuten",act:"Akt",story:"Erzählung",fin:"Finaler Kampf",read:"Vorlesen",steps:"Schritt für Schritt",npcs:"Personen hier",gmx:"Wenn es anders läuft als geplant",wenn:"Wenn die Spieler …",dials:"Anpassen während des Spiels",easier:"Zu schwer? Versuch",harder:"Zu leicht? Versuch",desc:"Beschreibungen zum Improvisieren",
- choose:"Wählen",enc:"Begegnung",bp:(a,b)=>`Battle Points: ${a} von ${b}`,back:"Zurück",next:"Nächster Akt",outcome:"Ausgang und Epilog",oWin:"Die Glocke läutet",oCrack:"Glocke gerettet, aber mit Sprung",oLose:"Niederlage",after:"Zum Abschluss der Sitzung",
+ choose:"Wählen",enc:"Begegnung",bp:(a,b)=>`Battle Points: ${a} von ${b}`,back:"Zurück",endV:"Szenario beenden",endNeedOut:"Erst ein Ende wählen",endedH:"Das Szenario ist beendet",endHint:"Die Lage ist gespeichert. Über „Neu beginnen“ startest du eine neue Runde.",endCampHint:"Die Spieler sehen das Ende jetzt im Mitgliederbereich. Dort trägst du auch ein, welches Ende erreicht wurde.",endToCamp:"Zur Kampagne",endReopen:"Doch weiterspielen",next:"Nächster Akt",outcome:"Ausgang und Epilog",oWin:"Die Glocke läutet",oCrack:"Glocke gerettet, aber mit Sprung",oLose:"Niederlage",after:"Zum Abschluss der Sitzung",
  fear:"Fear (SL)",fearH:"Du bekommst 1 Fear bei jedem Wurf mit Fear. Ausgeben, um zu unterbrechen, weitere Gegner ins Spotlight zu holen oder für Fear-Fähigkeiten. Max. 12. Start: 4 (eine pro Spieler).",
  roller:"Würfelhilfe: ein Spieler würfelt",who:"Wer würfelt?",trait:"Trait",diff:"Difficulty",adv:"Advantage",none:"keiner",advA:"Advantage (+W6)",advD:"Disadvantage (−W6)",cdTick:"Zählt für Countdown",cdNone:"keinen",exp:"Experiences (je 1 Hope, +2)",roll:"Würfeln",manual:"oder gewürfelte Werte eingeben:",hopeD:"Hope-Würfel",fearD:"Fear-Würfel",use:"Übernehmen",
  rCrit:"Kritischer Erfolg!",rSH:"Erfolg mit Hope",rSF:"Erfolg mit Fear",rFH:"Fehlschlag mit Hope",rFF:"Fehlschlag mit Fear",
@@ -452,7 +453,9 @@ function scene(){const a=ACT(),ax=AX(),tt=t();
   if(a.kind==="final"){h+=`<div class="choice"><h3>${tt.outcome}</h3><div class="outc">${[["win",(ax.outs||{}).win||tt.oWin],["cracked",(ax.outs||{}).cracked||tt.oCrack],["lose",(ax.outs||{}).lose||tt.oLose]].map(([k,l])=>`<button class="btn ${S.out===k?"pri":""}" data-out="${k}">${l}</button>`).join("")}</div>`;
     if(S.out)h+=`<span class="lbl">${tt.read}</span><div class="read">${ax[S.out].map(p=>`<p>${esc(p)}</p>`).join("")}</div><span class="lbl">${tt.after}</span><p>${esc(ax.after)}</p>`;
     h+=`</div>`}
-  h+=`<div class="navrow"><button class="btn" id="prev" ${S.act===0?"disabled":""}>${tt.back}</button><button class="btn pri" id="next" ${S.act===EN.acts.length-1?"disabled":""}>${tt.next}</button></div>`;
+  const last=S.act===EN.acts.length-1,fin=a.kind==="final";
+  if(fin&&S.ended){const camp=typeof CAMP!=="undefined"&&CAMP;h+=`<div class="endcard"><h3>${tt.endedH}</h3><p><b>${esc(((ax.outs||{})[S.out])||({win:tt.oWin,cracked:tt.oCrack,lose:tt.oLose})[S.out]||"")}</b></p><p class="bp">${camp?tt.endCampHint:tt.endHint}</p><div class="row" style="gap:8px;flex-wrap:wrap">${camp?`<a class="btn pri" href="../app/#c=${camp}">${tt.endToCamp}</a>`:""}<button class="btn" id="endv">${tt.endReopen}</button></div></div>`}
+  h+=`<div class="navrow"><button class="btn" id="prev" ${S.act===0?"disabled":""}>${tt.back}</button>${last&&fin?(S.ended?"":`<button class="btn pri" id="endv" ${S.out?"":"disabled"} title="${S.out?"":tt.endNeedOut}">${tt.endV}</button>`):`<button class="btn pri" id="next" ${last?"disabled":""}>${tt.next}</button>`}</div>`;
   $("scene").innerHTML=h;}
 
 function tools(){const tt=t(),a=ACT();let h=`<div class="tools">`;
@@ -576,6 +579,7 @@ document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if
   if(b.id==="vGm"){view="gm";render();return}if(b.id==="vCh"){view="ch";render();return}if(b.id==="vRu"){view="ru";render();return}
   if(b.dataset.act!==undefined){S.act=+b.dataset.act;render();return}
   if(b.id==="prev"){S.act--;render();scrollTo({top:0});return}
+  if(b.id==="endv"){S.ended=S.ended?null:{at:Date.now()};save&&typeof save==="function"&&save();render();if(S.ended)setTimeout(()=>{const e=document.querySelector(".endcard");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},50);return}
   if(b.id==="next"){S.act++;log(tt.lNext+ROM[S.act]);render();scrollTo({top:0});return}
   if(b.id==="addPc"){const g=k=>{const el=document.getElementById("ap-"+k);return el?el.value.trim():""};const n=g("n");if(!n||PCS.includes(n))return;
     const d={n,cls:g("cls"),sub:g("sub"),anc:g("anc"),com:g("com"),evasion:+g("evasion")||10,hp:+g("hp")||6,stress:+g("stress")||6,armor:+g("armor")||3,thr:[+g("maj")||6,+g("sev")||12]};
@@ -633,7 +637,7 @@ if(CAMP){
   render();
   sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).on("postgres_changes",{event:"INSERT",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{const r=p.new;if(!r)return;if(r.data&&r.data.own&&!PCS.includes(r.pc)){const i=injectPc({...r.data.own,n:r.pc,fromSheet:true});S.pcs.push(pcState(C.pcs[i]))}applySheets([r]);render()}).subscribe();
  })();
- window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);{const pr={act:S.act,ch:S.ch||{},own:S.own||{},pick:S.pick||{},out:S.out||null};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
+ window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);{const pr={act:S.act,ch:S.ch||{},own:S.own||{},pick:S.pick||{},out:S.out||null,ended:S.ended||null};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
   for(let i=0;i<PCS.length;i++){const pk=pick(S.pcs[i]),js=JSON.stringify(pk);if(js===last[PCS[i]])continue;last[PCS[i]]=js;
    const cur=await sb.from("sheets").select("data").eq("campaign_id",CAMP).eq("pc",PCS[i]).maybeSingle();
    await sb.from("sheets").update({data:{...((cur.data&&cur.data.data)||{}),...pk}}).eq("campaign_id",CAMP).eq("pc",PCS[i])}},600)};
