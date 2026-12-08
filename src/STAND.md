@@ -66,3 +66,7 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - Fang im Schnee: Ilse hat den Streit zwischen Mutter und Marit belauscht (Öl unter der Wiege), Brann kennt seine Fallgrube, Hedda das Lied der Mutter, Oskar wirft der Löwin die Pfote hin. Showdown durchgehend „die Löwin“.
 - Charakterbögen: Geheimnisse stehen auf einer eigenen Seite zum Ausschneiden und gefaltet Austeilen.
 - Geheimnisse jetzt zweischneidig: großer Vorteil für die Gruppe, hoher Preis für die Figur (Ilse verliert Leader, Brann blutet und wird Secretive, Hedda Traumatized, Oskar wird Ziel der Witterung). Wer zu früh andeutet, verliert nur den Gruppenvorteil. Neue Effekte `-fa`/`-dis`/`-ab`; Zurücknehmen läuft in umgekehrter Reihenfolge.
+
+## Dezember 2026 (7)
+- Illustrierte Karten (src/make_maps.py → assets/maps/*.svg): Tinte auf Schwarz, Laternenlicht; Wegkarte und Siedlung für Fang im Schnee. `map.img` legt das Bild unter die Orte; Nebel als Maske, aufgedeckte Orte werden freigeschnitten (Spielleitung sieht durch den Nebel, Mitglieder nicht).
+- Insanity gilt nicht mehr als Strafe: In Fang im Schnee kosten Schrecken jetzt Survival, Geheimnisse kosten Survival, Accuracy/Evasion, Fighting Arts und Disorders.

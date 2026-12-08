@@ -10,7 +10,7 @@
    "max": 8,
    "start": 8,
    "h": "Glut ist eure Zeit. Umwege, Rasten und jeder Ort in der Siedlung kosten Glut; Öl und Talg bringen sie zurück. Im Showdown sinkt sie am Ende jeder Monster Phase um 1 (um 2, wenn Ilse die Laterne trägt). Glut schüren: Activation neben der Laterne, +2. Bei 0 herrscht Finsternis. ¦ The glow is your time. Detours, rests and every place in the settlement cost glow; oil and tallow bring it back. In the showdown it drops by 1 at the end of each Monster Phase (by 2 if Ilse carries the lantern). Stoke the glow: spend an activation next to the lantern, +2. At 0 there is darkness.",
-   "empty": "Die Laterne ist aus. Bis zum Showdown gibt jeder weitere Glut-Verlust allen Survivors +1 Insanity statt Glut (von Hand eintragen). Startet der Showdown bei 0, gilt sofort Finsternis. ¦ The lantern is out. Until the showdown, every further glow loss gives all survivors +1 insanity instead (enter by hand). If the showdown starts at 0, darkness applies at once."
+   "empty": "Die Laterne ist aus. Bis zum Showdown gibt jeder weitere Glut-Verlust allen Survivors −1 Survival statt Glut (von Hand eintragen). Startet der Showdown bei 0, gilt sofort Finsternis. ¦ The lantern is out. Until the showdown, every further glow loss gives all survivors −1 survival instead (enter by hand). If the showdown starts at 0, darkness applies at once."
   }
  ],
  "items": {
@@ -21,9 +21,9 @@
   "Steinsplitter-Speer ¦ Stone Shard Spear": "Waffe, Spear. Speed 2, Accuracy 7+, Strength 2. Bricht nach dem Showdown. ¦ Weapon, spear. Speed 2, accuracy 7+, strength 2. Breaks after the showdown.",
   "Feuerwache ¦ Fire Keeper": "Ability. Glut schüren bringt +3 statt +2. ¦ Ability. Stoking the glow gives +3 instead of +2.",
   "Hebammenhände ¦ Midwife's Hands": "Ability. Activation ausgeben: Ein benachbarter Survivor bekommt +1 Survival oder verliert 1 Bleeding Token. ¦ Ability. Spend an activation: an adjacent survivor gains +1 survival or removes 1 bleeding token.",
-  "Spurenleser ¦ Tracker": "Ability. In Runde 1 darf dieser Survivor 3 Felder vor der Gruppe starten und den Löwen vor dem ersten Monster-Zug einmal angreifen. Trägt er dabei das Bündel, zielt Witterung in Runde 1 immer auf ihn. ¦ Ability. In round 1, this survivor may start 3 spaces ahead of the group and attack the lion once before its first turn. If they carry the bundle, Scent always targets them in round 1.",
+  "Spurenleser ¦ Tracker": "Ability. In Runde 1 darf dieser Survivor 3 Felder vor der Gruppe starten und den Löwen vor dem ersten Monster-Zug einmal angreifen. Trägt er dabei das Bündel, zielt Witterung in Runde 1 immer auf ihn. ¦ Ability. In round 1, this survivor may start 3 spaces ahead of the group and attack the lioness once before its first turn. If they carry the bundle, Scent always targets them in round 1.",
   "Trägerschwur ¦ Carrier's Oath": "Ability. Solange dieser Survivor das Bündel trägt, hat er +1 Strength. ¦ Ability. While this survivor carries the bundle, +1 strength.",
-  "Wachsam ¦ Watchful": "Ability. In Runde 1 kann der Löwe keine Survivors angreifen, die neben diesem Survivor stehen. ¦ Ability. In round 1 the lion can't attack survivors standing next to this survivor.",
+  "Wachsam ¦ Watchful": "Ability. In Runde 1 kann die Löwin keine Survivors angreifen, die neben diesem Survivor stehen. ¦ Ability. In round 1 the lioness can't attack survivors standing next to this survivor.",
   "Verbände ¦ Bandages": "Item. Activation: Entferne 1 Bleeding Token bei dir oder einem benachbarten Survivor. ¦ Item. Activation: remove 1 bleeding token from yourself or an adjacent survivor.",
   "Jagdbogen ¦ Hunting bow": "Waffe, Bow, Two-handed. Range 6, Speed 1, Accuracy 7+, Strength 2. ¦ Weapon, bow, two-handed. Range 6, speed 1, accuracy 7+, strength 2.",
   "Brief der Mutter ¦ The mother's letter": "Item. Der Träger darf den Brief jederzeit öffnen und vorlesen. Tut er es, bekommt er +1 Understanding. ¦ Item. The bearer may open and read the letter at any time. If they do, they gain +1 understanding.",
@@ -42,7 +42,7 @@
     "Jede Figur hat ein dunkles Geheimnis. Es steht nur auf ihrem eigenen Zettel und hier unter „Charaktere“. Es auszusprechen hilft der Gruppe deutlich, kostet die Figur aber viel, und nur im richtigen Moment, der dabeisteht. Bis dahin gilt: kein Wort, keine Andeutung. Ist der Moment da, entscheidet der Spieler, ob seine Figur es laut sagt. Dann markierst du „Geheimnis gelüftet“, und beide Seiten werden sofort angewendet. Wer es vorher erwähnt oder andeutet, verliert den Vorteil für die Gruppe, nicht aber den eigenen Preis. ¦ Every character has a dark secret. It is only on their own slip and here under “Characters”. Saying it helps the group a lot but costs the character dearly, and only at the right moment, which is written next to it. Until then: not a word, no hints. When the moment comes, the player decides whether their character says it out loud. Then you mark “Secret revealed”, and both sides apply at once. Anyone who mentions or hints at it earlier loses the benefit for the group, but not their own price.",
     "Was nur du weißt: In der Nacht kam die Löwin der Spur ihres toten Jungen nach (Oskars Geheimnis). Sie hat die Mutter geholt und das Kind liegen lassen. Und: Das Kind ist Branns. Nur Marit weiß das. Brann ahnt es nicht. Streu die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein. ¦ What only you know: in the night the lioness followed the trail of her dead cub (Oskar's secret). She took the mother and left the child. And: the child is Brann's. Only Marit knows. Brann has no idea. Slip in the hints from the atmosphere lines casually.",
     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Verfolger kommt. Marit ist eine Nichtspielerfigur, du spielst sie. ¦ Don't set up the board yet. The players shouldn't know when the pursuer comes. Marit is a non-player character; you play her.",
-    "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Löwe kommt. ¦ Don't set up the board yet. The players should not know when the lion will come.",
+    "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann die Löwin kommt. ¦ Don't set up the board yet. The players should not know when the lioness will come.",
     "Vier Entscheidungen, eine fünfte nur, wenn sie das Kind zurücklassen. Lass die Gruppe in Rolle diskutieren; bei Gleichstand entscheidet Ilse als Anführerin. ¦ Four decisions, a fifth only if they leave the child behind. Let the group argue in character; on a tie Ilse decides as the leader."
    ],
    "choices": [
@@ -77,8 +77,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ],
         [
          "Hedda",
@@ -99,8 +99,8 @@
         ],
         [
          "?",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ],
        "id": "sachen"
@@ -204,8 +204,8 @@
         ],
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ],
         [
          "Brann",
@@ -258,8 +258,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ]
       }
@@ -295,8 +295,8 @@
         ],
         [
          "?",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ],
        "id": "tuch"
@@ -332,8 +332,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ],
         [
          "Brann",
@@ -378,7 +378,7 @@
      ],
      [
       "Jemand will die Mutter mitnehmen ¦ Someone wants to carry the mother along",
-      "Ihr Körper liegt im Showdown als Terrain neben der Laterne. Alle +1 Insanity, Hedda +1 Survival. ¦ Her body lies next to the lantern as terrain in the showdown. Everyone +1 insanity, Brann +1 survival."
+      "Ihr Körper liegt im Showdown als Terrain neben der Laterne. Alle −1 Survival, nur Hedda +1 Survival. ¦ Her body lies next to the lantern as terrain in the showdown. Everyone −1 survival, only Hedda +1 survival."
      ],
      [
       "Die Gruppe streitet lange ¦ The group argues for too long",
@@ -413,7 +413,7 @@
    ],
    "gm": [
     "Die Karte zeigt den Weg. Deck die Orte auf, sobald die Gruppe sie erreicht, und geh auf die Siedlung erst am Ende des Akts. ¦ The map shows the way. Reveal places once the group reaches them, and only step onto the settlement at the end of the act.",
-    "Ab jetzt wissen die Spieler, dass sie verfolgt werden. Mach es spürbar, zeig den Löwen aber nie ganz. ¦ From now on the players know they are being followed. Make it felt, but never show the lion fully.",
+    "Ab jetzt wissen die Spieler, dass sie verfolgt werden. Mach es spürbar, zeig den Löwen aber nie ganz. ¦ From now on the players know they are being followed. Make it felt, but never show the lioness fully.",
     "Zwei bis drei Entscheidungen je nach Weg und dem, was in der Senke geschah. Danach einmal auf das Wegereignis würfeln. ¦ Two to three decisions depending on the path and on what happened in the hollow. Then roll once on the road event."
    ],
    "roll": {
@@ -421,7 +421,7 @@
     "rows": [
      [
       "1–3",
-      "Knochenfeld: Ein Survivor nach Wahl der Gruppe bekommt +1 Insanity. ¦ Bone field: one survivor of the group's choice gains +1 insanity."
+      "Knochenfeld: Ein Survivor nach Wahl der Gruppe verliert 1 Survival. ¦ Bone field: one survivor of the group's choice loses 1 survival."
      ],
      [
       "4–7",
@@ -470,8 +470,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ],
         [
          "mod",
@@ -616,8 +616,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ]
       },
@@ -638,8 +638,8 @@
         ],
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ]
       }
@@ -659,8 +659,8 @@
         ],
         [
          "?",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ],
        "id": "jemand"
@@ -689,12 +689,12 @@
    "gmx": {
     "wenn": [
      [
-      "Die Spieler wollen den Löwen jetzt schon angreifen ¦ The players want to attack the lion now",
-      "Er ist nie da, wo sie hinschlagen. Wer es versucht, bekommt +1 Insanity, und die Gruppe verliert Glut (−1). ¦ It is never where they strike. Whoever tries gains +1 insanity, and the group loses glow (−1)."
+      "Die Spieler wollen den Löwen jetzt schon angreifen ¦ The players want to attack the lioness now",
+      "Er ist nie da, wo sie hinschlagen. Wer es versucht, verliert 1 Survival, und die Gruppe verliert Glut (−1). ¦ It is never where they strike. Whoever tries loses 1 survival, and the group loses glow (−1)."
      ],
      [
       "Jemand will zurück zur Senke ¦ Someone wants to go back to the hollow",
-      "Erzähl, dass die Senke leer ist. Kein Körper mehr. Alle +1 Insanity. ¦ Describe the hollow as empty. No body anymore. Everyone +1 insanity."
+      "Erzähl, dass die Senke leer ist. Kein Körper mehr. Alle −1 Survival. ¦ Describe the hollow as empty. No body anymore. Everyone −1 survival."
      ],
      [
       "Jemand läuft gegen den Willen der Gruppe allein los ¦ Someone runs off alone against the group's will",
@@ -787,7 +787,8 @@
       "big": true,
       "t": "Das Tor steht offen. ¦ The gate stands open."
      }
-    ]
+    ],
+    "img": "maps/lion-route.svg"
    }
   },
   {
@@ -818,7 +819,7 @@
      ],
      [
       "3–4",
-      "Eine Leiche im Schnee, halb zugedeckt. Alle +1 Insanity. ¦ A body in the snow, half covered. All +1 insanity."
+      "Eine Leiche im Schnee, halb zugedeckt. Alle −1 Survival. ¦ A body in the snow, half covered. All −1 survival."
      ],
      [
       "5–8",
@@ -975,8 +976,8 @@
        ],
        [
         "all",
-        "ins",
-        1
+        "surv",
+        -1
        ]
       ],
       "t": "Die Älteste ist nicht mitgegangen. Sie sitzt aufrecht im Stuhl, die Augen offen, eine erloschene Laterne auf den Knien. ¦ The elder didn't leave. She sits upright in her chair, eyes open, an extinguished lantern on her knees."
@@ -1014,8 +1015,8 @@
        ],
        [
         "all",
-        "ins",
-        1
+        "surv",
+        -1
        ]
       ],
       "t": "Kleine Betten, umgeworfen. Spielzeug aus Knochen im Schnee vor der Tür. Hier ist das Schreien am lautesten, und plötzlich ist es still. ¦ Small beds, knocked over. Bone toys in the snow outside the door. The screaming is loudest here, and suddenly it stops."
@@ -1040,8 +1041,8 @@
      {
       "id": "palisade",
       "n": "Die Lücke in der Palisade ¦ The gap in the palisade",
-      "x": 14,
-      "y": 27,
+      "x": 17,
+      "y": 25,
       "link": [
        "jaeger"
       ],
@@ -1054,7 +1055,8 @@
       ],
       "t": "Die Pfähle sind nach innen gebogen. Etwas Großes ist hier hereingekommen. ¦ The stakes are bent inwards. Something big came in here."
      }
-    ]
+    ],
+    "img": "maps/lion-village.svg"
    },
    "gmx": {
     "wenn": [
@@ -1102,8 +1104,8 @@
         ],
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ]
       },
@@ -1114,7 +1116,7 @@
        "fx": [
         [
          "mod",
-         "Der erste Treffer gegen den Löwen im Showdown bekommt +1 Strength. ¦ The first hit against the lion in the showdown gains +1 strength."
+         "Der erste Treffer gegen den Löwen im Showdown bekommt +1 Strength. ¦ The first hit against the lioness in the showdown gains +1 strength."
         ]
        ]
       },
@@ -1130,7 +1132,7 @@
         ],
         [
          "mod",
-         "Wer vorausgelaufen ist, bekommt im Showdown +1 Insanity, wenn der Löwe zum ersten Mal brüllt. ¦ Whoever ran ahead gains +1 insanity in the showdown when the lion roars for the first time."
+         "Wer vorausgelaufen ist, verliert im Showdown 1 Survival, wenn die Löwin zum ersten Mal brüllt. ¦ Whoever ran ahead loses 1 survival in the showdown when the lioness roars for the first time."
         ]
        ]
       }
@@ -1304,8 +1306,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ],
         [
          "mod",
@@ -1399,8 +1401,8 @@
         ],
         [
          "?",
-         "ins",
-         1
+         "surv",
+         -1
         ],
         [
          "mod",
@@ -1446,8 +1448,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ],
        "when": [
@@ -1547,8 +1549,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ]
        ]
       },
@@ -1594,8 +1596,8 @@
        "fx": [
         [
          "all",
-         "ins",
-         1
+         "surv",
+         -1
         ],
         [
          "all",
@@ -1716,7 +1718,7 @@
      "tr": "Glut fällt zum ersten Mal auf 0 ¦ Glow drops to 0 for the first time",
      "n": "Augen im Dunkeln ¦ Eyes in the Dark",
      "r": "Das Licht erlischt. Nur noch zwei bernsteinfarbene Punkte, die näher kommen. ¦ The light goes out. Only two amber points, coming closer.",
-     "x": "Jeder Survivor +1 Insanity. Wer danach 3 oder mehr hat, bewegt sich sofort 1 Feld zur Laterne. ¦ Every survivor +1 insanity. Anyone with 3 or more afterwards immediately moves 1 space toward the lantern."
+     "x": "Jeder Survivor −1 Survival. Wer danach 0 Survival hat, weicht sofort 1 Feld zur Laterne zurück. ¦ Every survivor −1 survival. Anyone at 0 survival afterwards immediately moves 1 space toward the lantern."
     },
     {
      "tr": "3. Wunde am Löwen ¦ 3rd wound on the lioness",
@@ -1734,7 +1736,7 @@
      "tr": "Ein Survivor stirbt ¦ A survivor dies",
      "n": "Ein Name weniger ¦ One Name Less",
      "r": "Niemand hat Zeit zu trauern. ¦ No one has time to grieve.",
-     "x": "Alle übrigen Survivors +1 Survival und +1 Insanity. ¦ All remaining survivors +1 survival and +1 insanity."
+     "x": "Alle übrigen Survivors +1 Survival. ¦ All remaining survivors +1 survival."
     },
     {
      "tr": "Höchstens 2 Karten im AI-Deck ¦ 2 or fewer cards in the AI deck",
@@ -1992,7 +1994,7 @@
    ],
    "secret": "In der Nacht vor der Geburt hast du die Mutter und Marit hinter den Steinen streiten gehört. Die Mutter wollte noch in der Nacht aus dem Lichtkreis gehen, um es „ihm“ zu sagen. Marit flehte sie an zu bleiben und zischte: „Dann nimm wenigstens das Öl unter der Wiege mit.“ Du bist die Anführerin. Du hättest sie aufhalten müssen. Du hast dich umgedreht und weitergeschlafen. ¦ The night before the birth you heard the mother and Marit arguing behind the stones. The mother wanted to leave the circle of light that very night to tell “him”. Marit begged her to stay and hissed: “Then at least take the oil under the cradle.” You are the leader. You should have stopped her. You turned over and went back to sleep.",
    "sw": "Erst im Haus der Mutter (Akt III). ¦ Only in the mother's house (Act III).",
-   "sx": "Für die Gruppe: Unter der Wiege liegt ein voller Ölkrug, Glut +3, und alle anderen +1 Courage. Für dich: Die Gruppe weiß jetzt, dass du sie hast gehen lassen. Du verlierst Leader und bekommst +2 Insanity; bei Gleichstand entscheidest ab jetzt nicht mehr du. ¦ For the group: under the cradle lies a full jug of oil, glow +3, and everyone else gains +1 courage. For you: the group now knows you let her go. You lose Leader and gain +2 insanity; from now on you no longer decide ties.",
+   "sx": "Für die Gruppe: Unter der Wiege liegt ein voller Ölkrug, Glut +3, und alle anderen +1 Courage. Für dich: Die Gruppe weiß jetzt, dass du sie hast gehen lassen. Du verlierst Leader, 2 Survival und 1 Accuracy; bei Gleichstand entscheidest ab jetzt nicht mehr du. ¦ For the group: under the cradle lies a full jug of oil, glow +3, and everyone else gains +1 courage. For you: the group now knows you let her go. You lose Leader, 2 survival and 1 accuracy; from now on you no longer decide ties.",
    "sfx": [
     [
      "trk",
@@ -2016,8 +2018,13 @@
     ],
     [
      "Ilse",
-     "ins",
-     2
+     "surv",
+     -2
+    ],
+    [
+     "Ilse",
+     "Accuracy",
+     -1
     ]
    ]
   },
@@ -2054,12 +2061,12 @@
    ],
    "secret": "Letzten Herbst hast du hinter der Vorratshütte heimlich eine Fallgrube gegraben. In der Siedlung wird jede Beute geteilt; diese hier wolltest du allein. Im Winter ist ein Kind hineingefallen und hat sich das Bein gebrochen. Alle glauben, es sei auf dem Eis gestürzt. Du hast geschwiegen. ¦ Last autumn you secretly dug a pit trap behind the storehouse. In the settlement every catch is shared; this one you wanted for yourself. In winter a child fell in and broke its leg. Everyone believes it slipped on the ice. You kept quiet.",
    "sw": "Erst wenn ihr in der Siedlung seid und die Schreie hört (Akt III). ¦ Only once you are in the settlement and hear the screams (Act III).",
-   "sx": "Für die Gruppe: Die Grube kommt ins Spiel. Betritt die Löwin ihr Feld zum ersten Mal, ist sie knocked down. Für dich: Du musst sie im Dunkeln selbst freilegen. Du startest den Showdown mit 2 Bleeding Tokens, bekommst +1 Insanity und den Disorder Secretive. ¦ For the group: the pit comes into play. The first time the lioness enters its space, she is knocked down. For you: you have to uncover it yourself in the dark. You start the showdown with 2 bleeding tokens and gain +1 insanity and the disorder Secretive.",
+   "sx": "Für die Gruppe: Die Grube kommt ins Spiel. Betritt die Löwin ihr Feld zum ersten Mal, ist sie knocked down. Für dich: Du musst sie im Dunkeln selbst freilegen. Du startest den Showdown mit 2 Bleeding Tokens, verlierst 1 Evasion und bekommst den Disorder Secretive. ¦ For the group: the pit comes into play. The first time the lioness enters its space, she is knocked down. For you: you have to uncover it yourself in the dark. You start the showdown with 2 bleeding tokens, lose 1 evasion and gain the disorder Secretive.",
    "sfx": [
     [
      "Brann",
-     "ins",
-     1
+     "Evasion",
+     -1
     ],
     [
      "Brann",
@@ -2104,12 +2111,17 @@
    ],
    "secret": "Du solltest in der Nacht bei der Mutter wachen. Du bist aufgewacht, als etwas Weißes über dem Lager stand. Du hast gesehen, wie die Löwin den Kopf senkt und ganz still wird, bevor sie zuschlägt. Du hast nicht geschrien. Du hast dich unter dein Fell gedrückt, bis es vorbei war. ¦ You were supposed to keep watch over the mother that night. You woke as something white stood over the camp. You saw how the lioness lowers her head and goes completely still before she strikes. You didn't scream. You pressed yourself under your fur until it was over.",
    "sw": "Erst wenn ihr zum ersten Mal die Schreie in der Siedlung hört (Beginn Akt III). ¦ Only when you first hear the screams in the settlement (start of Act III).",
-   "sx": "Für die Gruppe: Ihr kennt ihr Zeichen. Im Showdown darf jeder Survivor einmal, nachdem eine AI-Karte aufgedeckt wurde, 1 Feld ausweichen, bevor die Löwin zuschlägt. Für dich: Alle wissen, dass du die Mutter im Stich gelassen hast. Du bekommst +2 Insanity und den Disorder Traumatized; Marit spricht kein Wort mehr mit dir. ¦ For the group: you know her sign. In the showdown each survivor may once, after an AI card is revealed, dodge 1 space before the lioness strikes. For you: everyone knows you abandoned the mother. You gain +2 insanity and the disorder Traumatized; Marit won't say another word to you.",
+   "sx": "Für die Gruppe: Ihr kennt ihr Zeichen. Im Showdown darf jeder Survivor einmal, nachdem eine AI-Karte aufgedeckt wurde, 1 Feld ausweichen, bevor die Löwin zuschlägt. Für dich: Alle wissen, dass du die Mutter im Stich gelassen hast. Du verlierst 2 Survival und 1 Accuracy und bekommst den Disorder Traumatized; Marit spricht kein Wort mehr mit dir. ¦ For the group: you know her sign. In the showdown each survivor may once, after an AI card is revealed, dodge 1 space before the lioness strikes. For you: everyone knows you abandoned the mother. You lose 2 survival and 1 accuracy and gain the disorder Traumatized; Marit won't say another word to you.",
    "sfx": [
     [
      "Hedda",
-     "ins",
-     2
+     "surv",
+     -2
+    ],
+    [
+     "Hedda",
+     "Accuracy",
+     -1
     ],
     [
      "Hedda",
@@ -2154,12 +2166,12 @@
    ],
    "secret": "Am ersten Abend hast du im Gras ein weißes Junges gefunden und erschlagen, um nicht mit leeren Händen heimzukommen. Seine Pfote trägst du im Beutel. Seitdem folgt euch etwas. Die Mutter ist wegen dir tot. ¦ On the first evening you found a white cub in the grass and killed it so you wouldn't come home empty-handed. You carry its paw in your pouch. Since then, something has been following you. The mother is dead because of you.",
    "sw": "Erst wenn die Löwin auf dem Platz steht, vor Runde 1 des Showdowns. ¦ Only when the lioness steps onto the square, before round 1 of the showdown.",
-   "sx": "Für die Gruppe: Du wirfst ihr die Pfote hin. Ihre erste Witterung zielt auf die Pfote statt auf das Bündel, und in Runde 1 greift sie niemanden an. Für dich: Ab Runde 2 hat sie nur noch dich im Blick. Witterung zielt bei 1–5 immer auf dich, und du bekommst +2 Insanity. ¦ For the group: you throw her the paw. Her first Scent targets the paw instead of the bundle, and in round 1 she attacks no one. For you: from round 2 on she only has eyes for you. Scent targets you on 1–5, and you gain +2 insanity.",
+   "sx": "Für die Gruppe: Du wirfst ihr die Pfote hin. Ihre erste Witterung zielt auf die Pfote statt auf das Bündel, und in Runde 1 greift sie niemanden an. Für dich: Ab Runde 2 hat sie nur noch dich im Blick. Witterung zielt bei 1–5 immer auf dich, und du verlierst 2 Survival. ¦ For the group: you throw her the paw. Her first Scent targets the paw instead of the bundle, and in round 1 she attacks no one. For you: from round 2 on she only has eyes for you. Scent targets you on 1–5, and you lose 2 survival.",
    "sfx": [
     [
      "Oskar",
-     "ins",
-     2
+     "surv",
+     -2
     ],
     [
      "mod",
