@@ -596,7 +596,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.sc){cur=b.dataset.sc;render();return}
   if(b.dataset.mrev){const st=mapState(s.act);if(!st.rev.includes(b.dataset.mrev))st.rev.push(b.dataset.mrev);render();return}
   if(b.dataset.mhide){const st=mapState(s.act);st.rev=st.rev.filter(x=>x!==b.dataset.mhide);render();return}
-  if(b.dataset.mvis){const st=mapState(s.act),n=d.acts[s.act].map.nodes.find(x=>x.id===b.dataset.mvis);if(st.vis.includes(n.id))return;st.vis.push(n.id);if(!st.rev.includes(n.id))st.rev.push(n.id);(n.link||[]).forEach(l=>{if(!st.rev.includes(l))st.rev.push(l)});{const nm2=(AX().acts[s.act].map.nodes.find(x=>x.id===n.id)||{}).n;applyFx(n.fx||[],1,t.act+" "+ROM[s.act]+": "+nm2);log(t.mapVisited+": "+nm2);if(n.pic)s.show={p:n.pic,at:Date.now()}}render();return}
+  if(b.dataset.mvis){const st=mapState(s.act),n=d.acts[s.act].map.nodes.find(x=>x.id===b.dataset.mvis);if(st.vis.includes(n.id))return;st.vis.push(n.id);if(!st.rev.includes(n.id))st.rev.push(n.id);(n.link||[]).forEach(l=>{if(!st.rev.includes(l))st.rev.push(l)});{const nm2=(AX().acts[s.act].map.nodes.find(x=>x.id===n.id)||{}).n;applyFx(n.fx||[],1,t.act+" "+ROM[s.act]+": "+nm2);log(t.mapVisited+": "+nm2);if(n.pic){s.show={p:n.pic,at:Date.now()};s.seen=s.seen||[];if(!s.seen.includes(n.pic))s.seen.push(n.pic)}}render();return}
   if(b.dataset.munvis){const st=mapState(s.act),n=d.acts[s.act].map.nodes.find(x=>x.id===b.dataset.munvis);if(!st.vis.includes(n.id))return;st.vis=st.vis.filter(x=>x!==n.id);applyFx(n.fx||[],-1);render();return}
   if(b.dataset.rev!==undefined){const x=s.sv[+b.dataset.rev];x.rev=!x.rev;{const sf=DD()[+b.dataset.rev].sfx;if(sf&&sf.length)applyFx(sf,x.rev?1:-1,t.secret+": "+DD()[+b.dataset.rev].n)}log((x.rev?"":"↺ ")+DD()[+b.dataset.rev].n+": "+t.revealed);render();return}
   if(b.dataset.act!==undefined){s.act=+b.dataset.act;render();return}
@@ -619,7 +619,7 @@ document.addEventListener("click",e=>{
     else if(cur==="witch"){const n=(ACT().wset||[]).length;setT("blut",s.t.blut+n);log(t.lEndW(n))}
     else{const tk=AD().trackers.filter(x=>x.tick);if(tk.length){tk.forEach(x=>setT(x.id,s.t[x.id]+x.tick));log(t.lEnd+" · "+tk.map(x=>tname(x.id)+" "+(x.tick>0?"+":"")+x.tick).join(", "))}else log(t.lEnd)}
     s.phase="Survivor";if((ACT().first||"Monster")==="Survivor")s.round++;render();return}
-  if(b.dataset.showpic){const p=b.dataset.showpic;s.show=(s.show||{}).p===p?null:{p,at:Date.now()};log(s.show?t.picLog:t.picOff);render();return}
+  if(b.dataset.showpic){const p=b.dataset.showpic;s.show=(s.show||{}).p===p?null:{p,at:Date.now()};if(s.show){s.seen=s.seen||[];if(!s.seen.includes(p))s.seen.push(p)}log(s.show?t.picLog:t.picOff);render();return}
   if(b.id==="lantern"){s.lantern=!s.lantern;log(s.lantern?t.lLanOn:t.lLanOff);render();return}
   if(b.id==="faden"){setT("spirale",s.t.spirale-1);log(t.lThread);render();return}
   if(b.dataset.s){const i=+b.dataset.s,k=b.dataset.k,x=s.sv[i];x[k]=Math.max(0,x[k]+(+b.dataset.d));
