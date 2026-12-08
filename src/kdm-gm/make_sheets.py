@@ -15,7 +15,7 @@ REPL_EN = [
  ("5 = tot","5 = dead"),("Armor-Werte aus den Gear-Karten eintragen. L = Light, H = Heavy Injury.","Enter armor values from the gear cards. L = light, H = heavy injury."),
  ("Fan-Vignette, Charakterbogen","Fan vignette, character sheet"),(">Fesseln<",">Shackles<"),(">Hintergrund<",">Background<"),
  ("Im Verlauf der Vignette (von Hand eintragen)","During the vignette (write in by hand)"),(">Keine.<",">None.<"),(">Lebensjahre<",">Years<"),
- (">Ort<",">Location<"),(">Persönliches Ziel<",">Personal goal<"),(">Dein Geheimnis<",">Your secret<"),("Nur für dich. Ob und wann du es teilst, entscheidest du.","Only for you. Whether and when you share it is up to you."),(">Spezialregeln<",">Special rules<"),("Survival-Grenze: 10","Survival limit: 10"),
+ (">Ort<",">Location<"),(">Persönliches Ziel<",">Personal goal<"),(">Dein Geheimnis<",">Your secret<"),("Geheimnis von ","Secret of "),(" · nur für diese Figur, gefaltet austeilen"," · for this character only, hand out folded"),("<b>Wann du es sagen darfst:</b>","<b>When you may say it:</b>"),("<b>Wirkung:</b>","<b>Effect:</b>"),("Vorher kein Wort und keine Andeutung. Erwähnst du es zu früh, verfällt die Wirkung.","Not a word and no hints before then. Mention it too early and the effect is lost."),("Nur für dich. Ob und wann du es teilst, entscheidest du.","Only for you. Whether and when you share it is up to you."),(">Spezialregeln<",">Special rules<"),("Survival-Grenze: 10","Survival limit: 10"),
  (">Verletzung<",">Injury<"),("erfüllt<","fulfilled<"),(">Kopf<",">Head<"),(">Arme<",">Arms<"),(">Körper<",">Body<"),(">Taille<",">Waist<"),(">Beine<",">Legs<"),
  (">Gear erhalten<",">Gear gained<"),(">Gear verloren<",">Gear lost<"),(">Severe Injuries<",">Severe injuries<"),(">Notizen<",">Notes<"),
  ("So spielst du ","How to play "),("(Start ","(start "),("Fang im Schnee","Fang in the Snow"),("Asche der Zeit","Ashes of Time"),("Der rote Zirkel","The Red Circle"),("Das Loch im Gedächtnis","The Hole in Memory"),("Die letzte Laterne","The Last Lantern"),("Der Mann mit dem Hut","The Man in the Hat"),("Das Märchen der Alten","The Crone's Tale"),("Geschenke von unten","Gifts from Below"),
@@ -31,7 +31,7 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;font:9.6pt/1.4 Inter,sans-serif;color:#1a1714}
 .page{height:273mm;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:4mm;page-break-after:always;overflow:hidden}
-.page:last-child{page-break-after:auto}
+.page:last-child{page-break-after:auto}\n.slips{display:grid;grid-template-rows:none;grid-auto-rows:min-content;gap:0}.slip{border-top:1pt dashed #6b6257;padding:5mm 2mm 6mm;font-size:9.5pt;line-height:1.4}.slip:first-child{border-top:none}.slip h2{color:#9c1f17;border-color:#9c1f17}.slip .fold{font-size:7pt;color:#6b6257;margin-bottom:2mm;text-transform:uppercase;letter-spacing:.06em}.slip .sm{font-size:7.5pt;color:#6b6257}.slip p{margin:0 0 1.4mm}
 .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5pt solid #1a1714;padding-bottom:2mm}
 .hd h1{font:700 30pt/1 Cardo,'Crimson Text',serif;margin:0}
 .hd .role{font:italic 12pt 'Crimson Text',serif;margin-top:1mm}
@@ -55,7 +55,7 @@ h2{font:700 12pt Cardo,serif;margin:0 0 1mm;border-bottom:.8pt solid #1a1714;pad
 .it{font:italic 10.5pt/1.4 'Crimson Text',serif}
 .goal{border:1.2pt solid #9c1f17;border-radius:2mm;padding:2mm 2.5mm}
 .goal h2{color:#9c1f17;border-color:#9c1f17}
-.secret{border-style:dashed;margin-top:2mm}.secret .sm{font-size:7pt;color:#6b6257;margin:1mm 0 0}
+.secret{border-style:dashed;margin-top:2mm;font-size:8pt;line-height:1.3}.secret p{margin:0 0 .9mm}.secret .sm{font-size:7pt;color:#6b6257;margin:1mm 0 0}
 ul{margin:0;padding-left:4mm}
 li{margin-bottom:.8mm}
 .chk{display:flex;gap:2mm;align-items:center;margin-bottom:1mm}
@@ -97,7 +97,6 @@ def sheet(k, c):
     <div class="sec"><h2>Hintergrund</h2><p class="it">{e(c["bg"])}</p></div>
     <div class="sec"><h2>So spielst du {e(c["n"])}</h2><p>{e(c["voice"])}</p></div>
     <div class="sec goal"><h2>Persönliches Ziel</h2><p>{e(c["goal"])}</p><div class="chk"><span class="bx"></span>erfüllt</div></div>
-    {('<div class="sec goal secret"><h2>Dein Geheimnis</h2><p>'+e(c["secret"])+'</p><p class="sm">Nur für dich. Ob und wann du es teilst, entscheidest du.</p></div>') if c.get("secret") else ""}
     <div class="sec"><h2>Spezialregeln</h2><ul>{"".join(f"<li>{e(s)}</li>" for s in c["special"])}</ul></div>
 '''
     fa = "".join(f'<div class="chk"><span class="bx"></span>{e(f)}</div>' for f in c["fa"]) or "<p>Keine.</p>"
@@ -115,12 +114,22 @@ def sheet(k, c):
     <div class="verlauf"><h2>Im Verlauf der Vignette (von Hand eintragen)</h2><div class="vg">{"".join(f'<div class="vl"><span>{x}</span></div>' for x in ["Gear erhalten","Gear verloren","Fighting Arts","Abilities","Disorders","Severe Injuries","Notizen","Notizen"])}</div></div>
     </section>'''
 
+def slips(cs):
+    cs=[c for c in cs if c.get("secret")]
+    if not cs: return ""
+    def one(c):
+        x=f'<div class="slip"><div class="fold">Geheimnis von {e(c["n"])} · nur für diese Figur, gefaltet austeilen</div><h2>Dein Geheimnis</h2><p>{e(c["secret"])}</p>'
+        if c.get("sw"): x+=f'<p><b>Wann du es sagen darfst:</b> {e(c["sw"])}</p><p><b>Wirkung:</b> {e(c["sx"])}</p><p class="sm">Vorher kein Wort und keine Andeutung. Erwähnst du es zu früh, verfällt die Wirkung.</p>'
+        else: x+='<p class="sm">Nur für dich. Ob und wann du es teilst, entscheidest du.</p>'
+        return x+'</div>'
+    return '<section class="page slips">'+"".join(one(c) for c in cs)+'</section>'
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
         pg = await b.new_page()
         for k, (title, mon) in VIG.items():
-            doc = f"<!DOCTYPE html><html lang=de><head><meta charset=utf-8><style>{CSS}</style></head><body>{''.join(sheet(k, c) for c in D['chars'][k])}</body></html>"
+            doc = f"<!DOCTYPE html><html lang=de><head><meta charset=utf-8><style>{CSS}</style></head><body>{''.join(sheet(k, c) for c in D['chars'][k])}{slips(D['chars'][k])}</body></html>"
             if LANG == "en":
                 for a_, b_ in REPL_EN: doc = doc.replace(a_, b_)
             open(f"/home/claude/kdm-gm/sheets_{k}_{LANG}.html", "w").write(doc)

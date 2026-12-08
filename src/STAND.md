@@ -60,3 +60,8 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - Tracker-Feld `empty` (Hinweis, wenn der Tracker leer ist) und Akt-Feld `alarm {trk, at, t}` (Banner bei Schwelle).
 - Fang im Schnee überarbeitet: Marit (Schwester der Mutter, NSC, kennt die Vaterschaft); die Löwin hat die Mutter in der Nacht geholt; Heddas Geheimnis ist jetzt die verschlafene Wache. Akt II mit dunkler Wegkarte, Akt III „Die leere Siedlung“ mit 12 Orten, Ereignistabelle und Alarm bei Glut ≤ 1. Glut = Zeit (max 8).
 - Prüfskript zieht Stichproben jetzt ohne Speicherexplosion.
+
+## Dezember 2026 (6)
+- Geheimnisse neu gedacht: Charakter-Felder `sw` (wann man es sagen darf), `sx` (Wirkung, Text) und `sfx` (Effekte). „Geheimnis gelüftet“ wendet `sfx` an (und nimmt sie beim Zurücknehmen zurück). Regel: vorher kein Wort, keine Andeutung, sonst verfällt die Wirkung.
+- Fang im Schnee: Ilse hat den Streit zwischen Mutter und Marit belauscht (Öl unter der Wiege), Brann kennt seine Fallgrube, Hedda das Lied der Mutter, Oskar wirft der Löwin die Pfote hin. Showdown durchgehend „die Löwin“.
+- Charakterbögen: Geheimnisse stehen auf einer eigenen Seite zum Ausschneiden und gefaltet Austeilen.

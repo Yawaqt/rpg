@@ -19,6 +19,7 @@
       (a.choices || []).forEach(c => c.opts.forEach(o => { o.fx = (o.fx || []).map(f => { if (f[0] === "mod") { const [d, e] = sp(f[1]); mods[d] = e; return ["mod", d]; } return f; }); }));
       ad.push(L(a, 0)); ae.push(L(a, 1)); gd.push(L(g, 0)); ge.push(L(g, 1));
     }
+    (V.chars || []).forEach(c => { if (c.sfx) c.sfx = c.sfx.map(f => { if (f[0] === "mod") { const [d, e] = sp(f[1]); mods[d] = e; return ["mod", d]; } return f; }); });
     const base = {}; for (const k in V) if (!["acts", "items", "chars", "tips", "name", "sub", "trackers", "id", "npcs"].includes(k)) base[k] = V[k];
     const tipsDe = {}, tipsEn = {}; for (const [k, v] of Object.entries(V.tips || {})) { const [d, e] = sp(v); tipsDe[k] = d; tipsEn[k] = e; }
     return {
