@@ -32,10 +32,10 @@ def load(order):
                             nf.append(f)
                     o["fx"]=nf
             acts_de.append(L(a,0)); acts_en.append(L(a,1)); gmx_de.append(L(g,0)); gmx_en.append(L(g,1))
-        base={k:V[k] for k in V if k not in ("acts","items","chars","tips","name","sub","trackers","id")}
+        base={k:V[k] for k in V if k not in ("acts","items","chars","tips","name","sub","trackers","id","npcs")}
         trk_de=[L(t,0) for t in V["trackers"]]; trk_en=[L(t,1) for t in V["trackers"]]
-        out_de[vid]={"name":sp(V["name"])[0],"sub":sp(V["sub"])[0],"trackers":trk_de,"items":items_de,"acts":acts_de,"gmx":gmx_de,**base}
-        out_en[vid]={"name":sp(V["name"])[1],"sub":sp(V["sub"])[1],"trackers":trk_en,"items":items_en,"names":names,"acts":acts_en,"gmx":gmx_en,**base}
+        out_de[vid]={"name":sp(V["name"])[0],"sub":sp(V["sub"])[0],"trackers":trk_de,"items":items_de,"acts":acts_de,"gmx":gmx_de,"npcs":[L(n,0) for n in V.get("npcs",[])],**base}
+        out_en[vid]={"name":sp(V["name"])[1],"sub":sp(V["sub"])[1],"trackers":trk_en,"items":items_en,"names":names,"acts":acts_en,"gmx":gmx_en,"npcs":[L(n,1) for n in V.get("npcs",[])],**base}
         ch_de[vid]=[L(c,0) for c in V["chars"]]; ch_en[vid]=[L(c,1) for c in V["chars"]]
         for k,v in V.get("tips",{}).items(): d,e=sp(v); tips_de[k]=d; tips_en[k]=e
         # sanity: referenced gear/ab exists as tip or item

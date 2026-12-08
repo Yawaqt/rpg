@@ -19,11 +19,11 @@
       (a.choices || []).forEach(c => c.opts.forEach(o => { o.fx = (o.fx || []).map(f => { if (f[0] === "mod") { const [d, e] = sp(f[1]); mods[d] = e; return ["mod", d]; } return f; }); }));
       ad.push(L(a, 0)); ae.push(L(a, 1)); gd.push(L(g, 0)); ge.push(L(g, 1));
     }
-    const base = {}; for (const k in V) if (!["acts", "items", "chars", "tips", "name", "sub", "trackers", "id"].includes(k)) base[k] = V[k];
+    const base = {}; for (const k in V) if (!["acts", "items", "chars", "tips", "name", "sub", "trackers", "id", "npcs"].includes(k)) base[k] = V[k];
     const tipsDe = {}, tipsEn = {}; for (const [k, v] of Object.entries(V.tips || {})) { const [d, e] = sp(v); tipsDe[k] = d; tipsEn[k] = e; }
     return {
-      de: { name: sp(V.name)[0], sub: sp(V.sub)[0], trackers: L(V.trackers, 0), items: items_de, acts: ad, gmx: gd, ...base },
-      en: { name: sp(V.name)[1], sub: sp(V.sub)[1], trackers: L(V.trackers, 1), items: items_en, names, acts: ae, gmx: ge, ...base },
+      de: { name: sp(V.name)[0], sub: sp(V.sub)[0], trackers: L(V.trackers, 0), items: items_de, acts: ad, gmx: gd, npcs: L(V.npcs || [], 0), ...base },
+      en: { name: sp(V.name)[1], sub: sp(V.sub)[1], trackers: L(V.trackers, 1), items: items_en, names, acts: ae, gmx: ge, npcs: L(V.npcs || [], 1), ...base },
       chDe: (V.chars || []).map(c => L(c, 0)), chEn: (V.chars || []).map(c => L(c, 1)), mods, tipsDe, tipsEn
     };
   }

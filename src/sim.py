@@ -10,8 +10,11 @@ def run(path):
         for g in c['gear']:ref(g,'gear','Start '+c['n'])
         for f in c['fa']:ref(f,'fa','Start '+c['n'])
     acts=d['acts']; chs=[(ai,ci,c) for ai,a in enumerate(acts) for ci,c in enumerate(a.get('choices',[]))]
-    combos=list(itertools.product(*[range(len(c['opts'])) for _,_,c in chs]))
-    if len(combos)>40000: random.seed(1); combos=random.sample(combos,40000)
+    sizes=[len(c['opts']) for _,_,c in chs]; total=1
+    for n in sizes: total*=n
+    if total<=40000: combos=itertools.product(*[range(n) for n in sizes])
+    else:
+        random.seed(1); combos=(tuple(random.randrange(n) for n in sizes) for _ in range(40000))
     trk={t['id']:(t['min'],t['max'],t['start']) for t in d.get('trackers',[])}
     for combo in combos:
         gear={c['n']:list(c['gear']) for c in d['chars']}; t={k:v[2] for k,v in trk.items()}

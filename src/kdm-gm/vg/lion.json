@@ -7,14 +7,15 @@
    "id": "glut",
    "n": "Laternenglut ¦ Lantern glow",
    "min": 0,
-   "max": 6,
-   "start": 6,
-   "h": "Sinkt am Ende jeder Monster Phase um 1 (um 2, wenn Ilse die Laterne trägt). Glut schüren: Activation neben der Laterne, +2. ¦ Drops by 1 at the end of each Monster Phase (by 2 if Ilse carries the lantern). Stoke the glow: spend an activation next to the lantern, +2."
+   "max": 8,
+   "start": 8,
+   "h": "Glut ist eure Zeit. Umwege, Rasten und jeder Ort in der Siedlung kosten Glut; Öl und Talg bringen sie zurück. Im Showdown sinkt sie am Ende jeder Monster Phase um 1 (um 2, wenn Ilse die Laterne trägt). Glut schüren: Activation neben der Laterne, +2. Bei 0 herrscht Finsternis. ¦ The glow is your time. Detours, rests and every place in the settlement cost glow; oil and tallow bring it back. In the showdown it drops by 1 at the end of each Monster Phase (by 2 if Ilse carries the lantern). Stoke the glow: spend an activation next to the lantern, +2. At 0 there is darkness.",
+   "empty": "Die Laterne ist aus. Bis zum Showdown gibt jeder weitere Glut-Verlust allen Survivors +1 Insanity statt Glut (von Hand eintragen). Startet der Showdown bei 0, gilt sofort Finsternis. ¦ The lantern is out. Until the showdown, every further glow loss gives all survivors +1 insanity instead (enter by hand). If the showdown starts at 0, darkness applies at once."
   }
  ],
  "items": {
   "Mutters Halskette ¦ Mother's Necklace": "Item. +1 Luck. Einmal pro Showdown darf der Träger einen Treffer ignorieren, solange er das Bündel trägt oder neben dem Bündelträger steht. ¦ Item. +1 luck. Once per showdown, the wearer may ignore one hit while carrying the bundle or standing next to its carrier.",
-  "Ölkrug ¦ Oil Jug": "Item. Einmal pro Showdown: Activation neben der Laterne ausgeben, Laternenglut +3 (höchstens 6). ¦ Item. Once per showdown: spend an activation next to the lantern, lantern glow +3 (max 6).",
+  "Ölkrug ¦ Oil Jug": "Item. Einmal pro Showdown: Activation neben der Laterne ausgeben, Laternenglut +3 (höchstens 8). In den Akten I–III jederzeit: Glut +3, danach ist der Krug leer. ¦ Item. Once per showdown: spend an activation next to the lantern, lantern glow +3 (max 8). In Acts I–III at any time: glow +3, then the jug is empty.",
   "Antilopenfell ¦ Antelope Hide": "Armor. +1 Armor an Body und Waist. ¦ Armor. +1 armor at body and waist.",
   "Knochenpfeife ¦ Bone Whistle": "Item. Einmal pro Showdown: Die nächste Witterung zielt auf den Pfeifer statt auf den Bündelträger. ¦ Item. Once per showdown: the next Scent targets the whistler instead of the bundle carrier.",
   "Steinsplitter-Speer ¦ Stone Shard Spear": "Waffe, Spear. Speed 2, Accuracy 7+, Strength 2. Bricht nach dem Showdown. ¦ Weapon, spear. Speed 2, accuracy 7+, strength 2. Breaks after the showdown.",
@@ -22,21 +23,27 @@
   "Hebammenhände ¦ Midwife's Hands": "Ability. Activation ausgeben: Ein benachbarter Survivor bekommt +1 Survival oder verliert 1 Bleeding Token. ¦ Ability. Spend an activation: an adjacent survivor gains +1 survival or removes 1 bleeding token.",
   "Spurenleser ¦ Tracker": "Ability. In Runde 1 darf dieser Survivor 3 Felder vor der Gruppe starten und den Löwen vor dem ersten Monster-Zug einmal angreifen. Trägt er dabei das Bündel, zielt Witterung in Runde 1 immer auf ihn. ¦ Ability. In round 1, this survivor may start 3 spaces ahead of the group and attack the lion once before its first turn. If they carry the bundle, Scent always targets them in round 1.",
   "Trägerschwur ¦ Carrier's Oath": "Ability. Solange dieser Survivor das Bündel trägt, hat er +1 Strength. ¦ Ability. While this survivor carries the bundle, +1 strength.",
-  "Wachsam ¦ Watchful": "Ability. In Runde 1 kann der Löwe keine Survivors angreifen, die neben diesem Survivor stehen. ¦ Ability. In round 1 the lion can't attack survivors standing next to this survivor."
+  "Wachsam ¦ Watchful": "Ability. In Runde 1 kann der Löwe keine Survivors angreifen, die neben diesem Survivor stehen. ¦ Ability. In round 1 the lion can't attack survivors standing next to this survivor.",
+  "Verbände ¦ Bandages": "Item. Activation: Entferne 1 Bleeding Token bei dir oder einem benachbarten Survivor. ¦ Item. Activation: remove 1 bleeding token from yourself or an adjacent survivor.",
+  "Jagdbogen ¦ Hunting bow": "Waffe, Bow, Two-handed. Range 6, Speed 1, Accuracy 7+, Strength 2. ¦ Weapon, bow, two-handed. Range 6, speed 1, accuracy 7+, strength 2.",
+  "Brief der Mutter ¦ The mother's letter": "Item. Der Träger darf den Brief jederzeit öffnen und vorlesen. Tut er es, bekommt er +1 Understanding. ¦ Item. The bearer may open and read the letter at any time. If they do, they gain +1 understanding.",
+  "Laterne der Ältesten ¦ The elder's lantern": "Item. Einmal pro Showdown: Wenn die Laternenglut auf 0 fallen würde, setze sie stattdessen auf 2. ¦ Item. Once per showdown: if the lantern glow would drop to 0, set it to 2 instead.",
+  "Altes Fell ¦ Old pelt": "Armor. +1 Armor an allen Trefferzonen bis zum Ende des Showdowns, danach zerfällt es. ¦ Armor. +1 armor at all hit locations until the end of the showdown, then it falls apart."
  },
  "acts": [
   {
    "t": "Die Senke ¦ The Hollow",
    "read": [
-    "Das Kind kam in einer Senke zwischen den Steingesichtern zur Welt, weit draußen, wo die Steine noch warm vom letzten Licht waren. Seine Mutter hat die Nacht nicht überlebt. ¦ The child was born in a hollow between the stone faces, far out where the stones were still warm from the last light. Its mother did not survive the night.",
-    "Jetzt liegt es in Fell gewickelt, und alle schauen auf Ilse. ¦ Now it lies wrapped in fur, and everyone is looking at Ilse."
+    "Das Kind kam in einer Senke zwischen den Steingesichtern zur Welt, weit draußen, wo die Steine noch warm vom letzten Licht waren. ¦ The child was born in a hollow between the stone faces, far out, where the stones were still warm from the last light.",
+    "Am Morgen liegt die Mutter zwanzig Schritte entfernt im Gras, als wäre sie in der Nacht aufgestanden und gegangen. Das Kind liegt allein im Fell, warm und still. Marit, ihre Schwester, kniet neben ihr und sagt kein Wort. ¦ In the morning the mother lies twenty steps away in the grass, as if she had got up in the night and walked off. The child lies alone in the fur, warm and quiet. Marit, her sister, kneels beside her and says nothing.",
+    "Jetzt schauen alle auf Ilse. ¦ Now everyone looks at Ilse."
    ],
    "gm": [
     "Jede Figur hat ein Geheimnis. Es steht nur auf ihrem eigenen Bogen und hier unter „Charaktere“. Gib jedem Spieler Zeit, es zu lesen, und sag, dass er es teilen darf, aber nicht muss. Wird eines gelüftet, markiere es bei den Survivors mit „Geheimnis gelüftet“: Die Enden hängen davon ab. ¦ Every character has a secret. It is only on their own sheet and here under “Characters”. Give each player time to read it and tell them they may share it but don't have to. When one is revealed, mark it in the survivor panel with “Secret revealed”: the endings depend on it.",
-    "Was nur du und Hedda wissen: Das Kind ist Branns. Er und die Mutter waren im letzten Winter heimlich zusammen. Brann ahnt es nicht. Und der Verfolger ist eine Löwin, deren Junges Oskar erschlagen hat. Lies die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein. ¦ What only you and Hedda know: the child is Brann's. He and the mother were secretly together last winter. Brann has no idea. And the pursuer is a lioness whose cub Oskar killed. Slip in the hints from the atmosphere lines casually.",
-    "Jeder Spieler wählt einen Survivor und bekommt seinen Charakterbogen. Lass jeden Hintergrund und persönliches Ziel still lesen. ¦ Each player picks a survivor and gets their character sheet. Let everyone read background and personal goal quietly.",
+    "Was nur du weißt: In der Nacht kam die Löwin der Spur ihres toten Jungen nach (Oskars Geheimnis). Sie hat die Mutter geholt und das Kind liegen lassen. Und: Das Kind ist Branns. Nur Marit weiß das. Brann ahnt es nicht. Streu die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein. ¦ What only you know: in the night the lioness followed the trail of her dead cub (Oskar's secret). She took the mother and left the child. And: the child is Brann's. Only Marit knows. Brann has no idea. Slip in the hints from the atmosphere lines casually.",
+    "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Verfolger kommt. Marit ist eine Nichtspielerfigur, du spielst sie. ¦ Don't set up the board yet. The players shouldn't know when the pursuer comes. Marit is a non-player character; you play her.",
     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Löwe kommt. ¦ Don't set up the board yet. The players should not know when the lion will come.",
-    "Drei Entscheidungen, die vierte nur, wenn sie das Kind zurücklassen. Lass die Gruppe in Rolle diskutieren; bei Gleichstand entscheidet Ilse als Anführerin. ¦ Three decisions, a fourth only if they leave the child behind. Let the group argue in character; on a tie Ilse decides as the leader."
+    "Vier Entscheidungen, eine fünfte nur, wenn sie das Kind zurücklassen. Lass die Gruppe in Rolle diskutieren; bei Gleichstand entscheidet Ilse als Anführerin. ¦ Four decisions, a fifth only if they leave the child behind. Let the group argue in character; on a tie Ilse decides as the leader."
    ],
    "choices": [
     {
@@ -66,7 +73,7 @@
       },
       {
        "l": "Sie zurücklassen ¦ Leave her",
-       "e": "Keine Zeit für Trauer. Hedda hat sie nicht retten können. ¦ No time to grieve. Hedda could not save her.",
+       "e": "Keine Zeit für Trauer. Erst beim Gehen sieht Hedda die Kratzer an ihrem Hals. ¦ No time to grieve. Only as they leave does Hedda see the scratches on her neck.",
        "fx": [
         [
          "all",
@@ -212,6 +219,53 @@
      "id": "traeger"
     },
     {
+     "id": "marit",
+     "q": "Marit kann mit ihrem Bein kaum Schritt halten. Was macht die Gruppe? ¦ Marit can barely keep up with her leg. What does the group do?",
+     "opts": [
+      {
+       "id": "mit",
+       "l": "Sie geht in ihrem Tempo mit ¦ She comes at her own pace",
+       "e": "Niemand lässt sie zurück. Das kostet Zeit. ¦ Nobody leaves her behind. It costs time.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         -1
+        ]
+       ]
+      },
+      {
+       "id": "stuetzen",
+       "l": "Jemand stützt sie ¦ Someone supports her",
+       "e": "Die Gruppe wählt, wer. Am Abend kann derjenige kaum noch die Arme heben. ¦ The group picks who. By evening they can barely lift their arms.",
+       "fx": [
+        [
+         "?",
+         "surv",
+         -1
+        ],
+        [
+         "?",
+         "und",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "bleiben",
+       "l": "Sie bleibt bei ihrer Schwester ¦ She stays with her sister",
+       "e": "Niemand kann es ihr ausreden. Sie winkt ihnen nicht nach. ¦ Nobody can talk her out of it. She doesn't wave after them.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
      "q": "Das Kind atmet schwach. Was tun sie? ¦ The child is breathing weakly. What do they do?",
      "opts": [
       {
@@ -343,17 +397,22 @@
      "Warmes Blut, kalter Stein, nasses Fell. ¦ Warm blood, cold stone, wet fur.",
      "Das Kind macht keinen Laut. Brann hält das Ohr an seine Brust. ¦ The child makes no sound. Brann holds his ear to its chest.",
      "Die Steingesichter schauen alle in dieselbe Richtung, zur Siedlung. ¦ The stone faces all look in the same direction, toward the settlement.",
-     "Hedda sieht Brann lange an, als er das Kind anschaut. Sie sagt nichts. ¦ Hedda looks at Brann for a long time as he looks at the child. She says nothing."
+     "Marit sieht Brann lange an, als er das Kind anschaut. Sie sagt nichts. ¦ Marit looks at Brann for a long time as he looks at the child. She says nothing.",
+     "Am Hals der Mutter: vier feine Kratzer, wie von einer sehr großen Hand. ¦ On the mother's neck: four fine scratches, as if from a very large hand."
     ]
-   }
+   },
+   "npcs": [
+    "marit"
+   ]
   },
   {
-   "t": "Spuren im Gras ¦ Tracks in the Grass",
+   "t": "Der Weg nach Hause ¦ The way home",
    "read": [
     "Vier Lichtlängen bis zur Siedlung. Die Laterne flackert, das Öl reicht nicht mehr lange. ¦ Four lantern-lengths to the settlement. The lantern flickers, the oil won't last much longer.",
     "Hinter ihnen im hohen Gras bewegt sich etwas Weißes, lautlos, immer gleich weit entfernt. ¦ Behind them in the tall grass something white is moving, silent, always the same distance away."
    ],
    "gm": [
+    "Die Karte zeigt den Weg. Deck die Orte auf, sobald die Gruppe sie erreicht, und geh auf die Siedlung erst am Ende des Akts. ¦ The map shows the way. Reveal places once the group reaches them, and only step onto the settlement at the end of the act.",
     "Ab jetzt wissen die Spieler, dass sie verfolgt werden. Mach es spürbar, zeig den Löwen aber nie ganz. ¦ From now on the players know they are being followed. Make it felt, but never show the lion fully.",
     "Zwei bis drei Entscheidungen je nach Weg und dem, was in der Senke geschah. Danach einmal auf das Wegereignis würfeln. ¦ Two to three decisions depending on the path and on what happened in the hollow. Then roll once on the road event."
    ],
@@ -587,11 +646,11 @@
      ]
     },
     {
-     "q": "Die Spuren verlieren sich im hohen Gras. Schickt die Gruppe jemanden voraus? ¦ The tracks vanish in the tall grass. Does the group send someone ahead?",
+     "q": "Ihr wisst nicht mehr, wo der Verfolger ist. Schickt die Gruppe jemanden voraus? ¦ You no longer know where the pursuer is. Does the group send someone ahead?",
      "opts": [
       {
        "l": "Jemand läuft voraus ¦ Someone runs ahead",
-       "e": "Die Gruppe wählt, wer geht. Allein im Gras hört man Dinge, die man nicht hören will. ¦ The group picks who goes. Alone in the grass you hear things you don't want to hear.",
+       "e": "Die Gruppe wählt, wer geht. Allein da draußen hört man Dinge, die man nicht hören will. ¦ The group picks who goes. Alone out there you hear things you don't want to hear.",
        "fx": [
         [
          "?",
@@ -661,236 +720,369 @@
      "Das Kind weint. Erst als Brann in der Nähe ist, wird es still. ¦ The child cries. Only when Brann comes near does it go quiet.",
      "Wenn Oskar zurückbleibt, bleibt auch das Rascheln im Gras stehen. ¦ When Oskar falls behind, the rustling in the grass stops too."
     ]
+   },
+   "map": {
+    "w": 100,
+    "h": 60,
+    "bg": "route",
+    "nodes": [
+     {
+      "id": "senke",
+      "n": "Die Senke ¦ The hollow",
+      "x": 8,
+      "y": 30,
+      "start": true,
+      "link": [
+       "gras",
+       "steine",
+       "fluss"
+      ],
+      "t": "Hier hat alles angefangen. ¦ This is where it all began."
+     },
+     {
+      "id": "gras",
+      "n": "Hohes Gras ¦ Tall grass",
+      "x": 35,
+      "y": 12,
+      "link": [
+       "huegel"
+      ],
+      "t": "Mannshohes Gras, die Spitzen weiß vor Frost. Man sieht nicht weiter als eine Armlänge. ¦ Grass as tall as a man, the tips white with frost. You can't see further than an arm's length."
+     },
+     {
+      "id": "steine",
+      "n": "Die Steingesichter ¦ The stone faces",
+      "x": 35,
+      "y": 30,
+      "link": [
+       "huegel"
+      ],
+      "t": "Die Gesichter schauen alle in dieselbe Richtung: zur Siedlung. ¦ The faces all look the same way: towards the settlement."
+     },
+     {
+      "id": "fluss",
+      "n": "Das Flussbett ¦ The riverbed",
+      "x": 35,
+      "y": 48,
+      "link": [
+       "huegel"
+      ],
+      "t": "Gefrorenes Wasser, und darunter treibt etwas Weißes. ¦ Frozen water, and something white drifts beneath."
+     },
+     {
+      "id": "huegel",
+      "n": "Der letzte Hügel ¦ The last hill",
+      "x": 66,
+      "y": 30,
+      "link": [
+       "siedlung"
+      ],
+      "t": "Von hier sieht man die Palisade. Kein Licht brennt dahinter. ¦ From here you can see the palisade. No light burns behind it."
+     },
+     {
+      "id": "siedlung",
+      "n": "Die Siedlung ¦ The settlement",
+      "x": 92,
+      "y": 30,
+      "big": true,
+      "t": "Das Tor steht offen. ¦ The gate stands open."
+     }
+    ]
    }
   },
   {
-   "t": "Die letzte Lichtlänge ¦ The Last Lantern-Length",
+   "t": "Die leere Siedlung ¦ The empty settlement",
+   "npcs": [
+    "marit"
+   ],
    "read": [
-    "Sie können die Siedlung schon sehen, ein winziger Lichtpunkt am Horizont. Zwischen ihnen und dem Licht liegt eine offene Ebene. ¦ They can already see the settlement, a tiny point of light on the horizon. Between them and the light lies an open plain.",
-    "Der Löwe weiß das auch. Hier wird er kommen. ¦ The lion knows it too. This is where it will come."
+    "Die Palisade steht noch. Das Tor hängt offen in den Angeln. Kein Feuer brennt, keine Stimme ruft. ¦ The palisade still stands. The gate hangs open on its hinges. No fire burns, no voice calls.",
+    "Dann, irgendwo zwischen den Hütten: ein Schreien, hoch und dünn, wie ein Kind. Dann Stille. Dann wieder. ¦ Then, somewhere between the huts: a scream, high and thin, like a child. Then silence. Then again."
    ],
    "gm": [
-    "Das ist die letzte Rast vor dem Showdown. Was sie hier tun, hängt davon ab, was vorher geschah. Manche Antworten gibt es nur nach bestimmten Entscheidungen. ¦ This is the last rest before the showdown. What they can do here depends on what happened before. Some answers only exist after certain decisions.",
-    "Wenn jemand mag, sagt eine Figur ein paar Worte an die Gruppe. Lies danach die Wahl vor. ¦ If someone wants to, a character says a few words to the group. Then read out the choice."
+    "Das ist der Hauptakt vor dem Showdown. Die Gruppe erkundet die Siedlung auf der Karte, in beliebiger Reihenfolge. Jeder Ort kostet 1 Glut; manche Orte bringen Öl oder Talg zurück. ¦ This is the main act before the showdown. The group explores the settlement on the map, in any order. Every place costs 1 glow; some places bring back oil or tallow.",
+    "Was passiert ist: Vor zwei Nächten kam die Löwin der Spur ihres Jungen bis hierher nach. Die Siedler sind mit dem großen Feuer auf einem anderen Weg zu den Steingesichtern geflohen. Wer nicht laufen konnte, blieb. Die Schreie macht die Löwin selbst: Sie ahmt ein Kind nach. ¦ What happened: two nights ago the lioness followed her cub's trail all the way here. The settlers fled with the great fire to the stone faces by another path. Whoever couldn't walk stayed behind. The lioness makes the screams herself: she imitates a child.",
+    "Würfel bei jedem neuen Ort einmal auf die Tabelle unten. Sinkt die Glut auf 1, ist die Löwin da: sofort weiter zu Akt IV, egal wo die Gruppe gerade ist. Die Gruppe kann auch früher freiwillig zum Dorfplatz gehen und warten. ¦ Roll once on the table below for each new place. When the glow drops to 1, the lioness is here: go straight to Act IV, wherever the group is. The group can also go to the square earlier and wait."
    ],
+   "alarm": {
+    "trk": "glut",
+    "at": 1,
+    "t": "Die Schreie sind jetzt direkt hinter der nächsten Hütte. Die Löwin ist da: Geht sofort zu Akt IV. ¦ The screams are right behind the next hut now. The lioness is here: go straight to Act IV."
+   },
+   "roll": {
+    "n": "Beim Betreten eines Ortes (W10) ¦ When entering a place (d10)",
+    "rows": [
+     [
+      "1–2",
+      "Gestolpert: Ein Survivor deiner Wahl bekommt 1 Bleeding Token für den Showdown. ¦ Stumbled: a survivor of your choice gains 1 bleeding token for the showdown."
+     ],
+     [
+      "3–4",
+      "Eine Leiche im Schnee, halb zugedeckt. Alle +1 Insanity. ¦ A body in the snow, half covered. All +1 insanity."
+     ],
+     [
+      "5–8",
+      "Nur der Wind und das Schreien in der Ferne. ¦ Only the wind and the screaming in the distance."
+     ],
+     [
+      "9–10",
+      "Ein vergessenes Bündel Talg: Laternenglut +1. ¦ A forgotten bundle of tallow: lantern glow +1."
+     ]
+    ]
+   },
+   "map": {
+    "w": 100,
+    "h": 70,
+    "bg": "village",
+    "nodes": [
+     {
+      "id": "tor",
+      "n": "Das Tor ¦ The gate",
+      "x": 50,
+      "y": 66,
+      "start": true,
+      "link": [
+       "platz",
+       "vorrat",
+       "palisade"
+      ],
+      "t": "Davor im Schnee: Spuren von vielen Füßen, alle führen hinaus, Richtung Steingesichter. ¦ In the snow in front of it: tracks of many feet, all leading out, towards the stone faces."
+     },
+     {
+      "id": "platz",
+      "n": "Der Dorfplatz ¦ The square",
+      "x": 50,
+      "y": 38,
+      "big": true,
+      "link": [
+       "heiler",
+       "jaeger",
+       "laterne",
+       "mutterhaus",
+       "aeltester",
+       "brunnen",
+       "kinderhaus",
+       "knochen"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Das große Feuer ist aus, die Asche noch lauwarm. Um die Feuerstelle liegen Decken, als wären alle mitten im Schlaf aufgesprungen. ¦ The great fire is out, the ash still lukewarm. Blankets lie around the hearth, as if everyone had leapt up in their sleep.",
+      "gm": "Hier findet der Showdown statt. ¦ The showdown takes place here."
+     },
+     {
+      "id": "heiler",
+      "n": "Das Heilerhaus ¦ The healer's house",
+      "x": 33,
+      "y": 15,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Kräuterbündel hängen von der Decke. Auf dem Tisch liegt jemand unter einem Laken. ¦ Bundles of herbs hang from the ceiling. Someone lies on the table under a sheet."
+     },
+     {
+      "id": "jaeger",
+      "n": "Die Jägerhütte ¦ The hunters' hut",
+      "x": 15,
+      "y": 46,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Die meisten Bögen sind mitgenommen. Auf dem Boden führt eine Blutspur zur Tür hinaus. ¦ Most of the bows are gone. On the floor a trail of blood leads out of the door."
+     },
+     {
+      "id": "knochen",
+      "n": "Die Knochenschnitzerei ¦ The bone carver's",
+      "x": 30,
+      "y": 58,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Halbfertige Werkzeuge, Knochenmehl, eine Schürze am Haken. Hier riecht es nach der Siedlung, wie sie war. ¦ Half-finished tools, bone dust, an apron on a hook. It smells of the settlement as it used to be."
+     },
+     {
+      "id": "laterne",
+      "n": "Das Laternenhaus ¦ The lantern house",
+      "x": 50,
+      "y": 9,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Hier lagert das Öl der Siedlung. Die meisten Krüge sind zerbrochen, der Boden ist glitschig. ¦ The settlement's oil is kept here. Most jugs are broken, the floor is slick."
+     },
+     {
+      "id": "mutterhaus",
+      "n": "Das Haus der Mutter ¦ The mother's house",
+      "x": 78,
+      "y": 14,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Neben dem Bett steht eine Wiege, frisch geschnitzt, das Holz noch hell. Auf dem Tisch liegt ein gefalteter Brief. ¦ Next to the bed stands a cradle, freshly carved, the wood still pale. A folded letter lies on the table."
+     },
+     {
+      "id": "aeltester",
+      "n": "Das Haus der Ältesten ¦ The elder's house",
+      "x": 84,
+      "y": 44,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ],
+       [
+        "all",
+        "ins",
+        1
+       ]
+      ],
+      "t": "Die Älteste ist nicht mitgegangen. Sie sitzt aufrecht im Stuhl, die Augen offen, eine erloschene Laterne auf den Knien. ¦ The elder didn't leave. She sits upright in her chair, eyes open, an extinguished lantern on her knees."
+     },
+     {
+      "id": "brunnen",
+      "n": "Der Brunnen ¦ The well",
+      "x": 65,
+      "y": 51,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Der Eimer hängt tief im Schacht. Ganz unten bewegt sich etwas. ¦ The bucket hangs deep in the shaft. Something moves at the very bottom."
+     },
+     {
+      "id": "kinderhaus",
+      "n": "Das Kinderhaus ¦ The children's house",
+      "x": 64,
+      "y": 26,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ],
+       [
+        "all",
+        "ins",
+        1
+       ]
+      ],
+      "t": "Kleine Betten, umgeworfen. Spielzeug aus Knochen im Schnee vor der Tür. Hier ist das Schreien am lautesten, und plötzlich ist es still. ¦ Small beds, knocked over. Bone toys in the snow outside the door. The screaming is loudest here, and suddenly it stops."
+     },
+     {
+      "id": "vorrat",
+      "n": "Die Vorratshütte ¦ The storehouse",
+      "x": 73,
+      "y": 63,
+      "link": [
+       "platz"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Getrocknetes Fleisch, Talg, ein Sack Nüsse. Die Tür wurde von außen aufgedrückt, nicht von innen. ¦ Dried meat, tallow, a sack of nuts. The door was pushed in from outside, not from inside."
+     },
+     {
+      "id": "palisade",
+      "n": "Die Lücke in der Palisade ¦ The gap in the palisade",
+      "x": 14,
+      "y": 27,
+      "link": [
+       "jaeger"
+      ],
+      "fx": [
+       [
+        "trk",
+        "glut",
+        -1
+       ]
+      ],
+      "t": "Die Pfähle sind nach innen gebogen. Etwas Großes ist hier hereingekommen. ¦ The stakes are bent inwards. Something big came in here."
+     }
+    ]
+   },
+   "gmx": {
+    "wenn": [
+     [
+      "Die Spieler wollen die Siedlung verlassen und zu den Steingesichtern ¦ The players want to leave and go to the stone faces",
+      "Die Löwin folgt ihnen. Der Showdown findet dann im Freien statt, ohne Hütten als Terrain, und die Glut sinkt sofort um 1. ¦ The lioness follows. The showdown then happens in the open, without huts as terrain, and the glow drops by 1 at once."
+     ],
+     [
+      "Jemand will allein einen Ort erkunden ¦ Someone wants to explore a place alone",
+      "Erlaube es: Der Ort kostet keine Glut, aber auf der Tabelle zählt eine 1–4 als „gestolpert“. ¦ Allow it: the place costs no glow, but on the table a 1–4 counts as “stumbled”."
+     ]
+    ],
+    "dial": {
+     "leichter": [
+      "Lass das Laternenhaus 1 Glut mehr bringen. ¦ Let the lantern house bring 1 more glow."
+     ],
+     "haerter": [
+      "Ab dem dritten Ort hören sie das Schreien hinter sich: Jeder weitere Ort kostet 2 Glut. ¦ From the third place on they hear the screaming behind them: every further place costs 2 glow."
+     ]
+    },
+    "desc": [
+     "Fußspuren im Schnee, die plötzlich aufhören. ¦ Footprints in the snow that suddenly stop.",
+     "Eine Tür schlägt im Wind, immer im selben Takt. ¦ A door bangs in the wind, always in the same rhythm.",
+     "Das Kind wird still, wann immer das Schreien beginnt. ¦ The child goes quiet whenever the screaming starts.",
+     "Marit bleibt vor dem Haus ihrer Schwester stehen und berührt die Tür. ¦ Marit stops in front of her sister's house and touches the door."
+    ]
+   },
    "choices": [
-    {
-     "q": "Wie bereiten sie sich vor? ¦ How do they prepare?",
-     "opts": [
-      {
-       "l": "Eine Falle stellen ¦ Set a trap",
-       "e": "Ein Dolch wird als Pflock geopfert. Wer ihn hergibt, baut die Falle. ¦ A dagger is sacrificed as a stake. Whoever gives it up builds the trap.",
-       "fx": [
-        [
-         "?",
-         "-gear",
-         "Bone Dagger"
-        ],
-        [
-         "mod",
-         "Vor Runde 1 würfelt, wer die Falle gebaut hat, W10: Bei 7+ startet der Löwe knocked down. ¦ Before round 1, whoever built the trap rolls d10: on 7+ the lion starts knocked down."
-        ]
-       ],
-       "id": "falle"
-      },
-      {
-       "l": "Einen Speer aus Stein schlagen ¦ Knap a spear from stone",
-       "e": "Einer von ihnen bekommt eine richtige Waffe. ¦ One of them gets a proper weapon.",
-       "fx": [
-        [
-         "?",
-         "+gear",
-         "Steinsplitter-Speer"
-        ]
-       ],
-       "id": "speer"
-      },
-      {
-       "l": "Schlafen ¦ Sleep",
-       "e": "Alle ruhen, die Laterne brennt weiter. ¦ Everyone rests, the lantern keeps burning.",
-       "fx": [
-        [
-         "all",
-         "surv",
-         1
-        ],
-        [
-         "trk",
-         "glut",
-         -1
-        ]
-       ],
-       "id": "schlafen"
-      },
-      {
-       "id": "koeder2",
-       "when": [
-        "kalb:koeder"
-       ],
-       "l": "Die Reste des Kalbs auslegen ¦ Lay out the calf's remains",
-       "e": "Er hat schon einmal gefressen. Vielleicht lässt er sich ein zweites Mal aufhalten. ¦ It has fed once already. Maybe it can be delayed a second time.",
-       "fx": [
-        [
-         "mod",
-         "Der Löwe beginnt den Showdown 2 Felder weiter entfernt. ¦ The lion starts the showdown 2 spaces further away."
-        ]
-       ]
-      }
-     ],
-     "id": "vorbereitung"
-    },
-    {
-     "q": "Vor dem Aufbruch: Was sagen sie einander? ¦ Before setting out: what do they tell each other?",
-     "opts": [
-      {
-       "l": "Mut machen ¦ Give them courage",
-       "e": "„Wir bringen es nach Hause. Alle.“ ¦ “We bring it home. All of us.”",
-       "fx": [
-        [
-         "all",
-         "cou",
-         1
-        ]
-       ],
-       "id": "mut"
-      },
-      {
-       "l": "Die Wahrheit sagen ¦ Tell the truth",
-       "e": "„Nicht alle von uns kommen an.“ Einen von ihnen trifft das besonders. ¦ “Not all of us will make it.” It hits one of them especially hard.",
-       "fx": [
-        [
-         "all",
-         "und",
-         1
-        ],
-        [
-         "?",
-         "+dis",
-         "Monster Panic"
-        ]
-       ],
-       "id": "wahrheit"
-      },
-      {
-       "l": "Schweigen und die Laterne hüten ¦ Stay silent and guard the lantern",
-       "e": "Ilse, die Hüterin der Laterne, lässt das Feuer nicht aus den Augen. ¦ Ilse, keeper of the lantern, never takes her eyes off the fire.",
-       "fx": [
-        [
-         "Ilse",
-         "+ab",
-         "Feuerwache"
-        ]
-       ],
-       "id": "schweigen"
-      },
-      {
-       "id": "mutter",
-       "when": [
-        "mutter:begraben"
-       ],
-       "l": "Von der Mutter erzählen ¦ Talk about the mother",
-       "e": "Jemand erzählt, wer sie war. Brann hört zu und sagt kein Wort. ¦ Someone tells who she was. Brann listens and says nothing.",
-       "fx": [
-        [
-         "all",
-         "und",
-         1
-        ],
-        [
-         "?",
-         "surv",
-         1
-        ]
-       ]
-      },
-      {
-       "id": "schuld",
-       "when": [
-        "weinen:weiter"
-       ],
-       "l": "Über das zurückgelassene Kind reden ¦ Talk about the child they left",
-       "e": "Niemand sagt es laut, aber alle wollen es zurück. ¦ Nobody says it out loud, but they all want it back.",
-       "fx": [
-        [
-         "all",
-         "ins",
-         1
-        ],
-        [
-         "all",
-         "cou",
-         1
-        ],
-        [
-         "mod",
-         "Wer das Bündel im Showdown aufhebt, bekommt zusätzlich +1 Survival. ¦ Whoever picks up the bundle in the showdown also gains +1 survival."
-        ]
-       ]
-      }
-     ],
-     "id": "worte"
-    },
-    {
-     "q": "Die Rast ist kurz. Wofür nutzen sie sie? ¦ The rest is short. What do they use it for?",
-     "opts": [
-      {
-       "l": "Abrollen üben ¦ Practise rolling",
-       "e": "Hedda zeigt einem von ihnen, wie man fällt, ohne liegen zu bleiben. ¦ Hedda shows one of them how to fall without staying down.",
-       "fx": [
-        [
-         "?",
-         "+fa",
-         "Tumble"
-        ]
-       ],
-       "id": "abrollen"
-      },
-      {
-       "l": "Wunden versorgen ¦ Tend wounds",
-       "e": "Hedda war Hebamme. Ihre Hände wissen, was zu tun ist. ¦ Hedda was a midwife. Her hands know what to do.",
-       "fx": [
-        [
-         "Hedda",
-         "+ab",
-         "Hebammenhände"
-        ]
-       ],
-       "id": "wunden"
-      },
-      {
-       "l": "Wache halten ¦ Keep watch",
-       "e": "Einer bleibt wach und sieht den Löwen als Erster. ¦ One stays awake and sees the lion first.",
-       "fx": [
-        [
-         "?",
-         "+ab",
-         "Wachsam"
-        ]
-       ],
-       "id": "wache"
-      },
-      {
-       "id": "fieber",
-       "when": [
-        "atem:nichts"
-       ],
-       "l": "Das Kind fiebert: Hedda kümmert sich darum ¦ The child has a fever: Hedda tends to it",
-       "e": "Sie hätten es früher wärmen sollen. Hedda gibt ihre ganze Rast dafür. ¦ They should have warmed it earlier. Hedda spends her whole rest on it.",
-       "fx": [
-        [
-         "Hedda",
-         "ins",
-         1
-        ],
-        [
-         "mod",
-         "Hedda hat das Fieber gesenkt: Ignoriere die Regel „Das Kind schreit bei W10 = 1 oder 2“. ¦ Hedda brought the fever down: ignore the rule “The Child Cries on d10 = 1 or 2”."
-        ]
-       ]
-      }
-     ],
-     "id": "rast"
-    },
     {
      "id": "bericht",
      "when": [
@@ -943,53 +1135,581 @@
        ]
       }
      ]
-    }
-   ],
-   "gmx": {
-    "wenn": [
-     [
-      "Die Spieler wollen bis zur Siedlung rennen ¦ The players want to run for the settlement",
-      "Sie schaffen die Hälfte. Der Showdown beginnt trotzdem, aber alle starten mit −1 Survival und der Löwe ist zuerst dran. ¦ They make it halfway. The showdown starts anyway, but everyone starts with −1 survival and the lion goes first."
+    },
+    {
+     "q": "Vor dem offenen Tor: Was sagen sie einander? ¦ In front of the open gate: what do they tell each other?",
+     "opts": [
+      {
+       "l": "Mut machen ¦ Give them courage",
+       "e": "„Wir bringen es nach Hause. Alle.“ ¦ “We bring it home. All of us.”",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ],
+       "id": "mut"
+      },
+      {
+       "l": "Die Wahrheit sagen ¦ Tell the truth",
+       "e": "„Nicht alle von uns kommen an.“ Einen von ihnen trifft das besonders. ¦ “Not all of us will make it.” It hits one of them especially hard.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "?",
+         "+dis",
+         "Monster Panic"
+        ]
+       ],
+       "id": "wahrheit"
+      },
+      {
+       "l": "Schweigen und die Laterne hüten ¦ Stay silent and guard the lantern",
+       "e": "Ilse, die Hüterin der Laterne, lässt das Feuer nicht aus den Augen. ¦ Ilse, keeper of the lantern, never takes her eyes off the fire.",
+       "fx": [
+        [
+         "Ilse",
+         "+ab",
+         "Feuerwache"
+        ]
+       ],
+       "id": "schweigen"
+      }
      ],
-     [
-      "Jemand will dem Löwen das Kind anbieten, um die anderen zu retten ¦ Someone wants to offer the child to the lion to save the others",
-      "Das ist eine echte Wahl. Wenn die Gruppe zustimmt, endet die Vignette ohne Showdown: Alle überleben, jeder bekommt Traumatized, und das Kind ist fort. ¦ That is a real choice. If the group agrees, the vignette ends without a showdown: everyone survives, everyone gains Traumatized, and the child is gone."
-     ],
-     [
-      "Ein Spieler spielt seine Figur besonders gut ¦ A player plays their character especially well",
-      "Gib ihm sein persönliches Ziel schon jetzt als erfüllt, wenn es zur Szene passt. ¦ Grant their personal goal as fulfilled now, if it fits the scene."
-     ]
-    ],
-    "dial": {
-     "leichter": [
-      "Jede Gruppe darf hier zwei Vorbereitungen wählen statt einer. ¦ The group may pick two preparations instead of one."
-     ],
-     "haerter": [
-      "Schlafen kostet −2 Glut statt −1. ¦ Sleep costs −2 glow instead of −1."
+     "id": "worte"
+    },
+    {
+     "id": "asche",
+     "loc": "platz",
+     "q": "In der Asche glimmt noch etwas. ¦ Something still glows in the ash.",
+     "opts": [
+      {
+       "id": "kohle",
+       "l": "Glut für die Laterne aufsammeln ¦ Gather embers for the lantern",
+       "e": "Ein paar glimmende Kohlen. Mehr ist nicht übrig. ¦ A few glowing coals. That's all that's left.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "decken",
+       "l": "Die Decken mitnehmen ¦ Take the blankets",
+       "e": "Warm. Und sie riechen nach den Menschen, die fort sind. ¦ Warm. And they smell of the people who are gone.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      }
      ]
     },
-    "desc": [
-     "Der Lichtpunkt der Siedlung flackert genauso wie ihre Laterne. ¦ The settlement's point of light flickers just like their lantern.",
-     "Niemand isst. Wer das Kind trägt, wiegt es leise. ¦ Nobody eats. Whoever carries the child rocks it quietly.",
-     "Im Licht der Laterne sieht man einen dunklen Fleck im linken Auge des Kindes. Niemand denkt sich etwas dabei. ¦ In the lantern light there is a dark fleck in the child's left eye. Nobody thinks anything of it."
-    ]
-   }
+    {
+     "id": "laken",
+     "loc": "heiler",
+     "q": "Was tun sie im Heilerhaus? ¦ What do they do in the healer's house?",
+     "opts": [
+      {
+       "id": "verband",
+       "l": "Verbände mitnehmen ¦ Take bandages",
+       "e": "Saubere Streifen, sorgfältig gerollt. ¦ Clean strips, carefully rolled.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Verbände"
+        ]
+       ]
+      },
+      {
+       "id": "anheben",
+       "l": "Das Laken anheben ¦ Lift the sheet",
+       "e": "Darunter liegt der alte Heiler. Seine Hände sind verbunden, als hätte er sich selbst noch verarzten wollen. ¦ Beneath lies the old healer. His hands are bandaged, as if he had tried to treat himself.",
+       "fx": [
+        [
+         "?",
+         "+dis",
+         "Hemophobia"
+        ],
+        [
+         "all",
+         "und",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "fieber",
+       "l": "Fiebersaft für das Kind ¦ Fever draught for the child",
+       "e": "Es hätte schon früher gewärmt werden müssen. Jetzt hilft der Saft. ¦ It should have been warmed earlier. Now the draught helps.",
+       "fx": [
+        [
+         "mod",
+         "Das Fieber ist gesenkt: Ignoriere die Regel „Das Kind schreit bei W10 = 1 oder 2“. ¦ The fever is down: ignore the rule “The Child Cries on d10 = 1 or 2”."
+        ]
+       ],
+       "when": [
+        "atem:nichts"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "jagd",
+     "loc": "jaeger",
+     "q": "Was nehmen sie aus der Jägerhütte? ¦ What do they take from the hunters' hut?",
+     "opts": [
+      {
+       "id": "bogen",
+       "l": "Den letzten Bogen ¦ The last bow",
+       "e": "Die Sehne ist neu. Jemand hat ihn für später aufgehoben. ¦ The string is new. Someone kept it for later.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Jagdbogen"
+        ]
+       ]
+      },
+      {
+       "id": "falle",
+       "l": "Eine Falle auf dem Platz aufstellen ¦ Set a trap on the square",
+       "e": "Das dauert, aber es könnte alles entscheiden. ¦ It takes time, but it might decide everything.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         -1
+        ],
+        [
+         "mod",
+         "Vor Runde 1 würfelt, wer die Falle gestellt hat, W10: Bei 7+ startet die Löwin knocked down. ¦ Before round 1, whoever set the trap rolls d10: on 7+ the lioness starts knocked down."
+        ]
+       ]
+      },
+      {
+       "id": "blut",
+       "l": "Der Blutspur folgen ¦ Follow the blood trail",
+       "e": "Sie führt zur Lücke in der Palisade. Jetzt wisst ihr, woher sie kommt. ¦ It leads to the gap in the palisade. Now you know where she comes from.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "mod",
+         "Ihr kennt ihren Weg: Die Survivors wählen ihre Startfelder selbst. ¦ You know her path: the survivors choose their own starting spaces."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "schnitzer",
+     "loc": "knochen",
+     "q": "Was nehmen sie aus der Schnitzerei? ¦ What do they take from the carver's?",
+     "opts": [
+      {
+       "id": "speer",
+       "l": "Einen Speer zusammenbinden ¦ Bind a spear together",
+       "e": "Ein Steinsplitter, ein Schaft, Sehne. Hält für eine Jagd. ¦ A stone shard, a shaft, sinew. It'll last one hunt.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Steinsplitter-Speer"
+        ]
+       ]
+      },
+      {
+       "id": "dolch",
+       "l": "Ein fertiges Messer ¦ A finished knife",
+       "e": "Klein, scharf, noch nie benutzt. ¦ Small, sharp, never used.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Bone Dagger"
+        ]
+       ]
+      },
+      {
+       "id": "fell",
+       "l": "Das alte Fell vom Haken ¦ The old pelt from the hook",
+       "e": "Steif und riecht, aber es hält. ¦ Stiff and smelly, but it holds.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Altes Fell"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "oel",
+     "loc": "laterne",
+     "q": "Was tun sie im Laternenhaus? ¦ What do they do in the lantern house?",
+     "opts": [
+      {
+       "id": "fuellen",
+       "l": "Die Laterne auffüllen ¦ Refill the lantern",
+       "e": "Das Licht wird hell und ruhig, zum ersten Mal seit Tagen. ¦ The light grows bright and steady, for the first time in days.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         3
+        ]
+       ]
+      },
+      {
+       "id": "krug",
+       "l": "Einen Krug für später mitnehmen ¦ Take a jug for later",
+       "e": "Schwer, aber voll. ¦ Heavy, but full.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Ölkrug"
+        ]
+       ]
+      },
+      {
+       "id": "fass",
+       "l": "Ganz nach hinten, zum vollen Fass ¦ All the way back, to the full barrel",
+       "e": "Jemand rutscht auf dem Öl aus und schlägt hart auf die Scherben. Aber das Fass ist voll. ¦ Someone slips on the oil and lands hard on the shards. But the barrel is full.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         5
+        ],
+        [
+         "?",
+         "ins",
+         1
+        ],
+        [
+         "mod",
+         "Wer im Laternenhaus gestürzt ist, startet den Showdown mit 1 Bleeding Token. ¦ Whoever fell in the lantern house starts the showdown with 1 bleeding token."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "brief",
+     "loc": "mutterhaus",
+     "q": "Was machen sie mit dem Brief? ¦ What do they do with the letter?",
+     "opts": [
+      {
+       "id": "lesen",
+       "l": "Den Brief lesen ¦ Read the letter",
+       "e": "„Ich muss es ihm sagen, bevor das Kind kommt. Er wird es an den Augen sehen.“ Kein Name. ¦ “I have to tell him before the child comes. He will see it in the eyes.” No name.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "brann",
+       "l": "Den Brief ungelesen Brann geben ¦ Give the letter to Brann unread",
+       "e": "Brann steckt ihn ein, ohne ihn aufzumachen. Er weiß nicht, warum er ihm gehören sollte. ¦ Brann puts it away without opening it. He doesn't know why it should be his.",
+       "fx": [
+        [
+         "Brann",
+         "+gear",
+         "Brief der Mutter"
+        ]
+       ]
+      },
+      {
+       "id": "marit",
+       "l": "Marit nimmt ihn an sich ¦ Marit takes it",
+       "e": "Sie liest ihn, sieht Brann an und steckt ihn ein. Danach ist sie noch stiller. ¦ She reads it, looks at Brann and puts it away. Afterwards she is even quieter.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ],
+       "when": [
+        "marit:mit|stuetzen"
+       ]
+      },
+      {
+       "id": "erzaehlen",
+       "l": "Von der Mutter erzählen ¦ Talk about the mother",
+       "e": "In ihrem Haus fällt es leichter. Jemand erzählt, wer sie war. ¦ It's easier in her house. Someone tells who she was.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "?",
+         "surv",
+         1
+        ]
+       ],
+       "when": [
+        "mutter:begraben"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chronik",
+     "loc": "aeltester",
+     "q": "Auf dem Tisch der Ältesten liegen Kerbhölzer, die Chronik der Siedlung. ¦ On the elder's table lie tally sticks, the chronicle of the settlement.",
+     "opts": [
+      {
+       "id": "kerben",
+       "l": "Die letzten Kerben lesen ¦ Read the last notches",
+       "e": "Vor zwei Nächten: „Weißes Tier am Tor. Es sucht etwas. Wir gehen zu den Steinen.“ ¦ Two nights ago: “White beast at the gate. It is looking for something. We go to the stones.”",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "laterne",
+       "l": "Ihre Laterne nehmen ¦ Take her lantern",
+       "e": "Es fühlt sich an wie Diebstahl. Aber sie braucht sie nicht mehr. ¦ It feels like theft. But she doesn't need it any more.",
+       "fx": [
+        [
+         "?",
+         "+gear",
+         "Laterne der Ältesten"
+        ]
+       ]
+      },
+      {
+       "id": "augen",
+       "l": "Ihr die Augen schließen ¦ Close her eyes",
+       "e": "Ein kleiner Moment Würde in all dem. ¦ A small moment of dignity in all of this.",
+       "fx": [
+        [
+         "all",
+         "cou",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "eimer",
+     "loc": "brunnen",
+     "q": "Was tun sie am Brunnen? ¦ What do they do at the well?",
+     "opts": [
+      {
+       "id": "hoch",
+       "l": "Den Eimer hochziehen ¦ Pull up the bucket",
+       "e": "Ein Junge, halb erfroren, hat sich darin versteckt. Er sagt nur: „Sie macht die Stimmen nach.“ ¦ A boy, half frozen, hid inside. He only says: “She copies the voices.”",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "mod",
+         "Ihr wisst, dass die Schreie eine Falle sind: In Runde 1 wird nicht auf Witterung gewürfelt. ¦ You know the screams are a trap: no Scent roll in round 1."
+        ]
+       ]
+      },
+      {
+       "id": "rufen",
+       "l": "Hinunterrufen ¦ Call down",
+       "e": "Eine Kinderstimme antwortet, genau eure Worte, nur etwas zu spät. ¦ A child's voice answers, exactly your words, just a little too late.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "weiter",
+       "l": "Weitergehen ¦ Walk on",
+       "e": "Was auch immer da unten ist, es bleibt da unten. ¦ Whatever is down there stays down there.",
+       "fx": []
+      }
+     ]
+    },
+    {
+     "id": "kinder",
+     "loc": "kinderhaus",
+     "q": "Was tun sie im Kinderhaus? ¦ What do they do in the children's house?",
+     "opts": [
+      {
+       "id": "nachsehen",
+       "l": "Nachsehen, woher das Schreien kam ¦ Look where the screaming came from",
+       "e": "Hinter dem Haus: Tatzenabdrücke, frisch. Sie war gerade noch hier. ¦ Behind the house: paw prints, fresh. She was here a moment ago.",
+       "fx": [
+        [
+         "all",
+         "und",
+         1
+        ],
+        [
+         "mod",
+         "Die Löwin weiß jetzt, wo ihr seid: Sie beginnt den Showdown 2 Felder näher. ¦ The lioness knows where you are now: she starts the showdown 2 spaces closer."
+        ]
+       ]
+      },
+      {
+       "id": "raus",
+       "l": "Sofort raus hier ¦ Get out at once",
+       "e": "Niemand dreht sich um. ¦ Nobody turns around.",
+       "fx": []
+      },
+      {
+       "id": "schuld",
+       "l": "Über das zurückgelassene Kind reden ¦ Talk about the child they left behind",
+       "e": "Zwischen den leeren Betten sagt es endlich jemand laut. ¦ Among the empty beds someone finally says it out loud.",
+       "fx": [
+        [
+         "all",
+         "ins",
+         1
+        ],
+        [
+         "all",
+         "cou",
+         1
+        ],
+        [
+         "mod",
+         "Wer das Bündel im Showdown aufhebt, bekommt zusätzlich +1 Survival. ¦ Whoever picks up the bundle in the showdown also gains +1 survival."
+        ]
+       ],
+       "when": [
+        "weinen:weiter"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "vorraete",
+     "loc": "vorrat",
+     "q": "Was nehmen sie aus der Vorratshütte? ¦ What do they take from the storehouse?",
+     "opts": [
+      {
+       "id": "essen",
+       "l": "Essen, alle zusammen ¦ Eat, all together",
+       "e": "Zum ersten Mal seit der Senke sitzen sie zusammen. ¦ For the first time since the hollow they sit together.",
+       "fx": [
+        [
+         "all",
+         "surv",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "talg",
+       "l": "Talg für die Laterne ¦ Tallow for the lantern",
+       "e": "Es riecht, aber es brennt. ¦ It smells, but it burns.",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         2
+        ]
+       ]
+      },
+      {
+       "id": "koeder",
+       "l": "Die Reste des Kalbs als Köder auslegen ¦ Lay out the calf's remains as bait",
+       "e": "Sie hat schon einmal gefressen. Vielleicht lässt sie sich ein zweites Mal aufhalten. ¦ She has fed once already. Maybe she can be delayed a second time.",
+       "fx": [
+        [
+         "mod",
+         "Die Löwin beginnt den Showdown 2 Felder weiter entfernt. ¦ The lioness starts the showdown 2 spaces further away."
+        ]
+       ],
+       "when": [
+        "kalb:koeder"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "luecke",
+     "loc": "palisade",
+     "q": "Was tun sie an der Lücke? ¦ What do they do at the gap?",
+     "opts": [
+      {
+       "id": "verstellen",
+       "l": "Die Lücke mit Brettern verstellen ¦ Block the gap with planks",
+       "e": "Es hält sie nicht auf, aber es lenkt sie. ¦ It won't stop her, but it steers her.",
+       "fx": [
+        [
+         "mod",
+         "Die Spielleitung wählt eine Board-Kante, über die die Löwin im Showdown nicht kommen kann. ¦ The game master picks a board edge the lioness can't come in from during the showdown."
+        ]
+       ]
+      },
+      {
+       "id": "schauen",
+       "l": "Hinausschauen ¦ Look out",
+       "e": "Draußen im Schnee sitzt sie. Weiß, ruhig, und sie schaut genau dich an. ¦ Out in the snow she sits. White, calm, and she is looking right at you.",
+       "fx": [
+        [
+         "?",
+         "+dis",
+         "Monster Panic"
+        ],
+        [
+         "mod",
+         "Wer hinausgeschaut hat, bestimmt den Startplatz der Löwin. ¦ Whoever looked out decides where the lioness starts."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "t": "Der Löwe ¦ The Lion",
    "show": true,
    "final": true,
    "read": [
-    "Dann bleibt es stehen. Das Gras teilt sich. Der Löwe hat lange genug gewartet. ¦ Then it stops. The grass parts. The lion has waited long enough.",
+    "Dann hört das Schreien auf. Zwischen den Hütten tritt etwas Weißes auf den Platz. Die Löwin hat lange genug gewartet. ¦ Then the screaming stops. Between the huts something white steps onto the square. The lioness has waited long enough.",
     "Ilse stellt die Laterne auf den Boden. „Hinter mich. Alle.“ ¦ Ilse sets the lantern on the ground. “Behind me. All of you.”"
    ],
    "gm": [
-    "Board aufbauen: Laterne in die Mitte, die Survivors auf Felder daneben, der Löwe 6 Felder entfernt auf einem Tall-Grass-Feld. Dazu 2 weitere Tall-Grass-Felder und 1 Giant Stone Face, wo du willst. Danach alle Showdown-Regeln aus Akt I–III anwenden (Liste rechts). ¦ Set up the board: lantern in the middle, survivors on spaces next to it, the lion 6 spaces away on a tall grass space. Add 2 more tall grass spaces and 1 giant stone face wherever you like. Then apply all showdown rules from Acts I–III (list on the right).",
+    "Board aufbauen: der Dorfplatz. Die Laterne steht in der Mitte, wo das große Feuer war; 3–4 Hütten als Terrain an den Rändern. Die Survivors stehen neben der Laterne, die Löwin 6 Felder entfernt (oder wo die Showdown-Regeln es sagen). Danach alle Showdown-Regeln aus Akt I–III anwenden (Liste rechts). ¦ Set up the board: the square. The lantern stands in the middle where the great fire was; 3–4 huts as terrain at the edges. The survivors stand next to the lantern, the lioness 6 spaces away (or where the showdown rules say). Then apply all showdown rules from Acts I–III (list on the right).",
     "Gear, Fighting Arts und Disorders aus den Entscheidungen gelten. Sie stehen auf der Charaktere-Ansicht und sollten auf den Bögen eingetragen sein. ¦ Gear, fighting arts and disorders from the decisions apply. They are in the Characters view and should be written on the sheets.",
     "Witterung: Ist der Bündelträger in Reichweite, W10 würfeln; bei 1–4 (1–7, wenn das Kind schreit) wird er zum Ziel. Liegt das Bündel am Boden, zielt Witterung immer darauf. ¦ Scent: if the bundle carrier is in range, roll d10; on 1–4 (1–7 if the child is crying) they become the target. If the bundle lies on the ground, Scent always targets it.",
     "Das Bündel: Der Träger kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben an einen Nachbarn kostet die Movement-Aktion, Aufheben eine Activation. ¦ The bundle: the carrier can't use two-handed weapons and gains no speed bonuses. Handing it to a neighbour costs the movement action, picking it up an activation.",
     "Verloren, wenn der Löwe auf dem liegenden Bündel endet oder der Träger mit dem Bündel stirbt. ¦ Lost if the lion ends its move on the dropped bundle or the carrier dies holding the bundle.",
-    "Gelüftete Geheimnisse gelten jetzt: Hat Oskar gestanden, zielt Witterung bei 1–3 immer auf ihn. Vor dem Ende kurz fragen, ob noch jemand etwas sagen will. ¦ Revealed secrets apply now: if Oskar confessed, Scent always targets him on 1–3. Before the end, briefly ask whether anyone still wants to say something."
+    "Gelüftete Geheimnisse gelten jetzt: Hat Oskar gestanden, zielt Witterung bei 1–3 immer auf ihn. Vor dem Ende kurz fragen, ob noch jemand etwas sagen will. ¦ Revealed secrets apply now: if Oskar confessed, Scent always targets him on 1–3. Before the end, briefly ask whether anyone still wants to say something.",
+    "Finsternis bei Glut 0: Survivors −1 Accuracy, die Löwin +1 Accuracy und +1 Movement. Glut schüren hebt sie wieder auf. Großer Sieg nur mit Glut 1 oder mehr am Ende. ¦ Darkness at glow 0: survivors −1 accuracy, the lioness +1 accuracy and +1 movement. Stoking the glow lifts it again. Great victory only with glow 1 or more at the end."
    ],
    "events": [
     {
@@ -1000,9 +1720,9 @@
     },
     {
      "tr": "3. Wunde am Löwen ¦ 3rd wound on the lion",
-     "n": "Rückzug ins Gras ¦ Retreat into the Grass",
-     "r": "Der Löwe brüllt, dreht ab und verschwindet im hohen Gras. ¦ The lion roars, turns away and disappears into the tall grass.",
-     "x": "Der Löwe bewegt sich mit voller Movement zum nächsten Tall Grass (ohne Tall Grass: zur Board-Kante). Nächste Attacke +1 Accuracy. ¦ The lion moves its full movement to the nearest tall grass (no tall grass: to the board edge). Next attack +1 accuracy."
+     "n": "Rückzug zwischen die Hütten ¦ Retreat between the huts",
+     "r": "Die Löwin brüllt, dreht ab und verschwindet zwischen den Hütten. ¦ The lioness roars, turns away and disappears between the huts.",
+     "x": "Die Löwin bewegt sich mit voller Movement hinter die nächste Hütte (ohne Hütten: zur Board-Kante). Nächste Attacke +1 Accuracy. ¦ The lioness moves its full movement behind the nearest hut (without huts: to the board edge). Next attack +1 accuracy."
     },
     {
      "tr": "Start der Survivor Phase: W10 = 1 ¦ Start of survivor phase: d10 = 1",
@@ -1124,24 +1844,6 @@
     {
      "out": "win",
      "when": [
-      "!rev:Hedda",
-      "alive:Hedda",
-      "alive:Brann"
-     ],
-     "t": "Hedda sieht das Auge des Kindes und dann Brann. Das Versprechen muss sie jetzt nicht mehr halten. Was sie bei der Geburt gewählt hat, erzählt sie trotzdem niemandem. ¦ Hedda looks at the child's eye and then at Brann. She no longer has to keep the promise. What she chose at the birth, she still tells no one."
-    },
-    {
-     "out": "win",
-     "when": [
-      "!rev:Hedda",
-      "alive:Hedda",
-      "dead:Brann"
-     ],
-     "t": "Hedda sieht das Auge des Kindes und weiß, dass sie es niemandem mehr sagen muss. Der, den es betrifft, liegt draußen im Gras. ¦ Hedda looks at the child's eye and knows she no longer needs to tell anyone. The one it concerns lies out in the grass."
-    },
-    {
-     "out": "win",
-     "when": [
       "alive:Brann"
      ],
      "t": "Jetzt weiß Brann, was die Mutter ihm in der Nacht vor der Geburt sagen wollte. Er wird sich nie verzeihen, dass er sie weggeschickt hat. ¦ Now Brann knows what the mother wanted to tell him the night before the birth. He will never forgive himself for sending her away."
@@ -1164,14 +1866,6 @@
     {
      "out": "lose",
      "when": [
-      "!rev:Hedda",
-      "alive:Hedda"
-     ],
-     "t": "Erst Tage später sagt Hedda, was sie seit der Geburt wusste: Es war Branns Kind. ¦ Only days later does Hedda say what she has known since the birth: it was Brann's child."
-    },
-    {
-     "out": "lose",
-     "when": [
       "!rev:Ilse",
       "alive:Ilse"
      ],
@@ -1183,6 +1877,73 @@
       "alive:Brann"
      ],
      "t": "Brann geht jede Nacht an den Rand des Lichts und horcht ins Gras. Manchmal glaubt er, ein Kind zu hören. ¦ Every night Brann goes to the edge of the light and listens to the grass. Sometimes he thinks he hears a child."
+    },
+    {
+     "out": "win",
+     "when": [
+      "marit:mit|stuetzen"
+     ],
+     "t": "Marit sieht das Auge des Kindes, dann Brann, und nickt. Jetzt darf sie es sagen: Ihre Schwester wollte es ihm in jener Nacht erzählen. ¦ Marit looks at the child's eye, then at Brann, and nods. Now she may say it: her sister wanted to tell him that night."
+    },
+    {
+     "out": "any",
+     "when": [
+      "marit:bleiben"
+     ],
+     "t": "Im Frühjahr finden sie Marit bei den Steingesichtern, neben ihrer Schwester. In ihrer Hand ein Holzstück, darauf geritzt ein Name: Brann. ¦ In spring they find Marit by the stone faces, next to her sister. In her hand a piece of wood with a name carved into it: Brann."
+    },
+    {
+     "out": "lose",
+     "when": [
+      "marit:mit|stuetzen"
+     ],
+     "t": "Erst Tage später sagt Marit, was ihre Schwester ihr anvertraut hatte: Es war Branns Kind. ¦ Only days later does Marit say what her sister had confided in her: it was Brann's child."
+    },
+    {
+     "out": "win",
+     "when": [
+      "!rev:Hedda",
+      "alive:Hedda"
+     ],
+     "t": "Hedda kann dem Kind nicht in die Augen sehen. Sie weiß, wer in jener Nacht hätte wachen sollen. ¦ Hedda can't look the child in the eye. She knows who should have kept watch that night."
+    },
+    {
+     "out": "win",
+     "when": [
+      "rev:Hedda",
+      "alive:Hedda"
+     ],
+     "t": "Seit Hedda gestanden hat, wacht sie jede Nacht beim Kind. Niemand hat sie darum gebeten. ¦ Since Hedda confessed, she keeps watch over the child every night. Nobody asked her to."
+    },
+    {
+     "out": "win",
+     "when": [
+      "eimer:hoch"
+     ],
+     "t": "Der Junge aus dem Brunnen führt sie zu den Steingesichtern, wo die anderen warten. Er erzählt jedem, dass die Löwin Stimmen nachmacht. Niemand glaubt ihm, bis sie es selbst hören. ¦ The boy from the well leads them to the stone faces where the others wait. He tells everyone that the lioness copies voices. Nobody believes him until they hear it themselves."
+    },
+    {
+     "out": "lose",
+     "when": [
+      "eimer:hoch"
+     ],
+     "t": "Nur der Junge aus dem Brunnen kommt bei den Steingesichtern an. Er erzählt, dass die Löwin mit einer Kinderstimme gerufen hat und dass jemand geantwortet hat. ¦ Only the boy from the well reaches the stone faces. He tells them that the lioness called with a child's voice, and that someone answered."
+    },
+    {
+     "out": "win",
+     "when": [
+      "brief:brann",
+      "alive:Brann"
+     ],
+     "t": "Erst zu Hause öffnet Brann den Brief. Er liest ihn nicht zu Ende. ¦ Only at home does Brann open the letter. He doesn't read it to the end."
+    },
+    {
+     "out": "lose",
+     "when": [
+      "!rev:Hedda",
+      "alive:Hedda"
+     ],
+     "t": "Hedda erzählt nie, dass sie in jener Nacht geschlafen hat. Aber sie schläft auch nie wieder ganz. ¦ Hedda never tells that she slept that night. But she never fully sleeps again either."
     }
    ]
   }
@@ -1286,7 +2047,7 @@
    "special": [
     "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
    ],
-   "secret": "Bei der Geburt musstest du wählen, Mutter oder Kind, und du hast das Kind gewählt, ohne zu fragen. Im linken Auge des Kindes hast du einen dunklen Fleck gesehen, den du kennst: Es ist Branns Kind. Die Mutter hat dich mit ihrem letzten Atem gebeten, es niemandem zu sagen. Brichst du das Versprechen vor dem Ende, bekommt Brann +1 Courage und du +1 Insanity. ¦ At the birth you had to choose, mother or child, and you chose the child without asking. In the child's left eye you saw a dark fleck you know: it is Brann's child. With her last breath the mother begged you to tell no one. If you break the promise before the end, Brann gains +1 courage and you gain +1 insanity."
+   "secret": "Du solltest in der Nacht bei der Mutter wachen. Du bist eingeschlafen. Als du aufgewacht bist, war sie fort, und das Kind lag allein im Fell. Gestehst du es der Gruppe, bekommen alle +1 Understanding und du +1 Insanity. ¦ You were supposed to keep watch over the mother that night. You fell asleep. When you woke, she was gone and the child lay alone in the fur. If you confess to the group, everyone gains +1 understanding and you gain +1 insanity."
   },
   {
    "n": "Oskar",
@@ -1323,5 +2084,15 @@
  ],
  "tips": {
   "Das Bündel": "Wer das Bündel trägt, kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben an einen Nachbarn kostet die Movement-Aktion. Aufheben: daneben stehen und eine Activation ausgeben. ¦ Whoever carries the bundle can't use two-handed weapons and gains no speed bonuses. Handing it to a neighbour costs the movement action. Picking it up: stand next to it and spend an activation."
- }
+ },
+ "npcs": [
+  {
+   "id": "marit",
+   "n": "Marit",
+   "role": "Schwester der Mutter ¦ The mother's sister",
+   "desc": "Alt, mit einem steifen Bein. Sie ist nur mitgekommen, weil ihre Schwester darauf bestanden hat. Die Spielleitung spielt sie. ¦ Old, with a stiff leg. She only came because her sister insisted. The game master plays her.",
+   "voice": "Spricht leise, und lieber mit dem Kind als mit den anderen. ¦ Speaks quietly, and would rather talk to the child than to the others.",
+   "secret": "Ihre Schwester hat ihr alles erzählt: Das Kind ist Branns. Marit hat versprochen, nichts zu sagen, bis Brann es selbst sieht. ¦ Her sister told her everything: the child is Brann's. Marit promised to say nothing until Brann sees it for himself."
+  }
+ ]
 }

@@ -53,3 +53,10 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - Epiloge: `epi: [{out: win|lose|big|any, when: [...], t}]` im Finalakt; Bedingungen zusätzlich `rev:Name`, `dead:Name`, `alive:Name` (mit `!`).
 - Fang im Schnee: Geheimnisse für alle vier Figuren (Ilse sah die Spuren, Brann schickte die Mutter weg, Hedda kennt den Vater, Oskar erschlug das Junge), Löwin als Mutter, Epiloge je nach Geheimnissen/Toten/Entscheidungen.
 - Oberfläche beider Werkzeuge: Szenario-Auswahlfeld (KDM), mitlaufende Aktleiste mit Zurück/Weiter, Sprungknöpfe am Handy, Impressum/Datenschutz in der Fußzeile.
+
+## Dezember 2026 (5)
+- KDM-Werkzeug: Karten mit Nebel pro Akt (`map`: nodes mit x/y, link, start, big, t, gm, fx). Die Spielleitung deckt Orte auf und markiert Besuche; ein Besuch wendet die `fx` an (z. B. Glut −1). Entscheidungen mit `loc` erscheinen erst, wenn der Ort besucht ist. Aufgedeckte Orte und Besuche gehen in `campaigns.progress.maps` und erscheinen bei den Mitgliedern unter „Was bisher geschah“ samt „Erkundet“-Liste.
+- Nichtspielerfiguren (`npcs` auf Szenario-Ebene, `act.npcs` pro Akt) mit Geheimnis; Karte auch in der Charakteransicht.
+- Tracker-Feld `empty` (Hinweis, wenn der Tracker leer ist) und Akt-Feld `alarm {trk, at, t}` (Banner bei Schwelle).
+- Fang im Schnee überarbeitet: Marit (Schwester der Mutter, NSC, kennt die Vaterschaft); die Löwin hat die Mutter in der Nacht geholt; Heddas Geheimnis ist jetzt die verschlafene Wache. Akt II mit dunkler Wegkarte, Akt III „Die leere Siedlung“ mit 12 Orten, Ereignistabelle und Alarm bei Glut ≤ 1. Glut = Zeit (max 8).
+- Prüfskript zieht Stichproben jetzt ohne Speicherexplosion.
