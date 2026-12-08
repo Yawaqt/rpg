@@ -67,6 +67,19 @@ details.secret summary{cursor:pointer;font-family:Cinzel,serif;font-weight:600;c
 .actpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:6px 0 14px;border:1px solid var(--line);background:#090807}
 .maphead .mapshow{margin-left:auto;min-height:34px;padding:4px 12px;border-radius:8px;font-size:13px}.maphead .mapshow[aria-pressed=true]{background:#e0a24a;color:#1a1410;border-color:#e0a24a}.picwrap{position:relative}.picwrap .picbtn{position:absolute;right:10px;bottom:22px;min-height:34px;padding:4px 12px;background:rgba(9,8,7,.78);color:#efe7d6;border:1px solid #d8cfbd55;border-radius:8px;font-size:13px}.picwrap .picbtn[aria-pressed=true]{background:#e0a24a;color:#1a1410;border-color:#e0a24a}
 .endcard{margin:18px 0 6px;border:1.5px solid var(--glow);border-radius:12px;padding:14px 16px;background:rgba(224,162,74,.07)}.endcard h3{margin:0 0 6px}
+
+@media (min-width:1000px){#sheet{position:sticky;top:64px;max-height:calc(100vh - 76px);overflow:auto;scrollbar-width:thin;padding-right:2px}}
+.actpic{max-height:300px}
+.choice.done{padding:10px 14px;opacity:.92}
+.choice.done h3{font-size:16px;margin:0 0 6px}
+.donerow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.donel{font-weight:600;color:var(--glow)}
+.donerow .fxs{display:flex;flex-wrap:wrap;gap:4px}
+.donerow .btn{margin-left:auto;min-height:32px;padding:2px 12px;font-size:13px}
+details.gmnotes{margin:14px 0 4px;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+details.gmnotes>summary{cursor:pointer;font-family:Cinzel,serif;font-weight:700;color:var(--glow);letter-spacing:.04em;padding:4px 0;list-style:revert}
+details.gmnotes>summary small{color:var(--mute);font-family:inherit;font-weight:400}
+details.gmnotes ul.gm{margin-top:6px}
 .mn{cursor:pointer}
 .mn circle{fill:var(--stone2);stroke:var(--mute);stroke-width:.4}
 .mn text{font:600 2.6px Inter,sans-serif;fill:var(--mute);pointer-events:none}
@@ -298,7 +311,7 @@ textarea{min-height:90px;resize:vertical}
 {
 /*DATA*/
 const T={
-de:{gm:"Spielleitung",ch:"Charaktere",endV:"Vignette beenden",endNeedOut:"Erst Sieg oder Niederlage wählen",endedH:"Die Vignette ist beendet",bigWinT:"Großer Sieg",endDead:"Gefallen",endNoDead:"Niemand ist gefallen",endHint:"Die Lage ist gespeichert. Über „Neu beginnen“ oben startest du eine neue Runde.",endCampHint:"Die Spieler sehen das Ende jetzt im Mitgliederbereich. Dort trägst du auch ein, welches Ende erreicht wurde, damit es in allen Profilen steht.",endToCamp:"Zur Kampagne",endReopen:"Doch weiterspielen",lEnded:"Vignette beendet",lReopen:"Vignette wieder geöffnet",picShow:"Den Spielern zeigen",picOn:"Wird gezeigt · ausblenden",picLog:"Bild den Spielern gezeigt",picOff:"Bild für die Spieler ausgeblendet",mapH:"Karte",mapKick:"Tippe auf einen Ort. Verborgene Orte siehst nur du (gestrichelt). Aufgedeckte Orte sehen auch die Spieler im Mitgliederbereich.",mapReveal:"Aufdecken",mapHide:"Verbergen",mapVisit:"Hierher gehen",mapUnvisit:"Besuch zurücknehmen",mapVisited:"besucht",mapHidden:"verborgen",mapCost:"Kostet",mapGm:"Für dich",npcH:"Nichtspielerfigur",npcSecret:"Was nur du weißt",secret:"Geheimnis",secretWhen:"Wann",secretFx:"Was es bewirkt",secretHint:"Nur für diese Figur, steht auf ihrem eigenen Bogen.",revealed:"Geheimnis gelüftet",epiH:"Was danach geschah",scenario:"Vignette",actOf:(i,n)=>`Akt ${i} von ${n}`,jump:"Springen zu",jAct:"Akt",legal:"Impressum",foot:"Inoffizielles Fan-Szenario für Kingdom Death: Monster. Werte von Gear, Monstern und Red Witches stammen aus den Original-Karten und Regelheften. Der Spielstand bleibt in diesem Browser gespeichert.",
+de:{gm:"Spielleitung",ch:"Charaktere",endV:"Vignette beenden",endNeedOut:"Erst Sieg oder Niederlage wählen",endedH:"Die Vignette ist beendet",bigWinT:"Großer Sieg",endDead:"Gefallen",endNoDead:"Niemand ist gefallen",endHint:"Die Lage ist gespeichert. Über „Neu beginnen“ oben startest du eine neue Runde.",endCampHint:"Die Spieler sehen das Ende jetzt im Mitgliederbereich. Dort trägst du auch ein, welches Ende erreicht wurde, damit es in allen Profilen steht.",endToCamp:"Zur Kampagne",endReopen:"Doch weiterspielen",lEnded:"Vignette beendet",lReopen:"Vignette wieder geöffnet",chEdit:"Ändern",decH:"Entscheidungen",picShow:"Den Spielern zeigen",picOn:"Wird gezeigt · ausblenden",picLog:"Bild den Spielern gezeigt",picOff:"Bild für die Spieler ausgeblendet",mapH:"Karte",mapKick:"Tippe auf einen Ort. Verborgene Orte siehst nur du (gestrichelt). Aufgedeckte Orte sehen auch die Spieler im Mitgliederbereich.",mapReveal:"Aufdecken",mapHide:"Verbergen",mapVisit:"Hierher gehen",mapUnvisit:"Besuch zurücknehmen",mapVisited:"besucht",mapHidden:"verborgen",mapCost:"Kostet",mapGm:"Für dich",npcH:"Nichtspielerfigur",npcSecret:"Was nur du weißt",secret:"Geheimnis",secretWhen:"Wann",secretFx:"Was es bewirkt",secretHint:"Nur für diese Figur, steht auf ihrem eigenen Bogen.",revealed:"Geheimnis gelüftet",epiH:"Was danach geschah",scenario:"Vignette",actOf:(i,n)=>`Akt ${i} von ${n}`,jump:"Springen zu",jAct:"Akt",legal:"Impressum",foot:"Inoffizielles Fan-Szenario für Kingdom Death: Monster. Werte von Gear, Monstern und Red Witches stammen aus den Original-Karten und Regelheften. Der Spielstand bleibt in diesem Browser gespeichert.",
  choose:"Vignette wählen",act:"Akt",finalSd:"Finaler Showdown",sd:"Showdown",dec:"Entscheidungen",storyAct:n=>"Erzählakt mit "+n+" Entscheidungen",
  read:"Vorlesen",forGm:"Für die Spielleitung",gmx:"Spielleiter-Optionen",wenn:"Wenn die Spieler …",dials:"Stellschrauben während des Spiels",easier:"Wenn es zu schwer wird",harder:"Wenn es zu leicht wird",desc:"Beschreibungen zum Improvisieren",
  beforeSd:"Vor dem Showdown",carryH:"Zuerst: Übertrag aus dem letzten Showdown",carryP:"Tote bleiben tot, Severe Injuries und Insanity bleiben. Survival wird auf 2 gesetzt, Blutkreise, Fesseln und Bleeding werden entfernt. Danach die Entscheidungen treffen.",carryB:"Übertrag anwenden",
@@ -316,7 +329,7 @@ de:{gm:"Spielleitung",ch:"Charaktere",endV:"Vignette beenden",endNeedOut:"Erst S
  lLanOn:"Ilse trägt die Laterne",lLanOff:"Ilse stellt die Laterne ab",lThread:"Faden durchtrennt: Zeitspirale −1",lDust:n=>n+" zerfällt zu Staub",lDead:n=>n+" ist tot",lHold:n=>n+" trägt jetzt das Bündel",lDrop:n=>n+" legt das Bündel ab",reqSkip:(w,i)=>`Entfällt: ${w} hat ${i} nicht.`,reqOpt:(w,i)=>`Nur wenn ${w} ${i} hat`,
  lYoung:(n,f)=>n+" nimmt die Jugend an: Lebensjahre 0, Fighting Arts verloren"+(f?" (Versprechen: keine Spirale)":", Zeitspirale +1"),lRew:n=>n+" wird zurückgespult: Startfeld, knocked down, Survival 1, Lebensjahre −2, Zeitspirale +1",lEv:"Ereignis: ",lGoal:"Persönliches Ziel erfüllt: ",
  scentYes:l=>`Witterung greift (1–${l}): Der Bündelträger wird Ziel.`,scentNo:l=>`Witterung greift nicht (1–${l}): normales Ziel.`,die:"W",rolled:t=>"W"+t+" gewürfelt.",cry:"Das Kind schreit"},
-en:{gm:"Game master",endV:"End the vignette",endNeedOut:"Pick victory or defeat first",endedH:"The vignette is over",bigWinT:"Great victory",endDead:"Fallen",endNoDead:"Nobody fell",endHint:"Everything is saved. Use “Start over” at the top to begin a new round.",endCampHint:"The players now see the ending in the member area. Record the ending there too, so it appears in everyone's profile.",endToCamp:"Go to the campaign",endReopen:"Keep playing after all",lEnded:"Vignette ended",lReopen:"Vignette reopened",picShow:"Show to players",picOn:"Showing · hide",picLog:"Picture shown to players",picOff:"Picture hidden from players",mapH:"Map",mapKick:"Tap a place. Hidden places are only visible to you (dashed). Revealed places are also visible to players in the member area.",mapReveal:"Reveal",mapHide:"Hide",mapVisit:"Go here",mapUnvisit:"Undo visit",mapVisited:"visited",mapHidden:"hidden",mapCost:"Costs",mapGm:"For you",npcH:"Non-player character",npcSecret:"What only you know",secret:"Secret",secretWhen:"When",secretFx:"What it does",secretHint:"Only for this character, it's on their own sheet.",revealed:"Secret revealed",epiH:"What happened afterwards",scenario:"Vignette",actOf:(i,n)=>`Act ${i} of ${n}`,jump:"Jump to",jAct:"Act",legal:"Imprint",ch:"Characters",foot:"Unofficial fan scenario for Kingdom Death: Monster. Stats for gear, monsters and the Red Witches come from the original cards and rulebooks. Progress is saved in this browser.",
+en:{gm:"Game master",endV:"End the vignette",endNeedOut:"Pick victory or defeat first",endedH:"The vignette is over",bigWinT:"Great victory",endDead:"Fallen",endNoDead:"Nobody fell",endHint:"Everything is saved. Use “Start over” at the top to begin a new round.",endCampHint:"The players now see the ending in the member area. Record the ending there too, so it appears in everyone's profile.",endToCamp:"Go to the campaign",endReopen:"Keep playing after all",lEnded:"Vignette ended",lReopen:"Vignette reopened",chEdit:"Change",decH:"Decisions",picShow:"Show to players",picOn:"Showing · hide",picLog:"Picture shown to players",picOff:"Picture hidden from players",mapH:"Map",mapKick:"Tap a place. Hidden places are only visible to you (dashed). Revealed places are also visible to players in the member area.",mapReveal:"Reveal",mapHide:"Hide",mapVisit:"Go here",mapUnvisit:"Undo visit",mapVisited:"visited",mapHidden:"hidden",mapCost:"Costs",mapGm:"For you",npcH:"Non-player character",npcSecret:"What only you know",secret:"Secret",secretWhen:"When",secretFx:"What it does",secretHint:"Only for this character, it's on their own sheet.",revealed:"Secret revealed",epiH:"What happened afterwards",scenario:"Vignette",actOf:(i,n)=>`Act ${i} of ${n}`,jump:"Jump to",jAct:"Act",legal:"Imprint",ch:"Characters",foot:"Unofficial fan scenario for Kingdom Death: Monster. Stats for gear, monsters and the Red Witches come from the original cards and rulebooks. Progress is saved in this browser.",
  choose:"Choose vignette",act:"Act",finalSd:"Final showdown",sd:"Showdown",dec:"Decisions",storyAct:n=>"Story act with "+n+" decisions",
  read:"Read aloud",forGm:"For the game master",gmx:"Game master options",wenn:"If the players …",dials:"Adjusting during play",easier:"If it gets too hard",harder:"If it gets too easy",desc:"Descriptions to improvise with",
  beforeSd:"Before the showdown",carryH:"First: carry-over from the last showdown",carryP:"The dead stay dead, severe injuries and insanity remain. Survival is set to 2, blood circles, shackles and bleeding are removed. Then make the decisions.",carryB:"Apply carry-over",
@@ -427,7 +440,7 @@ const trailObs=new ResizeObserver(drawTrail);trailObs.observe(svg);
 
 const readBlock=l=>`<div class="read">${l.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
 function gmxBlock(){const g=AX().gmx[S().act],t=L();if(!g)return "";
-  let h=`<details class="gmx" open><summary>${t.gmx}</summary><div class="gmx-b">`;
+  let h=`<details class="gmx"><summary>${t.gmx}</summary><div class="gmx-b">`;
   if(g.wenn.length)h+=`<h4>${t.wenn}</h4><dl>${g.wenn.map(w=>`<dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd>`).join("")}</dl>`;
   if(g.dial.leichter.length||g.dial.haerter.length)h+=`<h4>${t.dials}</h4><div class="dials"><div><b>${t.easier}</b><ul>${g.dial.leichter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><b>${t.harder}</b><ul>${g.dial.haerter.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
   if(g.desc.length)h+=`<h4>${t.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
@@ -448,11 +461,15 @@ const OWN=()=>{const x=S();x.own=x.own||{};return x.own};
 const OWNT=()=>(lang==="de"?{own:"Etwas anderes …",ownE:"Die Gruppe hat eine eigene Idee. Keine festen Folgen.",ownH:"Was macht die Gruppe? Gib höchstens eine kleine passende Folge von Hand (z. B. +1 Survival oder −1 auf einen Tracker).",ownPh:"Kurz notieren …",lOwn:"Eigene Lösung"}:{own:"Something else…",ownE:"The group has its own idea. No fixed effects.",ownH:"What does the group do? Give at most one small fitting effect by hand (e.g. +1 survival or −1 on a tracker).",ownPh:"Note it briefly…",lOwn:"Own solution"});
 function pickRow(key,fx){const t=L(),s=S(),cur=PICK()[key];const need=fx.filter(f=>f[0]==="?"&&f[1]==="-gear").map(f=>f[2]);
   return `<div class="pickrow"><b>${t.pickQ}</b>${cur===undefined?` <span class="pickopen">${t.pickOpen}</span>`:""}<div class="chips">${DD().map((c,i)=>{const x=s.sv[i];const own=[...x.gear];fx.filter(f=>f[0]===c.n&&f[1]==="+gear").forEach(f=>{const j=own.indexOf(f[2]);if(j>=0)own.splice(j,1)});const ok=!x.dead&&(c.n===cur||need.every(g=>own.includes(g)));return `<button class="chip" data-pick="${key}" data-who="${esc(c.n)}" aria-pressed="${cur===c.n}" ${ok?"":"disabled"}>${esc(c.n)}</button>`}).join("")}</div></div>`}
+const EDIT=new Set();
 function choicesBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();let h="",VN=0;
   (a.choices||[]).forEach((c,ci)=>{const key=s.act+"-"+ci,cx=ax.choices[ci];
     if(c.loc||!whenOk(c.when))return;VN++;
     const sel=s.ch[key];
     if(!hasReq(c.req)){h+=`<div class="choice off"><h3><span class="cnum">${VN}.</span> ${esc(cx.q)}</h3><p class="kick">${esc(t.reqSkip(c.req[0],nm(c.req[1])))}</p></div>`;return}
+    {const own=OWN()[key];const done=EDIT.has(key)?false:(sel!==undefined&&(!hasQ(c.opts[sel].fx)||PICK()[key]!==undefined))||(own!==undefined&&own!=="");
+     if(done){const lab=sel!==undefined?cx.opts[sel].l:OWNT().own+(own?": "+own:"");const fx=sel!==undefined?c.opts[sel].fx:[];
+      h+=`<div class="choice done"><h3><span class="cnum">${VN}.</span> ${esc(cx.q)}</h3><div class="donerow"><span class="donel">✓ ${esc(lab)}</span>${fx.length?`<span class="fxs">${fx.map(f=>{const[c2,tx]=fxText(f);return `<span class="fx ${c2}">${esc(tx)}</span>`}).join("")}</span>`:""}<button class="btn sm" data-chedit="${key}">${t.chEdit}</button></div></div>`;return}}
     h+=`<div class="choice"><h3><span class="cnum">${VN}.</span> ${esc(cx.q)}</h3><div class="opts">${c.opts.map((o,oi)=>!whenOk(o.when)?"":`<button class="opt" data-ch="${key}" data-o="${oi}" aria-pressed="${sel===oi}" ${hasReq(o.req)?"":"disabled"}><b>${esc(cx.opts[oi].l)}</b>${o.req&&!hasReq(o.req)?`<span class="fl"><i>${esc(t.reqOpt(o.req[0],nm(o.req[1])))}</i></span>`:""}<span class="fl">${esc(cx.opts[oi].e)}</span>${o.fx.length?`<span class="fxs">${o.fx.map(f=>{const[c2,tx]=fxText(f);const tp=typeof f[2]==="string"?tipOf(f[2]):"";return `<span class="fx ${c2} ${tp?"tip":""}" ${tp?`data-tip="${esc(tp)}"`:""}>${esc(tx)}</span>`}).join("")}</span>`:""}</button>`).join("")}${sel!==undefined&&hasQ(c.opts[sel].fx)?pickRow(key,c.opts[sel].fx):""}<button class="opt own" data-own="${key}" aria-pressed="${OWN()[key]!==undefined}"><b>${esc(OWNT().own)}</b><span class="fl">${esc(OWNT().ownE)}</span></button></div>${OWN()[key]!==undefined?`<label class="ownl">${esc(OWNT().ownH)}<input type="text" data-ownt="${key}" value="${esc(OWN()[key])}" placeholder="${esc(OWNT().ownPh)}" maxlength="200"></label>`:""}</div>`});
   return h;}
 function act(){
@@ -460,14 +477,15 @@ function act(){
   let h=`<h2>${t.act} ${ROM[s.act]}: ${esc(ax.t)}</h2><p class="kick">${a.show?(a.final?t.finalSd:t.sd+" "+["","I","II"][s.act]):t.storyAct((a.choices||[]).filter(c=>!c.loc&&whenOk(c.when)).length)}</p>`;
   if(a.pic)h+=`<div class="picwrap"><img class="actpic" src="../assets/${a.pic}" alt="">${picBtn(a.pic)}</div>`;
   h+=`<span class="lbl">${t.read}</span>`+readBlock(ax.read);
-  h+=`<span class="lbl">${t.forGm}</span><ul class="gm">${ax.gm.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`;
+  {const k="kdm-gmo-"+cur+"-"+s.act;let open=true;try{open=localStorage.getItem(k)!=="0"}catch(e){}
+   h+=`<details class="gmnotes" data-gmo="${k}" ${open?"open":""}><summary>${t.forGm} <small>(${ax.gm.length})</small></summary><ul class="gm">${ax.gm.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></details>`;}
   h+=npcBlock()+mapBlock();
-  h+=gmxBlock();
   if(a.choices&&a.show)h+=`<div class="sdhead"><h3>${t.beforeSd}</h3></div>`;
   if(a.carry)h+=`<div class="choice"><h3>${t.carryH}</h3><p class="kick">${t.carryP}</p><button class="btn red" id="carry">${t.carryB}</button></div>`;
-  h+=choicesBlock();
+  {const cb=choicesBlock();if(cb)h+=`<span class="lbl" style="margin-top:22px">${t.decH}</span>`+cb;}
   if(a.roll){const r=s.roll&&s.roll[0]===s.act?s.roll[1]:null;
     h+=`<div class="choice"><h3>${esc(ax.roll.n)}</h3><table class="tbl">${ax.roll.rows.map(rw=>{const[lo,hi]=rw[0].split("–").map(Number);return `<tr class="${r&&r>=lo&&r<=hi?"hit":""}"><td>${rw[0]}</td><td>${esc(rw[1])}</td></tr>`}).join("")}</table><div class="roll"><button class="btn" id="wroll">${t.roll}</button>${r?`<span>${t.result}: <b>${r}</b></span>`:""}</div></div>`;}
+  h+=gmxBlock();
   if(a.final){
     h+=`<div class="sdhead"><h3>${t.outcome}</h3></div><div class="outc"><button class="btn ${s.out==="win"?"pri":""}" data-out="win">${t.win}</button><button class="btn ${s.out==="lose"?"pri":""}" data-out="lose">${t.lose}</button></div>`;
     if(s.out){h+=`<span class="lbl">${t.read}</span>`+readBlock(s.out==="win"?ax.win:ax.lose);
@@ -614,7 +632,8 @@ document.addEventListener("click",e=>{
   if(b.dataset.pick){const key=b.dataset.pick,who=b.dataset.who,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],oi=s.ch[key];if(oi===undefined||PICK()[key]===who)return;const fx=c.opts[oi].fx;
     if(PICK()[key]!==undefined)applyFx(rfx(fx,key,true),-1);PICK()[key]=who;applyFx(rfx(fx,key,true),1,[ai,ci,oi]);recomputeHolder();log(t.lPick(who,AX().acts[ai].choices[ci].q));render();return}
   if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(rfx(c.opts[old].fx,key),-1);delete s.ch[key];delete PICK()[key]}OWN()[key]="";recomputeHolder();log(t.lDec+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
-  if(b.dataset.ch){const key=b.dataset.ch,oi=+b.dataset.o,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];
+  if(b.dataset.chedit){EDIT.add(b.dataset.chedit);render();return}
+  if(b.dataset.ch){EDIT.delete(b.dataset.ch);const key=b.dataset.ch,oi=+b.dataset.o,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],old=s.ch[key];
     if(old===oi)return;delete OWN()[key];if(old!==undefined)applyFx(rfx(c.opts[old].fx,key),-1);delete PICK()[key];applyFx(rfx(c.opts[oi].fx,key),1,[ai,ci,oi]);s.ch[key]=oi;recomputeHolder();log(t.lDec+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l);render();return}
   if(b.id==="wroll"){const r=1+Math.floor(Math.random()*10);s.roll=[s.act,r];log(t.lRoad+r);render();return}
   if(b.id==="carry"){s.sv.forEach(x=>{if(!x.dead)x.surv=2});AD().trackers.forEach(x=>s.t[x.id]=x.start);log(t.lCarry);render();return}
@@ -646,6 +665,7 @@ document.addEventListener("click",e=>{
   if(b.id==="endv"){s.ended=s.ended?null:{at:Date.now()};log(s.ended?t.lEnded:t.lReopen);render();if(s.ended)setTimeout(()=>{const e=document.querySelector(".endcard");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},50);return}
   if(b.id==="reset"){if(!resetArm){resetArm=true;sheet();return}resetArm=false;all[cur]=fresh(cur);render();return}
 });
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.gmo){try{localStorage.setItem(d.dataset.gmo,d.open?"1":"0")}catch(_){}}},true);
 document.addEventListener("input",e=>{const s=S();if(e.target.dataset&&e.target.dataset.ownt!==undefined){OWN()[e.target.dataset.ownt]=e.target.value;save();return}if(e.target.id==="notes"){s.notes=e.target.value;save()}if(e.target.id==="endname"){s.name=e.target.value;save()}});
 render();
 }
