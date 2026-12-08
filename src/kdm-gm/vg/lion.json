@@ -9,13 +9,13 @@
    "min": 0,
    "max": 8,
    "start": 8,
-   "h": "Glut ist Zeit und Licht. Jede Glut, die ihr ausgebt, ist eine Stunde, in der die Löwin näher kommt. Öl und Talg bringen sie zurück. Bei 0 herrscht Finsternis (siehe Akt I und Showdown). ¦ Glow is time and light. Every glow you spend is an hour in which the lioness comes closer. Oil and tallow bring it back. At 0 there is darkness (see Act I and the showdown).",
-   "empty": "Finsternis: Die Laterne ist aus. Jeder weitere Glut-Verlust kostet stattdessen alle Survivors 1 Survival. Erreicht ihr so die Siedlung, kommt die Löwin sofort, und der Showdown beginnt in Finsternis, außer ihr entzündet die Laterne vorher neu (Ölkrug, Talg). ¦ Darkness: the lantern is out. Every further glow loss costs all survivors 1 survival instead. If you reach the settlement like this, the lioness comes at once and the showdown starts in darkness, unless you relight the lantern first (oil jug, tallow)."
+   "h": "Glut ist Zeit und Licht. Jeder hat eine Laterne, das Öl teilt ihr euch. Jede Glut, die ihr ausgebt, ist eine Stunde, in der die Löwin näher kommt. Öl und Talg bringen sie zurück. Bei 0 gehen alle Laternen aus: Finsternis (siehe Akt I und Showdown). ¦ Glow is time and light. Everyone has a lantern, the oil you share. Every glow you spend is an hour in which the lioness comes closer. Oil and tallow bring it back. At 0 all lanterns go out: darkness (see Act I and the showdown).",
+   "empty": "Finsternis: Alle Laternen sind aus. Jeder weitere Glut-Verlust kostet stattdessen alle Survivors 1 Survival. Erreicht ihr so die Siedlung, kommt die Löwin sofort, und der Showdown beginnt in Finsternis, außer ihr entzündet die Laternen vorher neu (Ölkrug, Talg). ¦ Darkness: all lanterns are out. Every further glow loss costs all survivors 1 survival instead. If you reach the settlement like this, the lioness comes at once and the showdown starts in darkness, unless you relight the lanterns first (oil jug, tallow)."
   }
  ],
  "items": {
   "Mutters Halskette ¦ Mother's Necklace": "Item. +1 Luck. Einmal pro Showdown darf der Träger einen Treffer ignorieren, solange er das Bündel trägt oder neben dem Bündelträger steht. ¦ Item. +1 luck. Once per showdown, the wearer may ignore one hit while carrying the bundle or standing next to its carrier.",
-  "Ölkrug ¦ Oil Jug": "Item. Einmal pro Showdown: Activation neben der Laterne ausgeben, Laternenglut +3 (höchstens 8). In den Akten I–III jederzeit: Glut +3, danach ist der Krug leer. ¦ Item. Once per showdown: spend an activation next to the lantern, lantern glow +3 (max 8). In Acts I–III at any time: glow +3, then the jug is empty.",
+  "Ölkrug ¦ Oil Jug": "Item. Einmal pro Showdown: Activation ausgeben, Laternenglut +3 (höchstens 8). In den Akten I–III jederzeit: Glut +3, danach ist der Krug leer. ¦ Item. Once per showdown: spend an activation, lantern glow +3 (max 8). In Acts I–III at any time: glow +3, then the jug is empty.",
   "Antilopenfell ¦ Antelope Hide": "Armor. +1 Armor an Body und Waist. ¦ Armor. +1 armor at body and waist.",
   "Knochenpfeife ¦ Bone Whistle": "Item. Einmal pro Showdown: Die nächste Witterung zielt auf den Pfeifer statt auf den Bündelträger. ¦ Item. Once per showdown: the next Scent targets the whistler instead of the bundle carrier.",
   "Steinsplitter-Speer ¦ Stone Shard Spear": "Waffe, Spear. Speed 2, Accuracy 7+, Strength 2. Bricht nach dem Showdown. ¦ Weapon, spear. Speed 2, accuracy 7+, strength 2. Breaks after the showdown.",
@@ -44,7 +44,7 @@
    ],
    "gm": [
     "Jede Figur hat ein dunkles Geheimnis. Es steht nur auf ihrem eigenen Zettel und hier unter „Charaktere“. Es auszusprechen hilft der Gruppe deutlich, kostet die Figur aber viel, und nur im richtigen Moment, der dabeisteht. Bis dahin gilt: kein Wort, keine Andeutung. Ist der Moment da, entscheidet der Spieler, ob seine Figur es laut sagt. Dann markierst du „Geheimnis gelüftet“, und beide Seiten werden sofort angewendet. Wer es vorher erwähnt oder andeutet, verliert den Vorteil für die Gruppe, nicht aber den eigenen Preis. ¦ Every character has a dark secret. It is only on their own slip and here under “Characters”. Saying it helps the group a lot but costs the character dearly, and only at the right moment, which is written next to it. Until then: not a word, no hints. When the moment comes, the player decides whether their character says it out loud. Then you mark “Secret revealed”, and both sides apply at once. Anyone who mentions or hints at it earlier loses the benefit for the group, but not their own price.",
-    "Glut und Finsternis. Die Laterne startet mit 8 Glut. In den Akten I–III ist Glut eure Zeit: Umwege, Rasten und jeder Ort in der Siedlung kosten sie. Fällt sie auf 0, herrscht Finsternis: Jeder weitere Glut-Verlust kostet alle Survivors 1 Survival, und in der Siedlung kommt die Löwin sofort. Im Showdown sinkt die Glut am Ende jeder Monster Phase um 1. Bei 0 sind die Survivors fast blind: −1 Accuracy, die Löwin +1 Accuracy und +1 Movement, und ein großer Sieg ist nicht mehr möglich. Wer eine Activation neben der Laterne ausgibt, schürt sie: Glut +2, die Finsternis endet. ¦ Glow and darkness. The lantern starts with 8 glow. In Acts I–III glow is your time: detours, rests and every place in the settlement cost it. If it drops to 0, there is darkness: every further glow loss costs all survivors 1 survival, and in the settlement the lioness comes at once. In the showdown the glow drops by 1 at the end of each Monster Phase. At 0 the survivors are nearly blind: −1 accuracy, the lioness +1 accuracy and +1 movement, and a great victory is no longer possible. Spending an activation next to the lantern stokes it: glow +2, the darkness ends.",
+    "Glut und Finsternis. Jeder trägt seine eigene Laterne, aber das Öl teilt sich die Gruppe: Die Laternenglut gilt für alle Laternen zusammen und startet bei 8. In den Akten I–III ist Glut eure Zeit: Umwege, Rasten und jeder Ort in der Siedlung kosten sie. Fällt sie auf 0, gehen alle Laternen aus, es herrscht Finsternis: Jeder weitere Glut-Verlust kostet alle Survivors 1 Survival, und in der Siedlung kommt die Löwin sofort. Im Showdown sinkt die Glut am Ende jeder Monster Phase um 1. Bei 0 sind die Survivors fast blind: −1 Accuracy, die Löwin +1 Accuracy und +1 Movement, und ein großer Sieg ist nicht mehr möglich. Laterne schüren: Jeder Survivor darf eine Activation ausgeben, Glut +2, die Finsternis endet. ¦ Glow and darkness. Everyone carries their own lantern, but the group shares the oil: the lantern glow counts for all lanterns together and starts at 8. In Acts I–III glow is your time: detours, rests and every place in the settlement cost it. If it drops to 0, all lanterns go out and there is darkness: every further glow loss costs all survivors 1 survival, and in the settlement the lioness comes at once. In the showdown the glow drops by 1 at the end of each Monster Phase. At 0 the survivors are nearly blind: −1 accuracy, the lioness +1 accuracy and +1 movement, and a great victory is no longer possible. Stoke a lantern: any survivor may spend an activation, glow +2, the darkness ends.",
     "Was nur du weißt: In der Nacht kam die Löwin der Spur ihres toten Jungen nach (Oskars Geheimnis). Sie hat die Mutter geholt und das Kind liegen lassen. Und: Das Kind ist Branns. Nur Marit weiß das. Brann ahnt es nicht. Streu die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein. ¦ What only you know: in the night the lioness followed the trail of her dead cub (Oskar's secret). She took the mother and left the child. And: the child is Brann's. Only Marit knows. Brann has no idea. Slip in the hints from the atmosphere lines casually.",
     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Verfolger kommt. Marit ist eine Nichtspielerfigur, du spielst sie. ¦ Don't set up the board yet. The players shouldn't know when the pursuer comes. Marit is a non-player character; you play her.",
     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann die Löwin kommt. ¦ Don't set up the board yet. The players should not know when the lioness will come.",
@@ -194,7 +194,7 @@
         ],
         [
          "mod",
-         "Solange Ilse Laterne und Bündel zugleich trägt, kann sie nicht angreifen. ¦ While Ilse carries both lantern and bundle, she can't attack."
+         "Solange Ilse das Bündel trägt, kann sie keine Two-handed-Waffe benutzen. ¦ While Ilse carries the bundle, she can't use two-handed weapons."
         ]
        ],
        "id": "ilse"
@@ -236,6 +236,10 @@
          "trk",
          "glut",
          -1
+        ],
+        [
+         "mod",
+         "Marit ist da: Stellt sie neben die Survivors, die Löwin beachtet sie nicht. Einmal pro Runde darf ein Survivor neben Marit seine Laterne schüren, ohne eine Activation auszugeben (Glut +1). Einmal im Showdown zieht Marit einen Survivor neben ihr zurück, der knocked down wäre: Er bleibt stehen. ¦ Marit is here: place her next to the survivors; the lioness ignores her. Once per round a survivor next to Marit may stoke their lantern without spending an activation (glow +1). Once in the showdown Marit pulls back a survivor next to her who would be knocked down: they stay standing."
         ]
        ]
       },
@@ -253,20 +257,18 @@
          "?",
          "und",
          1
+        ],
+        [
+         "mod",
+         "Marit ist da: Stellt sie neben die Survivors, die Löwin beachtet sie nicht. Einmal pro Runde darf ein Survivor neben Marit seine Laterne schüren, ohne eine Activation auszugeben (Glut +1). Einmal im Showdown zieht Marit einen Survivor neben ihr zurück, der knocked down wäre: Er bleibt stehen. ¦ Marit is here: place her next to the survivors; the lioness ignores her. Once per round a survivor next to Marit may stoke their lantern without spending an activation (glow +1). Once in the showdown Marit pulls back a survivor next to her who would be knocked down: they stay standing."
         ]
        ]
       },
       {
        "id": "bleiben",
        "l": "Sie bleibt bei ihrer Schwester ¦ She stays with her sister",
-       "e": "Niemand kann es ihr ausreden. Sie winkt ihnen nicht nach. ¦ Nobody can talk her out of it. She doesn't wave after them.",
-       "fx": [
-        [
-         "all",
-         "surv",
-         -1
-        ]
-       ]
+       "e": "Niemand kann es ihr ausreden. Sie winkt ihnen nicht nach. Ob sie die Nacht übersteht, weiß keiner. ¦ Nobody can talk her out of it. She doesn't wave after them. Nobody knows whether she will survive the night.",
+       "fx": []
       }
      ]
     },
@@ -347,7 +349,7 @@
         ],
         [
          "mod",
-         "Der Verfolger hat das Kind aus der Senke geholt. Zu Beginn des Showdowns liegt das Bündel an einer Board-Kante, 6 Felder von der Laterne. Witterung zielt immer darauf. Wer es aufhebt, bekommt +1 Courage. ¦ The pursuer took the child from the hollow. At the start of the showdown the bundle lies at a board edge, 6 spaces from the lantern. Scent always targets it. Whoever picks it up gains +1 courage."
+         "Der Verfolger hat das Kind aus der Senke geholt. Zu Beginn des Showdowns liegt das Bündel an einer Board-Kante, 6 Felder von den Survivors. Witterung zielt immer darauf. Wer es aufhebt, bekommt +1 Courage. ¦ The pursuer took the child from the hollow. At the start of the showdown the bundle lies at a board edge, 6 spaces from the survivors. Scent always targets it. Whoever picks it up gains +1 courage."
         ]
        ]
       },
@@ -435,7 +437,7 @@
      ],
      [
       "8–10",
-      "Ein umgestürzter Ölkrug: Laternenglut +1 (höchstens 6). ¦ A toppled oil jug: lantern glow +1 (max 6)."
+      "Ein umgestürzter Ölkrug: Laternenglut +1. ¦ A toppled oil jug: lantern glow +1."
      ]
     ]
    },
@@ -690,6 +692,47 @@
       }
      ],
      "id": "voraus"
+    },
+    {
+     "id": "ruf",
+     "when": [
+      "marit:bleiben"
+     ],
+     "q": "Weit hinter euch, aus Richtung der Senke, ruft jemand eure Namen. Es klingt wie Marit. Was tut die Gruppe? ¦ Far behind you, from the direction of the hollow, someone calls your names. It sounds like Marit. What does the group do?",
+     "opts": [
+      {
+       "id": "zurueck",
+       "l": "Zurückgehen und nachsehen ¦ Go back and look",
+       "e": "Ihr findet sie neben ihrer Schwester, kalt, mit denselben Kratzern am Hals. Wer hat dann gerufen? ¦ You find her next to her sister, cold, with the same scratches on her neck. Then who called?",
+       "fx": [
+        [
+         "trk",
+         "glut",
+         -2
+        ],
+        [
+         "all",
+         "surv",
+         -1
+        ],
+        [
+         "mod",
+         "Ihr wisst, dass Marit tot ist. In Runde 1 ruft die Löwin mit Marits Stimme: Alle Survivors verlieren 1 Survival, und wer am weitesten von ihr entfernt steht, geht 2 Felder auf sie zu. ¦ You know Marit is dead. In round 1 the lioness calls with Marit's voice: all survivors lose 1 survival, and whoever stands furthest from her moves 2 spaces towards her."
+        ]
+       ]
+      },
+      {
+       "id": "weiter",
+       "l": "Weitergehen, ohne sich umzudrehen ¦ Keep walking, without turning around",
+       "e": "Das Rufen wird leiser. Niemand spricht darüber, ob sie noch lebt. ¦ The calling grows fainter. Nobody talks about whether she is still alive.",
+       "fx": [
+        [
+         "mod",
+         "Marits Stimme: Zu Beginn von Runde 2 flüstert es aus der Dunkelheit. Würfle W10. 1–5: Es ist die Löwin, die sie nachahmt; der Survivor mit dem meisten Survival verliert 2 Survival. 6–10: Es ist Marit, irgendwo hinter den Hütten: „Sie ist links von euch.“ Alle Survivors +1 Evasion bis Rundenende. ¦ Marit's voice: at the start of round 2 a whisper comes out of the darkness. Roll d10. 1–5: it's the lioness imitating her; the survivor with the most survival loses 2 survival. 6–10: it's Marit, somewhere behind the huts: “She's to your left.” All survivors +1 evasion until the end of the round."
+        ]
+       ]
+      }
+     ]
     }
    ],
    "gmx": {
@@ -1186,7 +1229,7 @@
       },
       {
        "l": "Schweigen und die Laterne hüten ¦ Stay silent and guard the lantern",
-       "e": "Ilse, die Hüterin der Laterne, lässt das Feuer nicht aus den Augen. ¦ Ilse, keeper of the lantern, never takes her eyes off the fire.",
+       "e": "Ilse zählt die Laternen, immer wieder. Sie lässt die Glut nicht aus den Augen. ¦ Ilse counts the lanterns, again and again. She never takes her eyes off the glow.",
        "fx": [
         [
          "Ilse",
@@ -2084,10 +2127,10 @@
    "final": true,
    "read": [
     "Dann hört das Schreien auf. Zwischen den Hütten tritt etwas Weißes auf den Platz. Die Löwin hat lange genug gewartet. ¦ Then the screaming stops. Between the huts something white steps onto the square. The lioness has waited long enough.",
-    "Ilse stellt die Laterne auf den Boden. „Hinter mich. Alle.“ ¦ Ilse sets the lantern on the ground. “Behind me. All of you.”"
+    "Ilse stellt ihre Laterne auf den Boden. „Hinter mich. Alle.“ ¦ Ilse sets her lantern on the ground. “Behind me. All of you.”"
    ],
    "gm": [
-    "Board aufbauen: der Dorfplatz. Die Laterne steht in der Mitte, wo das große Feuer war. Terrain wie beim White Lion üblich; die Hütten sind nur Erzählung rund um das Board. Die Survivors stehen neben der Laterne, die Löwin 6 Felder entfernt (oder wo die Showdown-Regeln es sagen). Danach alle Showdown-Regeln aus Akt I–III anwenden (Liste rechts). ¦ Set up the board: the square. The lantern stands in the middle where the great fire was. Terrain as usual for the White Lion; the huts are only narration around the board. The survivors stand next to the lantern, the lioness 6 spaces away (or where the showdown rules say). Then apply all showdown rules from Acts I–III (list on the right).",
+    "Board aufbauen: der Dorfplatz. Die Survivors starten in der Mitte, wo das große Feuer war, jeder mit seiner Laterne. Terrain wie beim White Lion üblich; die Hütten sind nur Erzählung rund um das Board. Die Löwin steht 6 Felder entfernt (oder wo die Showdown-Regeln es sagen). Danach alle Showdown-Regeln aus Akt I–III anwenden (Liste rechts). ¦ Set up the board: the square. The survivors start in the middle where the great fire was, each with their own lantern. Terrain as usual for the White Lion; the huts are only narration around the board. The lioness stands 6 spaces away (or where the showdown rules say). Then apply all showdown rules from Acts I–III (list on the right).",
     "Gear, Fighting Arts und Disorders aus den Entscheidungen gelten. Sie stehen auf der Charaktere-Ansicht und sollten auf den Bögen eingetragen sein. ¦ Gear, fighting arts and disorders from the decisions apply. They are in the Characters view and should be written on the sheets.",
     "Witterung: Ist der Bündelträger in Reichweite, W10 würfeln; bei 1–4 (1–7, wenn das Kind schreit) wird er zum Ziel. Liegt das Bündel am Boden, zielt Witterung immer darauf. ¦ Scent: if the bundle carrier is in range, roll d10; on 1–4 (1–7 if the child is crying) they become the target. If the bundle lies on the ground, Scent always targets it.",
     "Das Bündel: Der Träger kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben an einen Nachbarn kostet die Movement-Aktion, Aufheben eine Activation. ¦ The bundle: the carrier can't use two-handed weapons and gains no speed bonuses. Handing it to a neighbour costs the movement action, picking it up an activation.",
@@ -2100,7 +2143,7 @@
      "tr": "Glut fällt zum ersten Mal auf 0 ¦ Glow drops to 0 for the first time",
      "n": "Augen im Dunkeln ¦ Eyes in the Dark",
      "r": "Das Licht erlischt. Nur noch zwei bernsteinfarbene Punkte, die näher kommen. ¦ The light goes out. Only two amber points, coming closer.",
-     "x": "Jeder Survivor −1 Survival. Wer danach 0 Survival hat, weicht sofort 1 Feld zur Laterne zurück. ¦ Every survivor −1 survival. Anyone at 0 survival afterwards immediately moves 1 space toward the lantern."
+     "x": "Jeder Survivor −1 Survival. Wer danach 0 Survival hat, weicht sofort 1 Feld von der Löwin zurück. ¦ Every survivor −1 survival. Anyone at 0 survival afterwards immediately backs away 1 space from the lioness."
     },
     {
      "tr": "3. Wunde am Löwen ¦ 3rd wound on the lioness",
@@ -2135,7 +2178,7 @@
    ],
    "lose": [
     "Die Löwin nimmt sich, wofür sie gekommen ist, und verschwindet ohne Eile zwischen den Hütten. ¦ The lioness takes what she came for and disappears between the huts without hurry.",
-    "Die Laterne brennt noch eine Weile weiter, für niemanden. ¦ The lantern burns on for a while, for no one.",
+    "Ihre Laternen brennen noch eine Weile weiter, für niemanden. ¦ Their lanterns burn on for a while, for no one.",
     "Im Frühjahr finden Jäger bei den Steingesichtern Spuren im Schlamm: große Tatzen, und daneben, ganz klein, die Füße eines Kindes. ¦ In spring, hunters find tracks in the mud by the stone faces: great paws, and beside them, very small, the feet of a child."
    ],
    "big": "Großer Sieg: Laternenglut mindestens 1 und kein Survivor tot. ¦ Great victory: lantern glow at least 1 and no survivor dead.",
@@ -2155,7 +2198,7 @@
       "Lass das Kind schreien, aber umgekehrt: Die Löwin zögert, verliert seine nächste Activation, und die Glut steigt um 1. ¦ Let the child cry, but the other way round: the lioness hesitates, loses its next activation, and the glow rises by 1."
      ],
      [
-      "Jemand wirft die Laterne als Waffe ¦ Someone throws the lantern as a weapon",
+      "Jemand wirft seine Laterne als Waffe ¦ Someone throws their lantern as a weapon",
       "Erlaubt: 1 automatischer Treffer mit Strength 3. Danach ist die Glut 0 und lässt sich nicht mehr schüren. ¦ Allowed: 1 automatic hit with strength 3. Afterwards the glow is 0 and can't be stoked anymore."
      ],
      [
@@ -2272,9 +2315,9 @@
     {
      "out": "any",
      "when": [
-      "marit:bleiben"
+      "ruf:weiter"
      ],
-     "t": "Im Frühjahr finden sie Marit bei den Steingesichtern, neben ihrer Schwester. In ihrer Hand ein Holzstück, darauf geritzt ein Name: Brann. ¦ In spring they find Marit by the stone faces, next to her sister. In her hand a piece of wood with a name carved into it: Brann."
+     "t": "Im Frühjahr finden sie Marit bei den Steingesichtern, neben ihrer Schwester. In ihrer Hand das Holzstück, fertig geritzt: Brann. Wie lange sie dort noch gelebt hat, weiß niemand. ¦ In spring they find Marit by the stone faces, next to her sister. In her hand the piece of wood, now fully carved: Brann. How long she lived there, nobody knows."
     },
     {
      "out": "lose",
@@ -2336,6 +2379,13 @@
       "alive:Brann"
      ],
      "t": "Brann bringt dem Kind mit dem gebrochenen Bein das erste Stück Fell. Er sagt nicht, warum. ¦ Brann brings the child with the broken leg the first piece of pelt. He doesn't say why."
+    },
+    {
+     "out": "any",
+     "when": [
+      "ruf:zurueck"
+     ],
+     "t": "Die beiden Schwestern werden zusammen begraben. Auf dem Weg nach Hause dreht sich jeder um, wenn der Wind wie eine Stimme klingt. ¦ The two sisters are buried together. On the way home everyone turns around whenever the wind sounds like a voice."
     }
    ],
    "pic": "maps/lion/showdown.jpg"
@@ -2347,7 +2397,7 @@
    "n": "Ilse",
    "role": "Anführerin der Gruppe ¦ Leader of the group",
    "bg": "Ilse führt die Jäger der Siedlung an. Als die Mutter darauf bestand, ihr Kind nach altem Brauch unter den Steingesichtern zur Welt zu bringen, hat Ilse die Gruppe hinausgeführt. Jetzt fühlt sie sich für jeden Tod verantwortlich, der noch kommt. ¦ Ilse leads the settlement's hunters. When the mother insisted on giving birth under the stone faces, as the old custom demands, Ilse led the group out. Now she feels responsible for every death still to come.",
-   "voice": "Knappe Befehle, nie ein Wort zu viel. Sie schaut ständig zur Laterne. ¦ Short orders, never a word too many. She keeps glancing at the lantern.",
+   "voice": "Knappe Befehle, nie ein Wort zu viel. Sie schaut ständig auf die Laternen der anderen. ¦ Short orders, never a word too many. She keeps glancing at the others' lanterns.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -2371,7 +2421,7 @@
     "Leader"
    ],
    "special": [
-    "Laterne tragen: Nur Ilse darf die Laterne aufheben. Trägt sie sie, sinkt die Glut um 2 pro Runde und sie kann keine Two-handed-Waffe benutzen. ¦ Carry the lantern: only Ilse may pick up the lantern. While she carries it, the glow drops by 2 per round and she can't use two-handed weapons.",
+    "Anführerin: Einmal pro Runde darf Ilse Encourage einsetzen, ohne Survival auszugeben. ¦ Leader of the hunt: once per round Ilse may use Encourage without spending survival.",
     "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
    ],
    "secret": "Am Abend nach der Geburt hast du die Mutter und Marit streiten gehört. Marit zischte: „Das Öl für die Geburt steht zu Hause unter der Wiege, und du schleppst uns hier raus.“ Die Mutter: „Ich sag es ihm, sobald es hell ist.“ In der Nacht hattest du Wache am Feuer. Du hast gesehen, wie die Mutter weinend aus dem Lichtkreis ging, und hast sie gehen lassen. Dann bist du eingenickt. ¦ On the evening after the birth you heard the mother and Marit arguing. Marit hissed: “The oil for the birth is at home under the cradle, and you drag us out here.” The mother: “I'll tell him as soon as it's light.” That night you kept watch by the fire. You saw the mother walk out of the circle of light, crying, and you let her go. Then you nodded off.",
@@ -2567,7 +2617,7 @@
    "id": "marit",
    "n": "Marit",
    "role": "Schwester der Mutter ¦ The mother's sister",
-   "desc": "Alt, mit einem steifen Bein. Sie ist nur mitgekommen, weil ihre Schwester darauf bestanden hat. Die Spielleitung spielt sie. ¦ Old, with a stiff leg. She only came because her sister insisted. The game master plays her.",
+   "desc": "Alt, mit einem steifen Bein. Sie ist nur mitgekommen, weil ihre Schwester darauf bestand. Die Spielleitung spielt sie. Ob sie die Gruppe begleitet, entscheidet sich in Akt I; kommt sie mit, ist sie im Showdown eine große Hilfe. ¦ Old, with a stiff leg. She only came because her sister insisted. The game master plays her. Whether she stays with the group is decided in Act I; if she comes along, she is a big help in the showdown.",
    "voice": "Spricht leise, und lieber mit dem Kind als mit den anderen. ¦ Speaks quietly, and would rather talk to the child than to the others.",
    "secret": "Ihre Schwester hat ihr alles erzählt: Das Kind ist Branns. Marit hat versprochen, nichts zu sagen, bis Brann es selbst sieht. ¦ Her sister told her everything: the child is Brann's. Marit promised to say nothing until Brann sees it for himself."
   }
