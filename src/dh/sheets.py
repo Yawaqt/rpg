@@ -22,8 +22,10 @@ h2{font:700 10.2pt Fraunces,serif;margin:0 0 .8mm;border-bottom:.8pt solid #1d1a
 .s p{margin:0 0 .8mm}ul{margin:0;padding-left:3.6mm}li{margin-bottom:.7mm}li b{font-weight:600}.n{color:#4a453c}
 .it{font:italic 9.6pt/1.35 'Crimson Text',serif}.goal{border:1.1pt solid #9a6b12;border-radius:2mm;padding:1.4mm 2mm}
 .lines div{border-bottom:.5pt solid #aaa;height:5.6mm}.foot{font-size:6.5pt;color:#777}.rule{background:#f3e6c7;border-radius:2mm;padding:1.4mm 2mm;font-size:7.8pt}"""
-def sheet(c,lg):
-    x=L[lg]['pcs'][c['n']];F=L[lg]['feat'];K=L[lg]['cards'];I=L[lg]['items'];N=L[lg].get('names',{});l=LBL[lg]
+def sheet(c,lg,tpl=False):
+    x=dict(L[lg]['pcs'][c['n']])
+    if tpl: x.update(bg='',look='',pron='',conn=x.get('connOwn',''))
+    F=L[lg]['feat'];K=L[lg]['cards'];I=L[lg]['items'];N=L[lg].get('names',{});l=LBL[lg]
     tr=''.join(f'<div class="t {"sp" if c["spell"]==k else ""}"><b>{v:+d}</b><span>{k}{" ✦" if c["spell"]==k else ""}</span></div>' for k,v in c['traits'].items())
     bx=lambda n,cls='',fill=0:'<div class="bxs">'+''.join(f'<span class="bx {cls} {"f" if i<fill else ""}"></span>' for i in range(n))+'</div>'
     hopeb='<div class="bxs">'+''.join(f'<span class="bx o {"f" if i<2 else ""}"></span>' for i in range(6))+'</div>'
@@ -37,15 +39,15 @@ def sheet(c,lg):
     <div class="s"><h2>{l["f"]}</h2><ul>{"".join(f'<li><b>{f}.</b> <span class="n">{e(F[f])}</span></li>' for f in c["features"])}</ul></div>
     <div class="s"><h2>{l["c"]}</h2><ul>{"".join(f'<li><b>{f}.</b> <span class="n">{e(K[f])}</span></li>' for f in c["cards"])}</ul></div>'''
     inv=''.join(f'<li>{e(N.get(i,i))}{": <span class=n>"+e(I[i])+"</span>" if "Potion" in i else ""}</li>' for i in c['items'])
-    right=f'''<div class="s"><h2>{l["bg"]}</h2><p class="it">{e(x["bg"])}</p><p>{e(x["look"])}</p></div>
+    right=(f'''<div class="s"><h2>{l["bg"]}</h2><div class="lines">{"<div></div>"*4}</div></div>''' if tpl else f'''<div class="s"><h2>{l["bg"]}</h2><p class="it">{e(x["bg"])}</p><p>{e(x["look"])}</p></div>''')+f'''
     <div class="s"><h2>{l["play"]}</h2><p>{e(x["play"])}</p></div>
     {f'<div class="s"><h2>{l["say"]}</h2><ul>{"".join(f"<li>{e(s)}</li>" for s in x["sayings"])}</ul></div>' if x.get("sayings") else ''}
-    <div class="s goal"><h2>{l["goal"]}</h2><p>{e(x["goal"])}</p></div>
+    {f'<div class="s goal"><h2>{l["goal"]}</h2><p>{e(x["goal"])}</p></div>' if x.get("goal") else ''}
     <div class="s"><h2>{l["conn"]}</h2><p>{e(x["conn"])}</p></div>
     <div class="s"><h2>{l["i"]}</h2><ul>{inv}</ul></div>
     <div class="s"><h2>{l["gain"]}</h2><div class="lines">{"<div></div>"*5}</div></div>
     <div class="rule">{l["roll"]}</div>'''
-    return f'''<section class="pg"><div class="hd"><div><h1>{c["n"]}</h1><div class="role">{e(x["role"])} · {e(x["pron"])} · {c["anc"]} · {c["com"]} · {c["cls"]} ({c["sub"]})</div></div><div class="meta"><b>{L[lg]["title"]}</b>Daggerheart · {l["level"]}</div></div>
+    return f'''<section class="pg"><div class="hd"><div><h1>{"<span style='display:inline-block;min-width:80mm;border-bottom:1.2pt solid #1d1a16'>&nbsp;</span>" if tpl else c["n"]}</h1><div class="role">{e(x["role"])} · {e(x["pron"])} · {c["anc"]} · {c["com"]} · {c["cls"]} ({c["sub"]})</div></div><div class="meta"><b>{L[lg]["title"]}</b>Daggerheart · {l["level"]}</div></div>
     <div class="tr">{tr}</div><div class="vit">{vit}</div><div class="cols"><div>{left}</div><div>{right}</div></div><div class="foot">{l["foot"].replace("{T}",L[lg]["title"])}</div></section>'''
 async def main():
     async with async_playwright() as p:
@@ -54,6 +56,7 @@ async def main():
         from dhload import load as dhl
         global C,L
         base={'C':C,'L':L}
+        c0,e0,d0,_=dhl('hollowmere',None,None);base={'C':c0,'L':{'en':e0,'de':d0}}
         scen=[('hollowmere',base['C'],base['L'])]
         for sid in ['ashgrove','saltmarrow']:
             c2,e2,d2,_=dhl(sid,base['L']['en'],base['L']['de']); scen.append((sid,c2,{'en':e2,'de':d2}))
@@ -64,5 +67,9 @@ async def main():
             open(f'/home/claude/dh/sheets_{lg}.html','w').write(doc)
             await pg.goto(f'file:///home/claude/dh/sheets_{lg}.html')
             await pg.pdf(path=f'/home/claude/dh/out/{fn}',format='A4',print_background=True,margin={'top':'10mm','bottom':'10mm','left':'10mm','right':'10mm'})
+            doc=f'<!DOCTYPE html><html lang={lg}><head><meta charset=utf-8><style>{CSS}</style></head><body>{"".join(sheet(c,lg,True) for c in C["pcs"])}</body></html>'
+            open(f'/home/claude/dh/sheets_{lg}.html','w').write(doc)
+            await pg.goto(f'file:///home/claude/dh/sheets_{lg}.html')
+            await pg.pdf(path=f'/home/claude/dh/out/daggerheart-{sid}-{"vorlagen" if lg=="de" else "templates"}-{lg}.pdf',format='A4',print_background=True,margin={'top':'10mm','bottom':'10mm','left':'10mm','right':'10mm'})
         await b.close()
 asyncio.run(main())

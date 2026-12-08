@@ -42,6 +42,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 #scene,.tools .panel{scroll-margin-top:118px}
 @media(min-width:901px){#scene,.tools .panel{scroll-margin-top:70px}}
 .endcard{margin:18px 0 6px;border:1.5px solid var(--gold,#c9a35a);border-radius:12px;padding:14px 16px}.endcard h3{margin:0 0 6px}
+.modebox{border:1.5px solid var(--gold,#c9a35a);border-radius:12px;padding:12px 14px;margin:0 0 16px}.modebox.set{border-color:var(--line,#333)}
+.lk{display:block;font-family:Cinzel,serif;font-weight:700;color:var(--gold,#c9a35a);letter-spacing:.04em;margin-bottom:6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.modes{grid-template-columns:1fr}}
+.modeb{text-align:left;background:transparent;border:1px solid var(--line,#333);border-radius:10px;padding:10px 12px;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.modeb span{font-size:14px;opacity:.85}.modeb[aria-pressed=true]{border-color:var(--gold,#c9a35a);background:rgba(201,163,90,.1)}
+.qadd{border:1px solid var(--line,#333);border-radius:12px;padding:12px 14px;margin:0 0 16px}.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.qgrid label{display:flex;flex-direction:column;font-size:13px;gap:3px}.qgrid .wide{grid-column:1/-1}.qgrid input,.qgrid select{min-height:40px}
+.qlist{margin:0 0 10px;padding-left:18px}.qlist li{margin:4px 0}.qlist .btn{margin-left:8px}
+.learn{border:1.5px solid #6fa8c9;border-radius:12px;padding:12px 16px;margin:16px 0;background:rgba(111,168,201,.07)}.learn .lk{color:#8fc0dd}.learn h3{margin:0 0 4px}
+.learn .say{border-left:3px solid #8fc0dd;padding:2px 0 2px 12px;font-style:italic}.learn ul{margin:8px 0 0 18px;padding:0}
+.hooks{margin:4px 0 0 18px;padding:0}
+.rolls{display:grid;gap:10px}.rollc{border:1px solid var(--line,#333);border-radius:10px;padding:10px 12px}.rh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rh .rt{font-size:13px;opacity:.8}.rh .btn{margin-left:auto;min-height:32px;font-size:13px;padding:2px 10px}
+.rollc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0;font-size:15px}.rollc dt{font-weight:700;font-size:13px}.rollc dt.ok{color:#9ed29e}.rollc dt.fe{color:#d9a066}.rollc dt.no{color:#e08a8a}.rollc dd{margin:0}
+.moves{margin:4px 0 0 18px;padding:0}
+.prep{display:grid;gap:8px}.prepb{display:flex;gap:10px;text-align:left;background:transparent;border:1px solid var(--line,#333);border-radius:10px;padding:8px 12px;color:inherit;cursor:pointer}.prepb .box{width:18px;height:18px;border:1.5px solid currentColor;border-radius:4px;flex:0 0 auto;margin-top:2px}.prepb[aria-pressed=true]{border-color:var(--gold,#c9a35a)}.prepb[aria-pressed=true] .box{background:var(--gold,#c9a35a)}
 </style>
 <style id="world-dh">
 /* World look: Daggerheart — night indigo, Hope gold, Fear violet; soft rounded cards; faint starlight */
@@ -269,7 +283,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 /*DATA*/
 const T={
 en:{gm:"Game master",ch:"Characters",ru:"Rules in 5 minutes",act:"Act",story:"Story",fin:"Final fight",read:"Read aloud",steps:"Step by step",npcs:"People here",gmx:"If things go off-script",wenn:"If the players …",dials:"Adjusting during play",easier:"Too hard? Try",harder:"Too easy? Try",desc:"Descriptions to improvise with",
- choose:"Choose",enc:"Encounter",bp:(a,b)=>`Battle points: ${a} of ${b}`,back:"Back",endV:"End the scenario",endNeedOut:"Pick an ending first",endedH:"The scenario is over",endHint:"Everything is saved. Use “Start over” to begin a new round.",endCampHint:"The players now see the ending in the member area. Record the ending there too.",endToCamp:"Go to the campaign",endReopen:"Keep playing after all",next:"Next act",outcome:"Outcome and epilogue",oWin:"The bell rings",oCrack:"Bell saved, but cracked",oLose:"Defeat",after:"To close the session",
+ choose:"Choose",enc:"Encounter",bp:(a,b)=>`Battle points: ${a} of ${b}`,back:"Back",endV:"End the scenario",endNeedOut:"Pick an ending first",endedH:"The scenario is over",endHint:"Everything is saved. Use “Start over” to begin a new round.",endCampHint:"The players now see the ending in the member area. Record the ending there too.",endToCamp:"Go to the campaign",endReopen:"Keep playing after all",learnH:"New rule",sayH:"How to explain it to the players (read aloud)",hooksH:"Personal threads",rollsH:"Rolls that fit here",rollUse:"Load into dice helper",diffS:"Difficulty",rOk:"Success",rFear:"… with Fear",rFail:"Failure",movesH:"Your moves when a roll fails or comes up Fear",prepH:"What the group prepared",prepHint:"Tick what succeeded in the earlier scenes. It applies in the fight now.",next:"Next act",outcome:"Outcome and epilogue",oWin:"The bell rings",oCrack:"Bell saved, but cracked",oLose:"Defeat",after:"To close the session",
  fear:"Fear (GM)",fearH:"You gain 1 Fear on every roll with Fear. Spend it to interrupt, to spotlight extra enemies or for Fear features. Max 12. You start with 4 (one per player).",
  roller:"Dice helper: a player rolls",who:"Who rolls?",trait:"Trait",diff:"Difficulty",adv:"Advantage",none:"none",advA:"advantage (+d6)",advD:"disadvantage (−d6)",cdTick:"Counts for countdown",cdNone:"none",exp:"Experiences (1 Hope each, +2)",roll:"Roll the dice",manual:"or enter rolled dice:",hopeD:"Hope die",fearD:"Fear die",use:"Use these",
  rCrit:"Critical success!",rSH:"Success with Hope",rSF:"Success with Fear",rFH:"Failure with Hope",rFF:"Failure with Fear",
@@ -292,7 +306,7 @@ en:{gm:"Game master",ch:"Characters",ru:"Rules in 5 minutes",act:"Act",story:"St
  outT:"The five results",
  attr:"This product includes materials from the Daggerheart System Reference Document 1.0, © Critical Role, LLC. under the terms of the Darrington Press Community Gaming (DPCGL) License. More information can be found at https://www.darringtonpress.com/license. There are no previous modifications by others. Unofficial fan adventure. Progress is saved in this browser."},
 de:{gm:"Spielleitung",ch:"Charaktere",ru:"Regeln in 5 Minuten",act:"Akt",story:"Erzählung",fin:"Finaler Kampf",read:"Vorlesen",steps:"Schritt für Schritt",npcs:"Personen hier",gmx:"Wenn es anders läuft als geplant",wenn:"Wenn die Spieler …",dials:"Anpassen während des Spiels",easier:"Zu schwer? Versuch",harder:"Zu leicht? Versuch",desc:"Beschreibungen zum Improvisieren",
- choose:"Wählen",enc:"Begegnung",bp:(a,b)=>`Battle Points: ${a} von ${b}`,back:"Zurück",endV:"Szenario beenden",endNeedOut:"Erst ein Ende wählen",endedH:"Das Szenario ist beendet",endHint:"Die Lage ist gespeichert. Über „Neu beginnen“ startest du eine neue Runde.",endCampHint:"Die Spieler sehen das Ende jetzt im Mitgliederbereich. Dort trägst du auch ein, welches Ende erreicht wurde.",endToCamp:"Zur Kampagne",endReopen:"Doch weiterspielen",next:"Nächster Akt",outcome:"Ausgang und Epilog",oWin:"Die Glocke läutet",oCrack:"Glocke gerettet, aber mit Sprung",oLose:"Niederlage",after:"Zum Abschluss der Sitzung",
+ choose:"Wählen",enc:"Begegnung",bp:(a,b)=>`Battle Points: ${a} von ${b}`,back:"Zurück",endV:"Szenario beenden",endNeedOut:"Erst ein Ende wählen",endedH:"Das Szenario ist beendet",endHint:"Die Lage ist gespeichert. Über „Neu beginnen“ startest du eine neue Runde.",endCampHint:"Die Spieler sehen das Ende jetzt im Mitgliederbereich. Dort trägst du auch ein, welches Ende erreicht wurde.",endToCamp:"Zur Kampagne",endReopen:"Doch weiterspielen",learnH:"Neue Regel",sayH:"So erklärst du es den Spielern (vorlesen)",hooksH:"Persönliche Fäden",rollsH:"Würfe, die hier passen",rollUse:"In die Würfelhilfe",diffS:"Difficulty",rOk:"Erfolg",rFear:"… mit Fear",rFail:"Fehlschlag",movesH:"Deine Züge, wenn ein Wurf scheitert oder mit Fear fällt",prepH:"Was die Gruppe vorbereitet hat",prepHint:"Hak an, was in den Szenen davor gelungen ist. Das gilt jetzt im Kampf.",next:"Nächster Akt",outcome:"Ausgang und Epilog",oWin:"Die Glocke läutet",oCrack:"Glocke gerettet, aber mit Sprung",oLose:"Niederlage",after:"Zum Abschluss der Sitzung",
  fear:"Fear (SL)",fearH:"Du bekommst 1 Fear bei jedem Wurf mit Fear. Ausgeben, um zu unterbrechen, weitere Gegner ins Spotlight zu holen oder für Fear-Fähigkeiten. Max. 12. Start: 4 (eine pro Spieler).",
  roller:"Würfelhilfe: ein Spieler würfelt",who:"Wer würfelt?",trait:"Trait",diff:"Difficulty",adv:"Advantage",none:"keiner",advA:"Advantage (+W6)",advD:"Disadvantage (−W6)",cdTick:"Zählt für Countdown",cdNone:"keinen",exp:"Experiences (je 1 Hope, +2)",roll:"Würfeln",manual:"oder gewürfelte Werte eingeben:",hopeD:"Hope-Würfel",fearD:"Fear-Würfel",use:"Übernehmen",
  rCrit:"Kritischer Erfolg!",rSH:"Erfolg mit Hope",rSF:"Erfolg mit Fear",rFH:"Fehlschlag mit Hope",rFF:"Fehlschlag mit Fear",
@@ -323,13 +337,20 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const t=()=>T[lang],X=()=>L[lang],EN=L.en;
 const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 const PCS=C.pcs.map(p=>p.n);
+/* two ways to play: premade characters, or own characters (quick: name + class template from the premades, or a fully built one) */
+const PRE=C.pcs.slice(),PREX={de:{...(L.de.pcs||{})},en:{...(L.en.pcs||{})}};
+function setPcs(list){C.pcs.length=0;list.forEach(c=>C.pcs.push(c));PCS.length=0;C.pcs.forEach(c=>PCS.push(c.n))}
 // characters the players bring along (not part of the scenario): minimal values, the rest is on their own sheet
 function mkPc(d){return {n:d.n,cls:d.cls||"",sub:d.sub||"",anc:d.anc||"",com:d.com||"",spell:null,traits:d.traits||{},evasion:+d.evasion||10,hp:+d.hp||6,stress:+d.stress||6,armor:+d.armor||3,thr:Array.isArray(d.thr)?d.thr.map(Number):[6,12],prof:+d.prof||1,weapons:[],armorN:"",armorF:"",exp:[],features:[],cards:[],items:[],own:true,fromSheet:!!d.fromSheet}}
-function injectPc(d){if(!d||!d.n)return -1;if(PCS.includes(d.n))return PCS.indexOf(d.n);const c=mkPc(d);C.pcs.push(c);PCS.push(c.n);
+function injectPc(d){if(!d||!d.n)return -1;if(PCS.includes(d.n))return PCS.indexOf(d.n);
+  if(d.tpl){const b=PRE.find(p=>p.n===d.tpl);if(b){const c={...JSON.parse(JSON.stringify(b)),n:d.n,tpl:d.tpl};C.pcs.push(c);PCS.push(c.n);
+    for(const lg of ["de","en"]){const bx=PREX[lg][b.n]||{};L[lg].pcs=L[lg].pcs||{};L[lg].pcs[c.n]={...bx,pron:d.pron||"",look:d.look||"",bg:d.bg||"",goal:"",conn:bx.connOwn||"",sayings:null}}
+    return PCS.length-1}}
+  const c=mkPc(d);C.pcs.push(c);PCS.push(c.n);
   for(const lg of ["de","en"]){L[lg].pcs=L[lg].pcs||{};L[lg].pcs[c.n]={role:[c.cls&&c.cls+(c.sub?" ("+c.sub+")":""),c.anc,c.com].filter(Boolean).join(" · ")||(lg==="de"?"Mitgebrachter Charakter":"Brought character"),pron:"",look:"",bg:"",play:"",goal:"",conn:""}}
   return PCS.length-1}
 const pcState=c=>({hope:2,hp:0,stress:0,armor:0,items:[...c.items],conds:[]});
-function initParty(){(S.party||[]).forEach(d=>injectPc(d));while(S.pcs.length<C.pcs.length)S.pcs.push(pcState(C.pcs[S.pcs.length]))}
+function initParty(){if(S.mode==="own"&&C.pcs.some(c=>PRE.includes(c))){setPcs(C.pcs.filter(c=>!PRE.includes(c)));S.pcs=S.pcs.slice(0,0)}(S.party||[]).forEach(d=>injectPc(d));while(S.pcs.length<C.pcs.length)S.pcs.push(pcState(C.pcs[S.pcs.length]))}
 const PICK=()=>{S.pick=S.pick||{};return S.pick};
 const qPos=f=>f[0]==="?"?0:(f[0]==="holder"&&f[1]==="?"?1:-1);
 const rfx=(fx,key,only)=>{const w=PICK()[key];return fx.filter(f=>only?qPos(f)>=0:true).filter(f=>qPos(f)<0||w).map(f=>{const q=qPos(f);if(q<0)return f;const g=[...f];g[q]=w;return g})};
@@ -427,8 +448,15 @@ const roadObs=new ResizeObserver(drawRoad);roadObs.observe(rsvg);
 
 function scene(){const a=ACT(),ax=AX(),tt=t();
   let h=(!C.pcs.length?`<p class="banner">${lang==="de"?"Noch keine Charaktere: Tragt sie unter „Charaktere“ ein, bevor ihr loslegt.":"No characters yet: enter them under “Characters” before you start."}</p>`:"")+`<h2>${tt.act} ${ROM[S.act]}: ${esc(ax.t)}</h2><p class="kick">${a.kind==="final"?tt.fin:tt.story}</p>`;
+  if(PRE.length&&(!S.mode||S.act===0))h+=modeBox();
+  if(S.mode==="own"&&S.act===0)h+=quickAdd();
   h+=`<span class="lbl">${tt.read}</span><div class="read">${ax.read.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+  if(ax.learn)h+=`<div class="learn"><span class="lk">${tt.learnH}</span><h3>${esc(ax.learn.h)}</h3>${ax.learn.say?`<span class="lbl" style="margin-top:6px">${tt.sayH}</span><div class="say">${ax.learn.say.map(p=>`<p>${linkT(p)}</p>`).join("")}</div>`:""}${ax.learn.gm?`<ul>${ax.learn.gm.map(x=>`<li>${linkT(x)}</li>`).join("")}</ul>`:""}</div>`;
   h+=`<span class="lbl">${tt.steps}</span><ol class="steps">${ax.steps.map(s=>`<li>${linkT(s)}</li>`).join("")}</ol>`;
+  if(ax.hooks){const hk=ax.hooks[S.mode==="own"?"own":"pre"]||[];if(hk.length)h+=`<span class="lbl">${tt.hooksH}</span><ul class="hooks">${hk.map(x=>`<li>${linkT(x)}</li>`).join("")}</ul>`}
+  if(a.rolls&&a.rolls.length)h+=`<span class="lbl">${tt.rollsH}</span><div class="rolls">${a.rolls.map((r,i)=>{const rx=ax.rolls[i];return `<div class="rollc"><div class="rh"><b>${esc(rx.s)}</b><span class="rt">${r.tr==="-"?"":esc(tt.trait6[r.tr]||r.tr)} · ${tt.diffS} ${r.d}</span><button class="btn sm" data-rollset="${r.tr}|${r.d}">${tt.rollUse}</button></div><dl><dt class="ok">${tt.rOk}</dt><dd>${linkT(rx.ok)}</dd>${rx.fear?`<dt class="fe">${tt.rFear}</dt><dd>${linkT(rx.fear)}</dd>`:""}<dt class="no">${tt.rFail}</dt><dd>${linkT(rx.fail)}</dd></dl></div>`}).join("")}</div>`;
+  if(ax.moves&&ax.moves.length)h+=`<span class="lbl">${tt.movesH}</span><ul class="moves">${ax.moves.map(x=>`<li>${linkT(x)}</li>`).join("")}</ul>`;
+  if(a.prep&&a.prep.length){S.prep=S.prep||{};h+=`<span class="lbl">${tt.prepH}</span><p class="kick" style="margin:0 0 6px">${tt.prepHint}</p><div class="prep">${a.prep.map((p,i)=>{const px=ax.prep[i],k=p.id||String(i),on=!!S.prep[k];return `<button class="prepb" data-prep="${k}" aria-pressed="${on}"><span class="box"></span><span><b>${esc(px.n)}</b><br><span class="note">${linkT(px.x)}</span></span></button>`}).join("")}</div>`}
   if(ax.npcs&&ax.npcs.length)h+=`<span class="lbl">${tt.npcs}</span><dl class="npc">${ax.npcs.map(n=>`<dt>${esc(n[0])}</dt><dd>${linkT(n[1])}</dd>`).join("")}</dl>`;
   const g=X().gmx[S.act];
   if(g)h+=`<details class="gmx"><summary>${tt.gmx}</summary><div class="gb"><h4>${tt.wenn}</h4><dl>${g.wenn.map(w=>`<dt>${esc(w[0])}</dt><dd>${linkT(w[1])}</dd>`).join("")}</dl><h4>${tt.dials}</h4><div class="dials"><div><b>${tt.easier}</b><ul>${(g.dial.easier||[]).map(x=>`<li>${linkT(x)}</li>`).join("")}</ul></div><div><b>${tt.harder}</b><ul>${(g.dial.harder||[]).map(x=>`<li>${linkT(x)}</li>`).join("")}</ul></div></div><h4>${tt.desc}</h4><ul class="descs">${g.desc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>`;
@@ -446,6 +474,14 @@ function scene(){const a=ACT(),ax=AX(),tt=t();
   h+=`<div class="navrow"><button class="btn" id="prev" ${S.act===0?"disabled":""}>${tt.back}</button>${last&&fin?(S.ended?"":`<button class="btn pri" id="endv" ${S.out?"":"disabled"} title="${S.out?"":tt.endNeedOut}">${tt.endV}</button>`):`<button class="btn pri" id="next" ${last?"disabled":""}>${tt.next}</button>`}</div>`;
   $("scene").innerHTML=h;}
 
+function modeBox(){const de=lang==="de",m=S.mode;
+  return `<div class="modebox ${m?"set":""}"><span class="lk">${de?"Mit welchen Charakteren spielt ihr?":"Which characters are you playing?"}</span><div class="modes"><button class="modeb" data-mode="pre" aria-pressed="${m==="pre"}"><b>${de?"Vorgefertigte Charaktere":"Premade characters"}</b><span>${de?"Vier fertige Helden mit Geschichte und Verbindungen. Ideal, wenn ihr sofort loslegen wollt.":"Four ready heroes with backstories and connections. Ideal if you want to start right away."}</span></button><button class="modeb" data-mode="own" aria-pressed="${m==="own"}"><b>${de?"Eigene Charaktere":"Own characters"}</b><span>${de?"Jeder gibt einen Namen ein und wählt eine Klasse. Die Werte kommen von der Vorlage. Fertig gebaute Charaktere könnt ihr auch eintragen.":"Everyone enters a name and picks a class. The stats come from the template. You can also enter fully built characters."}</span></button></div></div>`}
+function quickAdd(){const de=lang==="de";
+  return `<div class="qadd"><span class="lk">${de?"Charaktere eintragen":"Enter characters"}</span><p class="kick" style="margin:0 0 8px">${de?"Jeder Spieler sagt einen Namen und wählt eine Klasse. Den Bogen seht ihr danach unter „Charaktere“.":"Each player says a name and picks a class. You'll find the sheet under “Characters” afterwards."}</p>
+  ${C.pcs.length?`<ul class="qlist">${C.pcs.map((c,i)=>`<li><b>${esc(c.n)}</b> · ${esc((X().pcs[c.n]||{}).role||c.cls)} <button class="btn sm" data-rmpc="${i}">${de?"Entfernen":"Remove"}</button></li>`).join("")}</ul>`:""}
+  <div class="qgrid"><label>${de?"Name":"Name"}<input id="q-n" maxlength="30" autocomplete="off"></label><label>${de?"Pronomen":"Pronouns"}<input id="q-pron" maxlength="20" placeholder="${de?"sie, er, …":"she, he, …"}"></label>
+  <label class="wide">${de?"Klasse":"Class"}<select id="q-tpl">${PRE.map(p=>`<option value="${esc(p.n)}">${esc(p.cls)} · ${esc(((PREX[lang][p.n]||{}).role||"").split("·").slice(1).join("·").trim())}</option>`).join("")}</select></label>
+  <label class="wide">${de?"Aussehen (optional)":"Look (optional)"}<input id="q-look" maxlength="160"></label></div><button class="btn pri" id="qAdd">${de?"Hinzufügen":"Add"}</button></div>`}
 function tools(){const tt=t(),a=ACT();let h=`<div class="tools">`;
   h+=`<section class="panel sec"><h3>${tt.fear}</h3><div class="fearrow"><span class="fearnum">${S.fear}</span><div class="step"><button data-fear="-1" aria-label="Fear −1">−</button><button data-fear="1" aria-label="Fear +1">+</button></div><div class="pips">${[...Array(12)].map((_,i)=>`<button class="pip ${i<S.fear?"on":""}" data-fearset="${i+1}" aria-label="Fear ${i+1}"></button>`).join("")}</div></div><p class="kick" style="margin:8px 0 0">${linkT(tt.fearH)}</p></section>`;
   h+=rollerHtml();
@@ -456,7 +492,7 @@ function tools(){const tt=t(),a=ACT();let h=`<div class="tools">`;
   if(cds.length)h+=`<section class="panel sec"><h3>${tt.cds}</h3>${cds.map(k=>{const v=cdCur(k),cx=X().cds[k];return `<div class="cd ${v===0?"zero":""}"><b>${esc(cx.n)}</b><span class="step"><button data-cd="${k}" data-d="-1" aria-label="${esc(cx.n)} −1">−</button><output>${v}</output><button data-cd="${k}" data-d="1" aria-label="${esc(cx.n)} +1">+</button><button class="btn" data-cdr="${k}" style="min-width:auto">${tt.reset}</button></span><span class="h">${linkT(cx.h)} (Start ${cdStart(k)})</span></div>`}).join("")}</section>`;
   h+=`<section class="panel sec"><h3>${tt.foes}</h3>${il?il.map((x,j)=>foeRow(x,j)).join("")+`<div class="dmgrow" style="margin-top:10px">${[...new Set([...il.map(x=>x.k),...(EN.acts[S.act].addFoes||[])])].map(k=>`<button class="chip" data-addfoe="${esc(k)}">${tt.addFoe} ${esc(fName(k).split(" (")[0])}</button>`).join("")}</div>`:`<p class="kick" style="margin:0">${tt.foesNone}</p>`}</section>`;
   if(a.events)h+=`<section class="panel sec"><h3>${tt.events}</h3>${AX().events.map((e,i)=>{const k=S.act+"-"+i,on=!!S.ev[k];return `<div class="ev ${on?"on":""}"><button class="evb" data-ev="${k}" aria-pressed="${on}"><span class="box"></span><span><span class="en">${esc(e.n)}</span><br><span class="tr">${esc(e.tr)}</span></span></button>${on?`<div class="body"><i>${esc(e.r)}</i>${linkT(e.x)}</div>`:""}</div>`}).join("")}</section>`;
-  h+=`<section class="panel sec"><h3>${tt.mods}</h3>${S.mods.length?`<ul class="mods">${S.mods.map(m=>`<li>${linkT(modT(m[0]))} <small>(${esc(srcText(m[1]))})</small></li>`).join("")}</ul>`:`<p class="kick" style="margin:0">${tt.modsNone}</p>`}</section>`;
+  if(S.mods.length||EN.acts.some(x=>(x.choices||[]).length))h+=`<section class="panel sec"><h3>${tt.mods}</h3>${S.mods.length?`<ul class="mods">${S.mods.map(m=>`<li>${linkT(modT(m[0]))} <small>(${esc(srcText(m[1]))})</small></li>`).join("")}</ul>`:`<p class="kick" style="margin:0">${tt.modsNone}</p>`}</section>`;
   h+=`<section class="panel sec"><h3>${tt.log}</h3><ul class="log">${S.log.length?S.log.map(l=>`<li><time>${esc(l[0])}</time>${esc(l[1])}</li>`).join(""):`<li>${tt.noLog}</li>`}</ul><h3 style="margin-top:16px">${tt.notes}</h3><textarea id="notes" placeholder="${tt.notesPh}">${esc(S.notes)}</textarea><div class="navrow"><button class="btn red" id="reset">${resetArm?tt.resetSure:tt.resetAll}</button></div></section>`;
   $("tools").innerHTML=h+`</div>`;}
 
@@ -519,13 +555,13 @@ function foeRow(x,j){const d=FD(x.k),fx=FX(x.k),tt=t();const mn=d.type==="Minion
   <div class="dmgrow">${mn?"":`<input type="number" min="0" placeholder="${tt.dmgIn}" id="fd${j}" aria-label="${tt.dmgIn}"><button class="btn" data-fdmg="${j}">${tt.apply}</button>`}<button class="chip" data-fdef="${j}" aria-pressed="${x.def}">${tt.defeated}</button></div>
   <details><summary>${esc(fx.desc)}</summary><div class="stat">${esc(fx.mot)}</div><ul>${fx.f.map(z=>`<li>${linkT(z)}</li>`).join("")}</ul></details></div>`;}
 
-function chview(){const tt=t();let h=`<p class="kick">${tt.sheetIntro}</p><div class="sheets">`;
+function chview(){const tt=t();let h=(PRE.length?modeBox():"")+(S.mode==="own"?quickAdd():"")+`<p class="kick">${tt.sheetIntro}</p><div class="sheets">`;
   h+=C.pcs.map((c,i)=>{const p=S.pcs[i],x=X().pcs[c.n];
     if(c.own)return `<article class="sheet own"><div class="erow2"><h2>${esc(c.n)}</h2>${c.fromSheet?"":`<button class="btn" data-rmpc="${i}">${lang==="de"?"Entfernen":"Remove"}</button>`}</div><div class="role">${esc(x.role)}</div>
       <div class="vit"><span><b>${linkT("Evasion")}</b> ${c.evasion}</span><span><b>HP</b> ${c.hp-p.hp}/${c.hp}</span><span><b>${linkT("Stress")}</b> ${p.stress}/${c.stress}</span><span><b>${tt.armorS}</b> ${c.armor-p.armor}/${c.armor}</span><span><b>${linkT("Thresholds")}</b> ${c.thr[0]}/${c.thr[1]}</span><span><b>${linkT("Hope")}</b> ${p.hope}</span></div>
       <p class="note">${lang==="de"?"Mitgebrachter Charakter. Waffen, Fähigkeiten und Karten stehen auf dem eigenen Bogen des Spielers.":"Brought character. Weapons, features and cards are on the player's own sheet."}</p>
       ${p.items.length?`<h4>${tt.items}</h4><ul>${p.items.map(it=>`<li>${esc(nm(it))}</li>`).join("")}</ul>`:""}</article>`;
-    return `<article class="sheet"><h2>${c.n}</h2><div class="role">${esc(x.role)} · ${esc(x.pron)} · ${c.anc} · ${c.com} · ${c.cls} (${c.sub})</div>
+    return `<article class="sheet"><div class="erow2"><h2>${esc(c.n)}</h2>${c.tpl?`<button class="btn" data-rmpc="${i}">${lang==="de"?"Entfernen":"Remove"}</button>`:""}</div><div class="role">${esc(x.role)} · ${esc(x.pron)} · ${c.anc} · ${c.com} · ${c.cls} (${c.sub})</div>
     <div class="traits">${Object.entries(c.traits).map(([k,v])=>`<div class="tr6"><b>${sgn(v)}</b><span>${k}${c.spell===k?" ✦":""}</span></div>`).join("")}</div>
     <div class="vit"><span><b>${linkT("Evasion")}</b> ${c.evasion}</span><span><b>HP</b> ${c.hp-p.hp}/${c.hp}</span><span><b>${linkT("Stress")}</b> ${p.stress}/${c.stress}</span><span><b>${tt.armorS}</b> ${c.armor-p.armor}/${c.armor}</span><span><b>${linkT("Thresholds")}</b> ${c.thr[0]}/${c.thr[1]}</span><span><b>${linkT("Hope")}</b> ${p.hope}</span><span><b>${linkT("Proficiency")}</b> ${c.prof}</span>${c.spell?`<span><b>${tt.spell}</b> ${c.spell}</span>`:""}</div>
     <p>${esc(x.look)}</p>
@@ -536,7 +572,7 @@ function chview(){const tt=t();let h=`<p class="kick">${tt.sheetIntro}</p><div c
     <h4>${tt.cards}</h4><ul>${c.cards.map(f=>`<li><b>${f}</b><span class="note">${linkT(X().cards[f])}</span></li>`).join("")}</ul>
     <h4>${tt.items}</h4><ul>${p.items.map(it=>`<li>${esc(nm(it))}${X().items[it]&&!/Start|Starting/.test(X().items[it])?`<span class="note">${esc(X().items[it])}</span>`:""}</li>`).join("")}</ul>
     ${x.sayings?`<h4>${tt.sayings}</h4><ul>${x.sayings.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
-    <h4>${tt.bg}</h4><p>${esc(x.bg)}</p><h4>${tt.play}</h4><p>${esc(x.play)}</p><h4>${tt.goal}</h4><p>${esc(x.goal)}</p><h4>${tt.conn}</h4><p>${esc(x.conn)}</p></article>`}).join("");
+    <h4>${tt.bg}</h4><p>${esc(x.bg)}</p><h4>${tt.play}</h4><p>${esc(x.play)}</p>${x.goal?`<h4>${tt.goal}</h4><p>${esc(x.goal)}</p>`:""}${x.conn?`<h4>${tt.conn}</h4><p>${esc(x.conn)}</p>`:""}${x.bg?"":""}</article>`}).join("");
   const de=lang==="de";
   h+=`</div>${!C.pcs.length?`<p class="banner">${de?"Noch keine Charaktere. Tragt die mitgebrachten Charaktere hier ein.":"No characters yet. Enter the brought characters here."}</p>`:""}
   <details class="panel addpc" ${!C.pcs.length||window.__addOpen?"open":""}><summary>${de?"+ Mitgebrachten Charakter eintragen":"+ Enter a brought character"}</summary><div class="addgrid">
@@ -569,10 +605,16 @@ document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if
   if(b.id==="prev"){S.act--;render();scrollTo({top:0});return}
   if(b.id==="endv"){S.ended=S.ended?null:{at:Date.now()};save&&typeof save==="function"&&save();render();if(S.ended)setTimeout(()=>{const e=document.querySelector(".endcard");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},50);return}
   if(b.id==="next"){S.act++;log(tt.lNext+ROM[S.act]);render();scrollTo({top:0});return}
+  if(b.dataset.mode){const m=b.dataset.mode;if(S.mode===m)return;if(S.mode&&!confirm(lang==="de"?"Modus wechseln? Die eingetragenen Charaktere werden zurückgesetzt.":"Switch mode? The entered characters will be reset."))return;
+    S.mode=m;S.party=[];if(m==="own"){setPcs([]);S.pcs=[]}else{setPcs(PRE);S.pcs=PRE.map(pcState)}log(lang==="de"?(m==="own"?"Modus: eigene Charaktere":"Modus: vorgefertigte Charaktere"):(m==="own"?"Mode: own characters":"Mode: premade characters"));render();return}
+  if(b.id==="qAdd"){const g=k=>{const el=document.getElementById("q-"+k);return el?el.value.trim():""};const n=g("n"),tpl=g("tpl");if(!n||!tpl||PCS.includes(n)){const el=document.getElementById("q-n");if(el)el.focus();return}
+    const d={n,tpl,pron:g("pron"),look:g("look")};S.party=S.party||[];S.party.push(d);const i=injectPc(d);S.pcs.push(pcState(C.pcs[i]));log((lang==="de"?"Charakter eingetragen: ":"Character added: ")+n);render();return}
+  if(b.dataset.rollset){const [tr,df]=b.dataset.rollset.split("|");if(tr&&tr!=="-")R.trait=tr;R.diff=+df||12;tools();const el=document.querySelector("#tools .panel.sec h3");const rs=[...document.querySelectorAll("#tools .panel.sec")].find(x=>x.querySelector("#rTrait"));if(rs)rs.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.prep){S.prep=S.prep||{};const k=b.dataset.prep;S.prep[k]=!S.prep[k];render();return}
   if(b.id==="addPc"){const g=k=>{const el=document.getElementById("ap-"+k);return el?el.value.trim():""};const n=g("n");if(!n||PCS.includes(n))return;
     const d={n,cls:g("cls"),sub:g("sub"),anc:g("anc"),com:g("com"),evasion:+g("evasion")||10,hp:+g("hp")||6,stress:+g("stress")||6,armor:+g("armor")||3,thr:[+g("maj")||6,+g("sev")||12]};
     window.__addOpen=true;S.party=S.party||[];S.party.push(d);const i=injectPc(d);S.pcs.push(pcState(C.pcs[i]));log((lang==="de"?"Charakter eingetragen: ":"Character added: ")+n);render();return}
-  if(b.dataset.rmpc!==undefined){const i=+b.dataset.rmpc,c=C.pcs[i];if(!c||!c.own||c.fromSheet)return;S.party=(S.party||[]).filter(d=>d.n!==c.n);C.pcs.splice(i,1);PCS.splice(i,1);S.pcs.splice(i,1);render();return}
+  if(b.dataset.rmpc!==undefined){const i=+b.dataset.rmpc,c=C.pcs[i];if(!c||!(c.own||c.tpl)||c.fromSheet)return;S.party=(S.party||[]).filter(d=>d.n!==c.n);C.pcs.splice(i,1);PCS.splice(i,1);S.pcs.splice(i,1);render();return}
   if(b.dataset.pick){const key=b.dataset.pick,who=b.dataset.who,[ai,ci]=key.split("-").map(Number),c=EN.acts[ai].choices[ci],oi=S.ch[key];if(oi===undefined||PICK()[key]===who)return;const fx=c.opts[oi].fx;
     if(PICK()[key]!==undefined)applyFx(rfx(fx,key,true),-1);PICK()[key]=who;applyFx(rfx(fx,key,true),1,[ai,ci,oi]);log((lang==="de"?"Gewählt: ":"Picked: ")+who);render();return}
   if(b.dataset.own){const key=b.dataset.own,[ai,ci]=key.split("-").map(Number),c=EN.acts[ai].choices[ci],old=S.ch[key];if(OWN()[key]!==undefined)return;if(old!==undefined){applyFx(rfx(c.opts[old].fx,key),-1);delete S.ch[key];delete PICK()[key]}OWN()[key]="";log(tt.lDec+" "+ROM[ai]+": "+OWNT().lOwn);render();const inp=document.querySelector(`[data-ownt="${key}"]`);if(inp)inp.focus();return}
@@ -599,7 +641,7 @@ document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if
   if(b.dataset.fdef!==undefined){const x=insts()[+b.dataset.fdef];x.def=!x.def;render();return}
   if(b.dataset.addfoe){insts().push(newInst(b.dataset.addfoe));render();return}
   if(b.dataset.ev){const k=b.dataset.ev;S.ev[k]=!S.ev[k];if(S.ev[k])log("★ "+AX().events[+k.split("-")[1]].n);render();return}
-  if(b.id==="reset"){if(!resetArm){resetArm=true;tools();return}resetArm=false;S=fresh();R={pc:0,trait:"Agility",diff:12,adv:0,exps:[],cd:""};render();return}
+  if(b.id==="reset"){if(!resetArm){resetArm=true;tools();return}resetArm=false;setPcs(PRE);S=fresh();R={pc:0,trait:"Agility",diff:12,adv:0,exps:[],cd:""};render();return}
 });
 document.addEventListener("change",e=>{const id=e.target.id,v=e.target.value;
   if(id==="rPc"){R.pc=+v;R.exps=[];tools()}else if(id==="rTrait")R.trait=v;else if(id==="rDiff")R.diff=+v||12;else if(id==="rAdv")R.adv=+v;else if(id==="rCd")R.cd=v;

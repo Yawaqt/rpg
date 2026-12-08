@@ -754,7 +754,7 @@ function prepSections(){const tt=t(),{src,v}=PREP,i=lang==="de"?0:1,sp=x=>RPGVG.
     const base=BUILT.dh.hollowmere?BUILT.dh.hollowmere.txt[lang]:{feat:{},cards:{},items:{}};
     const dict=d=>({...(base[d]||{}),...Object.fromEntries(Object.entries(src[d]||{}).map(([k,x])=>[k,sp(x)])),...((DH[v.id]&&DH[v.id].txt[lang][d])||{})});
     const F=dict("feat"),C=dict("cards"),I=dict("items");
-    secs.push([tt.prepPcs,src.pcs.map(p=>({n:p.n,t:`${p.cls} (${p.sub}) · ${p.anc} · ${p.com} · ${p.weapons.map(w=>w.n).join(", ")} · ${p.armorN}`})),v.sheets?`<a class="btn sm" href="../sheets/${esc(v.sheets)}-${lang}.pdf" target="_blank" rel="noopener">${tt.prepDl}</a>`:""]);
+    secs.push([tt.prepPcs,src.pcs.map(p=>({n:p.n,t:`${p.cls} (${p.sub}) · ${p.anc} · ${p.com} · ${p.weapons.map(w=>w.n).join(", ")} · ${p.armorN}`})),v.sheets?`<a class="btn sm" href="../sheets/${esc(v.sheets)}-${lang}.pdf" target="_blank" rel="noopener">${tt.prepDl}</a> <a class="btn sm" href="../sheets/${esc(v.sheets)}-${lang==="de"?"vorlagen-de":"templates-en"}.pdf" target="_blank" rel="noopener">${lang==="de"?"Vorlagen für eigene Charaktere":"Templates for own characters"}</a>`:""]);
     secs.push([tt.prepCards,src.pcs.flatMap(p=>(p.cards||[]).map(c=>({n:c,t:C[c]||"",who:p.n,miss:!C[c]})))]);
     secs.push([tt.prepFeat,src.pcs.flatMap(p=>(p.features||[]).map(c=>({n:c,t:F[c]||"",who:p.n,miss:!F[c]})))]);
     secs.push([tt.prepItems,[...new Set(src.pcs.flatMap(p=>p.items||[]))].map(c=>({n:c,t:I[c]||""}))]);

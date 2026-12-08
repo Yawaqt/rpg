@@ -53,5 +53,5 @@ def load(sid, base_en, base_de):
                     if f[0] not in ("mod","fear","cd","foe","all"): assert f[0] in [p["n"] for p in core["pcs"]],(sid,f)
         if "enc" in a:
             for k,_ in a["enc"]["foes"]: assert k in core["foes"],(sid,k)
-    assert len(en["gmx"])==len(en["acts"])==4
+    assert len(en["gmx"])==len(en["acts"])
     return core,en,de,mods
