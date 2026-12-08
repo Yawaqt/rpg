@@ -37,7 +37,7 @@ def run(path):
             for f in o.get('fx',[]):
                 w,k=f[0],f[1]; v=f[2] if len(f)>2 else None
                 where=f"Akt {ai+1} · {sp(c['q'])} → {sp(o['l'])}"
-                if w=='mod':continue
+                if w=='mod' or w=='xday':continue
                 if w=='go':
                     m=d['acts'][ai].get('map') or {}
                     if k not in [n['id'] for n in m.get('nodes',[])]: probs.add(f"Kartenort unbekannt {k}: {where}")

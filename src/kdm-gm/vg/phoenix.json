@@ -2,16 +2,7 @@
  "id": "phoenix",
  "name": "Asche der Zeit ¦ Ashes of Time",
  "sub": "Phoenix · Level 1 · finaler Showdown in Akt IV ¦ Phoenix · Level 1 · final showdown in Act IV",
- "trackers": [
-  {
-   "id": "zeit",
-   "n": "Bis der Vogel zurückkehrt ¦ Until the bird returns",
-   "min": 0,
-   "max": 8,
-   "start": 8,
-   "h": "Der Phoenix ist fort, aber er kommt zurück. Jeder Umweg und jeder Ort am Glasberg kostet Zeit. Bei 0 ist er da, und der Showdown beginnt sofort. Was übrig bleibt, ist Vorbereitung: Pro 2 übriger Zeit bekommen alle zu Beginn des Showdowns +1 Survival. ¦ The Phoenix is gone, but it returns. Every detour and every place on the glass mountain costs time. At 0 it is here and the showdown starts at once. Whatever is left is preparation: for every 2 time left, everyone gains +1 survival at the start of the showdown."
-  }
- ],
+ "trackers": [],
  "items": {
   "Gretas Sanduhr ¦ Greta's Hourglass": "Item. Einmal pro Showdown: Muss ein Survivor im Abstand von 2 eine Erinnerung opfern, behält er sie. ¦ Item. Once per showdown: if a survivor within 2 spaces has to sacrifice a memory, they keep it.",
   "Glutfeder ¦ Ember Feather": "Item. Einmal pro Showdown: Ein Survivor im Abstand von 2 verliert 1 Lebensjahr. ¦ Item. Once per showdown: a survivor within 2 spaces loses 1 year.",
@@ -25,7 +16,7 @@
   "Spiegelscherbe ¦ Mirror shard": "Item. Einmal pro Showdown: Wenn ein Survivor eine Erinnerung opfern würde, darf er stattdessen 2 Survival ausgeben. ¦ Item. Once per showdown: when a survivor would sacrifice a memory, they may spend 2 survival instead.",
   "Glasdolch ¦ Glass dagger": "Waffe, Dagger. Speed 2, Accuracy 7+, Strength 2. Sharp. Zerbricht beim ersten Critical Wound (archivieren). ¦ Weapon, dagger. Speed 2, accuracy 7+, strength 2. Sharp. Breaks on the first critical wound (archive it).",
   "Kinderrassel der ersten Generation ¦ First generation rattle": "Item. Einmal pro Showdown: Ein Survivor im Abstand von 2 bekommt 1 Erinnerung zurück. ¦ Item. Once per showdown: a survivor within 2 spaces gets 1 memory back.",
-  "Sonnenstein ¦ Sun stone": "Item. Zu Beginn des Showdowns: +1 Zeit, bevor die Survival-Boni verteilt werden. ¦ Item. At the start of the showdown: +1 time before the survival bonuses are handed out."
+  "Sonnenstein ¦ Sun stone": "Item. Einmal pro Showdown: Zurückspulen kostet keine Erinnerung. ¦ Item. Once per showdown: rewinding costs no memory."
  },
  "acts": [
   {
@@ -38,6 +29,7 @@
    "gm": [
     "Die Mechanik dieser Vignette: Erinnerungen. Jeder Veteran hat drei Erinnerungen auf seinem Bogen. Der Phoenix frisst Zeit, und Erinnerungen sind das, was Zeit zurücklässt. Manche Entscheidungen kosten eine Erinnerung: Der Spieler wählt eine aus, erzählt sie ein letztes Mal laut und streicht sie. Sein Survivor kann sich nie wieder daran erinnern; spielt das aus. ¦ This vignette's mechanic: memories. Each veteran has three memories on their sheet. The Phoenix eats time, and memories are what time leaves behind. Some decisions cost a memory: the player picks one, tells it out loud one last time and crosses it out. Their survivor can never remember it again; play that out.",
     "Im Showdown: Fällt ein Survivor, darf er eine Erinnerung opfern und wird zurückgespult (Startfeld, knocked down, Survival 1, Lebensjahre −2). Ohne Erinnerungen gibt es kein Zurück. Wer die Jugend annimmt, hat sofort 0 Lebensjahre, verliert aber alle Erinnerungen und Fighting Arts. Großer Sieg: Alle leben, jeder hat noch mindestens eine Erinnerung, niemand hat die Jugend angenommen. ¦ In the showdown: if a survivor falls, they may sacrifice a memory and are rewound (starting space, knocked down, survival 1, years −2). Without memories there is no way back. Whoever accepts youth has 0 years at once but loses all memories and fighting arts. Great victory: everyone alive, everyone with at least one memory left, nobody accepted youth.",
+    "Am Glasberg (Akt III) steckt die Gruppe in einer Zeitschleife: Jeder Tag ist derselbe Tag. Pro Tag können sie drei Orte erkunden, dann geht die Sonne auf und der Vogel kommt. Sie können kämpfen oder den Tag neu beginnen lassen. Das kostet jeden eine Erinnerung, aber alles, was sie gefunden und gelernt haben, bleibt. ¦ On the glass mountain (Act III) the group is caught in a time loop: every day is the same day. Each day they can explore three places, then the sun rises and the bird comes. They can fight, or let the day begin again. That costs everyone a memory, but everything they have found and learned stays.",
     "Jeder Veteran hat ein Geheimnis mit einem festen Moment. Bis dahin kein Wort, keine Andeutung. Ausgesprochen hilft es der Gruppe stark und kostet die Figur viel, meist Erinnerungen. ¦ Each veteran has a secret with a fixed moment. Until then not a word, no hints. Spoken, it helps the group a lot and costs the character dearly, usually memories.",
     "Bitte jeden Spieler zu Beginn, eine seiner drei Erinnerungen kurz zu erzählen. Dann wissen alle, was auf dem Spiel steht. ¦ At the start ask each player to briefly tell one of their three memories. Then everyone knows what is at stake."
    ],
@@ -299,32 +291,27 @@
       {
        "id": "glas",
        "l": "Über die Glasfelder ¦ Across the glass fields",
-       "e": "Sicherer Boden, aber die Spiegelungen halten sie auf. ¦ Safe ground, but the reflections slow them down.",
+       "e": "Sicherer Boden, aber in jeder Glasfläche schaut ihnen ein jüngeres Gesicht nach. ¦ Safe ground, but in every pane of glass a younger face watches them.",
        "fx": [
         [
          "go",
          "glas"
-        ],
-        [
-         "trk",
-         "zeit",
-         -1
         ]
        ]
       },
       {
        "id": "knochen",
        "l": "Dem Knochenpfad folgen ¦ Follow the bone path",
-       "e": "Ein Umweg. Aldo geht ihn, ohne nachzudenken, als wüssten seine Füße mehr als er. ¦ A detour. Aldo walks it without thinking, as if his feet knew more than he does.",
+       "e": "Ein Umweg. Aldo geht ihn, ohne nachzudenken, als wüssten seine Füße mehr als er. Unterwegs fällt ihm ein Name ein und wieder aus. ¦ A detour. Aldo walks it without thinking, as if his feet knew more than he does. On the way a name comes to him and slips away again.",
        "fx": [
         [
          "go",
          "knochen"
         ],
         [
-         "trk",
-         "zeit",
-         -2
+         "Aldo",
+         "mem",
+         -1
         ],
         [
          "all",
@@ -362,16 +349,16 @@
       {
        "id": "seil",
        "l": "Alle zusammen, mit einem Seil ¦ Everyone together, with a rope",
-       "e": "Es dauert, aber niemand bleibt zurück. ¦ It takes time, but nobody is left behind.",
+       "e": "Es dauert, und die Asche zieht an allen. Aber niemand bleibt zurück. ¦ It takes a while, and the ash drags at everyone. But nobody is left behind.",
        "fx": [
-        [
-         "trk",
-         "zeit",
-         -1
-        ],
         [
          "all",
          "surv",
+         1
+        ],
+        [
+         "all",
+         "years",
          1
         ]
        ]
@@ -599,13 +586,8 @@
       {
        "id": "begraben",
        "l": "Die Toten begraben ¦ Bury the dead",
-       "e": "Es kostet Zeit, aber es fühlt sich richtig an. ¦ It costs time, but it feels right.",
+       "e": "Es kostet Kraft, aber es fühlt sich richtig an. ¦ It costs strength, but it feels right.",
        "fx": [
-        [
-         "trk",
-         "zeit",
-         -1
-        ],
         [
          "all",
          "surv",
@@ -723,12 +705,13 @@
    "t": "Der Glasberg ¦ The glass mountain",
    "read": [
     "Der Berg ist aus geschmolzenem Glas, und in jeder Fläche spiegelt sich ein anderes Jahr. Oben auf dem Gipfel liegt ein Nest, darin ein einzelnes Ei, das leise klopft. ¦ The mountain is made of molten glass, and every surface reflects a different year. On the summit lies a nest, and in it a single egg that knocks softly.",
-    "Der Phoenix ist nicht da. Noch nicht. Aber der Himmel wird heller, und alle wissen, was das heißt. ¦ The Phoenix isn't here. Not yet. But the sky is getting brighter, and everyone knows what that means."
+    "Als sie zum ersten Mal oben ankommen, hat Mira das Gefühl, schon einmal hier gewesen zu sein. Gestern vielleicht. Oder morgen. ¦ When they first reach the top, Mira feels she has been here before. Yesterday, perhaps. Or tomorrow."
    ],
    "gm": [
-    "Das ist der Hauptakt vor dem Showdown. Die Gruppe erkundet den Glasberg auf der Karte, in beliebiger Reihenfolge. Jeder Ort kostet 1 Zeit. Bei 0 kehrt der Vogel zurück: sofort zu Akt IV. ¦ This is the main act before the showdown. The group explores the glass mountain on the map, in any order. Every place costs 1 time. At 0 the bird returns: straight to Act IV.",
-    "Übrige Zeit lohnt sich: Pro 2 Zeit bekommen alle zu Beginn des Showdowns +1 Survival. Die Gruppe kann jederzeit zum Nest gehen und warten. ¦ Leftover time pays off: for every 2 time, everyone gains +1 survival at the start of the showdown. The group can go to the nest and wait at any time.",
-    "Tobins Moment ist am Nest, vor dem Ei. Würfle bei jedem neuen Ort einmal auf die Tabelle. ¦ Tobin's moment is at the nest, before the egg. Roll once on the table for each new place."
+    "Die Zeitschleife: Jeder Tag am Glasberg ist derselbe Tag. Pro Tag erkundet die Gruppe drei Orte auf der Karte, in beliebiger Reihenfolge. Dann geht die Sonne auf, und der Vogel kommt. ¦ The time loop: every day on the glass mountain is the same day. Each day the group explores three places on the map, in any order. Then the sun rises and the bird comes.",
+    "Bei Sonnenaufgang wählt die Gruppe: kämpfen (Akt IV) oder den Tag neu beginnen lassen. Ein neuer Tag kostet jeden Survivor eine Erinnerung. Alles, was sie gefunden, gelernt und entschieden haben, bleibt; besuchte Orte bleiben besucht. Die Gruppe kann auch früher freiwillig zum Kampf gehen. ¦ At sunrise the group chooses: fight (Act IV) or let the day begin again. A new day costs every survivor one memory. Everything they found, learned and decided stays; visited places stay visited. The group can also go to fight earlier, of their own will.",
+    "Die Frage dahinter: Wie viel von sich selbst geben sie her, um besser vorbereitet zu sein? Erinnerungen sind im Showdown ihre einzige Rückversicherung. ¦ The question behind it: how much of themselves do they give up to be better prepared? In the showdown, memories are their only insurance.",
+    "Wiederhole Beschreibungen wörtlich, wenn ein Tag neu beginnt: derselbe Wind, dieselbe Feder, die fällt. Tobins Moment ist am Nest, vor dem Ei. Würfle bei jedem neuen Ort einmal auf die Tabelle. ¦ Repeat descriptions word for word when a day begins again: the same wind, the same feather falling. Tobin's moment is at the nest, before the egg. Roll once on the table for each new place."
    ],
    "choices": [
     {
@@ -1098,12 +1081,11 @@
       {
        "id": "drehen",
        "l": "Den Schatten zurückschieben ¦ Push the shadow back",
-       "e": "Greta legt ihre Sanduhr daneben und dreht sie um. Der Schatten wandert zurück. ¦ Greta places her hourglass beside it and turns it. The shadow moves back.",
+       "e": "Greta legt ihre Sanduhr daneben und dreht sie um. Der Schatten wandert zurück. Heute haben sie Zeit für einen Ort mehr. ¦ Greta places her hourglass beside it and turns it. The shadow moves back. Today they have time for one more place.",
        "fx": [
         [
-         "trk",
-         "zeit",
-         2
+         "xday",
+         1
         ]
        ],
        "when": [
@@ -1113,7 +1095,7 @@
       {
        "id": "warten",
        "l": "Nur zusehen ¦ Only watch",
-       "e": "Der Schatten wandert weiter. Jetzt wissen sie, wie viel Zeit bleibt. ¦ The shadow moves on. Now they know how much time is left.",
+       "e": "Der Schatten wandert weiter, und Greta zählt mit. Jetzt wissen sie, wann die Sonne aufgeht. ¦ The shadow moves on, and Greta counts along. Now they know when the sun will rise.",
        "fx": [
         [
          "all",
@@ -1268,12 +1250,16 @@
    "gmx": {
     "wenn": [
      [
-      "Die Gruppe will ohne Erkundung zum Nest ¦ The group wants to go straight to the nest",
-      "Erlaube es: Die übrige Zeit gibt Survival zu Beginn des Showdowns. ¦ Allow it: the leftover time gives survival at the start of the showdown."
+      "Die Gruppe will sofort kämpfen ¦ The group wants to fight right away",
+      "Erlaube es. Wer nichts erkundet, behält alle Erinnerungen. ¦ Allow it. Whoever explores nothing keeps all their memories."
+     ],
+     [
+      "Die Gruppe will einen Tag zurück, ohne zu bezahlen ¦ The group wants a day back without paying",
+      "Der Vogel nimmt immer. Wer sich weigert, bekommt stattdessen 2 Lebensjahre. ¦ The bird always takes. Whoever refuses gains 2 years instead."
      ],
      [
       "Jemand will allein einen Ort erkunden ¦ Someone wants to explore a place alone",
-      "Der Ort kostet keine Zeit, aber der Survivor bekommt 1 Lebensjahr. ¦ The place costs no time, but the survivor gains 1 year."
+      "Der Ort zählt nicht zu den drei des Tages, aber der Survivor bekommt 1 Lebensjahr. ¦ The place doesn't count towards the day's three, but the survivor gains 1 year."
      ],
      [
       "Die Spieler fragen, wer der vierte Name ist ¦ The players ask who the fourth name is",
@@ -1282,27 +1268,22 @@
     ],
     "dial": {
      "leichter": [
-      "Die Höhle der Jahre kostet keine Zeit. ¦ The cave of years costs no time."
+      "Vier Orte pro Tag statt drei. ¦ Four places per day instead of three."
      ],
      "haerter": [
-      "Ab dem vierten Ort kostet jeder Ort 2 Zeit. ¦ From the fourth place on, every place costs 2 time."
+      "Ab dem dritten Tag kostet ein neuer Tag 2 Erinnerungen. ¦ From the third day on, a new day costs 2 memories."
      ]
     },
     "desc": [
+     "Dieselbe Feder fällt, an derselben Stelle, jeden Tag. ¦ The same feather falls, in the same place, every day.",
+     "Im Glas läuft ihr Spiegelbild einen Schritt hinter ihnen her, jeden Tag einen Schritt weniger. ¦ In the glass their reflection walks one step behind them, one step less each day.",
      "Das Klopfen des Eis wird schneller, je näher sie kommen. ¦ The egg's knocking grows faster the closer they get.",
-     "Im Glas läuft ihr Spiegelbild einen Schritt hinter ihnen her. ¦ In the glass their reflection walks one step behind them.",
-     "Federn fallen, ohne dass Wind geht. ¦ Feathers fall without any wind.",
      "Aldo bleibt stehen und sagt einen Namen, den niemand kennt. ¦ Aldo stops and says a name nobody knows."
     ]
    },
    "npcs": [
     "sela"
    ],
-   "alarm": {
-    "trk": "zeit",
-    "at": 0,
-    "t": "Der Himmel reißt auf. Der Vogel ist zurück: Geht sofort zu Akt IV. ¦ The sky tears open. The bird is back: go straight to Act IV."
-   },
    "roll": {
     "n": "Beim Betreten eines Ortes (W10) ¦ When entering a place (d10)",
     "rows": [
@@ -1320,7 +1301,7 @@
      ],
      [
       "9–10",
-      "Ein Sonnenfleck auf dem Glas wärmt: Zeit +1. ¦ A sunspot on the glass warms them: time +1."
+      "Ein Sonnenfleck auf dem Glas: Ein Survivor deiner Wahl verliert 1 Lebensjahr. ¦ A sunspot on the glass: a survivor of your choice loses 1 year."
      ]
     ]
    },
@@ -1352,13 +1333,6 @@
        "lager",
        "fuss"
       ],
-      "fx": [
-       [
-        "trk",
-        "zeit",
-        -1
-       ]
-      ],
       "t": "Waffen und Rüstungen, sorgfältig gestapelt, als wollten ihre Besitzer sie noch abholen. ¦ Weapons and armour, carefully stacked, as if their owners meant to come back for them."
      },
      {
@@ -1370,13 +1344,6 @@
        "hort",
        "spiegel"
       ],
-      "fx": [
-       [
-        "trk",
-        "zeit",
-        -1
-       ]
-      ],
       "t": "Vier Schlafplätze in der Asche. Auf einem liegt eine Rinde mit vier Namen. Drei sind durchgestrichen. ¦ Four sleeping places in the ash. On one lies a strip of bark with four names. Three are crossed out."
      },
      {
@@ -1387,13 +1354,6 @@
       "link": [
        "fuss",
        "hoehle"
-      ],
-      "fx": [
-       [
-        "trk",
-        "zeit",
-        -1
-       ]
       ],
       "t": "Dampfendes Wasser in einer Glasschale. Wer hineinsieht, sieht sich als Kind. ¦ Steaming water in a glass bowl. Whoever looks in sees themselves as a child."
      },
@@ -1407,13 +1367,6 @@
        "uhr",
        "nest"
       ],
-      "fx": [
-       [
-        "trk",
-        "zeit",
-        -1
-       ]
-      ],
       "t": "Mannshohe Federn stecken im Glas wie Bäume. Manche glühen noch. ¦ Feathers as tall as men stand in the glass like trees. Some still glow."
      },
      {
@@ -1424,13 +1377,6 @@
       "link": [
        "quelle",
        "uhr"
-      ],
-      "fx": [
-       [
-        "trk",
-        "zeit",
-        -1
-       ]
       ],
       "t": "Drinnen sitzen Kinder um ein kaltes Feuer. Ihre Augen sind alt. ¦ Inside, children sit around a cold fire. Their eyes are old."
      },
@@ -1444,13 +1390,6 @@
        "hoehle",
        "nest"
       ],
-      "fx": [
-       [
-        "trk",
-        "zeit",
-        -1
-       ]
-      ],
       "t": "Ein Stein mit Kerben, über den ein Schatten wandert, schneller als er sollte. ¦ A notched stone over which a shadow moves, faster than it should."
      },
      {
@@ -1461,13 +1400,6 @@
       "link": [
        "lager",
        "nest"
-      ],
-      "fx": [
-       [
-        "trk",
-        "zeit",
-        -1
-       ]
       ],
       "t": "Eine glatte Wand aus Glas. Darin steht die Gruppe noch einmal, ein Stück weiter in der Zukunft. ¦ A smooth wall of glass. In it the group stands again, a little further in the future."
      },
@@ -1486,6 +1418,17 @@
       "gm": "Hier findet der Showdown statt. Tobins Moment. ¦ The showdown happens here. Tobin's moment."
      }
     ]
+   },
+   "loop": {
+    "per": 3,
+    "cost": [
+     [
+      "all",
+      "mem",
+      -1
+     ]
+    ],
+    "t": "Die Sonne geht auf, der Himmel brennt: Der Vogel kommt. Kämpfen (weiter zu Akt IV) oder den Tag neu beginnen lassen (Knopf „Neuer Tag“: jeder verliert 1 Erinnerung, alles Gefundene bleibt). ¦ The sun rises, the sky burns: the bird is coming. Fight (go on to Act IV) or let the day begin again (button “New day”: everyone loses 1 memory, everything found stays)."
    }
   },
   {
@@ -1498,7 +1441,7 @@
     "„Nicht hinsehen“, sagt Greta. „Das will er doch nur.“ ¦ \"Don't look,\" says Greta. \"That's what it wants.\""
    ],
    "gm": [
-    "Setup laut Dokument, auf dem Gipfel am Nest: Phoenix in der Mitte, Survivors auf den 4 Startfeldern, Terrain wie im Phoenix-Showdown üblich. Zuerst die übrige Zeit abrechnen: pro 2 Zeit alle +1 Survival. Dann alle Showdown-Modifikatoren aus Akt I–III anwenden. Aldos Moment ist jetzt, vor Runde 1. ¦ Setup per the document, on the summit at the nest: Phoenix in the middle, survivors on the 4 starting spaces, terrain as usual for the Phoenix showdown. First settle the leftover time: for every 2 time, everyone +1 survival. Then apply all showdown modifiers from Acts I–III. Aldo's moment is now, before round 1.",
+    "Setup laut Dokument, auf dem Gipfel am Nest: Phoenix in der Mitte, Survivors auf den 4 Startfeldern, Terrain wie im Phoenix-Showdown üblich. Dann alle Showdown-Modifikatoren aus Akt I–III anwenden. Aldos Moment ist jetzt, vor Runde 1. ¦ Setup per the document, on the summit at the nest: Phoenix in the middle, survivors on the 4 starting spaces, terrain as usual for the Phoenix showdown. Then apply all showdown modifiers from Acts I–III. Aldo's moment is now, before round 1.",
     "Jeder Treffer des Phoenix gibt 1 Lebensjahr: ab 2 −1 Movement, ab 4 zusätzlich −1 Strength und −1 Evasion, bei 6 zerfällt der Survivor zu Staub (kein Zurückspulen). ¦ Every Phoenix hit gives 1 year: from 2 −1 movement, from 4 also −1 strength and −1 evasion, at 6 the survivor turns to dust (no rewind).",
     "Fällt ein Survivor: Er darf eine Erinnerung opfern und wird zurückgespult (Knopf „Zurückspulen“). Der Phoenix bietet die Jugend an: Knopf „Jugend angenommen“, das kostet alle Erinnerungen. ¦ If a survivor falls: they may sacrifice a memory and are rewound (button “Rewind”). The Phoenix offers youth: button “Accepted youth”; it costs all memories."
    ],
@@ -1507,7 +1450,7 @@
      "tr": "Erste Rückspulung ¦ First rewind",
      "n": "Déjà-vu ¦ Déjà vu",
      "r": "„Das haben wir schon gemacht“, sagt Mira. Niemand widerspricht ihr. ¦ “We've done this before,” says Mira. No one contradicts her.",
-     "x": "Der zurückgespulte Survivor +1 Survival. Ein anderer Survivor darf ihm die geopferte Erinnerung erzählen: Dann bekommt er sie zurück, und der Erzähler verliert 1 Survival. ¦ The rewound survivor +1 survival. Another survivor may tell them the sacrificed memory: then they get it back, and the teller loses 1 survival."
+     "x": "Der zurückgespulte Survivor +1 Survival. Hat die Gruppe am Glasberg mindestens einen Tag wiederholt, kennt sie den Kampf schon: Alle +1 Evasion bis Rundenende. Ein anderer Survivor darf dem Zurückgespulten die geopferte Erinnerung erzählen: Dann bekommt er sie zurück, und der Erzähler verliert 1 Survival. ¦ The rewound survivor +1 survival. If the group repeated at least one day on the glass mountain, they already know this fight: all +1 evasion until the end of the round. Another survivor may tell the rewound one the sacrificed memory: then they get it back, and the teller loses 1 survival."
     },
     {
      "tr": "Erste angenommene Jugend ¦ First accepted youth",
@@ -1682,6 +1625,11 @@
       "kinder:mitnehmen"
      ],
      "t": "Das Kind aus der Höhle bleibt in der Siedlung. Es lernt die Namen aller, die es aufnehmen, und vergisst keinen davon. ¦ The child from the cave stays in the settlement. It learns the names of everyone who takes it in, and forgets none of them."
+    },
+    {
+     "out": "any",
+     "when": [],
+     "t": "Wie viele Tage sie am Glasberg verbracht haben, kann später keiner sagen. Jeder nennt eine andere Zahl. ¦ How many days they spent on the glass mountain, nobody can say later. Each of them names a different number."
     }
    ]
   }
