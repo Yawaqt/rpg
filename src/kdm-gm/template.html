@@ -80,6 +80,7 @@ details.gmnotes{margin:14px 0 4px;border:1px solid var(--line);border-radius:10p
 details.gmnotes>summary{cursor:pointer;font-family:Cinzel,serif;font-weight:700;color:var(--glow);letter-spacing:.04em;padding:4px 0;list-style:revert}
 details.gmnotes>summary small{color:var(--mute);font-family:inherit;font-weight:400}
 details.gmnotes ul.gm{margin-top:6px}
+.memlist{margin-top:10px;border:1px dashed var(--line);border-radius:8px;padding:8px 10px}.memlist ul{margin:4px 0 2px 18px;padding:0}.memlist li.gone{text-decoration:line-through;opacity:.5}
 .mn{cursor:pointer}
 .mn circle{fill:var(--stone2);stroke:var(--mute);stroke-width:.4}
 .mn text{font:600 2.6px Inter,sans-serif;fill:var(--mute);pointer-events:none}
@@ -319,7 +320,7 @@ de:{gm:"Spielleitung",ch:"Charaktere",endV:"Vignette beenden",endNeedOut:"Erst S
  back:"Zurück",next:"Nächster Akt",round:"Runde",phase:p=>(p==="Monster"?"Monster":"Survivor")+" Phase",switchPhase:"Phase wechseln",endM:"Ende Monster Phase",
  trackers:"Tracker",trackersPre:"Tracker (Startwerte für den Showdown)",lostAt:n=>"verloren bei "+n,lower:"senken",raise:"erhöhen",witchesOn:"Witches auf dem Board",lantern:"Ilse trägt die Laterne",lanternYes:"Ja, Glut −2 pro Runde",lanternNo:"Nein",tough:"Phoenix Toughness-Bonus",thread:"Den Faden durchtrennen (Critical Wound)",
  mods:"Showdown-Modifikatoren",modsNone:"Noch keine. Entscheidungen fügen hier Regeln für den Showdown hinzu.",survivors:"Survivors",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",
- holds:"Trägt das Bündel",dead:"Tot",young:"Jugend angenommen",rewind:"Zurückspulen",changed:"Geändert",fa:"FA",dis:"Disorder",events:"Story-Ereignisse",dice:"Würfel",scent:"Witterung",notRolled:"Noch nicht gewürfelt.",
+ holds:"Trägt das Bündel",dead:"Tot",young:"Jugend angenommen",mem:"Erinnerungen",memShort:"Erinnerung",memH:"Erinnerungen",memHint:"Welche Erinnerung geopfert wird, entscheidet der Spieler. Er erzählt sie ein letztes Mal und streicht sie auf seinem Bogen; danach kann sich der Survivor nie wieder daran erinnern.",rewind:"Zurückspulen",changed:"Geändert",fa:"FA",dis:"Disorder",events:"Story-Ereignisse",dice:"Würfel",scent:"Witterung",notRolled:"Noch nicht gewürfelt.",
  log:"Protokoll",noLog:"Noch keine Einträge.",notes:"Notizen",notesPh:"Namen, Verletzungen, offene Fäden",reset:"Vignette zurücksetzen",resetSure:"Wirklich alles zurücksetzen?",
  dust:"Zu Staub zerfallen. Kein Zurückspulen.",ageMov:"−1 Movement",ageStr:"−1 Strength, −1 Evasion",lostW:(n,l)=>n+" bei "+l+": Die Vignette ist verloren.",dark:"Finsternis: Survivors −1 Accuracy, das Monster +1 Accuracy und +1 Movement. Laterne schüren (Activation): Glut +2.",carrierDead:"Der Träger des Bündels ist tot: Die Vignette ist verloren.",droppedSd:"Das Bündel liegt am Boden. Endet der Löwe darauf, ist die Vignette verloren. Aufheben: benachbart stehen und eine Activation ausgeben, dann bei „Trägt das Bündel“ eintragen.",droppedStory:"Niemand trägt das Kind. Im Showdown liegt es an einer Board-Kante, und Witterung zielt immer darauf.",allDead:"Alle Beschützer sind tot: Die Vignette ist verloren.",
  chIntro:"Aktueller Stand aller Survivors, mit allen Änderungen aus den Entscheidungen. Neue Dinge sind hervorgehoben, verlorene durchgestrichen. Zum Ausdrucken gibt es die Startbögen als PDF; Änderungen dort von Hand eintragen.",
@@ -327,7 +328,7 @@ de:{gm:"Spielleitung",ch:"Charaktere",endV:"Vignette beenden",endNeedOut:"Erst S
  all:"Alle",gets:"erhält",loses:"verliert",carries:"trägt das Bündel",groupPick:"Wahl der Gruppe",pickQ:"Wen trifft es? Die Gruppe wählt:",pickOpen:"Noch offen",lPick:(n,q)=>n+" gewählt bei: "+q,nobodyCarries:"Niemand trägt das Bündel",sdPre:"Showdown: ",
  lNext:"Weiter zu Akt ",lDec:"Entscheidung Akt ",lRoad:"Wegereignis gewürfelt: ",lCarry:"Übertrag angewendet: Survival 2, Fesseln, Bleeding und Kreise zurückgesetzt",lOut:"Ausgang: ",lEndL:n=>"Ende Monster Phase: Laternenglut −"+n,lEndW:n=>"Ende Monster Phase: "+n+" Blutkreis(e) gelegt (besiegte Witches mit − korrigieren)",lEnd:"Ende Monster Phase",
  lLanOn:"Ilse trägt die Laterne",lLanOff:"Ilse stellt die Laterne ab",lThread:"Faden durchtrennt: Zeitspirale −1",lDust:n=>n+" zerfällt zu Staub",lDead:n=>n+" ist tot",lHold:n=>n+" trägt jetzt das Bündel",lDrop:n=>n+" legt das Bündel ab",reqSkip:(w,i)=>`Entfällt: ${w} hat ${i} nicht.`,reqOpt:(w,i)=>`Nur wenn ${w} ${i} hat`,
- lYoung:(n,f)=>n+" nimmt die Jugend an: Lebensjahre 0, Fighting Arts verloren"+(f?" (Versprechen: keine Spirale)":", Zeitspirale +1"),lRew:n=>n+" wird zurückgespult: Startfeld, knocked down, Survival 1, Lebensjahre −2, Zeitspirale +1",lEv:"Ereignis: ",lGoal:"Persönliches Ziel erfüllt: ",
+ lYoungM:(n,f)=>n+" nimmt die Jugend an: Lebensjahre 0, Fighting Arts und "+(f?"alle Erinnerungen bis auf eine":"alle Erinnerungen")+" verloren",lRewM:n=>n+" opfert eine Erinnerung und wird zurückgespult: Startfeld, knocked down, Survival 1, Lebensjahre −2",lYoung:(n,f)=>n+" nimmt die Jugend an: Lebensjahre 0, Fighting Arts verloren"+(f?" (Versprechen: keine Spirale)":", Zeitspirale +1"),lRew:n=>n+" wird zurückgespult: Startfeld, knocked down, Survival 1, Lebensjahre −2, Zeitspirale +1",lEv:"Ereignis: ",lGoal:"Persönliches Ziel erfüllt: ",
  scentYes:l=>`Witterung greift (1–${l}): Der Bündelträger wird Ziel.`,scentNo:l=>`Witterung greift nicht (1–${l}): normales Ziel.`,die:"W",rolled:t=>"W"+t+" gewürfelt.",cry:"Das Kind schreit"},
 en:{gm:"Game master",endV:"End the vignette",endNeedOut:"Pick victory or defeat first",endedH:"The vignette is over",bigWinT:"Great victory",endDead:"Fallen",endNoDead:"Nobody fell",endHint:"Everything is saved. Use “Start over” at the top to begin a new round.",endCampHint:"The players now see the ending in the member area. Record the ending there too, so it appears in everyone's profile.",endToCamp:"Go to the campaign",endReopen:"Keep playing after all",lEnded:"Vignette ended",lReopen:"Vignette reopened",chEdit:"Change",decH:"Decisions",picShow:"Show to players",picOn:"Showing · hide",picLog:"Picture shown to players",picOff:"Picture hidden from players",mapH:"Map",mapKick:"Tap a place. Hidden places are only visible to you (dashed). Revealed places are also visible to players in the member area.",mapReveal:"Reveal",mapHide:"Hide",mapVisit:"Go here",mapUnvisit:"Undo visit",mapVisited:"visited",mapHidden:"hidden",mapCost:"Costs",mapGm:"For you",npcH:"Non-player character",npcSecret:"What only you know",secret:"Secret",secretWhen:"When",secretFx:"What it does",secretHint:"Only for this character, it's on their own sheet.",revealed:"Secret revealed",epiH:"What happened afterwards",scenario:"Vignette",actOf:(i,n)=>`Act ${i} of ${n}`,jump:"Jump to",jAct:"Act",legal:"Imprint",ch:"Characters",foot:"Unofficial fan scenario for Kingdom Death: Monster. Stats for gear, monsters and the Red Witches come from the original cards and rulebooks. Progress is saved in this browser.",
  choose:"Choose vignette",act:"Act",finalSd:"Final showdown",sd:"Showdown",dec:"Decisions",storyAct:n=>"Story act with "+n+" decisions",
@@ -337,7 +338,7 @@ en:{gm:"Game master",endV:"End the vignette",endNeedOut:"Pick victory or defeat 
  back:"Back",next:"Next act",round:"Round",phase:p=>(p==="Monster"?"Monster":"Survivor")+" phase",switchPhase:"Switch phase",endM:"End of monster phase",
  trackers:"Trackers",trackersPre:"Trackers (starting values for the showdown)",lostAt:n=>"lost at "+n,lower:"lower",raise:"raise",witchesOn:"Witches on the board",lantern:"Ilse carries the lantern",lanternYes:"Yes, glow −2 per round",lanternNo:"No",tough:"Phoenix toughness bonus",thread:"Cut the thread (critical wound)",
  mods:"Showdown modifiers",modsNone:"None yet. Decisions add rules for the showdown here.",survivors:"Survivors",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",
- holds:"Carries the bundle",dead:"Dead",young:"Accepted youth",rewind:"Rewind",changed:"Changed",fa:"FA",dis:"Disorder",events:"Story events",dice:"Dice",scent:"Scent",notRolled:"Not rolled yet.",
+ holds:"Carries the bundle",dead:"Dead",young:"Accepted youth",mem:"Memories",memShort:"memory",memH:"Memories",memHint:"The player decides which memory is sacrificed. They tell it one last time and cross it out on their sheet; after that the survivor can never remember it again.",rewind:"Rewind",changed:"Changed",fa:"FA",dis:"Disorder",events:"Story events",dice:"Dice",scent:"Scent",notRolled:"Not rolled yet.",
  log:"Log",noLog:"No entries yet.",notes:"Notes",notesPh:"Names, injuries, loose threads",reset:"Reset vignette",resetSure:"Really reset everything?",
  dust:"Turned to dust. No rewind.",ageMov:"−1 movement",ageStr:"−1 strength, −1 evasion",lostW:(n,l)=>n+" at "+l+": the vignette is lost.",dark:"Darkness: survivors −1 accuracy, the monster +1 accuracy and +1 movement. Stoke a lantern (activation): glow +2.",carrierDead:"The bundle carrier is dead: the vignette is lost.",droppedSd:"The bundle is on the ground. If the lion ends its move on it, the vignette is lost. Pick it up: stand adjacent and spend an activation, then mark them as “Carries the bundle”.",droppedStory:"Nobody carries the child. In the showdown it lies at a board edge, and Scent always targets it.",allDead:"All protectors are dead: the vignette is lost.",
  chIntro:"Current state of all survivors, with every change from the decisions. New things are highlighted, lost ones struck through. For printing there are the starting sheets as PDF; write changes on them by hand.",
@@ -345,7 +346,7 @@ en:{gm:"Game master",endV:"End the vignette",endNeedOut:"Pick victory or defeat 
  all:"All",gets:"gains",loses:"loses",carries:"carries the bundle",groupPick:"Group's choice",pickQ:"Who is it? The group picks:",pickOpen:"Still open",lPick:(n,q)=>n+" picked for: "+q,nobodyCarries:"Nobody carries the bundle",sdPre:"Showdown: ",
  lNext:"On to act ",lDec:"Decision act ",lRoad:"Road event rolled: ",lCarry:"Carry-over applied: survival 2, shackles, bleeding and circles reset",lOut:"Outcome: ",lEndL:n=>"End of monster phase: lantern glow −"+n,lEndW:n=>"End of monster phase: "+n+" blood circle(s) placed (correct with − for defeated witches)",lEnd:"End of monster phase",
  lLanOn:"Ilse carries the lantern",lLanOff:"Ilse sets the lantern down",lThread:"Thread cut: time spiral −1",lDust:n=>n+" turns to dust",lDead:n=>n+" is dead",lHold:n=>n+" now carries the bundle",lDrop:n=>n+" puts the bundle down",reqSkip:(w,i)=>`Skipped: ${w} doesn't have ${i}.`,reqOpt:(w,i)=>`Only if ${w} has ${i}`,
- lYoung:(n,f)=>n+" accepts youth: years 0, fighting arts lost"+(f?" (Promise: no spiral)":", time spiral +1"),lRew:n=>n+" is rewound: starting space, knocked down, survival 1, years −2, time spiral +1",lEv:"Event: ",lGoal:"Personal goal fulfilled: ",
+ lYoungM:(n,f)=>n+" accepts youth: years 0, fighting arts and "+(f?"all memories but one":"all memories")+" lost",lRewM:n=>n+" sacrifices a memory and is rewound: starting space, knocked down, survival 1, years −2",lYoung:(n,f)=>n+" accepts youth: years 0, fighting arts lost"+(f?" (Promise: no spiral)":", time spiral +1"),lRew:n=>n+" is rewound: starting space, knocked down, survival 1, years −2, time spiral +1",lEv:"Event: ",lGoal:"Personal goal fulfilled: ",
  scentYes:l=>`Scent applies (1–${l}): the bundle carrier becomes the target.`,scentNo:l=>`Scent doesn't apply (1–${l}): normal target.`,die:"d",rolled:t=>"d"+t+" rolled.",cry:"The Child Cries"}};
 const KEY="kdm-gm-v2";
 let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){all={}}
@@ -370,7 +371,7 @@ const tipWords=txt=>esc(txt).replace(/\b(Dodge|Encourage|Surge|Dash)\b/g,w=>{con
 const fresh=k=>{const t={};A.de[k].trackers.forEach(x=>t[x.id]=x.start);
   const hi=A.de[k].holder?D.de[k].findIndex(c=>c.n==="Brann"):null;
   return {act:0,round:1,phase:"Monster",t,ch:{},ev:{},holder:hi,lantern:false,mods:[],
-    sv:D.de[k].map(c=>({stats:{...c.stats},surv:c.surv,ins:c.ins,cou:c.cou,und:c.und,gear:[...c.gear],fa:[...c.fa],ab:[],dis:[],lost:[],dead:false,years:0,young:false,goal:false})),
+    sv:D.de[k].map(c=>({stats:{...c.stats},surv:c.surv,ins:c.ins,cou:c.cou,und:c.und,gear:[...c.gear],fa:[...c.fa],ab:[],dis:[],lost:[],dead:false,years:0,young:false,goal:false,mem:(c.mem||[]).length})),
     log:[],notes:"",out:null,name:"",roll:null,dieV:null};};
 const S=()=>{if(!all[cur])all[cur]=fresh(cur);if(all[cur].act>=A.de[cur].acts.length)all[cur].act=0;return all[cur]};
 const save=()=>{all._cur=cur;all._view=view;all._lang=lang;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}};
@@ -415,7 +416,7 @@ function applyFx(list,sign,src){
       else if(k==="-fa"||k==="-dis"||k==="-ab"){const ar=x[k.slice(1)];if(sign>0){const j=ar.indexOf(v);if(j>=0)ar.splice(j,1)}else ar.push(v)}
       else if(k==="-gear"){if(sign>0){const j=x.gear.indexOf(v);if(j>=0)x.gear.splice(j,1);x.lost.push(v)}else{x.gear.push(v);const j=x.lost.indexOf(v);if(j>=0)x.lost.splice(j,1)}}
       else if(x.stats[k]!==undefined)x.stats[k]+=v*sign;
-      else if(k in x){if(w==="all"&&x.dead&&sign>0)continue;x[k]=Math.max(0,x[k]+v*sign)}
+      else if(k in x){if(w==="all"&&x.dead&&sign>0)continue;x[k]=Math.max(0,x[k]+v*sign);if(k==="mem")x.mem=Math.min(x.mem,(DD()[i].mem||[]).length)}
     }}
 }
 const srcText=src=>{if(!Array.isArray(src))return src;const[ai,ci,oi]=src;return L().act+" "+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l};
@@ -537,7 +538,7 @@ function epiOk(cd){const neg=cd[0]==="!",c=neg?cd.slice(1):cd,[k,v]=c.split(":")
 function epilogue(){const s=S(),a=ACT(),ax=ACTX();if(!a.epi||!s.out)return [];
   return a.epi.map((e,i)=>[e,ax.epi[i]]).filter(([e])=>(e.out==="any"||e.out===s.out||(e.out==="big"&&s.out==="win"&&bigWin()))&&(e.when||[]).every(epiOk)).map(([,x])=>x.t)}
 function bigWin(){const s=S();if(s.sv.some(x=>x.dead))return false;
-  if(cur==="lion")return s.t.glut>=1;if(cur==="phoenix")return s.t.spirale===0&&!s.sv.some(x=>x.young);
+  if(cur==="lion")return s.t.glut>=1;if(cur==="phoenix")return s.t.spirale!==undefined?(s.t.spirale===0&&!s.sv.some(x=>x.young)):s.sv.every(x=>!x.dead&&!x.young&&(x.mem||0)>=1);
   const bc=AD().bigc;if(bc)return bc.every(([id,op,v])=>op===">="?s.t[id]>=v:s.t[id]<=v);return true}
 function ageEff(y){const t=L();if(y>=6)return `<div class="eff">${t.dust}</div>`;const e=[];if(y>=2)e.push(t.ageMov);if(y>=4)e.push(t.ageStr);return e.length?`<div class="eff">${t.years}: ${e.join(" · ")}</div>`:""}
 function chgLine(x,i){const p=[],c=DD()[i],t=L();
@@ -551,15 +552,15 @@ function sheet(){
   if(a.show)h+=`<section class="panel sec"><h3>${t.round}</h3><div class="round"><span class="rnum">${s.round}</span><span class="phase">${esc(t.phase(s.phase))}</span><button class="btn" id="phase">${t.switchPhase}</button><button class="btn pri" id="endm">${t.endM}</button></div></section>`;
   h+=`<section class="panel sec"><h3>${a.show?t.trackers:t.trackersPre}</h3>${d.trackers.map((tr,ti)=>{const v=s.t[tr.id],lim=tr.lose!==undefined?loseAt(tr.id):null,tx=AX().trackers[ti];return `<div class="trk ${tr.red?"red":""}"><span class="n">${esc(tx.n)}${lim!==null?` <small style="color:var(--mute);font-weight:400">· ${t.lostAt(lim)}</small>`:""}</span><span class="step"><button data-t="${tr.id}" data-d="-1" aria-label="${esc(tx.n)} ${t.lower}">−</button><output>${v}</output><button data-t="${tr.id}" data-d="1" aria-label="${esc(tx.n)} ${t.raise}">+</button></span><div class="pips">${[...Array(tr.max)].map((_,i)=>`<span class="pip ${i<v?"f":""} ${lim!==null&&i===lim-1?"lim":""}"></span>`).join("")}</div><span class="h">${esc(tx.h)}</span></div>`}).join("")}`;
   if(d.witches&&a.wset)h+=`<div class="trk"><span class="n">${t.witchesOn}</span><span>${esc(a.wset.join(", "))}</span></div>`;
-  if(cur==="phoenix"&&a.show)h+=`<div class="trk"><span class="n">${t.tough}</span><output style="font-family:Cinzel,serif;font-size:22px;font-weight:800">+${s.t.spirale}</output><button class="btn" id="faden" style="grid-column:1/-1">${t.thread}</button></div>`;
+  if(cur==="phoenix"&&a.show&&s.t.spirale!==undefined)h+=`<div class="trk"><span class="n">${t.tough}</span><output style="font-family:Cinzel,serif;font-size:22px;font-weight:800">+${s.t.spirale}</output><button class="btn" id="faden" style="grid-column:1/-1">${t.thread}</button></div>`;
   h+=warn()+`</section>`;
   h+=`<section class="panel sec"><h3>${t.mods}</h3>${s.mods.length?`<ul class="mods">${s.mods.map(m=>`<li>${esc(modT(m[0]))} <span class="src">(${esc(srcText(m[1]))})</span></li>`).join("")}</ul>`:`<p class="kick" style="margin:0">${t.modsNone}</p>`}</section>`;
   h+=`<section class="panel sec"><h3>${t.survivors}</h3>${DD().map((c,i)=>{const x=s.sv[i],cx=DX()[i];
     const st=(k,lab)=>`<span class="mini">${lab} <button data-s="${i}" data-k="${k}" data-d="-1" aria-label="${lab} ${t.lower}">−</button><output>${x[k]}</output><button data-s="${i}" data-k="${k}" data-d="1" aria-label="${lab} ${t.raise}">+</button></span>`;
-    let row=st("surv",t.surv)+st("ins",t.ins);if(d.years)row+=st("years",t.years);
+    let row=st("surv",t.surv)+st("ins",t.ins);if(d.years)row+=st("years",t.years);if(c.mem&&c.mem.length)row+=st("mem",t.mem);
     let chips=`<button class="chip" data-dead="${i}" aria-pressed="${x.dead}">${t.dead}</button>`+(cx.secret?`<button class="chip" data-rev="${i}" aria-pressed="${!!x.rev}">${t.revealed}</button>`:"");
     if(d.holder)chips=`<button class="chip" data-hold="${i}" aria-pressed="${s.holder===i}">${t.holds}</button>`+chips;
-    if(d.years&&a.show)chips=`<button class="chip" data-young="${i}" aria-pressed="${x.young}">${t.young}</button><button class="chip" data-rew="${i}">${t.rewind}</button>`+chips;
+    if(d.years&&a.show)chips=`<button class="chip" data-young="${i}" aria-pressed="${x.young}">${t.young}</button><button class="chip" data-rew="${i}" ${c.mem&&c.mem.length&&!x.mem?"disabled":""}>${t.rewind}${c.mem&&c.mem.length?" (−1 "+t.memShort+")":""}</button>`+chips;
     return `<div class="sv ${x.dead?"dead":""}"><div class="sv-top"><b>${esc(c.n)}</b><small>${esc(cx.role)}</small></div><div class="sv-row">${row}</div><div class="sv-row">${chips}</div>${chgLine(x,i)}${d.years?ageEff(x.years):""}</div>`}).join("")}</section>`;
   if(a.events)h+=`<section class="panel sec"><h3>${t.events}</h3>${ACTX().events.map((e,i)=>{const k=s.act+"-"+i,on=!!s.ev[k];return `<div class="ev ${on?"on":""}"><button class="evb" data-ev="${k}" aria-pressed="${on}"><span class="box"></span><span><span class="en">${esc(e.n)}</span><br><span class="tr">${esc(e.tr)}</span></span></button>${on?`<div class="body"><i>${esc(e.r)}</i>${esc(e.x)}</div>`:""}</div>`}).join("")}</section>`;
   const dv=s.dieV;
@@ -593,6 +594,7 @@ function chview(){
     <h4>${t.gear}</h4><ul>${gear}</ul><h4>${t.fas}</h4><ul>${fa}</ul>${ab?`<h4>${t.abs}</h4><ul>${ab}</ul>`:""}${dis?`<h4>${t.diss}</h4><ul>${dis}</ul>`:""}
     <h4>${t.special}</h4><ul>${cx.special.map(z=>`<li>${tipWords(z)}</li>`).join("")}</ul>
     <h4>${t.bg}</h4><p>${esc(cx.bg)}</p><p><i>${esc(cx.voice)}</i></p>
+    ${cx.mem&&cx.mem.length?`<div class="memlist"><b>${t.memH}</b> <span class="kick">(${x.mem}/${cx.mem.length})</span><ul>${cx.mem.map((m,k)=>`<li>${esc(m)}</li>`).join("")}</ul><p class="kick">${t.memHint}</p></div>`:""}
     ${cx.secret?`<details class="secret"><summary>${t.secret}${x.rev?" · "+t.revealed:""}</summary><p>${esc(cx.secret)}</p>${cx.sw?`<p><b>${t.secretWhen}:</b> ${esc(cx.sw)}</p>`:""}${cx.sx?`<p><b>${t.secretFx}:</b> ${esc(cx.sx)}</p>`:""}<p class="kick" style="margin:6px 0 0">${t.secretHint}</p><button class="chip" data-rev="${i}" aria-pressed="${!!x.rev}">${t.revealed}</button></details>`:""}
     ${cx.goal?`<div class="goal"><b>${t.goal}</b><p>${esc(cx.goal)}</p><button data-goal="${i}" aria-pressed="${x.goal}">${x.goal?t.goalDone:t.goalMark}</button></div>`:""}</article>`}).join("");
   h+=`</div><section class="panel gloss"><h3>${t.gloss}</h3><dl>${Object.entries(it).map(([k,v])=>`<dt>${esc(nm(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>`;
@@ -648,13 +650,13 @@ document.addEventListener("click",e=>{
   if(b.dataset.showpic){const p=b.dataset.showpic;s.show=(s.show||{}).p===p?null:{p,at:Date.now()};if(s.show){s.seen=s.seen||[];if(!s.seen.includes(p))s.seen.push(p)}log(s.show?t.picLog:t.picOff);render();return}
   if(b.id==="lantern"){s.lantern=!s.lantern;log(s.lantern?t.lLanOn:t.lLanOff);render();return}
   if(b.id==="faden"){setT("spirale",s.t.spirale-1);log(t.lThread);render();return}
-  if(b.dataset.s){const i=+b.dataset.s,k=b.dataset.k,x=s.sv[i];x[k]=Math.max(0,x[k]+(+b.dataset.d));
+  if(b.dataset.s){const i=+b.dataset.s,k=b.dataset.k,x=s.sv[i];x[k]=Math.max(0,x[k]+(+b.dataset.d));if(k==="mem")x.mem=Math.min(x.mem,(DD()[i].mem||[]).length);
     if(k==="years"&&x.years>=6&&!x.dead){x.dead=true;log(t.lDust(DD()[i].n))}render();return}
   if(b.dataset.dead){const i=+b.dataset.dead;s.sv[i].dead=!s.sv[i].dead;if(s.sv[i].dead)log(t.lDead(DD()[i].n));render();return}
   if(b.dataset.hold){const i=+b.dataset.hold;if(s.holder===i){s.holder=-1;log(t.lDrop(DD()[i].n))}else{s.holder=i;log(t.lHold(DD()[i].n))}render();return}
   if(b.dataset.young){const i=+b.dataset.young,x=s.sv[i];if(!x.young){x.young=true;x.years=0;x.fa.length=0;
-      const free=x.ab.includes("Das Versprechen");if(!free)setT("spirale",s.t.spirale+1);log(t.lYoung(DD()[i].n,free))}else x.young=false;render();return}
-  if(b.dataset.rew){const i=+b.dataset.rew,x=s.sv[i];if(x.years>=6)return;x.dead=false;x.surv=1;x.years=Math.max(0,x.years-2);setT("spirale",s.t.spirale+1);log(t.lRew(DD()[i].n));render();return}
+      const free=x.ab.includes("Das Versprechen");if(DD()[i].mem){x.mem=free?Math.min(x.mem,1):0;log(t.lYoungM(DD()[i].n,free))}else{if(!free)setT("spirale",s.t.spirale+1);log(t.lYoung(DD()[i].n,free))}}else x.young=false;render();return}
+  if(b.dataset.rew){const i=+b.dataset.rew,x=s.sv[i];if(x.years>=6)return;if(DD()[i].mem){if(x.mem<1)return;x.mem--;x.dead=false;x.surv=1;x.years=Math.max(0,x.years-2);log(t.lRewM(DD()[i].n))}else{x.dead=false;x.surv=1;x.years=Math.max(0,x.years-2);setT("spirale",s.t.spirale+1);log(t.lRew(DD()[i].n))}render();return}
   if(b.dataset.ev){const k=b.dataset.ev,[ai,ei]=k.split("-").map(Number),ev=d.acts[ai].events[ei];s.ev[k]=!s.ev[k];
     if(s.ev[k]){log(t.lEv+AX().acts[ai].events[ei].n);if(ev.half)setT("blut",Math.floor(s.t.blut/2))}render();return}
   if(b.dataset.goal){const i=+b.dataset.goal;s.sv[i].goal=!s.sv[i].goal;if(s.sv[i].goal)log(t.lGoal+DD()[i].n);render();return}
