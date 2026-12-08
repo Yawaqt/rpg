@@ -47,3 +47,9 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 - Mitglieder dürfen Kampagnen für offene Szenarien starten (create_campaign, max. 20), Admins alles.
 - Daggerheart: eigene Charaktere mitbringen (Mitgliederbereich-Formular, sheet.data.own; im Schirm „Mitgebrachten Charakter eintragen“), Szenarien ohne vorgegebene Figuren.
 - Mitglieder sehen „Was bisher geschah“ (campaigns.progress) und wer das Bündel trägt.
+
+## Dezember 2026 (4)
+- Geheimnisse: `chars[].secret` (eigener Bogen, Mitgliederbereich nur für Besitzer und Spielleitung, PDF), Schalter „Geheimnis gelüftet“ (sv.rev).
+- Epiloge: `epi: [{out: win|lose|big|any, when: [...], t}]` im Finalakt; Bedingungen zusätzlich `rev:Name`, `dead:Name`, `alive:Name` (mit `!`).
+- Fang im Schnee: Geheimnisse für alle vier Figuren (Ilse sah die Spuren, Brann schickte die Mutter weg, Hedda kennt den Vater, Oskar erschlug das Junge), Löwin als Mutter, Epiloge je nach Geheimnissen/Toten/Entscheidungen.
+- Oberfläche beider Werkzeuge: Szenario-Auswahlfeld (KDM), mitlaufende Aktleiste mit Zurück/Weiter, Sprungknöpfe am Handy, Impressum/Datenschutz in der Fußzeile.

@@ -15,7 +15,7 @@ REPL_EN = [
  ("5 = tot","5 = dead"),("Armor-Werte aus den Gear-Karten eintragen. L = Light, H = Heavy Injury.","Enter armor values from the gear cards. L = light, H = heavy injury."),
  ("Fan-Vignette, Charakterbogen","Fan vignette, character sheet"),(">Fesseln<",">Shackles<"),(">Hintergrund<",">Background<"),
  ("Im Verlauf der Vignette (von Hand eintragen)","During the vignette (write in by hand)"),(">Keine.<",">None.<"),(">Lebensjahre<",">Years<"),
- (">Ort<",">Location<"),(">Persönliches Ziel<",">Personal goal<"),(">Spezialregeln<",">Special rules<"),("Survival-Grenze: 10","Survival limit: 10"),
+ (">Ort<",">Location<"),(">Persönliches Ziel<",">Personal goal<"),(">Dein Geheimnis<",">Your secret<"),("Nur für dich. Ob und wann du es teilst, entscheidest du.","Only for you. Whether and when you share it is up to you."),(">Spezialregeln<",">Special rules<"),("Survival-Grenze: 10","Survival limit: 10"),
  (">Verletzung<",">Injury<"),("erfüllt<","fulfilled<"),(">Kopf<",">Head<"),(">Arme<",">Arms<"),(">Körper<",">Body<"),(">Taille<",">Waist<"),(">Beine<",">Legs<"),
  (">Gear erhalten<",">Gear gained<"),(">Gear verloren<",">Gear lost<"),(">Severe Injuries<",">Severe injuries<"),(">Notizen<",">Notes<"),
  ("So spielst du ","How to play "),("(Start ","(start "),("Fang im Schnee","Fang in the Snow"),("Asche der Zeit","Ashes of Time"),("Der rote Zirkel","The Red Circle"),("Das Loch im Gedächtnis","The Hole in Memory"),("Die letzte Laterne","The Last Lantern"),("Der Mann mit dem Hut","The Man in the Hat"),("Das Märchen der Alten","The Crone's Tale"),("Geschenke von unten","Gifts from Below"),
@@ -55,6 +55,7 @@ h2{font:700 12pt Cardo,serif;margin:0 0 1mm;border-bottom:.8pt solid #1a1714;pad
 .it{font:italic 10.5pt/1.4 'Crimson Text',serif}
 .goal{border:1.2pt solid #9c1f17;border-radius:2mm;padding:2mm 2.5mm}
 .goal h2{color:#9c1f17;border-color:#9c1f17}
+.secret{border-style:dashed;margin-top:2mm}.secret .sm{font-size:7pt;color:#6b6257;margin:1mm 0 0}
 ul{margin:0;padding-left:4mm}
 li{margin-bottom:.8mm}
 .chk{display:flex;gap:2mm;align-items:center;margin-bottom:1mm}
@@ -96,6 +97,7 @@ def sheet(k, c):
     <div class="sec"><h2>Hintergrund</h2><p class="it">{e(c["bg"])}</p></div>
     <div class="sec"><h2>So spielst du {e(c["n"])}</h2><p>{e(c["voice"])}</p></div>
     <div class="sec goal"><h2>Persönliches Ziel</h2><p>{e(c["goal"])}</p><div class="chk"><span class="bx"></span>erfüllt</div></div>
+    {('<div class="sec goal secret"><h2>Dein Geheimnis</h2><p>'+e(c["secret"])+'</p><p class="sm">Nur für dich. Ob und wann du es teilst, entscheidest du.</p></div>') if c.get("secret") else ""}
     <div class="sec"><h2>Spezialregeln</h2><ul>{"".join(f"<li>{e(s)}</li>" for s in c["special"])}</ul></div>
 '''
     fa = "".join(f'<div class="chk"><span class="bx"></span>{e(f)}</div>' for f in c["fa"]) or "<p>Keine.</p>"

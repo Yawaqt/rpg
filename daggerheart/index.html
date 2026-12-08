@@ -26,6 +26,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .pickrow{grid-column:1/-1;padding:10px 12px;border:1px dashed var(--hope,#e8b54a);border-radius:8px;display:grid;gap:8px}.pickopen{color:#f3c2bc;font-weight:600}
 .ownl{display:grid;gap:6px;margin-top:10px;font-size:14px;color:var(--mute)}
 .ownl input{min-height:42px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:inherit;font:inherit}
+
+.actbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:6px max(4vw,16px)}
+.ab-row{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.ab-btn{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:22px;line-height:1;color:var(--ink)}
+.ab-btn:disabled{opacity:.35}
+.ab-cur{flex:1;min-height:44px;background:none;border:0;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:0 4px;cursor:pointer;color:var(--ink)}
+.ab-cur span{font-size:12px;color:var(--mute)}
+.ab-cur b{font-family:Fraunces,serif;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-jump{max-width:1320px;margin:6px auto 0;display:none;gap:6px;overflow-x:auto;scrollbar-width:none}
+.ab-jump::-webkit-scrollbar{display:none}
+.ab-jump button{flex:none;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--ink)}
+@media(max-width:900px){.ab-jump{display:flex}}
+#scene,.tools .panel{scroll-margin-top:118px}
+@media(min-width:901px){#scene,.tools .panel{scroll-margin-top:70px}}
 </style>
 <style id="world-dh">
 /* World look: Daggerheart — night indigo, Hope gold, Fear violet; soft rounded cards; faint starlight */
@@ -76,7 +90,7 @@ body>*{position:relative;z-index:1}
 .sctabs button{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
 .sctabs button[aria-pressed=true]{background:var(--hope);border-color:var(--hope);color:#1b1407}
 </style>
-<div style="display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px max(4vw,16px) 0;font:600 14px Inter,sans-serif"><a href="../#daggerheart" style="color:#a7a293;text-decoration:none;min-height:32px">← Monolith RPG</a><a href="../impressum.html" style="color:#9a9384;text-decoration:none;font-weight:400">Impressum</a><a href="../datenschutz.html" style="color:#9a9384;text-decoration:none;font-weight:400">Datenschutz / Privacy</a></div>
+<div style="margin:12px max(4vw,16px) 0;font:600 14px Inter,sans-serif"><a href="../#daggerheart" style="color:#a7a293;text-decoration:none;display:inline-flex;align-items:center;min-height:36px">← Monolith RPG</a></div>
 <header class="top">
   <div class="head">
     <div><h1 id="title"></h1><p id="sub"></p></div>
@@ -144,6 +158,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 .tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(320px,80vw);background:#0b0c10;color:var(--ink);border:1px solid var(--hope);border-radius:8px;padding:8px 10px;font:400 14px/1.45 Inter,sans-serif;font-style:normal;white-space:normal;box-shadow:0 8px 20px rgba(0,0,0,.5);pointer-events:none}
 .fx.tip{border-bottom-style:solid}
 </style>
+<nav class="actbar" id="actbar" aria-label="Act"></nav>
 <main class="main" id="gmView">
   <section class="panel" id="scene" aria-live="polite"></section>
   <aside id="tools"></aside>
@@ -253,7 +268,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 </style>
 <section class="wide" id="chView" hidden></section>
 <section class="wide" id="ruView" hidden></section>
-<p class="foot" id="foot"></p>
+<p class="foot" id="foot"></p><p class="legal" style="margin:6px 0 0;font-size:13px"><a href="../impressum.html" style="color:#9a9384">Impressum</a> · <a href="../datenschutz.html" style="color:#9a9384">Datenschutz / Privacy</a></p>
 
 <script>
 {
@@ -547,9 +562,15 @@ function renderSc(){const el=$("sctabs");if(!el)return;if(typeof CAMP!=="undefin
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(!b||b.dataset.sc===SID)return;try{localStorage.setItem("dh-sid",b.dataset.sc)}catch(_){}
   const u=new URL(location.href);u.searchParams.set("s",b.dataset.sc);location.href=u.toString()});
 function render(){if(typeof cleanupAll==="function")cleanupAll();renderSc();header();$("gmView").hidden=view!=="gm";$("chView").hidden=view!=="ch";$("ruView").hidden=view!=="ru";
-  if(view==="gm"){scene();tools()}else if(view==="ch")chview();else ruview();save();}
+  if(view==="gm"){scene();tools()}else if(view==="ch")chview();else ruview();actbar();save();}
+function actbar(){const de=lang==="de",n=EN.acts.length,secs=view==="gm"?[...document.querySelectorAll("#tools .panel > h3")]:[];secs.forEach((h,i)=>{h.parentElement.id="sec-"+i});
+  $("actbar").innerHTML=`<div class="ab-row"><button class="ab-btn" id="prev2" ${S.act===0||view!=="gm"?"disabled":""} aria-label="${de?"Zurück":"Back"}">‹</button><button class="ab-cur" data-jump="scene"><span>${de?`Akt ${S.act+1} von ${n}`:`Act ${S.act+1} of ${n}`}</span><b>${esc(AX().t)}</b></button><button class="ab-btn" id="next2" ${S.act===n-1||view!=="gm"?"disabled":""} aria-label="${de?"Weiter":"Next"}">›</button></div>
+  ${secs.length?`<div class="ab-jump"><button data-jump="scene">${de?"Akt":"Act"}</button>${secs.map((h,i)=>`<button data-jump="sec-${i}">${esc(h.textContent.replace(/\s*\(.*\)$/,"").split(":")[0])}</button>`).join("")}</div>`:""}`}
 
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const tt=t();
+document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if(j){const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+  const b=e.target.closest("button");if(!b)return;const tt=t();
+  if(b.id==="prev2"&&S.act>0){const p=document.getElementById("prev");if(p)p.click();return}
+  if(b.id==="next2"&&S.act<EN.acts.length-1){const p=document.getElementById("next");if(p)p.click();return}
   if(b.id!=="reset")resetArm=false;
   if(b.id==="lEn"){lang="en";render();return}if(b.id==="lDe"){lang="de";render();return}
   if(b.id==="vGm"){view="gm";render();return}if(b.id==="vCh"){view="ch";render();return}if(b.id==="vRu"){view="ru";render();return}

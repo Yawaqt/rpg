@@ -2,7 +2,8 @@
 back link, Supabase scripts and campaign sync (?c=<campaign id>)."""
 import re
 HEAD_JS = '<script src="../assets/vendor/supabase.min.js"></script>\n<script src="../assets/sb.js"></script>\n<script src="../assets/vg.js"></script>\n</head>'
-BACK = '<div style="display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px max(4vw,16px) 0;font:600 14px Inter,sans-serif"><a href="../" style="color:#a7a293;text-decoration:none;min-height:32px">← Monolith RPG</a><a href="../impressum.html" style="color:#9a9384;text-decoration:none;font-weight:400">Impressum</a><a href="../datenschutz.html" style="color:#9a9384;text-decoration:none;font-weight:400">Datenschutz / Privacy</a></div>\n'
+BACK = '<div style="margin:12px max(4vw,16px) 0;font:600 14px Inter,sans-serif"><a href="../" style="color:#a7a293;text-decoration:none;display:inline-flex;align-items:center;min-height:36px">← Monolith RPG</a></div>\n'
+LEGAL = '<p class="legal" style="margin:6px 0 0;font-size:13px"><a href="../impressum.html" style="color:#9a9384">Impressum</a> · <a href="../datenschutz.html" style="color:#9a9384">Datenschutz / Privacy</a></p>'
 BANNER = r'''
 const campBar=(m,warn)=>{let b=document.getElementById("campBar");if(!b){b=document.createElement("div");b.id="campBar";document.body.prepend(b)}b.style.cssText="position:sticky;top:0;z-index:60;padding:8px max(4vw,16px);font:600 14px Inter,sans-serif;border-bottom:1px solid "+(warn?"#d0564b;background:#3a1d1a;color:#ffd9d4":"#e8b54a;background:#2b2615;color:#fbecc4");b.innerHTML=m};
 const campT=(de,en)=>((typeof lang!=="undefined"&&lang==="en")?en:de);
@@ -15,6 +16,8 @@ def common(s):
     s = s.replace('</head>', '<link rel="icon" href="../favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">\n<meta property="og:image" content="https://rpg.monolith40k.at/assets/og.png">\n<meta name="twitter:card" content="summary_large_image">\n' + HEAD_JS, 1)
     assert '<header class="top">' in s
     s = s.replace('<header class="top">', BACK + '<header class="top">', 1)
+    if 'id="foot"></p>' in s: s = s.replace('id="foot"></p>', 'id="foot"></p>' + LEGAL, 1)
+    elif 'id="foot">' in s: s = s.replace('</footer>', LEGAL + '</footer>', 1)
     s = s.replace('<script>\n{\n', '<script>\n{\nconst CAMP=new URLSearchParams(location.search).get("c");\n', 1)
     return s
 
@@ -80,9 +83,6 @@ def kdm():
     a = 'const save=()=>{all._cur=cur;'
     assert a in s
     s = s.replace(a, 'const save=()=>{if(CAMP){try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");o._lang=lang;o._view=view;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}window.__campSave&&window.__campSave();return}all._cur=cur;', 1)
-    a = '<button class="tab" data-sc="${k}" aria-pressed="${k===cur}">${esc(A[lang][k].name)}</button>'
-    assert a in s
-    s = s.replace(a, '<button class="tab" data-sc="${k}" aria-pressed="${k===cur}" ${__wip(k)?"disabled":""}>${esc(A[lang][k].name)}${__wip(k)?" · WIP":""}</button>', 1)
     a = 'document.addEventListener("input",e=>{const s=S();'
     assert a in s
     s = s.replace(a, 'window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(A.de[h]&&!CAMP&&!__wip(h)){cur=h;render()}});\n' + a, 1)

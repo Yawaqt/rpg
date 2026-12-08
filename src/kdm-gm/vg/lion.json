@@ -32,7 +32,8 @@
     "Jetzt liegt es in Fell gewickelt, und alle schauen auf Ilse. ¦ Now it lies wrapped in fur, and everyone is looking at Ilse."
    ],
    "gm": [
-    "Geheimnis, nur für dich: Das Kind ist Branns. Er und die Mutter waren im letzten Winter heimlich zusammen; niemand weiß davon, und Brann ist sich selbst nicht sicher. Die Spieler sollen es erst im Siegtext erfahren. Lies die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein, ohne sie zu erklären. ¦ Secret, for you only: the child is Brann's. He and the mother were secretly together last winter; nobody knows, and Brann isn't sure himself. The players should only learn it in the victory text. Slip in the hints from the atmosphere lines casually, without explaining them.",
+    "Jede Figur hat ein Geheimnis. Es steht nur auf ihrem eigenen Bogen und hier unter „Charaktere“. Gib jedem Spieler Zeit, es zu lesen, und sag, dass er es teilen darf, aber nicht muss. Wird eines gelüftet, markiere es bei den Survivors mit „Geheimnis gelüftet“: Die Enden hängen davon ab. ¦ Every character has a secret. It is only on their own sheet and here under “Characters”. Give each player time to read it and tell them they may share it but don't have to. When one is revealed, mark it in the survivor panel with “Secret revealed”: the endings depend on it.",
+    "Was nur du und Hedda wissen: Das Kind ist Branns. Er und die Mutter waren im letzten Winter heimlich zusammen. Brann ahnt es nicht. Und der Verfolger ist eine Löwin, deren Junges Oskar erschlagen hat. Lies die Andeutungen bei den Atmosphäre-Sätzen beiläufig ein. ¦ What only you and Hedda know: the child is Brann's. He and the mother were secretly together last winter. Brann has no idea. And the pursuer is a lioness whose cub Oskar killed. Slip in the hints from the atmosphere lines casually.",
     "Jeder Spieler wählt einen Survivor und bekommt seinen Charakterbogen. Lass jeden Hintergrund und persönliches Ziel still lesen. ¦ Each player picks a survivor and gets their character sheet. Let everyone read background and personal goal quietly.",
     "Noch kein Board aufbauen. Die Spieler sollen nicht wissen, wann der Löwe kommt. ¦ Don't set up the board yet. The players should not know when the lion will come.",
     "Drei Entscheidungen, die vierte nur, wenn sie das Kind zurücklassen. Lass die Gruppe in Rolle diskutieren; bei Gleichstand entscheidet Ilse als Anführerin. ¦ Three decisions, a fourth only if they leave the child behind. Let the group argue in character; on a tie Ilse decides as the leader."
@@ -657,7 +658,8 @@
      "Das Gras ist mannshoch, die Spitzen weiß vor Frost. ¦ The grass is as tall as a man, the tips white with frost.",
      "Ein Atemzug, der nicht von ihnen stammt. ¦ A breath that isn't theirs.",
      "Hedda hebt zwei Finger: zwei Abdrücke, groß wie Teller. ¦ Hedda raises two fingers: two prints, as big as plates.",
-     "Das Kind weint. Erst als Brann in der Nähe ist, wird es still. ¦ The child cries. Only when Brann comes near does it go quiet."
+     "Das Kind weint. Erst als Brann in der Nähe ist, wird es still. ¦ The child cries. Only when Brann comes near does it go quiet.",
+     "Wenn Oskar zurückbleibt, bleibt auch das Rascheln im Gras stehen. ¦ When Oskar falls behind, the rustling in the grass stops too."
     ]
    }
   },
@@ -986,7 +988,8 @@
     "Gear, Fighting Arts und Disorders aus den Entscheidungen gelten. Sie stehen auf der Charaktere-Ansicht und sollten auf den Bögen eingetragen sein. ¦ Gear, fighting arts and disorders from the decisions apply. They are in the Characters view and should be written on the sheets.",
     "Witterung: Ist der Bündelträger in Reichweite, W10 würfeln; bei 1–4 (1–7, wenn das Kind schreit) wird er zum Ziel. Liegt das Bündel am Boden, zielt Witterung immer darauf. ¦ Scent: if the bundle carrier is in range, roll d10; on 1–4 (1–7 if the child is crying) they become the target. If the bundle lies on the ground, Scent always targets it.",
     "Das Bündel: Der Träger kann keine Two-handed-Waffe benutzen und bekommt keine Speed-Boni. Übergeben an einen Nachbarn kostet die Movement-Aktion, Aufheben eine Activation. ¦ The bundle: the carrier can't use two-handed weapons and gains no speed bonuses. Handing it to a neighbour costs the movement action, picking it up an activation.",
-    "Verloren, wenn der Löwe auf dem liegenden Bündel endet oder der Träger mit dem Bündel stirbt. ¦ Lost if the lion ends its move on the dropped bundle or the carrier dies holding the bundle."
+    "Verloren, wenn der Löwe auf dem liegenden Bündel endet oder der Träger mit dem Bündel stirbt. ¦ Lost if the lion ends its move on the dropped bundle or the carrier dies holding the bundle.",
+    "Gelüftete Geheimnisse gelten jetzt: Hat Oskar gestanden, zielt Witterung bei 1–3 immer auf ihn. Vor dem Ende kurz fragen, ob noch jemand etwas sagen will. ¦ Revealed secrets apply now: if Oskar confessed, Scent always targets him on 1–3. Before the end, briefly ask whether anyone still wants to say something."
    ],
    "events": [
     {
@@ -1028,13 +1031,12 @@
    ],
    "lose": [
     "Der Löwe nimmt sich, wofür er gekommen ist, und verschwindet ohne Eile im Gras. ¦ The lion takes what it came for and disappears into the grass without hurry.",
-    "Die Laterne brennt noch eine Weile weiter, für niemanden. ¦ The lantern keeps burning a while longer, for no one.",
-    "Erst Tage später sagt Hedda, was sie seit der Geburt ahnte: Es war Branns Kind. ¦ Only days later does Hedda say what she has suspected since the birth: it was Brann's child."
+    "Die Laterne brennt noch eine Weile weiter, für niemanden. ¦ The lantern burns on for a while, for no one.",
+    "Im Frühjahr finden Jäger bei den Steingesichtern Spuren im Schlamm: große Tatzen, und daneben, ganz klein, die Füße eines Kindes. ¦ In spring, hunters find tracks in the mud by the stone faces: great paws, and beside them, very small, the feet of a child."
    ],
    "big": "Großer Sieg: Laternenglut mindestens 1 und kein Survivor tot. ¦ Great victory: lantern glow at least 1 and no survivor dead.",
    "camp": [
-    "Sieg: Neue Siedlung mit den Überlebenden, ihrem Gear aus der Vignette und den White-Lion-Resources (Level 1). Das Kind ist ein neuer Survivor (Branns Kind) mit +1 Survival, bei großem Sieg zusätzlich +1 Courage. Erfüllte persönliche Ziele zählen. ¦ Victory: new settlement with the survivors, their gear from the vignette and the White Lion resources (level 1). The child is a new survivor (Brann's child) with +1 survival, on a great victory also +1 courage. Fulfilled personal goals count.",
-    "Lebt Brann, bekommt er +1 Understanding und verliert den Disorder Anxiety, falls er ihn hat. ¦ If Brann lives, he gains +1 understanding and loses the Anxiety disorder if he has it.",
+    "Sieg: Neue Siedlung mit den Überlebenden, ihrem Gear aus der Vignette und den White-Lion-Resources (Level 1). Das Kind ist ein neuer Survivor (Branns Kind) mit +1 Survival, bei großem Sieg zusätzlich +1 Courage. Erfüllte persönliche Ziele zählen. Lebt Brann, bekommt er +1 Understanding und verliert den Disorder Anxiety, falls er ihn hat. ¦ Victory: new settlement with the survivors, their gear from the vignette and the White Lion resources (level 1). The child is a new survivor (Brann's child) with +1 survival, on a great victory also +1 courage. Fulfilled personal goals count. If Brann lives, he gains +1 understanding and loses the Anxiety disorder if he has it.",
     "Niederlage: Siedlung mit den Überlebenden, jeder bekommt einen zufälligen Disorder. ¦ Defeat: settlement with the survivors, each gains a random disorder."
    ],
    "name": "Wie heißt das Kind? ¦ What is the child's name?",
@@ -1070,9 +1072,119 @@
     "desc": [
      "Wenn der Löwe trifft: kein Brüllen, nur Fell auf Haut. ¦ When the lion hits: no roar, only fur on skin.",
      "Wenn die Glut sinkt, zeigen alle Schatten zum Löwen. ¦ As the glow sinks, all shadows point toward the lion.",
-     "Kritischer Treffer: Der Löwe schreit wie ein Kind, und Brann zuckt zusammen, als hätte man ihn gerufen. ¦ Critical hit: the lion screams like a child, and Brann flinches as if someone had called him."
+     "Kritischer Treffer: Der Löwe schreit wie ein Kind, und Brann zuckt zusammen, als hätte man ihn gerufen. ¦ Critical hit: the lion screams like a child, and Brann flinches as if someone had called him.",
+     "Die Löwin hebt die Nase, sobald Oskar sich bewegt. Sie brüllt nicht. Sie ruft. ¦ The lioness raises her nose whenever Oskar moves. She doesn't roar. She calls."
     ]
-   }
+   },
+   "epi": [
+    {
+     "out": "big",
+     "t": "Weil niemand gefallen ist, tragen sie auch den Kadaver heim. Beim Zerlegen sehen sie die Zitzen, prall von Milch. Der Löwe war eine Mutter. Auf dem Heimweg hören sie im Gras ein dünnes, hohes Fiepen. Es folgt ihnen bis zum Rand des Lichts und bleibt dort sitzen. ¦ Because nobody fell, they carry the carcass home too. While butchering it they see the teats, heavy with milk. The lion was a mother. On the way home they hear a thin, high squeal in the grass. It follows them to the edge of the light and sits down there."
+    },
+    {
+     "out": "win",
+     "when": [
+      "!rev:Oskar",
+      "alive:Oskar"
+     ],
+     "t": "Oskar dreht sich weg, als sie das Fell abziehen. In seinem Beutel liegt eine kleine weiße Pfote. Er wird sie nie jemandem zeigen, und er wird nie wieder ruhig schlafen. ¦ Oskar turns away as they skin it. In his pouch lies a small white paw. He will never show it to anyone, and he will never sleep peacefully again."
+    },
+    {
+     "out": "win",
+     "when": [
+      "rev:Oskar",
+      "alive:Oskar"
+     ],
+     "t": "Seit Oskar es gesagt hat, wissen alle, warum der Löwe ihnen gefolgt ist. Auf dem Heimweg spricht niemand mit ihm. Das Kind ist das Einzige, das ihn ansieht. ¦ Since Oskar told them, they all know why the lion followed them. On the way home nobody speaks to him. The child is the only one who looks at him."
+    },
+    {
+     "out": "any",
+     "when": [
+      "dead:Oskar",
+      "!rev:Oskar"
+     ],
+     "t": "Beim Zusammenlegen von Oskars Sachen finden sie eine kleine weiße Pfote. Niemand sagt es laut, aber jetzt verstehen sie den Löwen. ¦ Gathering Oskar's things, they find a small white paw. Nobody says it out loud, but now they understand the lion."
+    },
+    {
+     "out": "win",
+     "when": [
+      "!rev:Ilse",
+      "alive:Ilse"
+     ],
+     "t": "Ilse führt sie heim, wie immer. Von den Abdrücken, die sie am Abend vorher gesehen hat, erzählt sie nie. Wenn jemand fragt, warum sie in manchen Nächten am Feuer sitzt, sagt sie: die Kälte. ¦ Ilse leads them home, as always. She never mentions the prints she saw the evening before. When someone asks why she sits by the fire some nights, she says: the cold."
+    },
+    {
+     "out": "win",
+     "when": [
+      "rev:Ilse",
+      "alive:Ilse"
+     ],
+     "t": "Ilse hat es ihnen gesagt, und sie sind ihr trotzdem gefolgt. Ob das Vergebung war oder nur Erschöpfung, weiß keiner von ihnen. ¦ Ilse told them, and they followed her anyway. Whether that was forgiveness or just exhaustion, none of them knows."
+    },
+    {
+     "out": "win",
+     "when": [
+      "!rev:Hedda",
+      "alive:Hedda",
+      "alive:Brann"
+     ],
+     "t": "Hedda sieht das Auge des Kindes und dann Brann. Das Versprechen muss sie jetzt nicht mehr halten. Was sie bei der Geburt gewählt hat, erzählt sie trotzdem niemandem. ¦ Hedda looks at the child's eye and then at Brann. She no longer has to keep the promise. What she chose at the birth, she still tells no one."
+    },
+    {
+     "out": "win",
+     "when": [
+      "!rev:Hedda",
+      "alive:Hedda",
+      "dead:Brann"
+     ],
+     "t": "Hedda sieht das Auge des Kindes und weiß, dass sie es niemandem mehr sagen muss. Der, den es betrifft, liegt draußen im Gras. ¦ Hedda looks at the child's eye and knows she no longer needs to tell anyone. The one it concerns lies out in the grass."
+    },
+    {
+     "out": "win",
+     "when": [
+      "alive:Brann"
+     ],
+     "t": "Jetzt weiß Brann, was die Mutter ihm in der Nacht vor der Geburt sagen wollte. Er wird sich nie verzeihen, dass er sie weggeschickt hat. ¦ Now Brann knows what the mother wanted to tell him the night before the birth. He will never forgive himself for sending her away."
+    },
+    {
+     "out": "win",
+     "when": [
+      "weinen:weiter"
+     ],
+     "t": "Das Kind lebt, obwohl sie es liegen gelassen haben. Es wird es nie erfahren, zumindest nicht von ihnen. ¦ The child lives, although they left it behind. It will never know, at least not from them."
+    },
+    {
+     "out": "lose",
+     "when": [
+      "!rev:Oskar",
+      "alive:Oskar"
+     ],
+     "t": "Oskar weiß, was der Löwe wollte. Er hat ihm etwas genommen, und der Löwe hat sich etwas zurückgeholt. Die Pfote vergräbt er bei den Steinen. ¦ Oskar knows what the lion wanted. He took something from it, and the lion took something back. He buries the paw by the stones."
+    },
+    {
+     "out": "lose",
+     "when": [
+      "!rev:Hedda",
+      "alive:Hedda"
+     ],
+     "t": "Erst Tage später sagt Hedda, was sie seit der Geburt wusste: Es war Branns Kind. ¦ Only days later does Hedda say what she has known since the birth: it was Brann's child."
+    },
+    {
+     "out": "lose",
+     "when": [
+      "!rev:Ilse",
+      "alive:Ilse"
+     ],
+     "t": "Ilse erzählt der Siedlung, sie seien überrascht worden. Es ist die erste Lüge, die sie als Anführerin erzählt. Es wird nicht die letzte sein. ¦ Ilse tells the settlement they were taken by surprise. It is the first lie she tells as leader. It will not be the last."
+    },
+    {
+     "out": "lose",
+     "when": [
+      "alive:Brann"
+     ],
+     "t": "Brann geht jede Nacht an den Rand des Lichts und horcht ins Gras. Manchmal glaubt er, ein Kind zu hören. ¦ Every night Brann goes to the edge of the light and listens to the grass. Sometimes he thinks he hears a child."
+    }
+   ]
   }
  ],
  "holder": 1,
@@ -1108,7 +1220,8 @@
    "special": [
     "Laterne tragen: Nur Ilse darf die Laterne aufheben. Trägt sie sie, sinkt die Glut um 2 pro Runde und sie kann keine Two-handed-Waffe benutzen. ¦ Carry the lantern: only Ilse may pick up the lantern. While she carries it, the glow drops by 2 per round and she can't use two-handed weapons.",
     "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
-   ]
+   ],
+   "secret": "Gestern Abend hast du die Abdrücke im Gras gesehen, groß wie Teller, und niemandem etwas gesagt. Hättest du es getan, wäre die Mutter nicht zu den Steinen gegangen. Gestehst du es der Gruppe, bekommen alle anderen +1 Courage und du +1 Insanity. ¦ Last night you saw the prints in the grass, big as plates, and told no one. Had you spoken, the mother would never have gone to the stones. If you confess to the group, everyone else gains +1 courage and you gain +1 insanity."
   },
   {
    "n": "Brann",
@@ -1140,7 +1253,8 @@
    ],
    "special": [
     "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
-   ]
+   ],
+   "secret": "In der Nacht vor der Geburt kam die Mutter zu dir und wollte dir etwas sagen. Du warst müde und hast sie weggeschickt. Jetzt wirst du nie erfahren, was es war. Erzählst du es der Gruppe, bekommst du +1 Understanding und +1 Insanity. ¦ The night before the birth the mother came to you and wanted to tell you something. You were tired and sent her away. Now you will never know what it was. If you tell the group, you gain +1 understanding and +1 insanity."
   },
   {
    "n": "Hedda",
@@ -1171,7 +1285,8 @@
    ],
    "special": [
     "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
-   ]
+   ],
+   "secret": "Bei der Geburt musstest du wählen, Mutter oder Kind, und du hast das Kind gewählt, ohne zu fragen. Im linken Auge des Kindes hast du einen dunklen Fleck gesehen, den du kennst: Es ist Branns Kind. Die Mutter hat dich mit ihrem letzten Atem gebeten, es niemandem zu sagen. Brichst du das Versprechen vor dem Ende, bekommt Brann +1 Courage und du +1 Insanity. ¦ At the birth you had to choose, mother or child, and you chose the child without asking. In the child's left eye you saw a dark fleck you know: it is Brann's child. With her last breath the mother begged you to tell no one. If you break the promise before the end, Brann gains +1 courage and you gain +1 insanity."
   },
   {
    "n": "Oskar",
@@ -1202,7 +1317,8 @@
    ],
    "special": [
     "Survival-Aktionen: Dodge, Encourage. ¦ Survival actions: Dodge, Encourage."
-   ]
+   ],
+   "secret": "Am ersten Abend hast du im Gras ein weißes Junges gefunden und erschlagen, um nicht mit leeren Händen heimzukommen. Seine Pfote trägst du im Beutel. Seitdem folgt euch etwas. Gestehst du es, bekommen alle +1 Understanding, aber Witterung zielt im Showdown bei 1–3 immer auf dich. Wirfst du die Pfote heimlich weg, bekommst du +1 Insanity. ¦ On the first evening you found a white cub in the grass and killed it so you wouldn't come home empty-handed. You carry its paw in your pouch. Since then something has followed you. If you confess, everyone gains +1 understanding, but in the showdown Scent always targets you on 1–3. If you secretly throw the paw away, you gain +1 insanity."
   }
  ],
  "tips": {

@@ -26,6 +26,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .pickrow{grid-column:1/-1;padding:10px 12px;border:1px dashed var(--glow,#c9a96a);border-radius:8px;display:grid;gap:8px}.pickopen{color:#e7a07a;font-weight:600}
 .ownl{display:grid;gap:6px;margin-top:10px;font-size:14px;color:var(--mute)}
 .ownl input{min-height:42px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:inherit;font:inherit}
+
+.scsel{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--stone);font-family:Cinzel,serif;font-weight:600;font-size:14px;color:var(--mute)}
+.scsel select{min-height:42px;max-width:min(72vw,320px);background:transparent;color:var(--ink);border:0;font:600 16px Cinzel,serif;padding:0 4px;cursor:pointer}
+.scsel select option{background:var(--stone);color:var(--ink)}
+.actbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:6px max(4vw,16px)}
+.ab-row{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.ab-btn{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--stone);font-size:22px;line-height:1}
+.ab-btn:disabled{opacity:.35}
+.ab-cur{flex:1;min-height:44px;background:none;border:0;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:0 4px;cursor:pointer}
+.ab-cur span{font-size:12px;color:var(--mute);letter-spacing:.04em}
+.ab-cur b{font-family:Cinzel,serif;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-jump{max-width:1320px;margin:6px auto 0;display:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ab-jump::-webkit-scrollbar{display:none}
+.ab-jump button{flex:none;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--stone);font-size:14px;color:var(--ink)}
+@media(max-width:900px){.ab-jump{display:flex}}
+#act,.sheet .panel{scroll-margin-top:118px}
+@media(min-width:901px){#act,.sheet .panel{scroll-margin-top:70px}}
+details.secret{margin-top:10px;border:1px dashed var(--blood);border-radius:8px;padding:8px 12px;background:rgba(120,20,20,.08)}
+details.secret summary{cursor:pointer;font-family:Cinzel,serif;font-weight:600;color:var(--blood2)}
+.legal{margin:6px 0 0;font-size:13px}.legal a{color:var(--mute)}
 </style>
 <style id="world-kdm">
 /* World look: Kingdom Death — soot, bone, brass, dried blood; square frames; film grain */
@@ -77,15 +97,16 @@ h1,h2,h3{letter-spacing:.06em}
       <h1 id="title">Fang im Schnee</h1>
       <p id="sub"></p>
     </div>
-    <nav class="tabs" id="tabs" aria-label="Vignette wählen"></nav>
+    
   </div>
-  <div class="vrow"><div class="views" role="group" aria-label="Ansicht / View"><button id="vGm" aria-pressed="true">Spielleitung</button><button id="vCh" aria-pressed="false">Charaktere</button></div><div class="views" role="group" aria-label="Sprache / Language"><button id="lDe" aria-pressed="true" lang="de">DE</button><button id="lEn" aria-pressed="false" lang="en">EN</button></div></div>
+  <div class="vrow"><label class="scsel" id="tabs"><span id="scLbl">Vignette</span><select id="scsel" aria-label="Vignette"></select></label><div class="views" role="group" aria-label="Ansicht / View"><button id="vGm" aria-pressed="true">Spielleitung</button><button id="vCh" aria-pressed="false">Charaktere</button></div><div class="views" role="group" aria-label="Sprache / Language"><button id="lDe" aria-pressed="true" lang="de">DE</button><button id="lEn" aria-pressed="false" lang="en">EN</button></div></div>
   <div class="trail" id="trail">
     <svg id="trailSvg" aria-hidden="true"></svg>
     <div class="stations" id="stations"></div>
   </div>
 </header>
 
+<nav class="actbar" id="actbar" aria-label="Akt"></nav>
 <style>
 .main{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
@@ -245,7 +266,7 @@ textarea{min-height:90px;resize:vertical}
 {
 /*DATA*/
 const T={
-de:{gm:"Spielleitung",ch:"Charaktere",foot:"Inoffizielles Fan-Szenario für Kingdom Death: Monster. Werte von Gear, Monstern und Red Witches stammen aus den Original-Karten und Regelheften. Der Spielstand bleibt in diesem Browser gespeichert.",
+de:{gm:"Spielleitung",ch:"Charaktere",secret:"Geheimnis",secretHint:"Nur für diese Figur, steht auf ihrem eigenen Bogen.",revealed:"Geheimnis gelüftet",epiH:"Was danach geschah",scenario:"Vignette",actOf:(i,n)=>`Akt ${i} von ${n}`,jump:"Springen zu",jAct:"Akt",legal:"Impressum",foot:"Inoffizielles Fan-Szenario für Kingdom Death: Monster. Werte von Gear, Monstern und Red Witches stammen aus den Original-Karten und Regelheften. Der Spielstand bleibt in diesem Browser gespeichert.",
  choose:"Vignette wählen",act:"Akt",finalSd:"Finaler Showdown",sd:"Showdown",dec:"Entscheidungen",storyAct:n=>"Erzählakt mit "+n+" Entscheidungen",
  read:"Vorlesen",forGm:"Für die Spielleitung",gmx:"Spielleiter-Optionen",wenn:"Wenn die Spieler …",dials:"Stellschrauben während des Spiels",easier:"Wenn es zu schwer wird",harder:"Wenn es zu leicht wird",desc:"Beschreibungen zum Improvisieren",
  beforeSd:"Vor dem Showdown",carryH:"Zuerst: Übertrag aus dem letzten Showdown",carryP:"Tote bleiben tot, Severe Injuries und Insanity bleiben. Survival wird auf 2 gesetzt, Blutkreise, Fesseln und Bleeding werden entfernt. Danach die Entscheidungen treffen.",carryB:"Übertrag anwenden",
@@ -263,7 +284,7 @@ de:{gm:"Spielleitung",ch:"Charaktere",foot:"Inoffizielles Fan-Szenario für King
  lLanOn:"Ilse trägt die Laterne",lLanOff:"Ilse stellt die Laterne ab",lThread:"Faden durchtrennt: Zeitspirale −1",lDust:n=>n+" zerfällt zu Staub",lDead:n=>n+" ist tot",lHold:n=>n+" trägt jetzt das Bündel",lDrop:n=>n+" legt das Bündel ab",reqSkip:(w,i)=>`Entfällt: ${w} hat ${i} nicht.`,reqOpt:(w,i)=>`Nur wenn ${w} ${i} hat`,
  lYoung:(n,f)=>n+" nimmt die Jugend an: Lebensjahre 0, Fighting Arts verloren"+(f?" (Versprechen: keine Spirale)":", Zeitspirale +1"),lRew:n=>n+" wird zurückgespult: Startfeld, knocked down, Survival 1, Lebensjahre −2, Zeitspirale +1",lEv:"Ereignis: ",lGoal:"Persönliches Ziel erfüllt: ",
  scentYes:l=>`Witterung greift (1–${l}): Der Bündelträger wird Ziel.`,scentNo:l=>`Witterung greift nicht (1–${l}): normales Ziel.`,die:"W",rolled:t=>"W"+t+" gewürfelt.",cry:"Das Kind schreit"},
-en:{gm:"Game master",ch:"Characters",foot:"Unofficial fan scenario for Kingdom Death: Monster. Stats for gear, monsters and the Red Witches come from the original cards and rulebooks. Progress is saved in this browser.",
+en:{gm:"Game master",secret:"Secret",secretHint:"Only for this character, it's on their own sheet.",revealed:"Secret revealed",epiH:"What happened afterwards",scenario:"Vignette",actOf:(i,n)=>`Act ${i} of ${n}`,jump:"Jump to",jAct:"Act",legal:"Imprint",ch:"Characters",foot:"Unofficial fan scenario for Kingdom Death: Monster. Stats for gear, monsters and the Red Witches come from the original cards and rulebooks. Progress is saved in this browser.",
  choose:"Choose vignette",act:"Act",finalSd:"Final showdown",sd:"Showdown",dec:"Decisions",storyAct:n=>"Story act with "+n+" decisions",
  read:"Read aloud",forGm:"For the game master",gmx:"Game master options",wenn:"If the players …",dials:"Adjusting during play",easier:"If it gets too hard",harder:"If it gets too easy",desc:"Descriptions to improvise with",
  beforeSd:"Before the showdown",carryH:"First: carry-over from the last showdown",carryP:"The dead stay dead, severe injuries and insanity remain. Survival is set to 2, blood circles, shackles and bleeding are removed. Then make the decisions.",carryB:"Apply carry-over",
@@ -351,8 +372,9 @@ function applyFx(list,sign,src){
 const srcText=src=>{if(!Array.isArray(src))return src;const[ai,ci,oi]=src;return L().act+" "+ROM[ai]+": "+AX().acts[ai].choices[ci].opts[oi].l};
 
 function tabs(){const t=L();
-  $("tabs").innerHTML=Object.keys(A.de).map(k=>`<button class="tab" data-sc="${k}" aria-pressed="${k===cur}">${esc(A[lang][k].name)}</button>`).join("");
-  $("tabs").setAttribute("aria-label",t.choose);
+  const W=k=>typeof __wip==="function"&&__wip(k);
+  $("scsel").innerHTML=Object.keys(A.de).map(k=>`<option value="${k}" ${k===cur?"selected":""} ${W(k)?"disabled":""}>${esc(A[lang][k].name)}${W(k)?" · WIP":""}</option>`).join("");
+  $("scLbl").textContent=t.scenario;$("scsel").setAttribute("aria-label",t.choose);
   $("vGm").textContent=t.gm;$("vCh").textContent=t.ch;
   $("vGm").setAttribute("aria-pressed",view==="gm");$("vCh").setAttribute("aria-pressed",view==="ch");
   $("lDe").setAttribute("aria-pressed",lang==="de");$("lEn").setAttribute("aria-pressed",lang==="en");
@@ -412,6 +434,7 @@ function act(){
     h+=`<div class="sdhead"><h3>${t.outcome}</h3></div><div class="outc"><button class="btn ${s.out==="win"?"pri":""}" data-out="win">${t.win}</button><button class="btn ${s.out==="lose"?"pri":""}" data-out="lose">${t.lose}</button></div>`;
     if(s.out){h+=`<span class="lbl">${t.read}</span>`+readBlock(s.out==="win"?ax.win:ax.lose);
       if(s.out==="win"){const big=bigWin();h+=`<div class="banner ${big?"ok":""}">${big?t.bigYes:t.bigNo} ${esc(ax.big)}</div>`}
+      const ep=epilogue();if(ep.length)h+=`<span class="lbl">${t.epiH}</span>`+readBlock(ep);
       const goals=DD().filter((c,i)=>s.sv[i].goal).map(c=>c.n);
       h+=`<ul class="gm"><li>${esc(ax.camp[s.out==="win"?0:1])}</li><li>${t.goalsDone}: ${goals.length?esc(goals.join(", ")):t.none}.</li></ul>`;
       h+=`<div class="choice"><h3>${esc(ax.name)}</h3><input type="text" id="endname" value="${esc(s.name)}" placeholder="${t.groupDecides}"></div>`;}
@@ -419,6 +442,12 @@ function act(){
   h+=`<div class="navrow"><button class="btn" id="prev" ${s.act===0?"disabled":""}>${t.back}</button><button class="btn pri" id="next" ${s.act===AD().acts.length-1?"disabled":""}>${t.next}</button></div>`;
   $("act").innerHTML=h;
 }
+const svByName=n=>{const i=DD().findIndex(c=>c.n===n);return i<0?null:S().sv[i]};
+function epiOk(cd){const neg=cd[0]==="!",c=neg?cd.slice(1):cd,[k,v]=c.split(":");let r;
+  if(k==="rev"){const x=svByName(v);r=!!(x&&x.rev)}else if(k==="dead"){const x=svByName(v);r=!!(x&&x.dead)}else if(k==="alive"){const x=svByName(v);r=!!(x&&!x.dead)}else return whenOk([cd]);
+  return neg?!r:r}
+function epilogue(){const s=S(),a=ACT(),ax=ACTX();if(!a.epi||!s.out)return [];
+  return a.epi.map((e,i)=>[e,ax.epi[i]]).filter(([e])=>(e.out==="any"||e.out===s.out||(e.out==="big"&&s.out==="win"&&bigWin()))&&(e.when||[]).every(epiOk)).map(([,x])=>x.t)}
 function bigWin(){const s=S();if(s.sv.some(x=>x.dead))return false;
   if(cur==="lion")return s.t.glut>=1;if(cur==="phoenix")return s.t.spirale===0&&!s.sv.some(x=>x.young);
   const bc=AD().bigc;if(bc)return bc.every(([id,op,v])=>op===">="?s.t[id]>=v:s.t[id]<=v);return true}
@@ -441,7 +470,7 @@ function sheet(){
   h+=`<section class="panel sec"><h3>${t.survivors}</h3>${DD().map((c,i)=>{const x=s.sv[i],cx=DX()[i];
     const st=(k,lab)=>`<span class="mini">${lab} <button data-s="${i}" data-k="${k}" data-d="-1" aria-label="${lab} ${t.lower}">−</button><output>${x[k]}</output><button data-s="${i}" data-k="${k}" data-d="1" aria-label="${lab} ${t.raise}">+</button></span>`;
     let row=st("surv",t.surv)+st("ins",t.ins);if(d.years)row+=st("years",t.years);
-    let chips=`<button class="chip" data-dead="${i}" aria-pressed="${x.dead}">${t.dead}</button>`;
+    let chips=`<button class="chip" data-dead="${i}" aria-pressed="${x.dead}">${t.dead}</button>`+(cx.secret?`<button class="chip" data-rev="${i}" aria-pressed="${!!x.rev}">${t.revealed}</button>`:"");
     if(d.holder)chips=`<button class="chip" data-hold="${i}" aria-pressed="${s.holder===i}">${t.holds}</button>`+chips;
     if(d.years&&a.show)chips=`<button class="chip" data-young="${i}" aria-pressed="${x.young}">${t.young}</button><button class="chip" data-rew="${i}">${t.rewind}</button>`+chips;
     return `<div class="sv ${x.dead?"dead":""}"><div class="sv-top"><b>${esc(c.n)}</b><small>${esc(cx.role)}</small></div><div class="sv-row">${row}</div><div class="sv-row">${chips}</div>${chgLine(x,i)}${d.years?ageEff(x.years):""}</div>`}).join("")}</section>`;
@@ -475,6 +504,7 @@ function chview(){
     <h4>${t.gear}</h4><ul>${gear}</ul><h4>${t.fas}</h4><ul>${fa}</ul>${ab?`<h4>${t.abs}</h4><ul>${ab}</ul>`:""}${dis?`<h4>${t.diss}</h4><ul>${dis}</ul>`:""}
     <h4>${t.special}</h4><ul>${cx.special.map(z=>`<li>${tipWords(z)}</li>`).join("")}</ul>
     <h4>${t.bg}</h4><p>${esc(cx.bg)}</p><p><i>${esc(cx.voice)}</i></p>
+    ${cx.secret?`<details class="secret"><summary>${t.secret}${x.rev?" · "+t.revealed:""}</summary><p>${esc(cx.secret)}</p><p class="kick" style="margin:6px 0 0">${t.secretHint}</p><button class="chip" data-rev="${i}" aria-pressed="${!!x.rev}">${t.revealed}</button></details>`:""}
     <div class="goal"><b>${t.goal}</b><p>${esc(cx.goal)}</p><button data-goal="${i}" aria-pressed="${x.goal}">${x.goal?t.goalDone:t.goalMark}</button></div></article>`}).join("");
   h+=`</div><section class="panel gloss"><h3>${t.gloss}</h3><dl>${Object.entries(it).map(([k,v])=>`<dt>${esc(nm(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>`;
   $("chView").innerHTML=h;
@@ -482,9 +512,15 @@ function chview(){
 
 function render(){if(typeof cleanupAll==="function")cleanupAll();tabs();trail();$("title").textContent=AX().name;$("sub").textContent=AX().sub;document.title=lang==="en"?"KDM Vignette Game Master":"KDM Vignetten-Spielleitung";
   $("gmView").hidden=view!=="gm";$("chView").hidden=view!=="ch";
-  if(view==="gm"){act();sheet()}else chview();save();}
+  if(view==="gm"){act();sheet()}else chview();actbar();save();}
+function actbar(){const s=S(),t=L(),n=AD().acts.length;const secs=view==="gm"?[...document.querySelectorAll("#sheet .panel > h3")]:[];
+  secs.forEach((h,i)=>{h.parentElement.id="sec-"+i});
+  $("actbar").innerHTML=`<div class="ab-row"><button class="ab-btn" id="prev2" ${s.act===0||view!=="gm"?"disabled":""} aria-label="${t.back}">‹</button><button class="ab-cur" data-jump="act"><span>${t.actOf(s.act+1,n)}</span><b>${esc(AX().acts[s.act].t)}</b></button><button class="ab-btn" id="next2" ${s.act===n-1||view!=="gm"?"disabled":""} aria-label="${t.next}">›</button></div>
+   ${secs.length?`<div class="ab-jump" aria-label="${t.jump}"><button data-jump="act">${t.jAct}</button>${secs.map((h,i)=>`<button data-jump="sec-${i}">${esc(h.textContent.replace(/\s*\(.*\)$/,"").split(":")[0].replace(/^Showdown-Modifikatoren$/,lang==="de"?"Regeln":"Rules").replace(/^Showdown modifiers$/i,"Rules"))}</button>`).join("")}</div>`:""}`}
 
+document.addEventListener("change",e=>{if(e.target.id==="scsel"){cur=e.target.value;render();window.scrollTo({top:0})}});
 document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");if(j){const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   const b=e.target.closest("button");if(!b)return;const s=S(),d=AD(),t=L();
   if(b.id!=="reset"&&resetArm){resetArm=false}
   if(b.id==="lDe"){lang="de";render();return}
@@ -492,7 +528,10 @@ document.addEventListener("click",e=>{
   if(b.id==="vGm"){view="gm";render();return}
   if(b.id==="vCh"){view="ch";render();return}
   if(b.dataset.sc){cur=b.dataset.sc;render();return}
+  if(b.dataset.rev!==undefined){const x=s.sv[+b.dataset.rev];x.rev=!x.rev;log((x.rev?"":"↺ ")+DD()[+b.dataset.rev].n+": "+t.revealed);render();return}
   if(b.dataset.act!==undefined){s.act=+b.dataset.act;render();return}
+  if(b.id==="prev2"&&s.act>0){s.act--;render();return}
+  if(b.id==="next2"&&s.act<d.acts.length-1){const nb=document.getElementById("next");if(nb)nb.click();return}
   if(b.id==="prev"){s.act--;render();window.scrollTo({top:0});return}
   if(b.id==="next"){s.act++;log(t.lNext+ROM[s.act]+": "+AX().acts[s.act].t);if(d.acts[s.act].show){s.round=1;s.phase=d.acts[s.act].first||"Monster"}render();window.scrollTo({top:0});return}
   if(b.dataset.pick){const key=b.dataset.pick,who=b.dataset.who,[ai,ci]=key.split("-").map(Number),c=d.acts[ai].choices[ci],oi=s.ch[key];if(oi===undefined||PICK()[key]===who)return;const fx=c.opts[oi].fx;
