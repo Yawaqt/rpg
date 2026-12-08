@@ -450,11 +450,11 @@
   {
    "h": "Vor der Sitzung (15 Minuten) ¦ Before the session (15 minutes)",
    "li": [
-    "Druck die vier Charakterbögen aus (PDFs im Chat). Einen pro Spieler. ¦ Print the four character sheets (PDFs in the chat). One per player.",
+    "Charaktere: Entweder druckt ihr die vier fertigen Bögen aus, oder jeder baut seinen eigenen aus einer Vorlage (Name und Klasse wählen). Beide PDFs findest du in der Bibliothek und in der Vorbereitungsliste der Kampagne. ¦ Characters: either print the four premade sheets, or everyone builds their own from a template (pick a name and a class). Both PDFs are in the library and in the campaign's prep list.",
     "Würfel: Jeder Spieler braucht zwei W12 in verschiedenen Farben (Hope und Fear). Du brauchst einen W20. Ebenfalls nützlich: W4, W6, W8, W10. ¦ Dice: each player needs two d12 in different colors (Hope and Fear). You need one d20. Also useful: d4, d6, d8, d10.",
     "Marker: eine Handvoll Münzen oder Perlen für Hope (Spieler) und eine Schale für deine Fear. ¦ Tokens: a handful of coins or beads for Hope (players) and a bowl for your Fear.",
     "Sicherheit: Einigt euch auf ein einfaches Werkzeug, z. B. „jeder darf jederzeit Stopp oder Überspringen sagen, ohne Begründung“. Frag, ob es etwas gibt, das niemand im Spiel haben will (Spinnen, Gewalt gegen Kinder …). ¦ Safety: agree on one simple tool, e.g. 'anyone can say stop or skip at any time, no explanation needed'. Ask if there's anything players don't want in the game (spiders, harm to children…).",
-    "Lies Akt I einmal durch. Auswendig lernen musst du nichts; diese Seite führt dich durch jede Szene. ¦ Read Act I once. You don't need to memorize anything; this page holds your hand through each scene."
+    "Lies Szene I einmal durch. Auswendig lernen musst du nichts: Jede Szene hat einen Regelkasten zum Vorlesen, passende Würfe und deine Züge. ¦ Read scene I once. You don't need to memorize anything: every scene has a rule box to read aloud, fitting rolls and your moves."
    ]
   },
   {
@@ -517,7 +517,7 @@
    "h": "Tipps für die erste Spielleitung ¦ First-time GM tips",
    "li": [
     "Du musst nicht jede Regel kennen. Im Zweifel entscheide, was in der Geschichte Sinn ergibt, und spiel weiter. ¦ You don't have to know every rule. When in doubt, decide what makes sense in the story and keep playing.",
-    "Frag die Spieler nach ihren Charakteren. „Wick, woher kennst du diesen Ort?“ macht das Spiel zu ihrem. ¦ Ask players about their characters. 'Wick, how do you know this place?' makes the game theirs.",
+    "Frag die Spieler nach ihren Charakteren. „Woher kennst du diesen Ort?“ macht das Spiel zu ihrem. ¦ Ask players about their characters. 'How does your character know this place?' makes the game theirs.",
     "Jeder Wurf soll zählen. Würde bei einem Fehlschlag nichts Interessantes passieren, lass nicht würfeln. ¦ Make every roll matter. If nothing interesting would happen on a failure, don't roll.",
     "Gib das Spotlight herum. Hat jemand lange nichts getan, frag: „Und was machst du in der Zwischenzeit?“ ¦ Hand the spotlight around. If someone hasn't acted in a while, ask them: 'And what are you doing meanwhile?'",
     "Es ist okay, kurz innezuhalten und nachzuschauen. Spieler mögen eine SL, die sich einen Moment nimmt, um es richtig zu machen. ¦ It's okay to pause and look things up. Players like a GM who takes a moment to get it right."
@@ -547,11 +547,12 @@
     ]
    },
    "steps": [
-    "Vor dem Start: Jeder hat einen Charakter (vorgefertigt oder eigener). Jeder stellt ihn in zwei Sätzen vor: Name, Aussehen, eine Sache, die ihm wichtig ist. ¦ Before you start: everyone has a character (premade or their own). Each introduces theirs in two sentences: name, look, one thing they care about.",
+    "Vor dem Start: Jeder hat einen Charakter. Vorgefertigt: Bögen austeilen. Eigene: Oben trägt jeder Name und Klasse ein; die Werte stehen danach unter „Charaktere“ oder auf dem Vorlagen-Bogen. Jeder stellt seinen Charakter in zwei Sätzen vor: Name, Aussehen, eine Sache, die ihm wichtig ist. ¦ Before you start: everyone has a character. Premade: hand out the sheets. Own: at the top, everyone enters a name and picks a class; the stats then appear under “Characters” or on the template sheet. Each introduces their character in two sentences: name, look, one thing they care about.",
     "Jeder stellt die Verbindungsfrage von seinem Bogen. Die Antworten gelten ab jetzt. ¦ Everyone asks the connection question from their sheet. The answers are true from now on.",
     "Lies den Text oben vor, dann erklär den Aktionswurf mit dem Kasten „Neue Regel“. Frag: „Was tut ihr?“ ¦ Read the text above aloud, then explain the action roll with the “New rule” box. Ask: “What do you do?”",
     "Lass jeden Spieler hier mindestens einmal würfeln. Die Würfe unten passen; mit „In die Würfelhilfe“ landet der Wurf rechts im Werkzeug. ¦ Let every player roll at least once here. The rolls below fit; “Load into dice helper” puts the roll into the tool on the right.",
-    "Haben sie die Spur (der Karren fuhr in den Briarwood), brechen sie noch in der Nacht auf. Maud gibt jedem einen kleinen Heiltrank mit. ¦ Once they have the trail (the cart went into the Briarwood), they set out that same night. Maud gives each of them a minor healing potion."
+    "Haben sie die Spur (der Karren fuhr in den Briarwood), brechen sie noch in der Nacht auf. Maud gibt jedem einen kleinen Heiltrank mit. ¦ Once they have the trail (the cart went into the Briarwood), they set out that same night. Maud gives each of them a minor healing potion.",
+    "Wenn jemand fragt, was mit dem Dorf passiert: Jede Nacht kommen die Dornen näher, bei Tagesanbruch halten sie inne. Mauds Leute brennen heute Nacht den Waldrand ab. Das Dorf hält noch eine Nacht, mehr nicht. ¦ If someone asks what happens to the village: every night the brambles come closer, at dawn they stop. Tonight Maud's people burn the edge of the wood. The village holds for one more night, no more."
    ],
    "hooks": {
     "pre": [
@@ -628,7 +629,7 @@
     "say": [
      "Auf eurem Bogen stehen zwei Experiences, zum Beispiel „Field Medic +2“. Passt eine zu dem, was ihr gerade tut, dürft ihr 1 Hope ausgeben und +2 auf euren Wurf rechnen. ¦ Your sheet lists two experiences, for example “Field Medic +2”. If one fits what you're doing, you may spend 1 Hope and add +2 to your roll.",
      "Ihr könnt auch einander helfen: Beschreibt, wie ihr helft, gebt 1 Hope aus und würfelt einen W6. Die helfende Person darf den W6 zum Wurf dazurechnen. ¦ You can also help each other: describe how you help, spend 1 Hope and roll a d6. The person being helped adds the d6 to their roll.",
-     "Stress ist eure Anspannung. Manchmal kostet etwas Stress statt Gesundheit. Ist der Stress voll, wird es gefährlich. ¦ Stress is your strain. Sometimes something costs Stress instead of health. When Stress is full, things get dangerous."
+     "Stress ist eure Anspannung. Manchmal kostet etwas Stress statt Gesundheit. Müsstet ihr Stress markieren und es ist kein Feld mehr frei, markiert ihr stattdessen HP. Ist euer Stress voll, seid ihr Vulnerable: Gegner treffen euch leichter. ¦ Stress is your strain. Sometimes something costs Stress instead of health. If you'd have to mark Stress and no box is free, you mark HP instead. When your Stress is full, you are Vulnerable: enemies hit you more easily."
     ],
     "gm": [
      "Erinnere die Spieler aktiv an ihre Experiences, bis sie es selbst tun. ¦ Actively remind the players of their experiences until they do it themselves.",
@@ -676,7 +677,7 @@
     }
    ],
    "moves": [
-    "Tangle Brambles kriechen aus dem Gestrüpp und umschlingen ein Bein (Agility-Reaktionswurf 11 oder 1 Stress). ¦ Tangle brambles crawl out of the undergrowth and wrap around a leg (Agility reaction roll 11 or 1 Stress).",
+    "Tangle Brambles kriechen aus dem Gestrüpp und umschlingen ein Bein: 1 Stress markieren, oder jemand anderes schneidet die Figur frei, statt selbst etwas zu tun. ¦ Tangle brambles crawl out of the undergrowth and wrap around a leg: mark 1 Stress, or someone else cuts the character free instead of doing something themselves.",
     "Tobb versucht zu fliehen. ¦ Tobb tries to flee.",
     "Ein Ast bricht, und irgendwo vorne verstummen Stimmen. ¦ A branch snaps, and somewhere ahead voices fall silent."
    ],
@@ -699,9 +700,9 @@
    "learn": {
     "h": "Countdowns, Reaktionswürfe und Schaden ¦ Countdowns, reaction rolls and damage",
     "say": [
-     "Manche Aufgaben brauchen mehrere Würfe. Dafür gibt es einen Countdown: Er startet bei 4 und muss auf 0. Ein Erfolg mit Hope zählt 2 herunter, ein Erfolg mit Fear 1, ein kritischer Erfolg 3. ¦ Some tasks need several rolls. That's what a countdown is for: it starts at 4 and has to reach 0. A success with Hope counts down 2, a success with Fear 1, a critical success 3.",
+     "Manche Aufgaben brauchen mehrere Würfe. Dafür gibt es einen Countdown: Er startet bei 4 und muss auf 0. Ein Erfolg mit Hope zählt 2 herunter, ein Erfolg mit Fear 1, ein kritischer Erfolg 3. Ein Fehlschlag zählt nicht. ¦ Some tasks need several rolls. That's what a countdown is for: it starts at 4 and has to reach 0. A success with Hope counts down 2, a success with Fear 1, a critical success 3. A failure doesn't count.",
      "Manchmal würfelt ihr, um etwas abzuwehren, das euch passiert. Das ist ein Reaktionswurf. Er bringt weder Hope noch Fear. ¦ Sometimes you roll to avoid something happening to you. That's a reaction roll. It gives neither Hope nor Fear.",
-     "Werdet ihr verletzt, vergleicht ihr den Schaden mit euren Schwellen auf dem Bogen (zum Beispiel 6/12). Darunter: 1 HP markieren. Ab der ersten Zahl: 2 HP. Ab der zweiten: 3 HP. Eure Rüstung kann den Schaden um eine Stufe senken. ¦ If you get hurt, compare the damage with the thresholds on your sheet (for example 6/12). Below them: mark 1 HP. From the first number: 2 HP. From the second: 3 HP. Your armour can lower the damage by one step."
+     "Werdet ihr verletzt, vergleicht ihr den Schaden mit den beiden Schwellen auf eurem Bogen (zum Beispiel 6/12). Darunter: 1 HP markieren. Ab der ersten Zahl: 2 HP. Ab der zweiten: 3 HP. Ihr dürft 1 Armor Slot markieren, um den Schaden eine Stufe zu senken. ¦ If you get hurt, compare the damage with the two thresholds on your sheet (for example 6/12). Below them: mark 1 HP. From the first number: 2 HP. From the second: 3 HP. You may mark 1 armour slot to lower the damage by one step."
     ],
     "gm": [
      "Stell den Countdown „Fluss überqueren“ rechts auf 4. Jeder Spieler darf beschreiben, wie er hilft. ¦ Set the countdown “Cross the river” on the right to 4. Every player may describe how they help.",
@@ -776,10 +777,13 @@
     "h": "Kämpfen: Spotlight, Angriff, Schaden ¦ Fighting: spotlight, attack, damage",
     "say": [
      "In Daggerheart gibt es keine feste Reihenfolge. Wer etwas tun will, sagt es. Das nennt man Spotlight: Es wandert zu der Person, die gerade handelt. ¦ In Daggerheart there is no fixed turn order. Whoever wants to act says so. That's called the spotlight: it moves to the person who is acting.",
-     "Ihr greift mit dem Trait eurer Waffe an, gegen die Difficulty des Gegners. Trefft ihr, würfelt ihr den Schaden eurer Waffe. ¦ You attack with your weapon's trait, against the enemy's Difficulty. If you hit, you roll your weapon's damage.",
-     "Ich bin dran, wenn euch ein Wurf misslingt oder mit Fear fällt. Dann greift ein Gegner an. Er würfelt gegen eure Evasion; trifft er, würfelt er Schaden, und ihr markiert HP nach euren Schwellen. ¦ It's my turn when one of your rolls fails or comes up Fear. Then an enemy attacks. It rolls against your Evasion; if it hits, it rolls damage, and you mark HP according to your thresholds."
+     "Ihr greift mit dem Trait an, der bei eurer Waffe steht, gegen die Difficulty des Gegners. Trefft ihr, würfelt ihr den Schaden, der auf der Waffe steht, zum Beispiel 1d10+3. Ich sage euch, wie schwer der Gegner getroffen ist. ¦ You attack with the trait listed on your weapon, against the enemy's Difficulty. If you hit, you roll the damage listed on the weapon, for example 1d10+3. I'll tell you how badly the enemy is hurt.",
+     "Reichweite in groben Stufen: Melee ist direkt daneben, Very Close ein paar Schritte, Close quer durch einen Raum, Far ein Steinwurf weit. Auf eurer Waffe steht, wie weit sie reicht. ¦ Range in rough steps: Melee is right next to you, Very Close a few steps, Close across a room, Far a stone's throw. Your weapon says how far it reaches.",
+     "Ich bin dran, wenn euch ein Wurf misslingt oder mit Fear fällt. Dann greift ein Gegner an. Er würfelt gegen eure Evasion; trifft er, würfelt er Schaden, und ihr markiert HP nach euren Schwellen, wie am Fluss. ¦ It's my turn when one of your rolls fails or comes up Fear. Then an enemy attacks. It rolls against your Evasion; if it hits, it rolls damage, and you mark HP by your thresholds, like at the river.",
+     "Eure Karten und Fähigkeiten sind eure besonderen Tricks. Manche kosten Hope oder Stress; das steht dabei. ¦ Your cards and features are your special tricks. Some cost Hope or Stress; it says so on them."
     ],
     "gm": [
+     "Gib allen vor dem Kampf eine Minute, ihre Waffe und ihre Karten zu lesen. ¦ Before the fight, give everyone a minute to read their weapon and their cards.",
      "Die Handlanger sind Minions: Jeder Treffer besiegt einen. Das fühlt sich gut an und zeigt, wie Schaden funktioniert. ¦ The lackeys are minions: every hit defeats one. That feels good and shows how damage works.",
      "Gib in diesem Kampf ruhig 1–2 Fear aus, damit sie sehen, was Fear bewirkt: ein zweiter Gegner handelt, oder du unterbrichst. ¦ Feel free to spend 1–2 Fear in this fight so they see what Fear does: a second enemy acts, or you interrupt.",
      "Alternative ohne Kampf: Gruppenwurf zum Anschleichen. Einer würfelt, die anderen machen Reaktionswürfe; jeder Erfolg gibt dem Anführer +1, jeder Fehlschlag −1. ¦ Alternative without a fight: a group roll to sneak past. One rolls, the others make reaction rolls; each success gives the leader +1, each failure −1."
@@ -790,6 +794,7 @@
     "Drei Wege: am Eingang kämpfen, an den Wachen vorbeischleichen oder sie ablenken, oder, wenn Tobb davon erzählt hat, über den Ziegenpfad hinter das Lager. Nur der Eingang führt zum Übungskampf. ¦ Three ways: fight at the entrance, sneak past or distract the guards, or, if Tobb told them about it, take the goat path behind the camp. Only the entrance leads to the practice fight.",
     "Im Kampf: Lass die Spieler handeln, wie es passt. Nach einem Fehlschlag oder einem Wurf mit Fear greift ein Gegner an (Angriffshilfe rechts). Dann zurück an die Spieler. ¦ In the fight: let the players act as it suits them. After a failure or a roll with Fear an enemy attacks (attack helper on the right). Then back to the players.",
     "Weichen sie dem Kampf aus, erklär die Kampfregeln zu Beginn des Finales mit dem Kasten hier. ¦ If they avoid the fight, explain the combat rules at the start of the finale using the box here.",
+    "Sobald die Gruppe im Lager ist, egal auf welchem Weg, geht es weiter zum Finale. ¦ As soon as the group is inside the camp, whichever way, move on to the finale.",
     "Hak im Finale unter „Was die Gruppe vorbereitet hat“ an, was gelungen ist. ¦ In the finale, tick under “What the group prepared” whatever succeeded."
    ],
    "hooks": {
@@ -842,7 +847,7 @@
    "t": "Die Glocke läutet wieder ¦ The bell rings again",
    "read": [
     "Vessa Krell steht am Karren und lässt ihren Wurfspeer kreisen. Als sie die Gruppe entdeckt, lächelt sie. „Sieh an. Besuch aus Hollowmere.“ Rund um die Esse werden Messer gezogen. ¦ Vessa Krell stands by the cart, twirling her javelin. When she spots the group, she smiles. “Well, well. Visitors from Hollowmere.” Around the forge, knives come out.",
-    "Am Rand des Steinbruchs kriechen die ersten Dornen über die Steine. Die Glocke liegt direkt dort auf dem Karren. Ein kräftiger Zug am Seil, und sie würde läuten. ¦ At the quarry's edge, the first brambles crawl over the stones. The bell is right there on the cart. One good pull on the rope, and it would ring."
+    "Am Rand des Steinbruchs kriechen die ersten Dornen über die Steine. Die Glocke liegt auf dem Karren, das Klöppelseil hängt noch daran. Ein kräftiger Zug, und sie würde läuten. ¦ At the quarry's edge the first brambles crawl over the stones. The bell lies on the cart, its clapper rope still attached. One good pull, and it would ring."
    ],
    "steps": [
     "Aufbau: Karren mit Glocke in der Mitte, Esse daneben, Vessa am Karren, Banditen drumherum. Hak unter „Was die Gruppe vorbereitet hat“ an, was gelungen ist. ¦ Setup: cart with the bell in the middle, forge next to it, Vessa by the cart, bandits around. Tick under “What the group prepared” whatever succeeded.",
@@ -949,7 +954,8 @@
     "h": "Alles zusammen: Fear ausgeben und Countdowns im Kampf ¦ Everything together: spending Fear and countdowns in combat",
     "say": [
      "Jetzt kommt alles zusammen. Die Glocke liegt auf dem Karren. Ein kräftiger Zug am Seil, und sie läutet. Das ist euer Ziel, nicht unbedingt alle Banditen zu besiegen. ¦ Now everything comes together. The bell lies on the cart. One good pull on the rope and it rings. That's your goal, not necessarily defeating every bandit.",
-     "Rechts seht ihr drei Countdowns: Glocke läuten (euer Fortschritt), die Esse (die Glocke wird heiß) und die Dornenflut (immer neue Dornen). ¦ On the right you see three countdowns: ring the bell (your progress), the forge (the bell is heating up) and the bramble tide (more and more brambles)."
+     "Rechts seht ihr drei Countdowns: Glocke läuten (euer Fortschritt), die Esse (die Glocke wird heiß) und die Dornenflut (immer neue Dornen). ¦ On the right you see three countdowns: ring the bell (your progress), the forge (the bell is heating up) and the bramble tide (more and more brambles).",
+     "Zwei neue Wörter: Advantage heißt, ihr würfelt zusätzlich einen W6 und rechnet ihn dazu. Disadvantage heißt, ihr zieht einen W6 ab. Hidden heißt, man sieht euch nicht; Angriffe gegen euch haben Disadvantage. ¦ Two new words: advantage means you roll an extra d6 and add it. Disadvantage means you subtract a d6. Hidden means nobody can see you; attacks against you have disadvantage."
     ],
     "gm": [
      "Das ist der Höhepunkt: Gib Fear großzügig aus. 6 bis 12 Fear in diesem Kampf sind normal. ¦ This is the climax: spend Fear generously. 6 to 12 Fear in this fight is normal.",
@@ -1027,7 +1033,7 @@
     ],
     [
      "Jemand will Tobb bedrohen ¦ Someone wants to threaten Tobb",
-     "Erlaube einen Presence-Wurf. Mit Fear redet er, aber er wird sie später verraten. ¦ Allow a Presence roll. With Fear he talks, but he'll betray them later."
+     "Erlaube einen Presence-Wurf. Mit Fear redet er, aber am Steinbruch schreit er eine Warnung: Das Ereignis „Überraschung!“ kommt im Finale auf jeden Fall. ¦ Allow a Presence roll. With Fear he talks, but at the quarry he shouts a warning: the event “Surprise!” happens in the finale no matter what."
     ]
    ],
    "dial": {
@@ -1040,7 +1046,6 @@
    },
    "desc": [
     "Die Bäume wachsen hier in Spiralen, als hätte sie vor langer Zeit etwas verdreht. ¦ The trees here grow in spirals, as if something twisted them long ago.",
-    "Der Fluss hat die Farbe von starkem Tee und ist voller Steine, die wie Zähne aussehen. ¦ The river is the color of strong tea and full of stones that look like teeth.",
     "Tobbs Bein ist falsch abgewinkelt. Er entschuldigt sich ständig. ¦ Tobb's leg is bent the wrong way. He keeps apologizing."
    ]
   },
@@ -1063,13 +1068,17 @@
      "Countdown startet bei 6. ¦ Countdown starts at 6."
     ]
    },
-   "desc": []
+   "desc": [
+    "Der Fluss hat die Farbe von starkem Tee und ist voller Steine, die wie Zähne aussehen. ¦ The river is the colour of strong tea and full of stones that look like teeth.",
+    "Auf einem Pfeiler sitzt ein Reiher und schaut zu, als hätte er Wetten abgeschlossen. ¦ A heron sits on one post and watches, as if it had placed bets.",
+    "Das Wasser ist so kalt, dass es in den Zähnen wehtut. ¦ The water is so cold it hurts your teeth."
+   ]
   },
   {
    "wenn": [
     [
      "Der Kampf wird zu hart ¦ The fight gets too hard",
-     "Ein Handlanger flieht und schlägt Alarm statt anzugreifen. Dann fehlt nur „Überraschung“ im Finale. ¦ A lackey flees to raise the alarm instead of attacking. Then only “Surprise” is lost in the finale."
+     "Ein Handlanger flieht, statt anzugreifen, und schlägt Alarm. Dann ist das Lager gewarnt: Im Finale kommt das Ereignis „Überraschung!“. ¦ A lackey flees instead of attacking and raises the alarm. Then the camp is warned: in the finale the event “Surprise!” happens."
     ],
     [
      "Die Spieler verstehen den Kampf nicht ¦ The players don't understand combat",
@@ -1084,7 +1093,11 @@
      "Ein dritter Handlanger kommt dazu. ¦ A third lackey joins."
     ]
    },
-   "desc": []
+   "desc": [
+    "Die Wachen streiten, wer den nächsten Holzscheit holt. ¦ The guards argue about who fetches the next log.",
+    "Aus der Esse steigt ein Geruch nach heißem Metall und verbranntem Haar. ¦ From the forge rises a smell of hot metal and burnt hair.",
+    "Irgendwo im Lager lacht Vessa, laut und kurz. ¦ Somewhere in the camp Vessa laughs, loud and short."
+   ]
   },
   {
    "wenn": [
@@ -1094,7 +1107,7 @@
     ],
     [
      "Der Kampf läuft schlecht und ein Charakter stirbt gleich ¦ The fight goes badly and a PC is about to die",
-     "Erinnere an Prayer Dice, Rally und Tränke. Notfalls bietet Vessa den Handel auch ohne Tobbs Hinweis an. ¦ Remind them of Prayer Dice, Rally, and potions. If needed, let Vessa offer the deal even without Tobb's hint."
+     "Erinnere an Heilfähigkeiten (zum Beispiel Prayer Dice oder Rally) und an die Tränke im Inventar. Notfalls bietet Vessa den Handel auch ohne Tobbs Hinweis an. ¦ Remind them of healing features (for example Prayer Dice or Rally) and the potions in their inventory. If needed, let Vessa offer the deal even without Tobb's hint."
     ],
     [
      "Jemand will sofort die Glocke läuten ¦ Someone wants to ring the bell immediately",
