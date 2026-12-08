@@ -63,6 +63,8 @@ details.secret summary{cursor:pointer;font-family:Cinzel,serif;font-weight:600;c
 .mapsvg.ill .mn text{pointer-events:auto;cursor:pointer}
 .mapsvg.ill .mn.hid text{fill:#9b9180;opacity:.75;font-style:italic}
 .mapsvg.ill .mn.sel circle{stroke:#fff;stroke-width:.7}
+.mappic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:8px 0 10px;border:1px solid var(--line);background:#090807}
+.actpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:6px 0 14px;border:1px solid var(--line);background:#090807}
 .mn{cursor:pointer}
 .mn circle{fill:var(--stone2);stroke:var(--mute);stroke-width:.4}
 .mn text{font:600 2.6px Inter,sans-serif;fill:var(--mute);pointer-events:none}
@@ -304,7 +306,7 @@ de:{gm:"Spielleitung",ch:"Charaktere",mapH:"Karte",mapKick:"Tippe auf einen Ort.
  mods:"Showdown-Modifikatoren",modsNone:"Noch keine. Entscheidungen fügen hier Regeln für den Showdown hinzu.",survivors:"Survivors",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Lebensjahre",
  holds:"Trägt das Bündel",dead:"Tot",young:"Jugend angenommen",rewind:"Zurückspulen",changed:"Geändert",fa:"FA",dis:"Disorder",events:"Story-Ereignisse",dice:"Würfel",scent:"Witterung",notRolled:"Noch nicht gewürfelt.",
  log:"Protokoll",noLog:"Noch keine Einträge.",notes:"Notizen",notesPh:"Namen, Verletzungen, offene Fäden",reset:"Vignette zurücksetzen",resetSure:"Wirklich alles zurücksetzen?",
- dust:"Zu Staub zerfallen. Kein Zurückspulen.",ageMov:"−1 Movement",ageStr:"−1 Strength, −1 Evasion",lostW:(n,l)=>n+" bei "+l+": Die Vignette ist verloren.",dark:"Finsternis: Survivors −1 Accuracy, Löwe +1 Accuracy und +1 Movement.",carrierDead:"Der Träger des Bündels ist tot: Die Vignette ist verloren.",droppedSd:"Das Bündel liegt am Boden. Endet der Löwe darauf, ist die Vignette verloren. Aufheben: benachbart stehen und eine Activation ausgeben, dann bei „Trägt das Bündel“ eintragen.",droppedStory:"Niemand trägt das Kind. Im Showdown liegt es an einer Board-Kante, und Witterung zielt immer darauf.",allDead:"Alle Beschützer sind tot: Die Vignette ist verloren.",
+ dust:"Zu Staub zerfallen. Kein Zurückspulen.",ageMov:"−1 Movement",ageStr:"−1 Strength, −1 Evasion",lostW:(n,l)=>n+" bei "+l+": Die Vignette ist verloren.",dark:"Finsternis: Survivors −1 Accuracy, das Monster +1 Accuracy und +1 Movement. Activation neben der Laterne: Glut +2.",carrierDead:"Der Träger des Bündels ist tot: Die Vignette ist verloren.",droppedSd:"Das Bündel liegt am Boden. Endet der Löwe darauf, ist die Vignette verloren. Aufheben: benachbart stehen und eine Activation ausgeben, dann bei „Trägt das Bündel“ eintragen.",droppedStory:"Niemand trägt das Kind. Im Showdown liegt es an einer Board-Kante, und Witterung zielt immer darauf.",allDead:"Alle Beschützer sind tot: Die Vignette ist verloren.",
  chIntro:"Aktueller Stand aller Survivors, mit allen Änderungen aus den Entscheidungen. Neue Dinge sind hervorgehoben, verlorene durchgestrichen. Zum Ausdrucken gibt es die Startbögen als PDF; Änderungen dort von Hand eintragen.",
  wp:"Weapon Proficiency",gear:"Gear",fas:"Fighting Arts",abs:"Abilities aus der Vignette",diss:"Disorders",special:"Spezialregeln",bg:"Hintergrund",goal:"Persönliches Ziel",goalDone:"Erfüllt",goalMark:"Als erfüllt markieren",keine:"Keine",gloss:"Gear und Abilities dieser Vignette",
  all:"Alle",gets:"erhält",loses:"verliert",carries:"trägt das Bündel",groupPick:"Wahl der Gruppe",pickQ:"Wen trifft es? Die Gruppe wählt:",pickOpen:"Noch offen",lPick:(n,q)=>n+" gewählt bei: "+q,nobodyCarries:"Niemand trägt das Bündel",sdPre:"Showdown: ",
@@ -322,7 +324,7 @@ en:{gm:"Game master",mapH:"Map",mapKick:"Tap a place. Hidden places are only vis
  mods:"Showdown modifiers",modsNone:"None yet. Decisions add rules for the showdown here.",survivors:"Survivors",surv:"Survival",ins:"Insanity",cou:"Courage",und:"Understanding",years:"Years",
  holds:"Carries the bundle",dead:"Dead",young:"Accepted youth",rewind:"Rewind",changed:"Changed",fa:"FA",dis:"Disorder",events:"Story events",dice:"Dice",scent:"Scent",notRolled:"Not rolled yet.",
  log:"Log",noLog:"No entries yet.",notes:"Notes",notesPh:"Names, injuries, loose threads",reset:"Reset vignette",resetSure:"Really reset everything?",
- dust:"Turned to dust. No rewind.",ageMov:"−1 movement",ageStr:"−1 strength, −1 evasion",lostW:(n,l)=>n+" at "+l+": the vignette is lost.",dark:"Darkness: survivors −1 accuracy, lion +1 accuracy and +1 movement.",carrierDead:"The bundle carrier is dead: the vignette is lost.",droppedSd:"The bundle is on the ground. If the lion ends its move on it, the vignette is lost. Pick it up: stand adjacent and spend an activation, then mark them as “Carries the bundle”.",droppedStory:"Nobody carries the child. In the showdown it lies at a board edge, and Scent always targets it.",allDead:"All protectors are dead: the vignette is lost.",
+ dust:"Turned to dust. No rewind.",ageMov:"−1 movement",ageStr:"−1 strength, −1 evasion",lostW:(n,l)=>n+" at "+l+": the vignette is lost.",dark:"Darkness: survivors −1 accuracy, the monster +1 accuracy and +1 movement. Activation next to the lantern: glow +2.",carrierDead:"The bundle carrier is dead: the vignette is lost.",droppedSd:"The bundle is on the ground. If the lion ends its move on it, the vignette is lost. Pick it up: stand adjacent and spend an activation, then mark them as “Carries the bundle”.",droppedStory:"Nobody carries the child. In the showdown it lies at a board edge, and Scent always targets it.",allDead:"All protectors are dead: the vignette is lost.",
  chIntro:"Current state of all survivors, with every change from the decisions. New things are highlighted, lost ones struck through. For printing there are the starting sheets as PDF; write changes on them by hand.",
  wp:"Weapon proficiency",gear:"Gear",fas:"Fighting arts",abs:"Abilities from the vignette",diss:"Disorders",special:"Special rules",bg:"Background",goal:"Personal goal",goalDone:"Fulfilled",goalMark:"Mark as fulfilled",keine:"None",gloss:"Gear and abilities of this vignette",
  all:"All",gets:"gains",loses:"loses",carries:"carries the bundle",groupPick:"Group's choice",pickQ:"Who is it? The group picks:",pickOpen:"Still open",lPick:(n,q)=>n+" picked for: "+q,nobodyCarries:"Nobody carries the bundle",sdPre:"Showdown: ",
@@ -451,6 +453,7 @@ function choicesBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();let h="",VN=0;
 function act(){
   const s=S(),a=ACT(),ax=ACTX(),t=L();
   let h=`<h2>${t.act} ${ROM[s.act]}: ${esc(ax.t)}</h2><p class="kick">${a.show?(a.final?t.finalSd:t.sd+" "+["","I","II"][s.act]):t.storyAct((a.choices||[]).filter(c=>!c.loc&&whenOk(c.when)).length)}</p>`;
+  if(a.pic)h+=`<img class="actpic" src="../assets/${a.pic}" alt="">`;
   h+=`<span class="lbl">${t.read}</span>`+readBlock(ax.read);
   h+=`<span class="lbl">${t.forGm}</span><ul class="gm">${ax.gm.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`;
   h+=npcBlock()+mapBlock();
@@ -466,7 +469,7 @@ function act(){
       if(s.out==="win"){const big=bigWin();h+=`<div class="banner ${big?"ok":""}">${big?t.bigYes:t.bigNo} ${esc(ax.big)}</div>`}
       const ep=epilogue();if(ep.length)h+=`<span class="lbl">${t.epiH}</span>`+readBlock(ep);
       const goals=DD().filter((c,i)=>s.sv[i].goal).map(c=>c.n);
-      h+=`<ul class="gm"><li>${esc(ax.camp[s.out==="win"?0:1])}</li><li>${t.goalsDone}: ${goals.length?esc(goals.join(", ")):t.none}.</li></ul>`;
+      h+=`<ul class="gm"><li>${esc(ax.camp[s.out==="win"?0:1])}</li>${DD().some(c=>c.goal)?`<li>${t.goalsDone}: ${goals.length?esc(goals.join(", ")):t.none}.</li>`:""}</ul>`;
       h+=`<div class="choice"><h3>${esc(ax.name)}</h3><input type="text" id="endname" value="${esc(s.name)}" placeholder="${t.groupDecides}"></div>`;}
   }
   h+=`<div class="navrow"><button class="btn" id="prev" ${s.act===0?"disabled":""}>${t.back}</button><button class="btn pri" id="next" ${s.act===AD().acts.length-1?"disabled":""}>${t.next}</button></div>`;
@@ -488,7 +491,7 @@ function mapBlock(){const s=S(),a=ACT(),ax=ACTX(),t=L();if(!a.map)return "";cons
     return `<g class="mn ${n.big?"big":""} ${rv?"rv":"hid"} ${vs?"vs":""} ${sel?"sel":""}" data-node="${n.id}" tabindex="0" role="button" aria-label="${esc(NX[i].n)}"><rect x="${n.x-7}" y="${n.y-4}" width="14" height="${n.big?13:12}" fill="transparent"/><circle cx="${n.x}" cy="${n.y}" r="${n.big?4.2:3.2}"/><text x="${n.x}" y="${n.y+(a.map.img?(n.big?4.6:3.9):(n.big?7.6:6.4))}" text-anchor="middle">${esc(NX[i].n)}</text></g>`}).join("");
   let h=`<div class="mapbox"><div class="maphead"><span class="lbl" style="margin:0">${t.mapH}</span><span class="kick" style="margin:0">${t.mapKick}</span></div><svg class="mapsvg${a.map.img?" ill":""}" viewBox="${a.map.img?`0 0 ${W} ${H}`:`-2 -2 ${W+4} ${H+6}`}" preserveAspectRatio="xMidYMid meet">${a.map.img?mapArt(a.map,st.rev,"gm"):(a.map.bg==="village"?`<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" class="palisade"/>`:"")}${edges}${nodes}</svg>`;
   if(st.sel){const i=N.findIndex(n=>n.id===st.sel),n=N[i],nx=NX[i],rv=st.rev.includes(n.id),vs=st.vis.includes(n.id);
-    h+=`<div class="mapcard"><h3>${esc(nx.n)} <small>${vs?t.mapVisited:rv?"":t.mapHidden}</small></h3>${nx.t&&(vs||n.start)?readBlock([nx.t].flat()):""}${nx.gm?`<p class="kick"><b>${t.mapGm}:</b> ${esc(nx.gm)}</p>`:""}
+    h+=`<div class="mapcard"><h3>${esc(nx.n)} <small>${vs?t.mapVisited:rv?"":t.mapHidden}</small></h3>${n.pic?`<img class="mappic" src="../assets/${n.pic}" alt="" loading="lazy">`:""}${nx.t&&(vs||n.start)?readBlock([nx.t].flat()):""}${nx.gm?`<p class="kick"><b>${t.mapGm}:</b> ${esc(nx.gm)}</p>`:""}
       ${(n.fx||[]).length&&!n.start?`<div class="fxs">${t.mapCost?"":""}${(n.fx||[]).map(f=>{const [c,x]=fxText(f);return `<span class="fx ${c}">${esc(x)}</span>`}).join("")}</div>`:""}
       <div class="roll">${!rv?`<button class="btn" data-mrev="${n.id}">${t.mapReveal}</button>`:""}${rv&&!vs?`<button class="btn pri" data-mvis="${n.id}">${t.mapVisit}</button>`:""}${vs&&!n.start?`<button class="btn" data-munvis="${n.id}">${t.mapUnvisit}</button>`:""}${rv&&!vs&&!n.start?`<button class="btn" data-mhide="${n.id}">${t.mapHide}</button>`:""}</div>
       ${vs?locChoices(n.id):""}</div>`}
@@ -564,7 +567,7 @@ function chview(){
     <h4>${t.special}</h4><ul>${cx.special.map(z=>`<li>${tipWords(z)}</li>`).join("")}</ul>
     <h4>${t.bg}</h4><p>${esc(cx.bg)}</p><p><i>${esc(cx.voice)}</i></p>
     ${cx.secret?`<details class="secret"><summary>${t.secret}${x.rev?" · "+t.revealed:""}</summary><p>${esc(cx.secret)}</p>${cx.sw?`<p><b>${t.secretWhen}:</b> ${esc(cx.sw)}</p>`:""}${cx.sx?`<p><b>${t.secretFx}:</b> ${esc(cx.sx)}</p>`:""}<p class="kick" style="margin:6px 0 0">${t.secretHint}</p><button class="chip" data-rev="${i}" aria-pressed="${!!x.rev}">${t.revealed}</button></details>`:""}
-    <div class="goal"><b>${t.goal}</b><p>${esc(cx.goal)}</p><button data-goal="${i}" aria-pressed="${x.goal}">${x.goal?t.goalDone:t.goalMark}</button></div></article>`}).join("");
+    ${cx.goal?`<div class="goal"><b>${t.goal}</b><p>${esc(cx.goal)}</p><button data-goal="${i}" aria-pressed="${x.goal}">${x.goal?t.goalDone:t.goalMark}</button></div>`:""}</article>`}).join("");
   h+=`</div><section class="panel gloss"><h3>${t.gloss}</h3><dl>${Object.entries(it).map(([k,v])=>`<dt>${esc(nm(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>`;
   {const N=AD().npcs||[],NX=AX().npcs||[];if(N.length)h+=`<h2 style="margin:26px 0 10px;font-size:22px">${t.npcH}</h2><div class="chgrid">${NX.map(n=>`<article class="card npccard"><h2>${esc(n.n)}</h2><div class="role">${esc(n.role)}</div><p>${esc(n.desc)}</p>${n.voice?`<p><i>${esc(n.voice)}</i></p>`:""}${n.secret?`<details class="secret"><summary>${t.npcSecret}</summary><p>${esc(n.secret)}</p></details>`:""}</article>`).join("")}</div>`}$("chView").innerHTML=h;
 }

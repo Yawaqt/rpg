@@ -73,6 +73,7 @@ textarea{min-height:90px;resize:vertical;width:100%}
 .tl{margin:10px 0 14px}.tp{font-size:12px;color:var(--mute,#a59b87);margin-bottom:4px}
 .tl textarea,.tl input{width:100%;font:15px/1.45 inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#2f2a24);background:rgba(0,0,0,.25);color:inherit}
 .smap{margin:6px 0 10px;border:1px solid var(--line,#333);border-radius:10px;padding:8px}.smap svg{width:100%;height:auto;max-height:46vh;display:block}.smap line{stroke:currentColor;opacity:.45;stroke-width:.35}.smap g circle{fill:#16130f;stroke:currentColor;stroke-width:.45;opacity:.8}.smap g.vs circle{fill:#c9a35a;stroke:#c9a35a;opacity:1}.smap text{font:600 2.6px Inter,sans-serif;fill:currentColor;opacity:.85}.smap .pal{fill:none;stroke:currentColor;opacity:.25;stroke-width:.4;stroke-dasharray:1.5 1.2}.smap.ill{background:#090807;color:#efe7d6}.smap.ill svg{border-radius:6px}.smap.ill g circle{r:1.25;stroke:#d8cfbd;stroke-width:.3;fill:rgba(9,8,7,.35);opacity:1}.smap.ill g.vs circle{fill:#e0a24a;stroke:#f3d29a}.smap.ill line{stroke:#d8cfbd;stroke-dasharray:.5 1.1;stroke-width:.3;opacity:.5}.smap.ill text{font:700 2.3px Cardo,Georgia,serif;fill:#efe7d6;paint-order:stroke;stroke:#090807;stroke-width:.7px;opacity:1}.smap.ill .vs+text,.smap.ill p,.smap.ill li{color:#efe7d6}
+.smpic{display:block;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:6px 0}
 .smap ul{margin:0;padding-left:18px}
 </style>
 <script src="../assets/vendor/supabase.min.js"></script>
@@ -430,7 +431,7 @@ function dhSheet(n,d,o,can){const tt=t(),x=DHC().txt[lang];const c=DHC().pcs.fin
   <h4>${tt.items}</h4><ul>${(d.items||[]).map((it,j)=>`<li class="${c.items.includes(it)?"":"new"}"><span>${esc(nm(it))}${x.items[it]&&!/Start/.test(x.items[it])?`<span class="nt">${esc(x.items[it])}</span>`:""}</span><button data-s="${esc(n)}" data-rm="items" data-j="${j}" aria-label="−">✕</button></li>`).join("")}</ul>
   <div class="add"><input type="text" id="add-items-${esc(n)}" placeholder="${tt.addItem}" maxlength="60"><button data-s="${esc(n)}" data-addto="items">${tt.add}</button></div>
   ${c.own?"":`<details><summary>${tt.exp} · ${tt.feats} · ${tt.cards}</summary><ul>${c.exp.map(([e,v])=>`<li><span>${esc(e)} +${v}</span></li>`).join("")}${c.features.map(f=>`<li><span><b>${f}</b><span class="nt">${esc(x.feat[f])}</span></span></li>`).join("")}${c.cards.map(f=>`<li><span><b>${f}</b><span class="nt">${esc(x.cards[f])}</span></span></li>`).join("")}</ul></details>`}
-  ${c.own?"":`<details><summary>${tt.story} · ${tt.goal}</summary><p>${esc(tx.bg)}</p><p><i>${esc(tx.play)}</i></p><p><b>${tt.goal}:</b> ${esc(tx.goal)}</p></details>`}
+  ${c.own?"":`<details><summary>${tt.story} · ${tt.goal}</summary><p>${esc(tx.bg)}</p><p><i>${esc(tx.play)}</i></p>${tx.goal?`<p><b>${tt.goal}:</b> ${esc(tx.goal)}</p>`:""}</details>`}
   <h4>${tt.notes}</h4><textarea id="notes-${esc(n)}" data-s="${esc(n)}" data-notes="1">${esc(d.notes||"")}</textarea><div class="saved" id="sv-${esc(n)}"></div></article>`;}
 function kdSheet(n,d,o,can){const tt=t(),vg=CUR.c.vignette,base=KD.chars.de[vg].find(p=>p.n===n),tx=KD.chars[lang][vg].find(p=>p.n===n);
   const names=lang==="en"?KD.names[vg]||{}:{};const nm=i=>names[i]||i;const items=KD.items[lang][vg]||{};const tip=k=>KD.tips[lang][k]||items[k]||"";
@@ -441,7 +442,7 @@ function kdSheet(n,d,o,can){const tt=t(),vg=CUR.c.vignette,base=KD.chars.de[vg].
   <div class="trk"><span>${tt.surv}</span>${ctl(n,"surv",d.surv||0,tt.surv)}<span style="width:auto;font-weight:600;margin-left:10px">${tt.ins}</span>${ctl(n,"ins",d.ins||0,tt.ins)}</div>
   <div class="trk"><span>${tt.cou}</span>${ctl(n,"cou",d.cou||0,tt.cou)}<span style="width:auto;font-weight:600;margin-left:10px">${tt.und}</span>${ctl(n,"und",d.und||0,tt.und)}</div>
   ${KD.years[vg]?`<div class="trk"><span>${tt.years}</span>${ctl(n,"years",d.years||0,tt.years)}</div>`:""}
-  <div class="chips"><button class="chip" data-s="${esc(n)}" data-flag="dead" aria-pressed="${!!d.dead}">${tt.dead}</button><button class="chip" data-s="${esc(n)}" data-flag="goal" aria-pressed="${!!d.goal}">${tt.goalDone}</button></div>
+  <div class="chips"><button class="chip" data-s="${esc(n)}" data-flag="dead" aria-pressed="${!!d.dead}">${tt.dead}</button>${tx.goal?`<button class="chip" data-s="${esc(n)}" data-flag="goal" aria-pressed="${!!d.goal}">${tt.goalDone}</button>`:""}</div>
   <h4>${tt.gear}</h4>${list("gear",it=>base.gear.includes(it)?"":"new",tt.addGear)}
   <h4>${tt.fa}</h4>${list("fa",it=>base.fa.includes(it)?"":"new",tt.addFa)}
   ${(d.ab||[]).length?`<h4>${tt.ab}</h4>${list("ab",()=>"new",tt.add)}`:""}
@@ -663,7 +664,7 @@ document.addEventListener("submit",async e=>{if(e.target.id!=="cardForm")return;
 function storyMap(a,m,sp){if(!a.map||!m)return "";const tt=t(),N=a.map.nodes,rv=new Set(m.rev||[]),vs=new Set(m.vis||[]),W=a.map.w||100,H=a.map.h||70,P=id=>N.find(n=>n.id===id);
   let e="";N.forEach(n=>(n.link||[]).forEach(l=>{const o=P(l);if(o&&rv.has(n.id)&&rv.has(l))e+=`<line x1="${n.x}" y1="${n.y}" x2="${o.x}" y2="${o.y}"/>`}));
   const nodes=N.filter(n=>rv.has(n.id)).map(n=>`<g class="${vs.has(n.id)?"vs":""}"><circle cx="${n.x}" cy="${n.y}" r="${n.big?4.2:3.2}"/><text x="${n.x}" y="${n.y+(a.map.img?(n.big?4.6:3.9):(n.big?7.6:6.4))}" text-anchor="middle">${esc(sp(n.n))}</text></g>`).join("");
-  const seen=N.filter(n=>vs.has(n.id)&&n.t).map(n=>`<li><b>${esc(sp(n.n))}</b><span class="nt">${esc(sp(n.t))}</span></li>`).join("");
+  const seen=N.filter(n=>vs.has(n.id)&&n.t).map(n=>`<li>${n.pic?`<img class="smpic" src="../assets/${n.pic}" alt="" loading="lazy">`:""}<b>${esc(sp(n.n))}</b><span class="nt">${esc(sp(n.t))}</span></li>`).join("");
   const art=a.map.img?(()=>{const id="sf"+Math.random().toString(36).slice(2,7);const holes=N.filter(n=>rv.has(n.id)).map(n=>`<circle cx="${n.x}" cy="${n.y}" r="${n.big?15:11}" fill="url(#${id}h)"/>`).join("");
     return `<defs><radialGradient id="${id}h"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="${id}"><rect width="${W}" height="${H}" fill="#fff"/>${holes}</mask></defs><image href="../assets/${a.map.img}" width="${W}" height="${H}" preserveAspectRatio="none"/><rect width="${W}" height="${H}" fill="#050403" opacity=".95" mask="url(#${id})"/>`})():"";
   return `<div class="smap${a.map.img?" ill":""}"><svg viewBox="${a.map.img?`0 0 ${W} ${H}`:`-2 -2 ${W+4} ${H+6}`}" preserveAspectRatio="xMidYMid meet">${art||(a.map.bg==="village"?`<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" class="pal"/>`:"")}${e}${nodes}</svg>${seen?`<p class="kick" style="margin:8px 0 4px">${tt.storyExplored}</p><ul>${seen}</ul>`:""}</div>`}
@@ -675,7 +676,7 @@ async function renderStory(){const el=$("story");if(!el||!CUR)return;const tt=t(
     (a.choices||[]).forEach((c,ci)=>{const key=ai+"-"+ci;if(own[key]!==undefined)items.push(`<li><b>${esc(sp(c.q))}</b><br>${tt.storyOwn}${own[key]?": "+esc(own[key]):""}</li>`);
       else if(ch[key]!==undefined&&c.opts[ch[key]]){const o=c.opts[ch[key]];items.push(`<li><b>${esc(sp(c.q))}</b><br>${esc(sp(o.l))}${pick[key]?` · ${esc(pick[key])}`:""}${o.e?`<span class="nt">${esc(sp(o.e))}</span>`:""}</li>`)}});
     const fin=ai===pr.act&&pr.out&&(a.show||a.kind==="final");
-    h+=`<div class="sact"><h4>${ROMN[ai]||ai+1}. ${esc(sp(a.t))}</h4>${storyMap(a,(pr.maps||{})[ai],sp)}${items.length?`<ul>${items.join("")}</ul>`:""}${fin?`<p class="sout">${esc((tt.storyOut||{})[pr.out]||pr.out)}</p>`:""}</div>`}
+    h+=`<div class="sact"><h4>${ROMN[ai]||ai+1}. ${esc(sp(a.t))}</h4>${a.pic?`<img class="smpic" src="../assets/${a.pic}" alt="" loading="lazy">`:""}${storyMap(a,(pr.maps||{})[ai],sp)}${items.length?`<ul>${items.join("")}</ul>`:""}${fin?`<p class="sout">${esc((tt.storyOut||{})[pr.out]||pr.out)}</p>`:""}</div>`}
   if(pr.holder==="")h+=`<p class="msg err">${tt.dropped}</p>`;
   el.innerHTML=`<h3>${tt.storyH}</h3>${h}`}
 

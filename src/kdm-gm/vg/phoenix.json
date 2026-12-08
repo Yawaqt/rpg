@@ -655,7 +655,6 @@
    "role": "Mitgründer, der Älteste ¦ Co-founder, the eldest",
    "bg": "Aldo hat die Siedlung mit gegründet und alle begraben, mit denen er damals aufgewacht ist. Er zählt seine Narben, um sich zu erinnern, und vergisst trotzdem. ¦ Aldo helped found the settlement and has buried everyone he woke up with. He counts his scars to remember, and forgets anyway.",
    "voice": "Langsam, würdevoll, oft mitten im Satz verloren. Nennt die anderen manchmal bei falschen Namen. ¦ Slow, dignified, often lost mid-sentence. Sometimes calls the others by the wrong names.",
-   "goal": "Erinnere dich. Wird Aldo nie zurückgespult und nimmt nie die Jugend an, bekommt er bei Sieg +1 Understanding. ¦ Remember. If Aldo is never rewound and never accepts youth, he gains +1 understanding on victory.",
    "stats": {
     "Movement": 4,
     "Accuracy": 1,
@@ -691,7 +690,6 @@
    "role": "Trauernde Mutter ¦ Grieving mother",
    "bg": "Mira hat drei Kinder großgezogen, die alle vor ihr gestorben sind. Sie kämpft, weil sie nicht weiß, was sie sonst tun soll. ¦ Mira raised three children, all of whom died before her. She fights because she doesn't know what else to do.",
    "voice": "Trocken, bitter, mit schwarzem Humor. Sagt Dinge zweimal, ohne es zu merken. ¦ Dry, bitter, with black humor. Says things twice without noticing.",
-   "goal": "Halte die Linie. Steht Mira am Ende der Vignette neben einem anderen lebenden Survivor, bekommt sie +1 Survival. ¦ Hold the line. If Mira stands next to another living survivor at the end of the vignette, she gains +1 survival.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -727,7 +725,6 @@
    "role": "Einst der schnellste Jäger ¦ Once the fastest hunter",
    "bg": "Tobin war der schnellste Jäger seiner Generation. Seine Knie sind kaputt, und er hält es nicht aus, langsam zu sein. Er ist nur wegen des Gerüchts mitgekommen. ¦ Tobin was the fastest hunter of his generation. His knees are ruined and he can't bear being slow. He only came because of the rumor.",
    "voice": "Unruhig, voller Hoffnung, redet vom Früher. Er streitet mit Greta, mag sie aber. ¦ Restless, full of hope, talks about the old days. He argues with Greta but likes her.",
-   "goal": "Werde wieder jung. Tobin darf die Jugend annehmen, ohne dass die Zeitspirale steigt, aber nur einmal und nur, wenn er schon 2 oder mehr Lebensjahre hat. ¦ Be young again. Tobin may accept youth without the time spiral rising, but only once and only with 2 or more years.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -762,7 +759,6 @@
    "role": "Die Skeptikerin ¦ The sceptic",
    "bg": "Greta glaubt an nichts, was sie nicht anfassen kann. Sie ist mitgekommen, um Tobin vor sich selbst zu schützen, auch wenn sie das nie zugeben würde. ¦ Greta believes in nothing she can't touch. She came to protect Tobin from himself, though she would never admit it.",
    "voice": "Spöttisch, präzise, warnt immer einen Moment zu früh. Nennt das, was sie jagen, nur „den Vogel“. ¦ Mocking, precise, always warns a moment too early. Only calls what they hunt \"the bird\".",
-   "goal": "Niemand nimmt das Angebot an. Hat bei Sieg niemand die Jugend angenommen, bekommt Greta +1 Luck. ¦ No one accepts the offer. If no one accepted youth on victory, Greta gains +1 luck.",
    "stats": {
     "Movement": 5,
     "Accuracy": 2,

@@ -96,7 +96,7 @@ def sheet(k, c):
     left = f'''
     <div class="sec"><h2>Hintergrund</h2><p class="it">{e(c["bg"])}</p></div>
     <div class="sec"><h2>So spielst du {e(c["n"])}</h2><p>{e(c["voice"])}</p></div>
-    <div class="sec goal"><h2>Persönliches Ziel</h2><p>{e(c["goal"])}</p><div class="chk"><span class="bx"></span>erfüllt</div></div>
+    {('<div class="sec goal"><h2>Persönliches Ziel</h2><p>'+e(c["goal"])+'</p><div class="chk"><span class="bx"></span>erfüllt</div></div>') if c.get("goal") else ""}
     <div class="sec"><h2>Spezialregeln</h2><ul>{"".join(f"<li>{e(s)}</li>" for s in c["special"])}</ul></div>
 '''
     fa = "".join(f'<div class="chk"><span class="bx"></span>{e(f)}</div>' for f in c["fa"]) or "<p>Keine.</p>"

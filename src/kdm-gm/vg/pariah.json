@@ -582,7 +582,6 @@
    "role": "Stärkster der Siedlung ¦ Strongest in the settlement",
    "bg": "Rasmus ist stolz auf seine Kraft und hasst es, schwach zu sein. Genau das weiß der Ausgestoßene. ¦ Rasmus is proud of his strength and hates being weak. The outcast knows exactly that.",
    "voice": "Prahlerisch, gutmütig, schnell beleidigt. ¦ Boastful, good-natured, quickly offended.",
-   "goal": "Aus eigener Kraft. Wenn Rasmus am Ende der Vignette keinen Süßen Zahn trägt, +1 Courage. ¦ By his own strength. If Rasmus doesn't carry a sweet tooth at the end of the vignette, +1 courage.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -614,7 +613,6 @@
    "role": "Heilerin ¦ Healer",
    "bg": "Nele kann niemanden leiden sehen, auch nicht den Ausgestoßenen. Sie hat als Einzige verstanden, wie einsam es ist, und hasst sich ein bisschen dafür. ¦ Nele can't bear to see anyone suffer, not even the outcast. She alone understood how lonely it is, and hates herself a little for that.",
    "voice": "Sanft, mitfühlend, entschuldigt sich zu oft. ¦ Gentle, compassionate, apologises too often.",
-   "goal": "Keiner leidet allein. Wenn Nele mindestens einmal Schaden für einen anderen übernimmt, +1 Understanding. ¦ No one suffers alone. If Nele takes damage for another at least once, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 1,
@@ -646,7 +644,6 @@
    "role": "Kletterin ¦ Climber",
    "bg": "Odila ist auf jeden Baum und jede Mauer der Siedlung geklettert. Sie ist die Einzige, die dem Ausgestoßenen dorthin folgen kann, wo er hängt. ¦ Odila has climbed every tree and wall in the settlement. She is the only one who can follow the outcast where it hangs.",
    "voice": "Wild, ungeduldig, redet mit Händen und Füßen. ¦ Wild, impatient, talks with hands and feet.",
-   "goal": "Hol die Kinder runter. Wenn Odila im Kampf nie knocked down wird, +1 Survival und +1 Courage. ¦ Get the children down. If Odila is never knocked down in the fight, +1 survival and +1 courage.",
    "stats": {
     "Movement": 6,
     "Accuracy": 0,
@@ -677,7 +674,6 @@
    "role": "Wortführer ¦ Spokesman",
    "bg": "Thilo hat dafür gestimmt, den Ausgestoßenen hereinzulassen. Er glaubt an Gastfreundschaft und spürt jetzt, was sie gekostet hat. ¦ Thilo voted to let the outcast in. He believes in hospitality and now feels what it has cost.",
    "voice": "Gewählt, schuldbewusst, versucht zu vermitteln, auch wenn es zu spät ist. ¦ Articulate, guilt-ridden, tries to mediate even when it is too late.",
-   "goal": "Mach es wieder gut. Wenn Spiegelbild am Ende der Vignette höchstens 2 ist, +1 Understanding und −1 Insanity. ¦ Make amends. If reflection is at most 2 at the end of the vignette, +1 understanding and −1 insanity.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,

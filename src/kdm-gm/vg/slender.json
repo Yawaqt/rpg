@@ -613,7 +613,6 @@
    "role": "Schreiberin der Totenwand ¦ Scribe of the wall of the dead",
    "bg": "Vera ritzt seit Jahren die Namen der Toten in die Knochenwand. Sie hat Angst, dass eines Tages auch ihr eigener Name dort steht und sie sich nicht erinnert, wann sie ihn geschrieben hat. ¦ For years Vera has carved the names of the dead into the bone wall. She fears that one day her own name will be there and she won't remember writing it.",
    "voice": "Leise, genau, fragt ständig nach Namen und Zeiten. ¦ Quiet, precise, keeps asking for names and times.",
-   "goal": "Halte fest, was geschieht. Wenn Vera im Kampf mindestens zweimal Namen ruft, +1 Understanding. ¦ Keep a record. If Vera calls a name at least twice in the fight, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 1,
@@ -646,7 +645,6 @@
    "role": "Der Älteste, kam als Einziger zurück ¦ The eldest, the only one who came back",
    "bg": "Odo war beim letzten Mal dabei. Er weiß nicht mehr, wie viele damals losgegangen sind, nur dass er allein zurückkam. ¦ Odo was there last time. He no longer knows how many set out back then, only that he came back alone.",
    "voice": "Brummig, abergläubisch, erzählt Geschichten, die mittendrin enden. ¦ Grumpy, superstitious, tells stories that end halfway.",
-   "goal": "Diesmal kommen alle zurück. Wenn am Ende der Vignette kein Survivor tot ist, +1 Courage. ¦ This time everyone comes back. If no survivor is dead at the end of the vignette, +1 courage.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -678,7 +676,6 @@
    "role": "Wims große Schwester ¦ Wim's big sister",
    "bg": "Juna hat Wim großgezogen, seit ihre Mutter in der Dunkelheit verschwand. Sie hat ihm versprochen, dass sie ihn immer findet. ¦ Juna raised Wim after their mother vanished into the darkness. She promised him she would always find him.",
    "voice": "Entschlossen, schnell, laut. Sagt oft Namen, wie um sie festzuhalten. ¦ Determined, quick, loud. Often says names as if to hold on to them.",
-   "goal": "Bring Wim heim. Wenn Wim das Ereignis Ein Kind im Dunkeln durch Juna erreicht, +1 Courage und +1 Survival. ¦ Bring Wim home. If Juna is the one who reaches Wim in the event A Child in the Dark, +1 courage and +1 survival.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -710,7 +707,6 @@
    "role": "Einzelgänger ¦ Loner",
    "bg": "Kaspar glaubt, dass das Ding im Wald ihm etwas genommen hat, das er nicht benennen kann. Er schläft nicht mehr im Dunkeln. ¦ Kaspar believes the thing in the forest took something from him that he can't name. He no longer sleeps in the dark.",
    "voice": "Bitter, spöttisch, unerwartet ehrlich, wenn man ihn ernst nimmt. ¦ Bitter, mocking, unexpectedly honest when taken seriously.",
-   "goal": "Sieh ihm in die Augen. Wenn Kaspar die letzte Wunde zufügt, +1 Understanding. ¦ Look it in the eye. If Kaspar deals the final wound, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,

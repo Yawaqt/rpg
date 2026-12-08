@@ -70,3 +70,8 @@ Neue Inhalte liegen zweisprachig vor (jeder Text "Deutsch ¦ English"):
 ## Dezember 2026 (7)
 - Illustrierte Karten (src/make_maps.py → assets/maps/*.svg): Tinte auf Schwarz, Laternenlicht; Wegkarte und Siedlung für Fang im Schnee. `map.img` legt das Bild unter die Orte; Nebel als Maske, aufgedeckte Orte werden freigeschnitten (Spielleitung sieht durch den Nebel, Mitglieder nicht).
 - Insanity gilt nicht mehr als Strafe: In Fang im Schnee kosten Schrecken jetzt Survival, Geheimnisse kosten Survival, Accuracy/Evasion, Fighting Arts und Disorders.
+
+## Dezember 2026 (8)
+- Bilder: `act.pic` (Kopfbild pro Akt) und `node.pic` (Bild pro Kartenort), Dateien unter assets/maps/<vignette>/. Werkzeug zeigt sie im Akt bzw. in der Ortskarte, Mitglieder unter „Was bisher geschah“.
+- Fang im Schnee: Einstieg logisch (Brauch der Steingesichter, Mutter aus dem Lichtkreis geholt, Schleifspur), Ilse als Anführerin eingeführt; Holzstück mit „B R“. Jeder Dorf-Ort hat einen Fund (`f_<ort>`) mit echter Ausrüstung oder Bonus. Glut-/Finsternis-Regeln ausgeschrieben (Akt I, Tracker, Showdown).
+- Persönliche Ziele aus allen KDM-Vignetten entfernt (Feld bleibt optional; Werkzeug, Bögen und Mitgliederbereich blenden es aus, wenn leer).

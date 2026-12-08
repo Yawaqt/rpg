@@ -583,7 +583,6 @@
    "role": "Hesses Zuhörerin ¦ Hesse's listener",
    "bg": "Liese hat Hesses Geschichten seit ihrer Kindheit gehört und weiß, dass sie immer etwas weglässt. Sie will das Ende erfahren. ¦ Liese has heard Hesse's stories since childhood and knows she always leaves something out. She wants to learn the ending.",
    "voice": "Neugierig, sanft, fragt zu viel. Kommentiert alles, als wäre es ein Märchen. ¦ Curious, gentle, asks too much. Comments on everything as if it were a fairy tale.",
-   "goal": "Das wahre Ende. Wenn Hesse überlebt und Liese neben ihr steht, wenn es vorbei ist, +1 Understanding. ¦ The true ending. If Hesse survives and Liese stands next to her when it is over, +1 understanding.",
    "stats": {
     "Movement": 5,
     "Accuracy": 1,
@@ -615,7 +614,6 @@
    "role": "Möchtegern-Ritter ¦ Would-be knight",
    "bg": "Arno hat sich aus Hesses Geschichten ein Ideal gebaut: Ehre, Zweikampf, Verbeugung. In der Dunkelheit wirkt das lächerlich, aber er hält daran fest. ¦ Arno built himself an ideal from Hesse's stories: honour, duels, bowing. In the darkness it looks ridiculous, but he holds on.",
    "voice": "Feierlich, übertrieben höflich, sehr ernst. ¦ Solemn, exaggeratedly polite, very serious.",
-   "goal": "Ein ehrenvoller Kampf. Wenn Arno den Gegner nie von hinten angreift und überlebt, +1 Courage. ¦ An honourable fight. If Arno never attacks the enemy from behind and survives, +1 courage.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -646,7 +644,6 @@
    "role": "Die Nüchterne ¦ The sober one",
    "bg": "Ida glaubt nicht an Märchen. Sie glaubt an Talg, Knochen und Feuer. Sie ist nur mitgekommen, weil sonst niemand vernünftig ist. ¦ Ida doesn't believe in fairy tales. She believes in tallow, bone and fire. She only came because no one else is sensible.",
    "voice": "Trocken, ungeduldig, zählt Vorräte laut. ¦ Dry, impatient, counts supplies out loud.",
-   "goal": "Alle kommen nüchtern heim. Wenn am Ende der Vignette kein Survivor Flower Addiction hat, +1 Survival. ¦ Everyone comes home sober. If no survivor has Flower Addiction at the end of the vignette, +1 survival.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
@@ -678,7 +675,6 @@
    "role": "Witwer ¦ Widower",
    "bg": "Benno hat vor einem Monat seine Frau verloren. Seitdem hat er nicht gelacht. Der Duft im Wald ist das erste, was ihm guttut, und genau das macht ihn gefährlich. ¦ Benno lost his wife a month ago. He hasn't laughed since. The scent in the forest is the first thing that makes him feel good, and that is exactly what makes it dangerous.",
    "voice": "Leise, abwesend, plötzlich glücklich und dann erschrocken darüber. ¦ Quiet, absent, suddenly happy and then frightened by it.",
-   "goal": "Loslassen. Wenn Benno im Kampf mindestens einmal ausreißt, +1 Courage und −1 Insanity. ¦ Let go. If Benno uproots at least once in the fight, +1 courage and −1 insanity.",
    "stats": {
     "Movement": 5,
     "Accuracy": 0,
