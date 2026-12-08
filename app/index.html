@@ -695,7 +695,7 @@ function galInit(){const g=document.querySelector("#story .gal");if(!g)return;co
   tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(lab)lab.textContent=(i+1)+" / "+n},{passive:true});
   g.querySelectorAll("[data-gal]").forEach(b=>b.onclick=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth)+(+b.dataset.gal);tr.scrollTo({left:Math.max(0,Math.min(n-1,i))*tr.clientWidth,behavior:"smooth"})})}
 /* a picture the GM shows: title from the scenario, pop-up once per new picture */
-function picTitle(src,p,sp){for(const a of src.acts||[]){if(a.pic===p)return sp(a.t);for(const n of (a.map&&a.map.nodes)||[])if(n.pic===p)return sp(n.n)}return ""}
+function picTitle(src,p,sp){for(const a of src.acts||[]){if(a.pic===p)return sp(a.t);for(const x of a.pics||[])if(x.p===p)return sp(x.n);for(const n of (a.map&&a.map.nodes)||[])if(n.pic===p)return sp(n.n)}return ""}
 function picPopup(src,pr,sp){const sh=pr.show;if(!sh||!sh.p||!CUR)return;const key="rpg-pic-"+CUR.c.id;let seen=0;try{seen=+localStorage.getItem(key)||0}catch(e){}
   if(sh.at<=seen)return;try{localStorage.setItem(key,String(sh.at))}catch(e){}
   if(Date.now()-sh.at>10*60*1000)return;

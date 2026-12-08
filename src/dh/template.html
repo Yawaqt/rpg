@@ -56,6 +56,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .rollc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0;font-size:15px}.rollc dt{font-weight:700;font-size:13px}.rollc dt.ok{color:#9ed29e}.rollc dt.fe{color:#d9a066}.rollc dt.no{color:#e08a8a}.rollc dd{margin:0}
 .moves{margin:4px 0 0 18px;padding:0}
 .prep{display:grid;gap:8px}.prepb{display:flex;gap:10px;text-align:left;background:transparent;border:1px solid var(--line,#333);border-radius:10px;padding:8px 12px;color:inherit;cursor:pointer}.prepb .box{width:18px;height:18px;border:1.5px solid currentColor;border-radius:4px;flex:0 0 auto;margin-top:2px}.prepb[aria-pressed=true]{border-color:var(--gold,#c9a35a)}.prepb[aria-pressed=true] .box{background:var(--gold,#c9a35a)}
+.picwrap{position:relative;margin:0}.actpic{display:block;width:100%;aspect-ratio:16/9;max-height:320px;object-fit:cover;border-radius:10px;margin:4px 0 14px;border:1px solid var(--line,#333)}
+.picwrap .picbtn{position:absolute;right:10px;bottom:24px;min-height:34px;padding:4px 12px;background:rgba(12,10,20,.8);color:#f3ecdc;border:1px solid #ffffff44;border-radius:8px;font-size:13px}.picwrap .picbtn[aria-pressed=true]{background:var(--gold,#c9a35a);color:#1a1410}
+.picgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:6px}.picgrid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.picgrid figcaption{font-size:13px;padding:4px 2px 0}.picgrid .picbtn{bottom:34px;right:6px;font-size:12px;min-height:30px}
 </style>
 <style id="world-dh">
 /* World look: Daggerheart — night indigo, Hope gold, Fear violet; soft rounded cards; faint starlight */
@@ -448,6 +451,7 @@ const roadObs=new ResizeObserver(drawRoad);roadObs.observe(rsvg);
 
 function scene(){const a=ACT(),ax=AX(),tt=t();
   let h=(!C.pcs.length?`<p class="banner">${lang==="de"?"Noch keine Charaktere: Tragt sie unter „Charaktere“ ein, bevor ihr loslegt.":"No characters yet: enter them under “Characters” before you start."}</p>`:"")+`<h2>${tt.act} ${ROM[S.act]}: ${esc(ax.t)}</h2><p class="kick">${a.kind==="final"?tt.fin:tt.story}</p>`;
+  if(ax.pic)h+=`<div class="picwrap"><img class="actpic" src="../assets/${a.pic||ax.pic}" alt="">${picBtn(a.pic||ax.pic)}</div>`;
   if(PRE.length&&(!S.mode||S.act===0))h+=modeBox();
   if(S.mode==="own"&&S.act===0)h+=quickAdd();
   h+=`<span class="lbl">${tt.read}</span><div class="read">${ax.read.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
@@ -455,6 +459,7 @@ function scene(){const a=ACT(),ax=AX(),tt=t();
   h+=`<span class="lbl">${tt.steps}</span><ol class="steps">${ax.steps.map(s=>`<li>${linkT(s)}</li>`).join("")}</ol>`;
   if(ax.hooks){const hk=ax.hooks[S.mode==="own"?"own":"pre"]||[];if(hk.length)h+=`<span class="lbl">${tt.hooksH}</span><ul class="hooks">${hk.map(x=>`<li>${linkT(x)}</li>`).join("")}</ul>`}
   if(a.rolls&&a.rolls.length)h+=`<span class="lbl">${tt.rollsH}</span><div class="rolls">${a.rolls.map((r,i)=>{const rx=ax.rolls[i];return `<div class="rollc"><div class="rh"><b>${esc(rx.s)}</b><span class="rt">${r.tr==="-"?"":esc(tt.trait6[r.tr]||r.tr)} · ${tt.diffS} ${r.d}</span><button class="btn sm" data-rollset="${r.tr}|${r.d}">${tt.rollUse}</button></div><dl><dt class="ok">${tt.rOk}</dt><dd>${linkT(rx.ok)}</dd>${rx.fear?`<dt class="fe">${tt.rFear}</dt><dd>${linkT(rx.fear)}</dd>`:""}<dt class="no">${tt.rFail}</dt><dd>${linkT(rx.fail)}</dd></dl></div>`}).join("")}</div>`;
+  if(ax.pics&&ax.pics.length)h+=`<span class="lbl">${lang==="de"?"Bilder für diese Szene":"Pictures for this scene"}</span><p class="kick" style="margin:0 0 6px">${lang==="de"?"Zeig sie den Spielern, wenn der Moment kommt.":"Show them to the players when the moment comes."}</p><div class="picgrid">${ax.pics.map(x=>`<figure class="picwrap"><img src="../assets/${x.p}" alt="" loading="lazy"><figcaption>${esc(x.n)}</figcaption>${picBtn(x.p)}</figure>`).join("")}</div>`;
   if(ax.moves&&ax.moves.length)h+=`<span class="lbl">${tt.movesH}</span><ul class="moves">${ax.moves.map(x=>`<li>${linkT(x)}</li>`).join("")}</ul>`;
   if(a.prep&&a.prep.length){S.prep=S.prep||{};h+=`<span class="lbl">${tt.prepH}</span><p class="kick" style="margin:0 0 6px">${tt.prepHint}</p><div class="prep">${a.prep.map((p,i)=>{const px=ax.prep[i],k=p.id||String(i),on=!!S.prep[k];return `<button class="prepb" data-prep="${k}" aria-pressed="${on}"><span class="box"></span><span><b>${esc(px.n)}</b><br><span class="note">${linkT(px.x)}</span></span></button>`}).join("")}</div>`}
   if(ax.npcs&&ax.npcs.length)h+=`<span class="lbl">${tt.npcs}</span><dl class="npc">${ax.npcs.map(n=>`<dt>${esc(n[0])}</dt><dd>${linkT(n[1])}</dd>`).join("")}</dl>`;
@@ -474,6 +479,8 @@ function scene(){const a=ACT(),ax=AX(),tt=t();
   h+=`<div class="navrow"><button class="btn" id="prev" ${S.act===0?"disabled":""}>${tt.back}</button>${last&&fin?(S.ended?"":`<button class="btn pri" id="endv" ${S.out?"":"disabled"} title="${S.out?"":tt.endNeedOut}">${tt.endV}</button>`):`<button class="btn pri" id="next" ${last?"disabled":""}>${tt.next}</button>`}</div>`;
   $("scene").innerHTML=h;}
 
+/* pictures can be shown on the players' screen (member area) */
+function picBtn(p){const on=(S.show||{}).p===p,de=lang==="de";return `<button class="btn picbtn" data-showpic="${p}" aria-pressed="${on}">${on?(de?"Wird gezeigt · ausblenden":"Showing · hide"):(de?"Den Spielern zeigen":"Show to players")}</button>`}
 function modeBox(){const de=lang==="de",m=S.mode;
   return `<div class="modebox ${m?"set":""}"><span class="lk">${de?"Mit welchen Charakteren spielt ihr?":"Which characters are you playing?"}</span><div class="modes"><button class="modeb" data-mode="pre" aria-pressed="${m==="pre"}"><b>${de?"Vorgefertigte Charaktere":"Premade characters"}</b><span>${de?"Vier fertige Helden mit Geschichte und Verbindungen. Ideal, wenn ihr sofort loslegen wollt.":"Four ready heroes with backstories and connections. Ideal if you want to start right away."}</span></button><button class="modeb" data-mode="own" aria-pressed="${m==="own"}"><b>${de?"Eigene Charaktere":"Own characters"}</b><span>${de?"Jeder gibt einen Namen ein und wählt eine Klasse. Die Werte kommen von der Vorlage. Fertig gebaute Charaktere könnt ihr auch eintragen.":"Everyone enters a name and picks a class. The stats come from the template. You can also enter fully built characters."}</span></button></div></div>`}
 function quickAdd(){const de=lang==="de";
@@ -605,6 +612,7 @@ document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if
   if(b.id==="prev"){S.act--;render();scrollTo({top:0});return}
   if(b.id==="endv"){S.ended=S.ended?null:{at:Date.now()};save&&typeof save==="function"&&save();render();if(S.ended)setTimeout(()=>{const e=document.querySelector(".endcard");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},50);return}
   if(b.id==="next"){S.act++;log(tt.lNext+ROM[S.act]);render();scrollTo({top:0});return}
+  if(b.dataset.showpic){const p=b.dataset.showpic;S.show=(S.show||{}).p===p?null:{p,at:Date.now()};if(S.show){S.seen=S.seen||[];if(!S.seen.includes(p))S.seen.push(p)}render();return}
   if(b.dataset.mode){const m=b.dataset.mode;if(S.mode===m)return;if(S.mode&&!confirm(lang==="de"?"Modus wechseln? Die eingetragenen Charaktere werden zurückgesetzt.":"Switch mode? The entered characters will be reset."))return;
     S.mode=m;S.party=[];if(m==="own"){setPcs([]);S.pcs=[]}else{setPcs(PRE);S.pcs=PRE.map(pcState)}log(lang==="de"?(m==="own"?"Modus: eigene Charaktere":"Modus: vorgefertigte Charaktere"):(m==="own"?"Mode: own characters":"Mode: premade characters"));render();return}
   if(b.id==="qAdd"){const g=k=>{const el=document.getElementById("q-"+k);return el?el.value.trim():""};const n=g("n"),tpl=g("tpl");if(!n||!tpl||PCS.includes(n)){const el=document.getElementById("q-n");if(el)el.focus();return}

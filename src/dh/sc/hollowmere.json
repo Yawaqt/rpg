@@ -615,6 +615,17 @@
      "Pip",
      "Zehn Jahre alt, viel zu mutig. Ist dem Karren bis zum Waldrand gefolgt und hat eine Kreidekarte gemalt. Erzählt es nur jemandem, der Pip wie eine erwachsene Person behandelt. ¦ Ten years old, too brave. Followed the cart to the edge of the wood and drew a chalk map. Will only tell someone who treats them like a grown-up."
     ]
+   ],
+   "pic": "dh/hollowmere/dorf.jpg",
+   "pics": [
+    {
+     "p": "dh/hollowmere/turm.jpg",
+     "n": "Maud im leeren Turm ¦ Maud in the empty tower"
+    },
+    {
+     "p": "dh/hollowmere/pip.jpg",
+     "n": "Pip und Oren mit der Kreidekarte ¦ Pip and Oren with the chalk map"
+    }
    ]
   },
   {
@@ -686,6 +697,13 @@
      "Tobb",
      "Ein junger Jagged-Knife-Handlanger mit gebrochenem Bein, von der Bande zurückgelassen. Verängstigt, geschwätzig, kennt das Lager. ¦ A young Jagged Knife lackey with a broken leg, left behind by the gang. Scared, chatty, knows the camp."
     ]
+   ],
+   "pic": "dh/hollowmere/briarwood.jpg",
+   "pics": [
+    {
+     "p": "dh/hollowmere/tobb.jpg",
+     "n": "Tobb im Dornengestrüpp ¦ Tobb in the brambles"
+    }
    ]
   },
   {
@@ -750,7 +768,8 @@
     "Am anderen Ufer: frische Spuren. Jemand hat sie beobachtet. ¦ On the far bank: fresh tracks. Someone was watching them.",
     "Ist Tobb dabei: Er rutscht ab, und wer ihn trägt, muss sich entscheiden, ob er loslässt. ¦ If Tobb is with them: he slips, and whoever carries him has to decide whether to let go."
    ],
-   "npcs": []
+   "npcs": [],
+   "pic": "dh/hollowmere/fluss.jpg"
   },
   {
    "t": "Die Wachen am Steinbruch ¦ The quarry guards",
@@ -841,7 +860,18 @@
     "Der Bandit greift die Figur mit der niedrigsten Evasion an. ¦ The bandit attacks the character with the lowest Evasion.",
     "Gib 1 Fear aus: Group Attack der Handlanger. ¦ Spend 1 Fear: the lackeys' group attack."
    ],
-   "npcs": []
+   "npcs": [],
+   "pic": "dh/hollowmere/steinbruch.jpg",
+   "pics": [
+    {
+     "p": "dh/hollowmere/wachen.jpg",
+     "n": "Die Wachen am Eingang ¦ The guards at the entrance"
+    },
+    {
+     "p": "dh/hollowmere/ziegenpfad.jpg",
+     "n": "Der Ziegenpfad ¦ The goat path"
+    }
+   ]
   },
   {
    "t": "Die Glocke läutet wieder ¦ The bell rings again",
@@ -995,6 +1025,21 @@
      "id": "guards",
      "n": "Ohne Alarm an den Wachen vorbei ¦ Past the guards without an alarm",
      "x": "Leise besiegt, abgelenkt oder über den Ziegenpfad umgangen: Das Ereignis „Überraschung!“ entfällt. ¦ Quietly defeated, distracted or bypassed via the goat path: the event “Surprise!” doesn't happen."
+    }
+   ],
+   "pic": "dh/hollowmere/finale.jpg",
+   "pics": [
+    {
+     "p": "dh/hollowmere/vessa.jpg",
+     "n": "Vessa Krell ¦ Vessa Krell"
+    },
+    {
+     "p": "dh/hollowmere/glocke.jpg",
+     "n": "Die Glocke läutet wieder ¦ The bell rings again"
+    },
+    {
+     "p": "dh/hollowmere/heimkehr.jpg",
+     "n": "Heimkehr nach Hollowmere ¦ Homecoming to Hollowmere"
     }
    ]
   }

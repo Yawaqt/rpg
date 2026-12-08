@@ -55,7 +55,7 @@ if(CAMP){
   render();
   sb.channel("gm-"+CAMP).on("postgres_changes",{event:"UPDATE",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{if(p.new){applySheets([p.new]);render()}}).on("postgres_changes",{event:"INSERT",schema:"public",table:"sheets",filter:"campaign_id=eq."+CAMP},p=>{const r=p.new;if(!r)return;if(r.data&&r.data.own&&!PCS.includes(r.pc)){const i=injectPc({...r.data.own,n:r.pc,fromSheet:true});S.pcs.push(pcState(C.pcs[i]))}applySheets([r]);render()}).subscribe();
  })();
- window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);{const pr={act:S.act,ch:S.ch||{},own:S.own||{},pick:S.pick||{},out:S.out||null,ended:S.ended||null};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
+ window.__campSave=()=>{if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const st={...S};delete st.pcs;await sb.from("campaign_gm").update({state:st}).eq("campaign_id",CAMP);{const pr={act:S.act,ch:S.ch||{},own:S.own||{},pick:S.pick||{},out:S.out||null,ended:S.ended||null,show:S.show||null,seen:S.seen||[]};const pj=JSON.stringify(pr);if(pj!==window.__lastPr){window.__lastPr=pj;await sb.from("campaigns").update({progress:pr}).eq("id",CAMP)}}
   for(let i=0;i<PCS.length;i++){const pk=pick(S.pcs[i]),js=JSON.stringify(pk);if(js===last[PCS[i]])continue;last[PCS[i]]=js;
    const cur=await sb.from("sheets").select("data").eq("campaign_id",CAMP).eq("pc",PCS[i]).maybeSingle();
    await sb.from("sheets").update({data:{...((cur.data&&cur.data.data)||{}),...pk}}).eq("campaign_id",CAMP).eq("pc",PCS[i])}},600)};
