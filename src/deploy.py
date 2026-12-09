@@ -1,7 +1,22 @@
 """Copy the built GM tools into the rpg site and add the site-only parts:
 back link, Supabase scripts and campaign sync (?c=<campaign id>)."""
 import re
-HEAD_JS = '<script src="../assets/vendor/supabase.min.js"></script>\n<script src="../assets/sb.js"></script>\n<script src="../assets/vg.js"></script>\n</head>'
+GATE = r"""<style id="gatecss">body>*:not(#gate){visibility:hidden!important}#gate{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b0a09;color:#e9e2d2;font:16px/1.5 Inter,system-ui,sans-serif;text-align:center}#gate .box{max-width:460px}#gate h1{font:700 24px Cinzel,Georgia,serif;margin:0 0 10px}#gate a{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid #c9a35a;border-radius:10px;color:#e9e2d2;text-decoration:none;min-height:44px}#gateBadge{position:fixed;left:12px;bottom:12px;z-index:70;padding:4px 10px;border-radius:999px;background:#c9a35a;color:#1a1410;font:700 12px Inter,sans-serif}</style>
+<script>
+/* access gate: the GM screens are only for the game master of a campaign, or for admins (test mode) */
+(function(){const de=(navigator.language||"de").startsWith("de")||localStorage.getItem("rpg-lang")==="de";
+ const T=de?{h:"Nur für die Spielleitung",chk:"Zugang wird geprüft …",login:"Melde dich an, um ein Szenario zu leiten. So bleibt die Geschichte für Spieler eine Überraschung.",noacc:"Dieses Szenario öffnest du als Spielleitung über deine Kampagne im Mitgliederbereich.",go:"Zum Mitgliederbereich",test:"Testmodus · Admin"}:{h:"Game masters only",chk:"Checking access …",login:"Sign in to run a scenario. That keeps the story a surprise for players.",noacc:"Open this scenario as game master from your campaign in the member area.",go:"Go to the member area",test:"Test mode · admin"};
+ const show=(msg,link)=>{let g=document.getElementById("gate");if(!g){g=document.createElement("div");g.id="gate";document.body.prepend(g)}g.innerHTML=`<div class="box"><h1>${T.h}</h1><p>${msg}</p>${link?`<a href="../app/">${T.go}</a>`:""}</div>`};
+ const open=badge=>{const g=document.getElementById("gate");if(g)g.remove();const c=document.getElementById("gatecss");if(c)c.remove();if(badge){const b=document.createElement("div");b.id="gateBadge";b.textContent=T.test;document.body.appendChild(b)}};
+ document.addEventListener("DOMContentLoaded",async()=>{show(T.chk);try{const sb=rpgClient();const {data:{session}}=await sb.auth.getSession();if(!session){show(T.login,true);return}
+  const uid=session.user.id,q=new URLSearchParams(location.search),c=q.get("c"),dr=q.get("draft");
+  const {data:p}=await sb.from("profiles").select("is_admin").eq("id",uid).maybeSingle();if(p&&p.is_admin){open(!c);return}
+  if(c){const {data}=await sb.from("campaign_gm").select("campaign_id").eq("campaign_id",c).maybeSingle();if(data){open();return}}
+  if(dr){const {data}=await sb.from("vignettes").select("owner").eq("id",dr).maybeSingle();if(data&&data.owner===uid){open();return}}
+  show(T.noacc,true)}catch(e){show(T.login,true)}})})();
+</script>
+"""
+HEAD_JS = '<script src="../assets/vendor/supabase.min.js"></script>\n<script src="../assets/sb.js"></script>\n<script src="../assets/vg.js"></script>\n'+GATE+'</head>'
 BACK = '<div style="margin:12px max(4vw,16px) 0;font:600 14px Inter,sans-serif"><a href="../" style="color:#a7a293;text-decoration:none;display:inline-flex;align-items:center;min-height:36px">← Monolith RPG</a></div>\n'
 LEGAL = '<p class="legal" style="margin:6px 0 0;font-size:13px"><a href="../impressum.html" style="color:#9a9384">Impressum</a> · <a href="../datenschutz.html" style="color:#9a9384">Datenschutz / Privacy</a></p>'
 BANNER = r'''
