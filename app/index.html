@@ -79,6 +79,7 @@ textarea{min-height:90px;resize:vertical;width:100%}
 .gal{margin:0 0 18px}.galtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;background:#090807}.galtrack::-webkit-scrollbar{display:none}.gslide{flex:0 0 100%;scroll-snap-align:center;margin:0}.gslide img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.gslide .smap{margin:0;border:0;border-radius:0}.gslide figcaption{padding:8px 10px;font-weight:600;color:#efe7d6}.galnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}.galnav .btn{min-width:44px;font-size:20px}#picov .pmap{width:min(1300px,96vw)}#picov .pmap .smap{border:0}#picov .pmap svg{max-height:78vh}
 .endban{margin:0 0 14px;padding:10px 14px;border:1.5px solid #e0a24a;border-radius:10px;background:rgba(224,162,74,.08)}
 .memlist{margin-top:10px;border:1px dashed var(--line,#444);border-radius:8px;padding:8px 10px}.memlist ul{margin:4px 0 0 18px;padding:0}
+.tllist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.tllist li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line,#333);border-radius:10px;padding:8px 12px}.tllist li.tlold{opacity:.55}
 .smap ul{margin:0;padding-left:18px}
 </style>
 <script src="../assets/vendor/supabase.min.js"></script>
@@ -723,6 +724,30 @@ document.addEventListener("submit",async e=>{if(e.target.id!=="ownPcForm"||!CUR)
   const own={cls:g("cls").trim(),sub:g("sub").trim(),anc:g("anc").trim(),com:g("com").trim(),evasion:+g("evasion")||10,hp:+g("hp")||6,stress:+g("stress")||6,armor:+g("armor")||3,thr:[+g("maj")||6,+g("sev")||12]};
   const {error}=await sb.rpc("claim_pc",{p_campaign:CUR.c.id,p_pc:n,p_init:{own,hope:2,hp:0,stress:0,armor:0,items:[],conds:[],notes:""}});
   if(error){$("opMsg").textContent=errText(error);return}viewCampaign(CUR.c.id)},true);
+
+/* ---------- test links: admins (any scenario) and authors (own drafts) share a GM screen by link ---------- */
+const TL_ROOT=new URL("../",location.href).href;
+function tlUrl(tok,vid,sys,draft){return sys==="kdm"?`${TL_ROOT}kdm/?t=${tok}${draft?`&draft=${encodeURIComponent(vid)}`:""}#${vid}`:`${TL_ROOT}daggerheart/?t=${tok}${draft?`&draft=${encodeURIComponent(vid)}`:""}&s=${encodeURIComponent(vid)}`}
+async function tlRender(box){const de=lang==="de",{vid,sys,draft}=box.dataset;const isD=draft==="1";
+  const {data,error}=await sb.from("test_links").select("token,note,created_at,expires_at").eq("vignette",vid).order("created_at",{ascending:false});
+  const now=Date.now(),rows=(data||[]).map(r=>{const exp=new Date(r.expires_at),live=exp>now,u=tlUrl(r.token,vid,sys,isD);
+    return `<li class="${live?"":"tlold"}"><div><b>${esc(r.note||(de?"Testlink":"Test link"))}</b><br><small>${live?(de?"gültig bis ":"valid until ")+exp.toLocaleDateString(lang):(de?"abgelaufen":"expired")}</small></div><div class="row" style="gap:6px">${live?`<button class="btn sm" data-tlcopy="${esc(u)}">${de?"Link kopieren":"Copy link"}</button>`:""}<button class="btn sm" data-tldel="${r.token}">${de?"Löschen":"Delete"}</button></div></li>`}).join("");
+  box.innerHTML=`<h3>${de?"Testlinks":"Test links"}</h3><p class="kick">${de?"Wer den Link hat, kann den Spielleiter-Screen für dieses Szenario öffnen, auch ohne Konto. Nur für Leute, denen die Geschichte nicht verraten werden muss.":"Anyone with the link can open the GM screen for this scenario, even without an account. Only for people who don't mind having the story spoiled."}</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end"><label>${de?"Notiz (für wen?)":"Note (who for?)"}<input id="tlNote" maxlength="80"></label><label>${de?"Gültig für":"Valid for"}<select id="tlDays"><option value="1">${de?"1 Tag":"1 day"}</option><option value="7" selected>${de?"7 Tage":"7 days"}</option><option value="14">${de?"14 Tage":"14 days"}</option><option value="30">${de?"30 Tage":"30 days"}</option></select></label><button class="btn gold" data-tlnew="1">${de?"Testlink erstellen":"Create test link"}</button></div>
+  ${error?`<p class="msg err">${esc(errText(error))}</p>`:""}${rows?`<ul class="tllist">${rows}</ul>`:""}<p class="kick" id="tlMsg"></p>`}
+function tlMount(){const de=lang==="de";let host=null,vid,sys,draft;
+  if(E&&E.row&&document.getElementById("prevBtn")&&location.hash.startsWith("#edit=")){host=document.getElementById("prevBtn").closest(".row");vid=E.row.id;sys=E.row.system;draft=E.row.status!=="published"}
+  else if(typeof ED!=="undefined"&&ED&&ED.v&&document.getElementById("metaForm")&&ADMIN){host=document.getElementById("metaForm");vid=ED.v.id;sys=ED.v.system;draft=ED.v.status&&ED.v.status!=="published"}
+  if(!host||document.getElementById("tlBox"))return;const box=document.createElement("section");box.id="tlBox";box.className="panel";box.style.marginTop="16px";box.dataset.vid=vid;box.dataset.sys=sys;box.dataset.draft=draft?"1":"0";
+  if(host.id==="metaForm")host.before(box);else host.after(box);tlRender(box)}
+new MutationObserver(()=>tlMount()).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-tlnew],[data-tlcopy],[data-tldel]");if(!b)return;const box=document.getElementById("tlBox");if(!box)return;const de=lang==="de";
+  if(b.dataset.tlcopy){try{await navigator.clipboard.writeText(b.dataset.tlcopy);b.textContent=de?"Kopiert":"Copied"}catch(_){prompt("Link",b.dataset.tlcopy)}return}
+  if(b.dataset.tldel){await sb.from("test_links").delete().eq("token",b.dataset.tldel);tlRender(box);return}
+  const days=+document.getElementById("tlDays").value||7,note=document.getElementById("tlNote").value.trim()||null;
+  const {data,error}=await sb.from("test_links").insert({vignette:box.dataset.vid,note,expires_at:new Date(Date.now()+days*864e5).toISOString()}).select("token").single();
+  if(error){document.getElementById("tlMsg").textContent=errText(error);return}
+  await tlRender(box);const u=tlUrl(data.token,box.dataset.vid,box.dataset.sys,box.dataset.draft==="1");try{await navigator.clipboard.writeText(u);document.getElementById("tlMsg").textContent=de?"Link erstellt und kopiert.":"Link created and copied."}catch(_){document.getElementById("tlMsg").textContent=u}});
 /* ---------- preparation list ---------- */
 async function viewPrepCampaign(id){const {data}=await sb.from("campaigns").select("id,name,vignette,system").eq("id",id).maybeSingle();
   const {data:me}=await sb.from("campaign_members").select("role").eq("campaign_id",id).eq("user_id",ME.id).maybeSingle();

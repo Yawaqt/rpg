@@ -119,14 +119,18 @@ h1,h2,h3{letter-spacing:.06em}
 <script>
 /* access gate: the GM screens are only for the game master of a campaign, or for admins (test mode) */
 (function(){const de=(navigator.language||"de").startsWith("de")||localStorage.getItem("rpg-lang")==="de";
- const T=de?{h:"Nur für die Spielleitung",chk:"Zugang wird geprüft …",login:"Melde dich an, um ein Szenario zu leiten. So bleibt die Geschichte für Spieler eine Überraschung.",noacc:"Dieses Szenario öffnest du als Spielleitung über deine Kampagne im Mitgliederbereich.",go:"Zum Mitgliederbereich",test:"Testmodus · Admin"}:{h:"Game masters only",chk:"Checking access …",login:"Sign in to run a scenario. That keeps the story a surprise for players.",noacc:"Open this scenario as game master from your campaign in the member area.",go:"Go to the member area",test:"Test mode · admin"};
+ const T=de?{h:"Nur für die Spielleitung",chk:"Zugang wird geprüft …",login:"Melde dich an, um ein Szenario zu leiten. So bleibt die Geschichte für Spieler eine Überraschung.",noacc:"Dieses Szenario öffnest du als Spielleitung über deine Kampagne im Mitgliederbereich.",go:"Zum Mitgliederbereich",test:"Testmodus · Admin",link:"Testlink",bad:"Dieser Testlink ist abgelaufen oder ungültig. Frag die Person, die ihn dir geschickt hat, nach einem neuen."}:{h:"Game masters only",chk:"Checking access …",login:"Sign in to run a scenario. That keeps the story a surprise for players.",noacc:"Open this scenario as game master from your campaign in the member area.",go:"Go to the member area",test:"Test mode · admin",link:"Test link",bad:"This test link has expired or is invalid. Ask whoever sent it to you for a new one."};
  const show=(msg,link)=>{let g=document.getElementById("gate");if(!g){g=document.createElement("div");g.id="gate";document.body.prepend(g)}g.innerHTML=`<div class="box"><h1>${T.h}</h1><p>${msg}</p>${link?`<a href="../app/">${T.go}</a>`:""}</div>`};
- const open=badge=>{const g=document.getElementById("gate");if(g)g.remove();const c=document.getElementById("gatecss");if(c)c.remove();if(badge){const b=document.createElement("div");b.id="gateBadge";b.textContent=T.test;document.body.appendChild(b)}};
- document.addEventListener("DOMContentLoaded",async()=>{show(T.chk);try{const sb=rpgClient();const {data:{session}}=await sb.auth.getSession();if(!session){show(T.login,true);return}
-  const uid=session.user.id,q=new URLSearchParams(location.search),c=q.get("c"),dr=q.get("draft");
-  const {data:p}=await sb.from("profiles").select("is_admin").eq("id",uid).maybeSingle();if(p&&p.is_admin){open(!c);return}
-  if(c){const {data}=await sb.from("campaign_gm").select("campaign_id").eq("campaign_id",c).maybeSingle();if(data){open();return}}
-  if(dr){const {data}=await sb.from("vignettes").select("owner").eq("id",dr).maybeSingle();if(data&&data.owner===uid){open();return}}
+ const open=badge=>{const g=document.getElementById("gate");if(g)g.remove();const c=document.getElementById("gatecss");if(c)c.remove();if(badge){const b=document.createElement("div");b.id="gateBadge";b.textContent=badge;document.body.appendChild(b)}};
+ document.addEventListener("DOMContentLoaded",async()=>{show(T.chk);try{const sb=rpgClient();const q=new URLSearchParams(location.search),c=q.get("c"),dr=q.get("draft"),tk=q.get("t"),kdm=location.pathname.includes("/kdm/");
+  const vid=()=>dr||(kdm?(location.hash.slice(1)||"lion"):(q.get("s")||"hollowmere"));
+  const lock=()=>{const st=document.createElement("style");st.textContent="#tabs,.sctabs{display:none!important}";document.head.appendChild(st);const v0=vid();if(kdm)addEventListener("hashchange",()=>{if(vid()!==v0)show(T.noacc,true)})};
+  if(tk){const {data:ok}=await sb.rpc("test_link_ok",{p_token:tk,p_vignette:vid()});if(ok){open(T.link);lock();return}show(T.bad,true);return}
+  const {data:{session}}=await sb.auth.getSession();if(!session){show(T.login,true);return}
+  const uid=session.user.id;
+  const {data:p}=await sb.from("profiles").select("is_admin").eq("id",uid).maybeSingle();if(p&&p.is_admin){open(c?"":T.test);return}
+  if(c){const {data}=await sb.from("campaign_gm").select("campaign_id").eq("campaign_id",c).maybeSingle();if(data){open();lock();return}}
+  if(dr){const {data}=await sb.from("vignettes").select("owner").eq("id",dr).maybeSingle();if(data&&data.owner===uid){open();lock();return}}
   show(T.noacc,true)}catch(e){show(T.login,true)}})})();
 </script>
 </head>

@@ -68,10 +68,18 @@
   if (QS.get("wip") === "1") window.RPG_WIPOK = true;
   const draftCached = () => { try { return JSON.parse(sessionStorage.getItem("rpg-draft-" + DRAFT) || "null"); } catch (e) { return null; } };
   function token() { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { const o = JSON.parse(localStorage.getItem(k)); return o && (o.access_token || (o.currentSession && o.currentSession.access_token)); } } } catch (e) {} return null; }
+  // a test link (?t=<token>) lets anyone open a draft without an account
+  async function fetchByLink() {
+    const t = QS.get("t"); if (!t || !SB) return null;
+    const r = await fetch(SB.url + "/rest/v1/rpc/test_link_content", { method: "POST", headers: { apikey: SB.key, "Content-Type": "application/json", ...(token() ? { Authorization: "Bearer " + token() } : {}) }, body: JSON.stringify({ p_token: t }) });
+    if (!r.ok) return null; const content = await r.json(); if (!content) return null;
+    return { id: DRAFT, system: location.pathname.includes("/kdm/") ? "kdm" : "daggerheart", content, updated_at: "link-" + t + "-" + JSON.stringify(content).length };
+  }
   async function fetchDraft() {
-    if (!DRAFT || !SB) return false; const tk = token(); if (!tk) return false;
-    const r = await fetch(SB.url + "/rest/v1/vignettes?select=id,system,content,updated_at&id=eq." + encodeURIComponent(DRAFT), { headers: { apikey: SB.key, Authorization: "Bearer " + tk } });
-    if (!r.ok) return false; const row = (await r.json())[0]; if (!row || !row.content) return false;
+    if (!DRAFT || !SB) return false; const tk = token(); let row = null;
+    if (tk) { const r = await fetch(SB.url + "/rest/v1/vignettes?select=id,system,content,updated_at&id=eq." + encodeURIComponent(DRAFT), { headers: { apikey: SB.key, Authorization: "Bearer " + tk } }); if (r.ok) row = (await r.json())[0] || null; }
+    if (!row || !row.content) row = await fetchByLink();
+    if (!row || !row.content) return false;
     const old = draftCached(); if (old && old.updated_at === row.updated_at) return false;
     try { sessionStorage.setItem("rpg-draft-" + DRAFT, JSON.stringify(row)); } catch (e) { return false; }
     return true;
