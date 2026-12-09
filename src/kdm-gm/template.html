@@ -349,7 +349,7 @@ en:{gm:"Game master",endV:"End the vignette",endNeedOut:"Pick victory or defeat 
  lLanOn:"Ilse carries the lantern",lLanOff:"Ilse sets the lantern down",lThread:"Thread cut: time spiral −1",lDust:n=>n+" turns to dust",lDead:n=>n+" is dead",lHold:n=>n+" now carries the bundle",lDrop:n=>n+" puts the bundle down",reqSkip:(w,i)=>`Skipped: ${w} doesn't have ${i}.`,reqOpt:(w,i)=>`Only if ${w} has ${i}`,
  lYoungM:(n,f)=>n+" accepts youth: years 0, fighting arts and "+(f?"all memories but one":"all memories")+" lost",lRewM:n=>n+" sacrifices a memory and is rewound: starting space, knocked down, survival 1, years −2",lYoung:(n,f)=>n+" accepts youth: years 0, fighting arts lost"+(f?" (Promise: no spiral)":", time spiral +1"),lRew:n=>n+" is rewound: starting space, knocked down, survival 1, years −2, time spiral +1",lEv:"Event: ",lGoal:"Personal goal fulfilled: ",
  scentYes:l=>`Scent applies (1–${l}): the bundle carrier becomes the target.`,scentNo:l=>`Scent doesn't apply (1–${l}): normal target.`,die:"d",rolled:t=>"d"+t+" rolled.",cry:"The Child Cries"}};
-const KEY="kdm-gm-v2";
+const KEY=(window.RPG_TL?"tl-"+window.RPG_TL+"-":"")+"kdm-gm-v2";
 let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){all={}}
 let lang=all._lang==="en"?"en":"de";
 let cur=all._cur&&A.de[all._cur]?all._cur:"lion";

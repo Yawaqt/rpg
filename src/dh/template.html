@@ -332,7 +332,7 @@ de:{gm:"Spielleitung",ch:"Charaktere",ru:"Regeln in 5 Minuten",act:"Akt",story:"
  outT:"Die fünf Ergebnisse",
  attr:"Dieses Produkt enthält Material aus dem Daggerheart System Reference Document 1.0, © Critical Role, LLC., unter den Bedingungen der Darrington Press Community Gaming (DPCGL) License. Mehr unter https://www.darringtonpress.com/license. Keine früheren Änderungen durch Dritte. Inoffizielles Fan-Abenteuer. Der Spielstand bleibt in diesem Browser gespeichert."}};
 
-const KEY="dh-"+SID+"-v1";
+const KEY=(window.RPG_TL?"tl-"+window.RPG_TL+"-":"")+"dh-"+SID+"-v1";
 let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){all={}}
 let lang=all.lang==="de"?"de":"en",view=["gm","ch","ru"].includes(all.view)?all.view:"gm",resetArm=false;
 const $=id=>document.getElementById(id);
